@@ -43,7 +43,7 @@ public sealed class LivingVoicesMod : IMod
         if (context.HasDependency("fiefdom"))
             FiefdomBridge.TryAttach(context);
         string fiefdomNote = FiefdomBridge.IsAttached ? "Fiefdom bridge active" : "standalone (Fiefdom not loaded)";
-        context.Log($"[LivingVoices] Initialized (v0.6.4, save format 4; 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs, {fiefdomNote}).");
+        context.Log($"[LivingVoices] Initialized (v0.6.5, save format 4; 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs, {fiefdomNote}).");
     }
 
     static void RegisterConsoleCommands(ModContext context)

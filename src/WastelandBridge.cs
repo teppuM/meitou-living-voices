@@ -83,13 +83,16 @@ internal static class WastelandBridge
             string hunterName = "";
             if (_huntsMethod?.Invoke(null, null) is IReadOnlyList<IReadOnlyDictionary<string, object>> hunts && hunts.Count > 0)
             {
-                var first = hunts[0];
-                if (first.TryGetValue("Name", out var nObj) && nObj is string n && !string.IsNullOrWhiteSpace(n))
+                for (int i = 0; i < hunts.Count; i++)
                 {
+                    var h = hunts[i];
+                    string kind = h.TryGetValue("Kind", out var kObj) && kObj is string k ? k.Trim() : "";
+                    // Rivals are already handled by Rivals() and situation.twr.rival_known.
+                    if (string.Equals(kind, "rival", StringComparison.OrdinalIgnoreCase)) continue;
+                    if (!h.TryGetValue("Name", out var nObj) || nObj is not string n || string.IsNullOrWhiteSpace(n)) continue;
                     hunterName = n.Trim();
-                    huntKind = first.TryGetValue("Kind", out var kObj) && kObj is string k && !string.IsNullOrWhiteSpace(k)
-                        ? k.Trim()
-                        : "hunters";
+                    huntKind = kind.ToLowerInvariant();
+                    break;
                 }
             }
 

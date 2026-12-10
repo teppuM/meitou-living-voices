@@ -530,7 +530,12 @@ public static class DialogueEngine
                     Collect("situation.twr.town_wanted");
 
                 if (!string.IsNullOrEmpty(ctx.ActiveHunterName))
-                    Collect("situation.twr.hunt_active");
+                {
+                    if (string.Equals(ctx.ActiveHuntKind, "bounty crew", StringComparison.OrdinalIgnoreCase))
+                        Collect("situation.twr.bounty_hunt");
+                    else if (string.Equals(ctx.ActiveHuntKind, "reprisal", StringComparison.OrdinalIgnoreCase))
+                        Collect("situation.twr.reprisal_hunt");
+                }
 
                 if (!string.IsNullOrEmpty(ctx.ActiveRivalName))
                     Collect("situation.twr.rival_known");
