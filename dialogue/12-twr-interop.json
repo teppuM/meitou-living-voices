@@ -1,0 +1,254 @@
+{
+  "packId": "lv_twr_interop",
+  "version": "0.6.4",
+  "pools": {
+    "situation.twr.town_wanted": [
+      {
+        "id": "twr_wanted_01",
+        "text": "The guards here are watching us close. Keep your hands off your steel.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_wanted_02",
+        "text": "We have a bad name in this town. Buy what we need and clear out.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_wanted_03",
+        "text": "Half the street just went quiet when we walked past. Stay sharp.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_wanted_04",
+        "text": "Nothing like strolling into a town that already wants our hides.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit,Brash"
+        }
+      },
+      {
+        "id": "twr_wanted_05",
+        "text": "Keep your head down. One wrong word and the gatehouse rings the bell.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "voice": "Guarded,Rattled,Stoic"
+        }
+      },
+      {
+        "id": "twr_wanted_06",
+        "text": "Let them stare. They remember what we did, and they are still thinking twice.",
+        "stance": "Proud",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,Blunt"
+        }
+      },
+      {
+        "id": "twr_wanted_07",
+        "text": "No loitering. This place is looking for an excuse to lock us up.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_wanted_08",
+        "text": "Stick together until we are past the gates. Folks here have long memories.",
+        "stance": "Wary",
+        "specificity": 2
+      }
+    ],
+    "situation.twr.town_hunted": [
+      {
+        "id": "twr_hunted_01",
+        "text": "This town has put coin on our heads. Eyes on the doors and rooftops.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_hunted_02",
+        "text": "We are actively hunted out of this place. Do not get cornered in an alley.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_hunted_03",
+        "text": "Walking right into a town that hired hunters for us? Bold or stupid, take your pick.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit,Prickly,Blunt"
+        }
+      },
+      {
+        "id": "twr_hunted_04",
+        "text": "Every sellsword in this bar is sizing up our bounty. Stay ready to move.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "twr_hunted_05",
+        "text": "If they want to collect on us, they can try taking it off our blades.",
+        "stance": "Proud",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,Blunt,Stoic"
+        }
+      },
+      {
+        "id": "twr_hunted_06",
+        "text": "We should not be lingering here. They are already paying hunters to track us.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "voice": "Rattled,Guarded,Warmhearted"
+        }
+      },
+      {
+        "id": "twr_hunted_07",
+        "text": "Watch the gate guards and watch the drifters. Somebody here is going to try us.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_hunted_08",
+        "text": "Keep your back to the wall. This town wants us in chains or in the dirt.",
+        "stance": "Wary",
+        "specificity": 2
+      }
+    ],
+    "situation.twr.hunt_active": [
+      {
+        "id": "twr_hunt_01",
+        "text": "Keep watching the ridges. There is a {hunt_kind} out of {hunter} on our trail.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_hunt_02",
+        "text": "Do not get comfortable. {hunter} still has people looking for us out there.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_hunt_03",
+        "text": "If that {hunt_kind} from {hunter} catches up, we hit them hard and fast.",
+        "stance": "Proud",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,Blunt,Stoic"
+        }
+      },
+      {
+        "id": "twr_hunt_04",
+        "text": "Wonderful. Nothing keeps the legs moving like a {hunt_kind} on our heels.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit"
+        }
+      },
+      {
+        "id": "twr_hunt_05",
+        "text": "Check the rear before we rest. I do not want {hunter} walking up on us asleep.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "twr_hunt_06",
+        "text": "Stay tight in formation. Whoever {hunter} sent is still hunting us.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_hunt_07",
+        "text": "Every dust cloud on the horizon has me wondering if it is {hunter}.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "voice": "Rattled,Guarded"
+        }
+      },
+      {
+        "id": "twr_hunt_08",
+        "text": "Let that {hunt_kind} find us. Saves us the walk.",
+        "stance": "Proud",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,Prickly"
+        }
+      }
+    ],
+    "situation.twr.rival_known": [
+      {
+        "id": "twr_rival_01",
+        "text": "Keep an eye out for {rival}. That one is not done with us yet.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_rival_02",
+        "text": "{rival} is still out there nursing a grudge. Stay ready.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_rival_03",
+        "text": "If {rival} shows up again, we finish it properly this time.",
+        "stance": "Proud",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,Blunt,Stoic"
+        }
+      },
+      {
+        "id": "twr_rival_04",
+        "text": "You think {rival} ever gets tired of chasing us across the dust?",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit,Warmhearted"
+        }
+      },
+      {
+        "id": "twr_rival_05",
+        "text": "I would rather not run into {rival} while we are worn down. Watch the road.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "voice": "Guarded,Rattled"
+        }
+      },
+      {
+        "id": "twr_rival_06",
+        "text": "Next time {rival} crosses our path, make sure they stay down.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,Blunt"
+        }
+      },
+      {
+        "id": "twr_rival_07",
+        "text": "Word travels fast out here, and {rival} is still listening for our trail.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "twr_rival_08",
+        "text": "We made an enemy in {rival}. Best not to forget it.",
+        "stance": "Wary",
+        "specificity": 2
+      }
+    ]
+  }
+}

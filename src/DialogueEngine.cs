@@ -60,7 +60,12 @@ public readonly record struct DialogueContext(
     bool IsSwimming = false,
     bool IsSneaking = false,
     bool IsWanted = false,
-    bool IsExSlave = false)
+    bool IsExSlave = false,
+    string TownHeatTier = "",
+    string ActiveHuntKind = "",
+    string ActiveHunterName = "",
+    string ActiveRivalName = "",
+    string ActiveRivalPhase = "")
 {
     public static readonly DialogueContext Default = new();
     public bool InSettlementOrIndoors => Indoors || InTown;
@@ -238,7 +243,7 @@ public static class DialogueEngine
             && !speaker.HasTrait(TraitCatalog.Loner);
         string safeListenerName = (!isCombatBark && ctx.Acquainted) ? listenerName : "";
 
-        string renderedText = SubstituteTokens(chosen.Text, ctx.SpeakerName, ctx.SubjectName, safeListenerName);
+        string renderedText = SubstituteTokens(chosen.Text, ctx.SpeakerName, ctx.SubjectName, safeListenerName, ctx.ActiveHunterName, ctx.ActiveHuntKind, ctx.ActiveRivalName);
         string address = isCombatBark
             ? ""
             : PickAddressTerm(speaker.Voice, warmth, effectiveTrust, effectiveRespect, roomGuarded, allowPetNames, intent, safeListenerName, budget, deferToSuperior);
@@ -270,7 +275,14 @@ public static class DialogueEngine
         return new RenderedTurn(final, chosen.Stance, chosen.RuleId, tension, trace, consumedUnresolved, chosen.TraitId, introducedSelf);
     }
 
-    static string SubstituteTokens(string text, string speakerName, string subjectName, string listenerName)
+    static string SubstituteTokens(
+        string text,
+        string speakerName,
+        string subjectName,
+        string listenerName,
+        string hunterName = "",
+        string huntKind = "",
+        string rivalName = "")
     {
         if (!text.Contains('{')) return text;
         string s = text;
@@ -280,6 +292,12 @@ public static class DialogueEngine
             s = s.Replace("{subject}", string.IsNullOrEmpty(subjectName) ? "them" : subjectName, StringComparison.Ordinal);
         if (s.Contains("{listener}", StringComparison.Ordinal))
             s = s.Replace("{listener}", string.IsNullOrEmpty(listenerName) ? "you" : listenerName, StringComparison.Ordinal);
+        if (s.Contains("{hunter}", StringComparison.Ordinal))
+            s = s.Replace("{hunter}", string.IsNullOrEmpty(hunterName) ? "the hunters" : hunterName, StringComparison.Ordinal);
+        if (s.Contains("{hunt_kind}", StringComparison.Ordinal))
+            s = s.Replace("{hunt_kind}", string.IsNullOrEmpty(huntKind) ? "hunters" : huntKind, StringComparison.Ordinal);
+        if (s.Contains("{rival}", StringComparison.Ordinal))
+            s = s.Replace("{rival}", string.IsNullOrEmpty(rivalName) ? "our rival" : rivalName, StringComparison.Ordinal);
         return s;
     }
 
@@ -502,6 +520,21 @@ public static class DialogueEngine
             if (ctx.IsSneaking) Collect("situation.body.sneaking");
             if (ctx.IsWanted && topic != DialogueTopic.PatchingUp) Collect("situation.status.wanted");
             if (ctx.IsExSlave && topic != DialogueTopic.PatchingUp) Collect("situation.status.ex_slave");
+
+            // Optional The Wasteland Remembers (WastelandApi) situational overlays: town heat, active hunts, and known rivals.
+            if (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
+            {
+                if (string.Equals(ctx.TownHeatTier, "hunted", StringComparison.OrdinalIgnoreCase))
+                    Collect("situation.twr.town_hunted");
+                else if (string.Equals(ctx.TownHeatTier, "wanted", StringComparison.OrdinalIgnoreCase))
+                    Collect("situation.twr.town_wanted");
+
+                if (!string.IsNullOrEmpty(ctx.ActiveHunterName))
+                    Collect("situation.twr.hunt_active");
+
+                if (!string.IsNullOrEmpty(ctx.ActiveRivalName))
+                    Collect("situation.twr.rival_known");
+            }
 
             if (ctx.RankDelta > 0 && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle)
                 Collect("rank.to_superior");

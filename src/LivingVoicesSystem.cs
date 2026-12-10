@@ -787,7 +787,10 @@ public sealed partial class LivingVoicesSystem :
         var hot = world.Characters.Next[slot];
         bool isRobot = cold.Race?.IsRobot ?? false;
         bool indoors = world.Sight.Inside(slot);
-        bool inTown = !cold.StatusTown.IsNone || _data.TownAt(hot.Position) >= 0;
+        int townSite = !cold.StatusTown.IsNone && cold.StatusTown.Site >= 0 ? cold.StatusTown.Site : _data.TownAt(hot.Position);
+        bool inTown = !cold.StatusTown.IsNone || townSite >= 0;
+        string? townName = townSite >= 0 && townSite < _data.Sites.Count ? _data.Sites[townSite].Town.Name : null;
+        var twr = WastelandBridge.Query(townName);
 
         WeatherKind weather = cold.WeatherStrength > 0.05f ? cold.Weather switch
         {
@@ -842,7 +845,12 @@ public sealed partial class LivingVoicesSystem :
             IsSwimming: cold.WaterState >= 2,
             IsSneaking: cold.StealthExposure != default,
             IsWanted: cold.Bounties is { Any: true },
-            IsExSlave: cold.SlaveState == 2);
+            IsExSlave: cold.SlaveState == 2,
+            TownHeatTier: twr.TownHeatTier ?? "",
+            ActiveHuntKind: twr.ActiveHuntKind ?? "",
+            ActiveHunterName: twr.ActiveHunterName ?? "",
+            ActiveRivalName: twr.ActiveRivalName ?? "",
+            ActiveRivalPhase: twr.ActiveRivalPhase ?? "");
     }
 
     static ActivityKind ClassifyActivity(CharacterTask task, string? func) => task switch
@@ -1395,6 +1403,7 @@ public sealed partial class LivingVoicesSystem :
     {
         LivingVoicesApi.Bind(world, this);
         ChronicleBridge.ResetProbe();
+        WastelandBridge.ResetProbe();
         _speech.Clear();
         _recentLines.Clear();
         _globalRecentLines.Clear();
