@@ -1,0 +1,517 @@
+using System.Numerics;
+using Meitou.Simulation;
+using Meitou.Simulation.Bodies;
+using Meitou.Simulation.Carrying;
+using Meitou.Simulation.Combat;
+using Meitou.Simulation.Crime;
+using Meitou.Simulation.Factions;
+using Meitou.Simulation.Locks;
+using Meitou.Simulation.Movement;
+using Meitou.Simulation.Population;
+using Meitou.Simulation.Trading;
+
+namespace LivingVoices;
+
+public sealed partial class LivingVoicesSystem
+{
+    const long MoodDurationTicks = 3600; // 2 real minutes / ~1 game hour
+    const long HealCreditCooldown = 300; // avoid crediting every individual bandage tick
+
+    /// <summary>
+    /// Tracks friendly fire (drops trust/warmth) and shared combat (fighting the same enemy faction builds comradeship).
+    /// </summary>
+    public void HitResolved(World world, in CombatHit hit)
+    {
+        var table = world.Characters;
+        if (hit.Attacker.IsNone || hit.Victim.IsNone || hit.Attacker == hit.Victim) return;
+        if (!table.TryResolveNext(hit.Attacker, out int aSlot) || !table.TryResolveNext(hit.Victim, out int vSlot)) return;
+        if (table.Cold(aSlot) is not { } attacker || table.Cold(vSlot) is not { } victim) return;
+        if (SquadRegistry.IsAnimal(attacker) || SquadRegistry.IsAnimal(victim)) return;
+
+        int playerFaction = world.Player.Faction;
+        if (attacker.Faction == playerFaction && victim.Faction == playerFaction)
+        {
+            // Friendly fire (stray bolt or splash sweep).
+            ulong aLid = world.LastingIds.GetOrGive(hit.Attacker).Value;
+            ulong vLid = world.LastingIds.GetOrGive(hit.Victim).Value;
+            EnsureProfile(world, aLid, attacker);
+            EnsureProfile(world, vLid, victim);
+
+            var bond = GetOrCreateBond(vLid, aLid);
+            bond.ApplySignal(SignalClass.Costly, dWarmth: -4, dTrust: -6, dRespect: -3, world.GameHours, signalTag: 10, mods: ModsFor(world, vLid, aLid));
+            bond.AddMemory(MemoryKind.FriendlyFire, world.GameHours, "", strength: 4);
+            if (ChronicleBridge.IsActive)
+                ChronicleBridge.RecordNotableEvent(
+                    world, _data, "lv_friendly_fire", table.Next[vSlot].Position, victim.StatusTown,
+                    attacker.Faction, victim.Faction, importance: 1,
+                    $"{DialogueName(attacker, aLid)} hit {DialogueName(victim, vLid)} with friendly fire.",
+                    $"ff:{world.Tick}:{aLid}:{vLid}");
+            TriggerProtectiveBacklash(world, vLid, aLid, "friendly fire");
+            _dirty = true;
+            return;
+        }
+
+        // Heavy hit on a hostile enemy: personality-gated combat taunt bark.
+        float totalDamage = hit.Damage.Cut + hit.Damage.Blunt + hit.Damage.Pierce;
+        if (totalDamage >= 25f && attacker.Faction != victim.Faction && _data.Relations.IsHostile(attacker.Faction, victim.Faction)
+            && (attacker.IsPlayer || victim.IsPlayer))
+        {
+            TryCombatBark(world, hit.Attacker, aSlot, attacker, DialogueTopic.CombatTaunt);
+        }
+
+        // Player-faction character striking an enemy: credit shared battle with nearby player-faction allies who also fought this enemy faction.
+        if (attacker.Faction == playerFaction && victim.Faction != playerFaction)
+        {
+            ulong aLid = world.LastingIds.GetOrGive(hit.Attacker).Value;
+            EnsureProfile(world, aLid, attacker);
+            _recentFight[aLid] = (victim.Faction, world.Tick);
+
+            var pos = table.Next[aSlot].Position;
+            for (int i = 0; i < table.Next.Length; i++)
+            {
+                if (i == aSlot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } ally || SquadRegistry.IsAnimal(ally)) continue;
+                if (Vector3.DistanceSquared(pos, table.Next[i].Position) > 200f * 200f) continue;
+                ulong allyLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
+                if (!_recentFight.TryGetValue(allyLid, out var rf) || rf.EnemyFaction != victim.Faction || world.Tick - rf.Tick > 300)
+                    continue;
+                var pairKey = aLid < allyLid ? (aLid, allyLid) : (allyLid, aLid);
+                if (_recentFightCredit.TryGetValue(pairKey, out long prevTick) && world.Tick - prevTick < 600)
+                    continue;
+                _recentFightCredit[pairKey] = world.Tick;
+
+                EnsureProfile(world, allyLid, ally);
+                GetOrCreateBond(aLid, allyLid).ApplySignal(SignalClass.Costly, 1, 2, 2, world.GameHours, graceTrust: 4, signalTag: 11, mods: ModsFor(world, aLid, allyLid));
+                GetOrCreateBond(aLid, allyLid).AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
+                GetOrCreateBond(allyLid, aLid).ApplySignal(SignalClass.Costly, 1, 2, 2, world.GameHours, graceTrust: 4, signalTag: 11, mods: ModsFor(world, allyLid, aLid));
+                GetOrCreateBond(allyLid, aLid).AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
+                _dirty = true;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Tracks first-aid healing: finds the nearby treating medic and credits Warmth, Trust, Respect, and a SavedMyLife memory.
+    /// </summary>
+    public void HealthChanged(World world, in HealthChange change)
+    {
+        if (change.Kind != HealthChangeKind.FirstAid || change.Delta <= 0f) return;
+        var table = world.Characters;
+        if (!table.TryResolveNext(change.Character, out int pSlot) || table.Cold(pSlot) is not { IsPlayer: true } patient) return;
+        if (SquadRegistry.IsAnimal(patient)) return;
+
+        ulong pLid = world.LastingIds.GetOrGive(change.Character).Value;
+        if (_recentHealCredit.TryGetValue(pLid, out long last) && world.Tick - last < HealCreditCooldown) return;
+
+        // Find the nearest living non-animal character currently treating nearby.
+        var pPos = table.Next[pSlot].Position;
+        int medicSlot = -1;
+        float bestD2 = 60f * 60f;
+        for (int i = 0; i < table.Next.Length; i++)
+        {
+            if (i == pSlot || !table.Next[i].Alive) continue;
+            if (table.Next[i].Task != (byte)CharacterTask.Treat) continue;
+            if (table.Cold(i) is not { } cand || SquadRegistry.IsAnimal(cand)) continue;
+            float d2 = Vector3.DistanceSquared(pPos, table.Next[i].Position);
+            if (d2 < bestD2)
+            {
+                bestD2 = d2;
+                medicSlot = i;
+            }
+        }
+        if (medicSlot < 0 || table.Cold(medicSlot) is not { } medic) return;
+
+        _recentHealCredit[pLid] = world.Tick;
+        ulong mLid = world.LastingIds.GetOrGive(table.IdOf(medicSlot)).Value;
+        var pProf = EnsureProfile(world, pLid, patient);
+        var mProf = EnsureProfile(world, mLid, medic);
+
+        if (IsNamedIndividual(medic))
+        {
+            var bond = GetOrCreateBond(pLid, mLid);
+            bond.Acquainted = true;
+            bond.ApplySignal(SignalClass.Costly, dWarmth: 6, dTrust: 8, dRespect: 4, world.GameHours,
+                graceWarmth: 12, graceTrust: 14, graceRespect: 6, signalTag: 12, mods: ModsFor(world, pLid, mLid));
+            bond.AddMemory(MemoryKind.SavedMyLife, world.GameHours, "", strength: 6);
+            if (ChronicleBridge.IsActive)
+                ChronicleBridge.RecordNotableEvent(
+                    world, _data, "lv_saved_life", pPos, patient.StatusTown,
+                    medic.Faction, patient.Faction, importance: 2,
+                    $"{DialogueName(medic, mLid)} patched up {DialogueName(patient, pLid)}.",
+                    $"heal:{world.Tick}:{mLid}:{pLid}");
+        }
+        if (mProf.HasTrait(TraitCatalog.SoftHearted)) NoteTraitActed(mLid, TraitCatalog.SoftHearted, steps: 1);
+        if (pProf.HasTrait(TraitCatalog.SoftHearted)) NoteTraitActed(pLid, TraitCatalog.SoftHearted, steps: 1);
+        if (pProf.HasTrait(TraitCatalog.Deferential)) NoteTraitActed(pLid, TraitCatalog.Deferential, steps: 1);
+        _dirty = true;
+
+        // If the patient is awake, trigger a live PatchingUp exchange directed at the treating medic!
+        if (patient.Medical is { Incapacitated: false })
+            StartGroupExchange(world, change.Character, pSlot, patient, DialogueTopic.PatchingUp, force: false, primaryListener: table.IdOf(medicSlot));
+    }
+
+    /// <summary>
+    /// Tracks carrying an incapacitated or wounded ally out of danger.
+    /// </summary>
+    public void CarryChanged(World world, in CarryChange change)
+    {
+        if (!change.PickedUp || change.Carrier.IsNone || change.Carried.IsNone) return;
+        var table = world.Characters;
+        if (!table.TryResolveNext(change.Carrier, out int cSlot) || !table.TryResolveNext(change.Carried, out int vSlot)) return;
+        if (table.Cold(cSlot) is not { } carrier || table.Cold(vSlot) is not { } carried) return;
+        if (SquadRegistry.IsAnimal(carrier) || SquadRegistry.IsAnimal(carried)) return;
+        if (carrier.Faction != world.Player.Faction || carried.Faction != world.Player.Faction) return;
+        if (carried.Medical is not { Dead: false }) return;
+
+        ulong cLid = world.LastingIds.GetOrGive(change.Carrier).Value;
+        ulong vLid = world.LastingIds.GetOrGive(change.Carried).Value;
+        EnsureProfile(world, cLid, carrier);
+        EnsureProfile(world, vLid, carried);
+        _recentCarrier[vLid] = (cLid, world.Tick);
+
+        var bond = GetOrCreateBond(vLid, cLid);
+        bond.ApplySignal(SignalClass.Costly, dWarmth: 8, dTrust: 10, dRespect: 6, world.GameHours,
+            graceWarmth: 14, graceTrust: 16, graceRespect: 8, signalTag: 13, mods: ModsFor(world, vLid, cLid));
+        bond.AddMemory(MemoryKind.CarriedMeOut, world.GameHours, "", strength: 7);
+        if (ChronicleBridge.IsActive)
+            ChronicleBridge.RecordNotableEvent(
+                world, _data, "lv_carried_out", table.Next[vSlot].Position, carried.StatusTown,
+                carrier.Faction, carried.Faction, importance: 2,
+                $"{DialogueName(carrier, cLid)} carried {DialogueName(carried, vLid)} out of danger.",
+                $"carry:{world.Tick}:{cLid}:{vLid}");
+        _dirty = true;
+    }
+
+    /// <summary>
+    /// Tracks knockouts: rattles the victim and nearby allies who saw them go down.
+    /// </summary>
+    public void KnockoutChanged(World world, in KnockoutChange change)
+    {
+        if (!change.Unconscious) return;
+        var table = world.Characters;
+        if (!table.TryResolveNext(change.Character, out int slot) || table.Cold(slot) is not { IsPlayer: true } victim) return;
+        if (SquadRegistry.IsAnimal(victim)) return;
+
+        ulong vLid = world.LastingIds.GetOrGive(change.Character).Value;
+        var vProf = EnsureProfile(world, vLid, victim);
+        if (!vProf.HasTrait(TraitCatalog.Stalwart))
+        {
+            long dur = vProf.HasTrait(TraitCatalog.Cautious) ? MoodDurationTicks * 2 : MoodDurationTicks;
+            SetTransientMood(vLid, MoodKind.Rattled, world.Tick + dur);
+        }
+        else
+        {
+            NoteTraitActed(vLid, TraitCatalog.Stalwart, steps: 1);
+        }
+
+        var pos = table.Next[slot].Position;
+        int closestAllySlot = -1;
+        float closestD2 = 120f * 120f;
+        for (int i = 0; i < table.Next.Length; i++)
+        {
+            if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } ally || SquadRegistry.IsAnimal(ally)) continue;
+            float d2 = Vector3.DistanceSquared(pos, table.Next[i].Position);
+            if (d2 > 220f * 220f) continue;
+            ulong aLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
+            EnsureProfile(world, aLid, ally);
+            GetOrCreateBond(aLid, vLid).AddMemory(MemoryKind.SawMeFall, world.GameHours, "", strength: 3);
+            _dirty = true;
+
+            if (d2 < closestD2 && ally.Medical is { Dead: false, Incapacitated: false })
+            {
+                closestD2 = d2;
+                closestAllySlot = i;
+            }
+        }
+
+        if (closestAllySlot >= 0 && table.Cold(closestAllySlot) is { } caller)
+        {
+            TryCombatBark(
+                world,
+                table.IdOf(closestAllySlot),
+                closestAllySlot,
+                caller,
+                DialogueTopic.AllyDown,
+                subjectName: DialogueName(victim, vLid),
+                lostLimb: false,
+                subjectRank: EffectiveRank(victim, vProf),
+                subjectLid: vLid);
+        }
+    }
+
+    /// <summary>
+    /// Tracks limb loss: triggers strong Grim/Rattled mood on the victim and nearby allies.
+    /// </summary>
+    public void LimbChanged(World world, in LimbChange change)
+    {
+        if (!change.Lost) return;
+        var table = world.Characters;
+        if (!table.TryResolveNext(change.Character, out int slot) || table.Cold(slot) is not { IsPlayer: true } victim) return;
+        if (SquadRegistry.IsAnimal(victim)) return;
+
+        ulong vLid = world.LastingIds.GetOrGive(change.Character).Value;
+        var vProf = EnsureProfile(world, vLid, victim);
+        SetTransientMood(vLid, MoodKind.Grim, world.Tick + MoodDurationTicks * 2);
+
+        var pos = table.Next[slot].Position;
+        if (ChronicleBridge.IsActive)
+        {
+            string limbLabel = string.IsNullOrWhiteSpace(change.PartName) ? "limb" : change.PartName;
+            ChronicleBridge.RecordNotableEvent(
+                world, _data, "lv_lost_limb", pos, victim.StatusTown,
+                victim.Faction, victim.Faction, importance: 2,
+                $"{DialogueName(victim, vLid)} lost a {limbLabel}.",
+                $"limb:{world.Tick}:{vLid}");
+        }
+        int closestAllySlot = -1;
+        float closestD2 = 140f * 140f;
+        for (int i = 0; i < table.Next.Length; i++)
+        {
+            if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } ally || SquadRegistry.IsAnimal(ally)) continue;
+            float d2 = Vector3.DistanceSquared(pos, table.Next[i].Position);
+            if (d2 > 220f * 220f) continue;
+            ulong aLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
+            var aProf = EnsureProfile(world, aLid, ally);
+            if (!aProf.HasTrait(TraitCatalog.Stalwart))
+            {
+                long dur = aProf.HasTrait(TraitCatalog.Cautious) ? MoodDurationTicks * 2 : MoodDurationTicks;
+                SetTransientMood(aLid, MoodKind.Rattled, world.Tick + dur);
+            }
+            GetOrCreateBond(aLid, vLid).AddMemory(MemoryKind.SawMeFall, world.GameHours, change.PartName, strength: 6);
+            _dirty = true;
+
+            if (d2 < closestD2 && ally.Medical is { Dead: false, Incapacitated: false })
+            {
+                closestD2 = d2;
+                closestAllySlot = i;
+            }
+        }
+
+        if (closestAllySlot >= 0 && table.Cold(closestAllySlot) is { } caller)
+        {
+            TryCombatBark(
+                world,
+                table.IdOf(closestAllySlot),
+                closestAllySlot,
+                caller,
+                DialogueTopic.AllyDown,
+                subjectName: DialogueName(victim, vLid),
+                lostLimb: true,
+                subjectRank: EffectiveRank(victim, vProf),
+                subjectLid: vLid);
+        }
+    }
+
+    /// <summary>
+    /// Tracks deaths: allies who had warm regard for the deceased feel grief and share a LostMutualFriend memory.
+    /// </summary>
+    public void Died(World world, in CharacterDeath death)
+    {
+        if (death.Victim.IsNone) return;
+        var table = world.Characters;
+        if (!table.TryResolveNext(death.Victim, out int slot) || table.Cold(slot) is not { LastingId.IsNone: false } deadCold) return;
+
+        ulong deadLid = deadCold.LastingId.Value;
+        string deadName = DialogueName(deadCold, deadLid);
+        var mourners = new List<(ulong Lid, CharacterId Id, int Slot, CharacterCold Cold)>();
+
+        foreach (var ((obs, tgt), bond) in _bonds)
+        {
+            if (tgt != deadLid || bond.Warmth < 10) continue;
+            var oc = world.LastingIds.Find(new LastingId(obs));
+            if (oc.IsNone || !table.TryResolveNext(oc, out int os) || !table.Next[os].Alive || table.Cold(os) is not { } ocold) continue;
+            SetTransientMood(obs, MoodKind.Grim, world.Tick + MoodDurationTicks * 3);
+            mourners.Add((obs, oc, os, ocold));
+        }
+
+        for (int i = 0; i < mourners.Count; i++)
+            for (int j = i + 1; j < mourners.Count; j++)
+            {
+                GetOrCreateBond(mourners[i].Lid, mourners[j].Lid).AddMemory(MemoryKind.LostMutualFriend, world.GameHours, deadName, strength: 7);
+                GetOrCreateBond(mourners[j].Lid, mourners[i].Lid).AddMemory(MemoryKind.LostMutualFriend, world.GameHours, deadName, strength: 7);
+            }
+
+        if (mourners.Count > 0)
+        {
+            if (ChronicleBridge.IsActive)
+            {
+                string allyWord = mourners.Count == 1 ? "ally" : "allies";
+                ChronicleBridge.RecordNotableEvent(
+                    world, _data, "lv_mourning", table.Next[slot].Position, deadCold.StatusTown,
+                    deadCold.Faction, deadCold.Faction, importance: 2,
+                    $"{deadName} died, mourned by {mourners.Count} {allyWord}.",
+                    $"death:{world.Tick}:{deadLid}");
+            }
+            StartGroupExchange(world, mourners[0].Id, mourners[0].Slot, mourners[0].Cold, DialogueTopic.Grief, force: false);
+        }
+        _dirty = true;
+    }
+
+    /// <summary>
+    /// Tracks entering a bed or leaving a cage (for PutMeToBed and FreedFromCage memories).
+    /// </summary>
+    public void HeldStateChanged(World world, in HeldStateChange change)
+    {
+        var table = world.Characters;
+        if (!table.TryResolveNext(change.Character, out int slot) || table.Cold(slot) is not { IsPlayer: true } target) return;
+        if (SquadRegistry.IsAnimal(target)) return;
+
+        if (change.After == HeldState.Bed && change.Before != HeldState.Bed)
+        {
+            ulong tLid = world.LastingIds.GetOrGive(change.Character).Value;
+            if (_recentCarrier.TryGetValue(tLid, out var rc) && rc.CarrierLid != tLid && world.Tick - rc.Tick <= 360)
+            {
+                _recentCarrier.Remove(tLid);
+                EnsureProfile(world, tLid, target);
+                var bond = GetOrCreateBond(tLid, rc.CarrierLid);
+                bond.ApplySignal(SignalClass.Costly, dWarmth: 5, dTrust: 6, dRespect: 3, world.GameHours,
+                    graceWarmth: 8, graceTrust: 10, graceRespect: 4, signalTag: 19, mods: ModsFor(world, tLid, rc.CarrierLid));
+                bond.AddMemory(MemoryKind.PutMeToBed, world.GameHours, "", strength: 5);
+                _dirty = true;
+            }
+            return;
+        }
+
+        if (change.Before == HeldState.Imprisoned && change.After == HeldState.None)
+        {
+            ulong tLid = world.LastingIds.GetOrGive(change.Character).Value;
+            var pos = table.Next[slot].Position;
+            for (int i = 0; i < table.Next.Length; i++)
+            {
+                if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } helper || SquadRegistry.IsAnimal(helper)) continue;
+                if (Vector3.DistanceSquared(pos, table.Next[i].Position) > 70f * 70f) continue;
+                ulong hLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
+                EnsureProfile(world, tLid, target);
+                EnsureProfile(world, hLid, helper);
+                var bond = GetOrCreateBond(tLid, hLid);
+                bond.ApplySignal(SignalClass.Costly, dWarmth: 10, dTrust: 12, dRespect: 8, world.GameHours,
+                    graceWarmth: 18, graceTrust: 20, graceRespect: 10, signalTag: 14, mods: ModsFor(world, tLid, hLid));
+                bond.AddMemory(MemoryKind.FreedFromCage, world.GameHours, "", strength: 8);
+                if (ChronicleBridge.IsActive)
+                    ChronicleBridge.RecordNotableEvent(
+                        world, _data, "lv_freed_cage", pos, target.StatusTown,
+                        helper.Faction, target.Faction, importance: 2,
+                        $"{DialogueName(helper, hLid)} freed {DialogueName(target, tLid)} from a cage.",
+                        $"cage:{world.Tick}:{hLid}:{tLid}");
+                _dirty = true;
+                break;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Tracks witnessed crimes: witnesses lose Trust and Respect toward the culprit and may voice a CrimeReaction.
+    /// </summary>
+    public void CrimeNoted(World world, in CrimeEvent crime)
+    {
+        if (crime.Kind != CrimeEventKind.Witnessed || crime.Witness.IsNone || crime.Culprit.IsNone || crime.Witness == crime.Culprit)
+            return;
+        var table = world.Characters;
+        if (!table.TryResolveNext(crime.Witness, out int wSlot) || !table.TryResolveNext(crime.Culprit, out int cSlot)) return;
+        if (table.Cold(wSlot) is not { } witness || table.Cold(cSlot) is not { } culprit) return;
+        if (SquadRegistry.IsAnimal(witness) || SquadRegistry.IsAnimal(culprit)) return;
+
+        ulong wLid = world.LastingIds.GetOrGive(crime.Witness).Value;
+        ulong cLid = world.LastingIds.GetOrGive(crime.Culprit).Value;
+        var wProf = EnsureProfile(world, wLid, witness);
+        EnsureProfile(world, cLid, culprit);
+
+        int dw = -8, dt = -15, dr = -10;
+        if (wProf.HasTrait(TraitCatalog.Corrupt))
+        {
+            dw = -2; dt = -4; dr = 0; // Corrupt characters shrug off minor crimes without Respect loss.
+        }
+        else if (wProf.HasTrait(TraitCatalog.Upright) || wProf.HasTrait(TraitCatalog.Snitch))
+        {
+            dw = -12; dt = -20; dr = -14;
+            if (wProf.HasTrait(TraitCatalog.Upright)) NoteTraitActed(wLid, TraitCatalog.Upright, steps: 1);
+            if (wProf.HasTrait(TraitCatalog.Snitch)) NoteTraitActed(wLid, TraitCatalog.Snitch, steps: 1);
+        }
+
+        var bond = GetOrCreateBond(wLid, cLid);
+        bond.ApplySignal(SignalClass.Costly, dWarmth: dw, dTrust: dt, dRespect: dr, world.GameHours, signalTag: 15, mods: ModsFor(world, wLid, cLid));
+        bond.AddMemory(MemoryKind.WitnessedCrime, world.GameHours, crime.Code.ToString(), strength: 6);
+        if (ChronicleBridge.IsActive)
+            ChronicleBridge.RecordNotableEvent(
+                world, _data, "lv_witnessed_crime", table.Next[wSlot].Position, witness.StatusTown,
+                witness.Faction, culprit.Faction, importance: 1,
+                $"{DialogueName(witness, wLid)} caught {DialogueName(culprit, cLid)} committing a crime ({crime.Code}).",
+                $"crime:{world.Tick}:{wLid}:{cLid}");
+
+        // Gossip witnesses spread a mild distrust ripple to nearby allies in earshot.
+        if (wProf.HasTrait(TraitCatalog.Gossip))
+        {
+            NoteTraitActed(wLid, TraitCatalog.Gossip, steps: 1);
+            var wPos = table.Next[wSlot].Position;
+            for (int i = 0; i < table.Next.Length; i++)
+            {
+                if (i == wSlot || i == cSlot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } listener || SquadRegistry.IsAnimal(listener))
+                    continue;
+                if (Vector3.DistanceSquared(wPos, table.Next[i].Position) > 140f * 140f) continue;
+                ulong lLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
+                if (lLid == wLid || lLid == cLid) continue;
+                EnsureProfile(world, lLid, listener);
+                GetOrCreateBond(lLid, cLid).ApplySignal(SignalClass.Cheap, dWarmth: -2, dTrust: -3, dRespect: -1, world.GameHours, signalTag: 18, mods: ModsFor(world, lLid, cLid));
+            }
+        }
+        _dirty = true;
+
+        StartGroupExchange(world, crime.Witness, wSlot, witness, DialogueTopic.CrimeReaction, force: false, primaryListener: crime.Culprit);
+    }
+
+    /// <summary>
+    /// Tracks trades between characters: nudges Warmth/Trust slightly and records TradedTogether.
+    /// </summary>
+    public void Traded(World world, in TradeSale sale)
+    {
+        if (sale.Buyback || sale.Buyer.Character.IsNone || sale.Seller.Character.IsNone || sale.Buyer.Character == sale.Seller.Character)
+            return;
+        var table = world.Characters;
+        if (!table.TryResolveNext(sale.Buyer.Character, out int bSlot) || !table.TryResolveNext(sale.Seller.Character, out int sSlot)) return;
+        if (table.Cold(bSlot) is not { } buyer || table.Cold(sSlot) is not { } seller) return;
+        if (SquadRegistry.IsAnimal(buyer) || SquadRegistry.IsAnimal(seller)) return;
+
+        ulong bLid = world.LastingIds.GetOrGive(sale.Buyer.Character).Value;
+        ulong sLid = world.LastingIds.GetOrGive(sale.Seller.Character).Value;
+        EnsureProfile(world, bLid, buyer);
+        EnsureProfile(world, sLid, seller);
+
+        GetOrCreateBond(bLid, sLid).ApplySignal(SignalClass.Cheap, 1, 1, 0, world.GameHours, signalTag: 1, mods: ModsFor(world, bLid, sLid));
+        GetOrCreateBond(bLid, sLid).AddMemory(MemoryKind.TradedTogether, world.GameHours, "", strength: 1);
+        GetOrCreateBond(sLid, bLid).ApplySignal(SignalClass.Cheap, 1, 1, 0, world.GameHours, signalTag: 1, mods: ModsFor(world, sLid, bLid));
+        GetOrCreateBond(sLid, bLid).AddMemory(MemoryKind.TradedTogether, world.GameHours, "", strength: 1);
+        _dirty = true;
+    }
+
+    /// <summary>
+    /// Tracks new recruits joining the player's faction: profiles them and seeds initial RecruitedTogether memories with nearby squadmates.
+    /// </summary>
+    public void RecruitChanged(World world, in RecruitChange change)
+    {
+        if (!change.Joined) return;
+        var table = world.Characters;
+        if (!table.TryResolveNext(change.Character, out int slot) || table.Cold(slot) is not { } recruit || SquadRegistry.IsAnimal(recruit))
+            return;
+
+        ulong rLid = world.LastingIds.GetOrGive(change.Character).Value;
+        EnsureProfile(world, rLid, recruit);
+        SetTransientMood(rLid, MoodKind.Buoyant, world.Tick + MoodDurationTicks);
+
+        var pos = table.Next[slot].Position;
+        for (int i = 0; i < table.Next.Length; i++)
+        {
+            if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } mate || SquadRegistry.IsAnimal(mate)) continue;
+            if (Vector3.DistanceSquared(pos, table.Next[i].Position) > 150f * 150f) continue;
+            ulong mLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
+            var mProf = EnsureProfile(world, mLid, mate);
+            int welcomeBonus = (mProf.HasTrait(TraitCatalog.Recruiter) || mProf.HasTrait(TraitCatalog.FastFriend)) ? 3 : 0;
+            if (mProf.HasTrait(TraitCatalog.Recruiter)) NoteTraitActed(mLid, TraitCatalog.Recruiter, steps: 1);
+            if (mProf.HasTrait(TraitCatalog.FastFriend)) NoteTraitActed(mLid, TraitCatalog.FastFriend, steps: 1);
+
+            GetOrCreateBond(rLid, mLid).ApplySignal(SignalClass.Costly, 3 + welcomeBonus, 2, 2, world.GameHours, graceWarmth: 6, signalTag: 16, mods: ModsFor(world, rLid, mLid));
+            GetOrCreateBond(rLid, mLid).AddMemory(MemoryKind.RecruitedTogether, world.GameHours, "", strength: 3);
+            GetOrCreateBond(mLid, rLid).ApplySignal(SignalClass.Costly, 2 + welcomeBonus, 1, 1, world.GameHours, graceWarmth: 4, signalTag: 16, mods: ModsFor(world, mLid, rLid));
+            GetOrCreateBond(mLid, rLid).AddMemory(MemoryKind.RecruitedTogether, world.GameHours, "", strength: 3);
+        }
+        _dirty = true;
+    }
+}

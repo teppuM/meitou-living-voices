@@ -1,0 +1,848 @@
+{
+  "packId": "lv_memories",
+  "version": "0.6.0",
+  "pools": {
+    "memory.saved_my_life": [
+      {
+        "id": "mem_save_01",
+        "text": "I have not forgotten you patching me up when it counted.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Guarded",
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "mem_save_02",
+        "text": "Still standing because you got to me in time. I owe you.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Warmhearted"
+        }
+      },
+      {
+        "id": "mem_save_03",
+        "text": "You pulled me back from the edge. That debt does not fade.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Brash"
+        }
+      },
+      {
+        "id": "mem_save_04",
+        "text": "Thank you again for keeping me in one piece. Means more than I can say.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Warmhearted"
+        }
+      },
+      {
+        "id": "mem_save_05",
+        "text": "Always glad to have your medkit nearby. Literally saved my hide.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit",
+          "robot": false
+        }
+      },
+      {
+        "id": "mem_save_06",
+        "text": "Always glad to have your repair kit nearby. Saved my frame from the scrap heap.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit",
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_save_07",
+        "text": "Look, I do not get sappy, but you kept me breathing. Credit where it is due.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly",
+          "robot": false
+        }
+      },
+      {
+        "id": "mem_save_08",
+        "text": "You welded me shut before my core bled out. I remember that.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,Stoic,Blunt",
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_save_09",
+        "text": "Still owe you one for the patch-up. I pay my debts.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,Blunt"
+        }
+      },
+      {
+        "id": "mem_save_10",
+        "text": "Thought I was finished before you got those bandages on. Thank you.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Rattled",
+          "robot": false
+        }
+      },
+      {
+        "id": "mem_save_11",
+        "text": "You patched me up. Good work. Does not mean we are best friends.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "mem_save_12",
+        "text": "You pulled me out of the fire. I will return the favor when your turn comes.",
+        "stance": "Reassuring",
+        "specificity": 2
+      }
+    ],
+    "memory.carried_me_out": [
+      {
+        "id": "mem_carry_01",
+        "text": "You hauled me out when my legs gave out. I do not forget that.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Guarded",
+          "robot": false
+        }
+      },
+      {
+        "id": "mem_carry_02",
+        "text": "You dragged my chassis out of the dirt when my drives failed. Solid work.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_carry_03",
+        "text": "Most folks would have left me in the sand. You carried me clear.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Warmhearted,Rattled"
+        }
+      },
+      {
+        "id": "mem_carry_04",
+        "text": "My dignity still has not recovered from being slung over your shoulder, but I am alive.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit"
+        }
+      },
+      {
+        "id": "mem_carry_05",
+        "text": "Hate being carried like a sack of grain, but beats dying out there. Thanks.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,Brash"
+        }
+      },
+      {
+        "id": "mem_carry_06",
+        "text": "You carried me out. I owe you my life.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Blunt,Stoic"
+        }
+      },
+      {
+        "id": "mem_carry_07",
+        "text": "If you ever drop, I am hauling you clear the same way.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "mem_carry_08",
+        "text": "You pulled me out of the fire. I will not leave you behind either.",
+        "stance": "Reassuring",
+        "specificity": 2
+      }
+    ],
+    "memory.put_me_to_bed": [
+      {
+        "id": "mem_bed_01",
+        "text": "Thanks for getting me into a proper bed when I could barely stand.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "mem_bed_02",
+        "text": "Appreciate you hauling me to a repair bed when my frame locked up.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_bed_03",
+        "text": "Waking up on a mattress instead of the dirt is a luxury I owe you.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit,Warmhearted",
+          "robot": false
+        }
+      },
+      {
+        "id": "mem_bed_04",
+        "text": "You got me off the ground and into a bunk. Good looking out.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Blunt"
+        }
+      },
+      {
+        "id": "mem_bed_05",
+        "text": "Did not expect you to haul me all the way to a bed. Appreciated.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,Guarded"
+        }
+      },
+      {
+        "id": "mem_bed_06",
+        "text": "Still remember waking up safe in a bed because of you.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Rattled,Warmhearted",
+          "robot": false
+        }
+      }
+    ],
+    "memory.freed_from_cage": [
+      {
+        "id": "mem_cage_01",
+        "text": "You popped that cage lock for me. I owe you my freedom.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Warmhearted"
+        }
+      },
+      {
+        "id": "mem_cage_02",
+        "text": "Still feels good walking free after you got me out of those bars.",
+        "stance": "Reassuring",
+        "specificity": 2
+      },
+      {
+        "id": "mem_cage_03",
+        "text": "Nothing builds trust faster than someone picking your cage lock.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit,Guarded"
+        }
+      },
+      {
+        "id": "mem_cage_04",
+        "text": "Thought I was going to rot in that cage till you showed up.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Rattled,Warmhearted"
+        }
+      },
+      {
+        "id": "mem_cage_05",
+        "text": "You cracked my cage open. Point at whoever you want flattened.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "mem_cage_06",
+        "text": "Got me out of irons. I do not forget a debt like that.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,Blunt"
+        }
+      }
+    ],
+    "memory.fought_together": [
+      {
+        "id": "mem_fight_01",
+        "text": "Good fighting beside you. You hold your ground.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Blunt"
+        }
+      },
+      {
+        "id": "mem_fight_02",
+        "text": "We make a nasty pair when steel comes out.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,DryWit"
+        }
+      },
+      {
+        "id": "mem_fight_03",
+        "text": "Always feel steadier knowing you are on my flank in a scrap.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Warmhearted,Rattled"
+        }
+      },
+      {
+        "id": "mem_fight_04",
+        "text": "You did not flinch when they rushed us. Respect.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Prickly,Guarded"
+        }
+      },
+      {
+        "id": "mem_fight_05",
+        "text": "Our timing in that fight was clean. We should keep that formation.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Guarded"
+        }
+      },
+      {
+        "id": "mem_fight_06",
+        "text": "You know how to swing without clipping your own crew. Rare skill.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit,Prickly"
+        }
+      },
+      {
+        "id": "mem_fight_07",
+        "text": "Back to back in a brawl shows who someone really is. You passed.",
+        "stance": "Reassuring",
+        "specificity": 2
+      },
+      {
+        "id": "mem_fight_08",
+        "text": "Fought hard beside me. Good to have you in the line.",
+        "stance": "Reassuring",
+        "specificity": 2
+      }
+    ],
+    "memory.friendly_fire": [
+      {
+        "id": "mem_ff_01",
+        "text": "Still waiting for you to learn which end of your weapon faces the enemy.",
+        "stance": "Accusing",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,DryWit"
+        }
+      },
+      {
+        "id": "mem_ff_02",
+        "text": "Next time you loose a bolt, check that I am not standing in front of it.",
+        "stance": "Accusing",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Guarded"
+        }
+      },
+      {
+        "id": "mem_ff_03",
+        "text": "My ribs still remember your aim. Watch your swings.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "mem_ff_04",
+        "text": "My plating still has a dent from your stray swing. Aim better.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_ff_05",
+        "text": "Hey, I know fights get messy, just try not to hit me next time, alright?",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "voice": "Warmhearted,Rattled"
+        }
+      },
+      {
+        "id": "mem_ff_06",
+        "text": "Hit me again in a scrap and I am hitting back.",
+        "stance": "Accusing",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,Prickly"
+        }
+      },
+      {
+        "id": "mem_ff_07",
+        "text": "Watch your line of fire. Once is a mistake.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "voice": "Blunt,Stoic"
+        }
+      },
+      {
+        "id": "mem_ff_08",
+        "text": "Still not thrilled about taking a hit from my own side.",
+        "stance": "Grumbling",
+        "specificity": 2
+      }
+    ],
+    "memory.saw_me_fall": [
+      {
+        "id": "mem_fall_01",
+        "text": "Yeah, I hit the dirt in front of you. Will not happen again.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,Prickly"
+        }
+      },
+      {
+        "id": "mem_fall_02",
+        "text": "Not my finest moment going down like that, I know.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit,Warmhearted"
+        }
+      },
+      {
+        "id": "mem_fall_03",
+        "text": "Took a hard knock when you saw me drop. Lesson learned.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Blunt"
+        }
+      },
+      {
+        "id": "mem_fall_04",
+        "text": "Still embarrassed you had to watch me fold like that.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "voice": "Rattled"
+        }
+      },
+      {
+        "id": "mem_fall_05",
+        "text": "I went down once. Still here, still swinging.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "voice": "Guarded,Stoic"
+        }
+      },
+      {
+        "id": "mem_fall_06",
+        "text": "Do not judge my fighting by that knockdown. I am steadier now.",
+        "stance": "Neutral",
+        "specificity": 2
+      }
+    ],
+    "memory.witnessed_crime": [
+      {
+        "id": "mem_crime_01",
+        "text": "I saw what you pulled. Keep your hands clean around me.",
+        "stance": "Accusing",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Guarded"
+        }
+      },
+      {
+        "id": "mem_crime_02",
+        "text": "Still remember catching you in the act. Do not drag us into a cell.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,Rattled"
+        }
+      },
+      {
+        "id": "mem_crime_03",
+        "text": "I know how fast your fingers move when nobody is looking. Watch yourself.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit,Guarded"
+        }
+      },
+      {
+        "id": "mem_crime_04",
+        "text": "I am not turning you in, just stop risking the whole squad.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "voice": "Warmhearted"
+        }
+      },
+      {
+        "id": "mem_crime_05",
+        "text": "Caught you once. Do not make it twice.",
+        "stance": "Accusing",
+        "specificity": 2,
+        "when": {
+          "voice": "Blunt,Brash"
+        }
+      },
+      {
+        "id": "mem_crime_06",
+        "text": "Keep your sticky habits away from friendly towns.",
+        "stance": "Wary",
+        "specificity": 2
+      }
+    ],
+    "memory.traded_together": [
+      {
+        "id": "mem_trade_01",
+        "text": "Good doing business with you. Fair weights and no tricks.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Warmhearted"
+        }
+      },
+      {
+        "id": "mem_trade_02",
+        "text": "Always nice trading with someone who does not try to slip rocks into the sack.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit"
+        }
+      },
+      {
+        "id": "mem_trade_03",
+        "text": "You know how to squeeze a fair price out of these merchants. Useful.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,Guarded"
+        }
+      },
+      {
+        "id": "mem_trade_04",
+        "text": "Clean deal, good cats. Ready for the next run.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Blunt,Brash"
+        }
+      },
+      {
+        "id": "mem_trade_05",
+        "text": "Glad we split the trade haul clean. Keeps the squad honest.",
+        "stance": "Reassuring",
+        "specificity": 2
+      }
+    ],
+    "memory.recruited_together": [
+      {
+        "id": "mem_rec_01",
+        "text": "Feels like a long haul since we signed on together. Glad we stuck it out.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Warmhearted,Stoic"
+        }
+      },
+      {
+        "id": "mem_rec_02",
+        "text": "Started out in the same dust, still walking side by side.",
+        "stance": "Reassuring",
+        "specificity": 2
+      },
+      {
+        "id": "mem_rec_03",
+        "text": "Not bad for two people who signed up for this madness together.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit,Brash"
+        }
+      },
+      {
+        "id": "mem_rec_04",
+        "text": "We joined this outfit together. Might as well see it through.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "mem_rec_05",
+        "text": "Remember how nervous we were when we first joined up? Look at us now.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Rattled,Warmhearted"
+        }
+      }
+    ],
+    "memory.shared_roads": [
+      {
+        "id": "mem_road_01",
+        "text": "Covered a lot of bad ground together and still upright.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Blunt"
+        }
+      },
+      {
+        "id": "mem_road_02",
+        "text": "After all the dust we have marched through, you are decent company.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,Guarded"
+        }
+      },
+      {
+        "id": "mem_road_03",
+        "text": "Miles go faster when you have someone steady walking beside you.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Warmhearted"
+        }
+      },
+      {
+        "id": "mem_road_04",
+        "text": "We have walked enough wasteland together to start a very bleak travel guide.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit"
+        }
+      },
+      {
+        "id": "mem_road_05",
+        "text": "Good miles behind us, plenty more ahead. Let us keep moving.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,Stoic"
+        }
+      },
+      {
+        "id": "mem_road_06",
+        "text": "Glad we have made it through so many stretches together.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "voice": "Rattled,Warmhearted"
+        }
+      },
+      {
+        "id": "mem_road_07",
+        "text": "Same dust, same road, still together.",
+        "stance": "Reassuring",
+        "specificity": 2
+      }
+    ],
+    "memory.lost_mutual_friend": [
+      {
+        "id": "mem_loss_01",
+        "text": "Still hurts knowing we both watched them fall.",
+        "stance": "Somber",
+        "specificity": 2,
+        "when": {
+          "voice": "Warmhearted,Rattled"
+        }
+      },
+      {
+        "id": "mem_loss_02",
+        "text": "We both knew what they were worth. Keep their memory clean.",
+        "stance": "Somber",
+        "specificity": 2,
+        "when": {
+          "voice": "Stoic,Guarded"
+        }
+      },
+      {
+        "id": "mem_loss_03",
+        "text": "No jokes left when I think about who we lost out there.",
+        "stance": "Somber",
+        "specificity": 2,
+        "when": {
+          "voice": "DryWit"
+        }
+      },
+      {
+        "id": "mem_loss_04",
+        "text": "Should still be walking beside us. Damn waste.",
+        "stance": "Somber",
+        "specificity": 2,
+        "when": {
+          "voice": "Prickly,Brash"
+        }
+      },
+      {
+        "id": "mem_loss_05",
+        "text": "We lost a good one. Neither of us forgets.",
+        "stance": "Somber",
+        "specificity": 2,
+        "when": {
+          "voice": "Blunt"
+        }
+      },
+      {
+        "id": "mem_loss_06",
+        "text": "We carry their memory forward, both of us.",
+        "stance": "Somber",
+        "specificity": 2
+      }
+    ],
+    "memory.unresolved_exchange": [
+      {
+        "id": "mem_unres_01",
+        "text": "We were not finished talking before things got cut short.",
+        "stance": "Accusing",
+        "specificity": 2,
+        "when": {
+          "reply": false,
+          "voice": "Prickly,Brash"
+        }
+      },
+      {
+        "id": "mem_unres_02",
+        "text": "We left things hanging earlier. Better clear the air now.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "reply": false,
+          "voice": "Stoic,Guarded"
+        }
+      },
+      {
+        "id": "mem_unres_03",
+        "text": "Before we pretend nothing happened, we still have unfinished words.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "reply": false,
+          "voice": "DryWit,Blunt"
+        }
+      },
+      {
+        "id": "mem_unres_04",
+        "text": "Hey... we got interrupted before we settled that argument. Can we clear it up?",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "reply": false,
+          "voice": "Warmhearted,Rattled"
+        }
+      },
+      {
+        "id": "mem_unres_05",
+        "text": "Fine. Say your piece so we can put it behind us.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "reply": true,
+          "voice": "Prickly,Blunt"
+        }
+      },
+      {
+        "id": "mem_unres_06",
+        "text": "Alright, let us finish it cleanly and move on.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "reply": true,
+          "voice": "Stoic,Warmhearted"
+        }
+      },
+      {
+        "id": "mem_unres_07",
+        "text": "Thought we were done with that, but go ahead.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "reply": true,
+          "voice": "Guarded,DryWit"
+        }
+      },
+      {
+        "id": "mem_unres_08",
+        "text": "Not backing down from what I said, if that is what you are waiting for.",
+        "stance": "Accusing",
+        "specificity": 2,
+        "when": {
+          "reply": true,
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "mem_unres_09",
+        "text": "Can we just settle it quietly without shouting?",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "reply": true,
+          "voice": "Rattled"
+        }
+      },
+      {
+        "id": "mem_unres_10",
+        "text": "We still need to settle what was left unsaid.",
+        "stance": "Wary",
+        "specificity": 2
+      }
+    ]
+  }
+}

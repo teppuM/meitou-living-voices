@@ -1,0 +1,550 @@
+using System.IO;
+using Meitou.Simulation;
+
+namespace LivingVoices;
+
+/// <summary>
+/// Discrete regard band along any of the three directional axes (Cold/Neutral/Warm, Suspicious/Neutral/Trusting, Contempt/Neutral/Reverent).
+/// </summary>
+public enum RegardBand : byte
+{
+    Low = 0,
+    Neutral = 1,
+    High = 2,
+}
+
+/// <summary>
+/// Signal magnitude class enforcing tiered pacing caps: cheap talk is capped small and discounted by low Trust,
+/// while costly deeds bypass verbal discounting and can spike a temporary grace buffer.
+/// </summary>
+public enum SignalClass : byte
+{
+    Cheap = 0,
+    Costly = 1,
+}
+
+/// <summary>
+/// Concrete shared memories recorded from real simulation events. Memories are strictly topic-gated when rendered into dialogue.
+/// </summary>
+public enum MemoryKind : byte
+{
+    None = 0,
+    SavedMyLife = 1,
+    CarriedMeOut = 2,
+    PutMeToBed = 3,
+    FreedFromCage = 4,
+    FoughtTogether = 5,
+    FriendlyFire = 6,
+    SawMeFall = 7,
+    WitnessedCrime = 8,
+    TradedTogether = 9,
+    RecruitedTogether = 10,
+    SharedRoads = 11,
+    LostMutualFriend = 12,
+    UnresolvedExchange = 13,
+}
+
+/// <summary>
+/// Broad topic categories used to gate memory callbacks so unrelated memories never intrude as non-sequiturs.
+/// </summary>
+public enum DialogueTopic : byte
+{
+    PatchingUp = 0,
+    AfterBattle = 1,
+    RoadArrival = 2,
+    TavernChatter = 3,
+    Grief = 4,
+    CrimeReaction = 5,
+    CombatTaunt = 6,
+    AllyDown = 7,
+}
+
+/// <summary>
+/// One remembered event between an observer and a target.
+/// </summary>
+public sealed record SharedMemory(MemoryKind Kind, double GameHours, string Detail, int Strength)
+{
+    public static string Label(MemoryKind kind) => kind switch
+    {
+        MemoryKind.SavedMyLife => "Patched me up",
+        MemoryKind.CarriedMeOut => "Carried me out of danger",
+        MemoryKind.PutMeToBed => "Got me into a bed",
+        MemoryKind.FreedFromCage => "Freed me from a cage",
+        MemoryKind.FoughtTogether => "Fought side by side",
+        MemoryKind.FriendlyFire => "Hit me in a fight",
+        MemoryKind.SawMeFall => "Saw me go down",
+        MemoryKind.WitnessedCrime => "Caught committing a crime",
+        MemoryKind.TradedTogether => "Traded together",
+        MemoryKind.RecruitedTogether => "Joined up together",
+        MemoryKind.SharedRoads => "Walked the same roads",
+        MemoryKind.LostMutualFriend => "Shared a hard loss",
+        MemoryKind.UnresolvedExchange => "Unfinished argument",
+        _ => "None",
+    };
+
+    /// <summary>
+    /// Strict topic relevance gate (Checklist Rule 1): only returns true when <paramref name="kind"/> naturally fits <paramref name="topic"/>.
+    /// </summary>
+    public static bool FitsTopic(MemoryKind kind, DialogueTopic topic) => topic switch
+    {
+        DialogueTopic.PatchingUp => kind is MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.PutMeToBed or MemoryKind.FriendlyFire or MemoryKind.SawMeFall,
+        DialogueTopic.AfterBattle => kind is MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.UnresolvedExchange,
+        DialogueTopic.RoadArrival => kind is MemoryKind.SharedRoads or MemoryKind.RecruitedTogether or MemoryKind.FoughtTogether or MemoryKind.TradedTogether,
+        DialogueTopic.TavernChatter => kind is MemoryKind.UnresolvedExchange or MemoryKind.SharedRoads or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.RecruitedTogether or MemoryKind.FreedFromCage or MemoryKind.SavedMyLife,
+        DialogueTopic.Grief => kind is MemoryKind.LostMutualFriend or MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.SharedRoads,
+        DialogueTopic.CrimeReaction => kind is MemoryKind.WitnessedCrime or MemoryKind.UnresolvedExchange or MemoryKind.FreedFromCage or MemoryKind.FriendlyFire,
+        DialogueTopic.CombatTaunt => kind is MemoryKind.FoughtTogether or MemoryKind.FriendlyFire or MemoryKind.WitnessedCrime,
+        DialogueTopic.AllyDown => kind is MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FoughtTogether or MemoryKind.SawMeFall,
+        _ => false,
+    };
+}
+
+/// <summary>
+/// Trait-derived modifiers shaping how one observer absorbs a relationship signal toward one target.
+/// Computed from the observer's and target's traits in <see cref="PersonalityProfile"/>.
+/// </summary>
+public readonly record struct SocialSignalModifiers(
+    bool Loner,
+    bool FastFriend,
+    bool Cliquish,
+    bool SameCircle,
+    bool Paranoid,
+    bool Cynical,
+    bool Gullible,
+    bool Deferential,
+    bool SoftHearted,
+    bool GrudgeHolder,
+    bool Forgiving,
+    bool TargetWellLiked,
+    bool TargetSilverTongue)
+{
+    public static SocialSignalModifiers From(PersonalityProfile? observer, PersonalityProfile? target, bool sameCircle = false) => new(
+        Loner: observer?.HasTrait(TraitCatalog.Loner) ?? false,
+        FastFriend: observer?.HasTrait(TraitCatalog.FastFriend) ?? false,
+        Cliquish: observer?.HasTrait(TraitCatalog.Cliquish) ?? false,
+        SameCircle: sameCircle,
+        Paranoid: observer?.HasTrait(TraitCatalog.Paranoid) ?? false,
+        Cynical: observer?.HasTrait(TraitCatalog.Cynical) ?? false,
+        Gullible: observer?.HasTrait(TraitCatalog.Gullible) ?? false,
+        Deferential: observer?.HasTrait(TraitCatalog.Deferential) ?? false,
+        SoftHearted: observer?.HasTrait(TraitCatalog.SoftHearted) ?? false,
+        GrudgeHolder: observer?.HasTrait(TraitCatalog.GrudgeHolder) ?? false,
+        Forgiving: observer?.HasTrait(TraitCatalog.Forgiving) ?? false,
+        TargetWellLiked: target?.HasTrait(TraitCatalog.WellLiked) ?? false,
+        TargetSilverTongue: target?.HasTrait(TraitCatalog.SilverTongue) ?? false);
+}
+
+/// <summary>
+/// Directional relationship record from one character (Observer) toward another (Target).
+/// Separates slow permanent baselines (Warmth, Trust, Respect) from fast-decaying temporary grace buffers so costly deeds
+/// break hostility deadlocks without instant forgiveness, while keeping all three axes orthogonal.
+/// </summary>
+public sealed class BondRecord
+{
+    public const int MaxMemories = 6;
+    public const int CheapCap = 4;
+    public const int CostlyCap = 25;
+    public const int MaxGrace = 40;
+
+    /// <summary>Permanent baseline: Cold (-100) to Warm (+100).</summary>
+    public int Warmth { get; set; }
+    /// <summary>Permanent baseline: Suspicious (-100) to Trusting (+100).</summary>
+    public int Trust { get; set; }
+    /// <summary>Permanent baseline: Contempt (-100) to Reverent (+100).</summary>
+    public int Respect { get; set; }
+
+    /// <summary>Fast-decaying temporary momentum buffers added to permanent baselines.</summary>
+    public int GraceWarmth { get; set; }
+    public int GraceTrust { get; set; }
+    public int GraceRespect { get; set; }
+
+    /// <summary>Game hour of the last meaningful interaction.</summary>
+    public double LastInteractionHour { get; set; }
+    /// <summary>Game hour until which idle chatter between rivals is suppressed to avoid petty re-trigger loops.</summary>
+    public double AvoidUntilHour { get; set; }
+    /// <summary>Game hour of the last periodic decay pass.</summary>
+    public double LastDecayHour { get; set; }
+
+    /// <summary>Anti-spam rolling window for repeated identical signal types.</summary>
+    public byte RecentSignalTag { get; set; }
+    public int RecentSignalCount { get; set; }
+    public double RecentSignalHour { get; set; }
+
+    /// <summary>Most recent and strongest shared memories (bounded to <see cref="MaxMemories"/>).</summary>
+    public List<SharedMemory> Memories { get; } = [];
+
+    /// <summary>True once the observer has been introduced to (or shares a faction/history with) the target and knows their name.</summary>
+    public bool Acquainted { get; set; }
+
+    public int EffectiveWarmth => Math.Clamp(Warmth + GraceWarmth, -100, 100);
+    public int EffectiveTrust => Math.Clamp(Trust + GraceTrust, -100, 100);
+    public int EffectiveRespect => Math.Clamp(Respect + GraceRespect, -100, 100);
+
+    public RegardBand WarmthBand => BandOf(EffectiveWarmth);
+    public RegardBand TrustBand => BandOf(EffectiveTrust);
+    public RegardBand RespectBand => BandOf(EffectiveRespect);
+
+    public bool IsAvoiding(double nowHours) => nowHours < AvoidUntilHour;
+
+    public static RegardBand BandOf(int value) => value <= -20 ? RegardBand.Low : value >= 20 ? RegardBand.High : RegardBand.Neutral;
+
+    public static string WarmthWord(RegardBand b) => b switch { RegardBand.Low => "Cold", RegardBand.High => "Warm", _ => "Neutral" };
+    public static string TrustWord(RegardBand b) => b switch { RegardBand.Low => "Suspicious", RegardBand.High => "Trusting", _ => "Neutral" };
+    public static string RespectWord(RegardBand b) => b switch { RegardBand.Low => "Contempt", RegardBand.High => "Reverent", _ => "Neutral" };
+
+    public string RegardSummary()
+    {
+        string grace = (GraceWarmth != 0 || GraceTrust != 0 || GraceRespect != 0) ? " [grace]" : "";
+        return $"{WarmthWord(WarmthBand)} ({EffectiveWarmth:+0;-0;0}) | {TrustWord(TrustBand)} ({EffectiveTrust:+0;-0;0}) | {RespectWord(RespectBand)} ({EffectiveRespect:+0;-0;0}){grace}";
+    }
+
+    /// <summary>
+    /// Legacy convenience wrapper that routes through <see cref="ApplySignal"/> as a costly deed.
+    /// </summary>
+    public void Adjust(int dWarmth, int dTrust, int dRespect, double nowHours)
+        => ApplySignal(SignalClass.Costly, dWarmth, dTrust, dRespect, nowHours);
+
+    /// <summary>
+    /// Applies a bounded, integer-deterministic relationship shift with tiered signal caps, anti-spam diminishing returns,
+    /// orthogonal axis independence, grace-buffer spiking on costly positive deeds, and immediate grace clearing on costly betrayals.
+    /// </summary>
+    public void ApplySignal(
+        SignalClass signalClass,
+        int dWarmth,
+        int dTrust,
+        int dRespect,
+        double nowHours,
+        int graceWarmth = 0,
+        int graceTrust = 0,
+        int graceRespect = 0,
+        byte signalTag = 0,
+        in SocialSignalModifiers mods = default)
+    {
+        int cap = signalClass == SignalClass.Cheap ? (mods.TargetSilverTongue ? CheapCap + 2 : CheapCap) : CostlyCap;
+
+        // Trait-based signal shaping before applying tier caps.
+        if (signalClass == SignalClass.Cheap)
+        {
+            if (mods.Cynical)
+            {
+                if (dTrust > 0) dTrust = 0;
+                if (dRespect > 0) dRespect = 0;
+                if (dWarmth > 0) dWarmth /= 2;
+            }
+            if (mods.Loner && dWarmth > 0) dWarmth /= 2;
+            if (mods.FastFriend && dWarmth > 0) dWarmth += 1;
+            if (mods.Gullible)
+            {
+                if (dWarmth > 0) dWarmth += 1;
+                if (dTrust > 0) dTrust += 1;
+            }
+            if (mods.TargetWellLiked && dWarmth > 0) dWarmth += 1;
+            if (mods.TargetSilverTongue)
+            {
+                if (dWarmth > 0) dWarmth += 1;
+                if (dWarmth < 0) dWarmth /= 2;
+            }
+        }
+        else
+        {
+            if (mods.Deferential && dRespect > 0) dRespect = (dRespect * 3 + 1) / 2;
+            if (mods.SoftHearted && dWarmth > 0 && dRespect > 0)
+            {
+                dWarmth = (dWarmth * 5 + 2) / 4;
+                dRespect = (dRespect * 5 + 2) / 4;
+            }
+            if (mods.Forgiving && dWarmth > 0 && Warmth < 0) dWarmth = (dWarmth * 3 + 1) / 2;
+            if (mods.Paranoid && dTrust > 0) dTrust = Math.Max(1, dTrust / 2);
+        }
+
+        if (mods.Cliquish)
+        {
+            if (mods.SameCircle)
+            {
+                if (dWarmth > 0) dWarmth = (dWarmth * 3 + 1) / 2;
+                if (dTrust > 0) dTrust = (dTrust * 3 + 1) / 2;
+            }
+            else if (dWarmth > 0)
+            {
+                dWarmth /= 2;
+            }
+        }
+
+        dWarmth = Math.Clamp(dWarmth, -cap, cap);
+        dTrust = Math.Clamp(dTrust, -cap, cap);
+        dRespect = Math.Clamp(dRespect, -cap, cap);
+
+        // Anti-spam diminishing returns for repeated identical signals within 2 game hours.
+        int repeatDivisor = 1;
+        if (signalTag != 0)
+        {
+            if (RecentSignalTag == signalTag && nowHours - RecentSignalHour < 2.0)
+            {
+                RecentSignalCount = Math.Min(RecentSignalCount + 1, 8);
+                repeatDivisor = 1 + RecentSignalCount;
+            }
+            else
+            {
+                RecentSignalTag = signalTag;
+                RecentSignalCount = 0;
+            }
+            RecentSignalHour = nowHours;
+        }
+
+        // Cheap positive talk is discounted when Trust is low (or observer is Paranoid); Gullible never discounts cheap talk.
+        bool discountPositive = signalClass == SignalClass.Cheap && !mods.Gullible && (EffectiveTrust <= -20 || mods.Paranoid);
+
+        Warmth = ApplyAxisStep(Warmth, ScaleDelta(dWarmth, repeatDivisor, discountPositive));
+        Trust = ApplyAxisStep(Trust, ScaleDelta(dTrust, repeatDivisor, discountPositive));
+        Respect = ApplyAxisStep(Respect, ScaleDelta(dRespect, repeatDivisor, discountPositive));
+
+        if (signalClass == SignalClass.Costly)
+        {
+            if (dWarmth < 0 || dTrust < 0 || dRespect < 0)
+            {
+                // Betrayal or friendly fire immediately strips any positive grace buffer.
+                if (GraceWarmth > 0) GraceWarmth = 0;
+                if (GraceTrust > 0) GraceTrust = 0;
+                if (GraceRespect > 0) GraceRespect = 0;
+            }
+            if (graceWarmth != 0) GraceWarmth = Math.Clamp(GraceWarmth + graceWarmth, -MaxGrace, MaxGrace);
+            if (graceTrust != 0) GraceTrust = Math.Clamp(GraceTrust + graceTrust, -MaxGrace, MaxGrace);
+            if (graceRespect != 0) GraceRespect = Math.Clamp(GraceRespect + graceRespect, -MaxGrace, MaxGrace);
+        }
+
+        // Trigger a temporary social avoidance cooldown if hostility deepens sharply (Grudge-holder lasts 18h, Forgiving 3h, default 6h).
+        if (EffectiveWarmth <= -45 && EffectiveTrust <= -35 && (dWarmth < 0 || dTrust < 0))
+        {
+            double avoidHours = mods.GrudgeHolder ? 18.0 : mods.Forgiving ? 3.0 : 6.0;
+            AvoidUntilHour = Math.Max(AvoidUntilHour, nowHours + avoidHours);
+        }
+
+        LastInteractionHour = nowHours;
+        if (LastDecayHour <= 0) LastDecayHour = nowHours;
+    }
+
+    static int ScaleDelta(int delta, int repeatDivisor, bool discountPositive)
+    {
+        if (delta == 0) return 0;
+        int scaled = delta / repeatDivisor;
+        if (scaled == 0 && repeatDivisor <= 3) scaled = Math.Sign(delta);
+        if (discountPositive && scaled > 0) scaled /= 2;
+        return scaled;
+    }
+
+    /// <summary>
+    /// Pure integer asymptotic step: halves movement when pushing further past +/-70 so extremes require sustained history.
+    /// </summary>
+    static int ApplyAxisStep(int current, int delta)
+    {
+        if (delta == 0) return current;
+        if ((current >= 70 && delta > 0) || (current <= -70 && delta < 0))
+            delta = Math.Sign(delta) * Math.Max(1, Math.Abs(delta) / 2);
+        return Math.Clamp(current + delta, -100, 100);
+    }
+
+    /// <summary>
+    /// Decays temporary grace buffers toward zero and slowly drifts extreme permanent scores toward a personality- and trait-modulated
+    /// resting floor after long stretches without interaction.
+    /// </summary>
+    public bool DecayStep(double nowHours, int prideAxis, PersonalityProfile? observerProfile = null)
+    {
+        if (LastDecayHour <= 0)
+        {
+            LastDecayHour = nowHours;
+            return false;
+        }
+        double elapsed = nowHours - LastDecayHour;
+        if (elapsed < 0.5) return false;
+
+        int graceSteps = Math.Min(MaxGrace, (int)(elapsed * 4.0)); // ~4 points per game hour
+        bool changed = false;
+        if (graceSteps > 0)
+        {
+            int gw = StepToward(GraceWarmth, 0, graceSteps);
+            int gt = StepToward(GraceTrust, 0, graceSteps);
+            int gr = StepToward(GraceRespect, 0, graceSteps);
+            if (gw != GraceWarmth || gt != GraceTrust || gr != GraceRespect)
+            {
+                GraceWarmth = gw;
+                GraceTrust = gt;
+                GraceRespect = gr;
+                changed = true;
+            }
+        }
+
+        bool grudge = observerProfile?.HasTrait(TraitCatalog.GrudgeHolder) ?? false;
+        bool forgiving = observerProfile?.HasTrait(TraitCatalog.Forgiving) ?? false;
+        bool loyal = observerProfile?.HasTrait(TraitCatalog.Loyal) ?? false;
+        bool fickle = observerProfile?.HasTrait(TraitCatalog.Fickle) ?? false;
+
+        // Slow resting drift after quiet hours without interaction.
+        double quietThreshold = fickle ? 12.0 : 24.0;
+        double stepInterval = grudge ? 8.0 : 4.0;
+        double quietHours = nowHours - LastInteractionHour;
+        if (quietHours >= quietThreshold && elapsed >= stepInterval)
+        {
+            int negativeFloor = grudge ? -60 : forgiving ? 0 : (prideAxis >= 25 ? -35 : 0);
+            int negStep = forgiving ? 2 : 1;
+            int posCeiling = fickle ? 25 : 60;
+            int posStep = loyal ? 0 : (fickle ? 2 : 1);
+
+            int w = Warmth < negativeFloor ? StepToward(Warmth, negativeFloor, negStep)
+                : (posStep > 0 && Warmth > posCeiling ? StepToward(Warmth, posCeiling, posStep) : Warmth);
+            int t = Trust < negativeFloor ? StepToward(Trust, negativeFloor, negStep)
+                : (fickle && Trust > posCeiling ? StepToward(Trust, posCeiling, 1) : Trust);
+            int r = Respect < negativeFloor ? StepToward(Respect, negativeFloor, negStep) : Respect;
+            if (w != Warmth || t != Trust || r != Respect)
+            {
+                Warmth = w;
+                Trust = t;
+                Respect = r;
+                changed = true;
+            }
+        }
+
+        LastDecayHour = nowHours;
+        return changed;
+    }
+
+    static int StepToward(int value, int target, int step)
+    {
+        if (value == target) return value;
+        return value < target ? Math.Min(target, value + step) : Math.Max(target, value - step);
+    }
+
+    public void AddMemory(MemoryKind kind, double nowHours, string detail, int strength)
+    {
+        if (kind == MemoryKind.None) return;
+        for (int i = 0; i < Memories.Count; i++)
+        {
+            if (Memories[i].Kind == kind)
+            {
+                int mergedStrength = Math.Clamp(Math.Max(Memories[i].Strength, strength) + 1, 1, 10);
+                Memories[i] = new SharedMemory(kind, nowHours, string.IsNullOrEmpty(detail) ? Memories[i].Detail : detail, mergedStrength);
+                return;
+            }
+        }
+        Memories.Add(new SharedMemory(kind, nowHours, detail, Math.Clamp(strength, 1, 10)));
+        if (Memories.Count > MaxMemories)
+        {
+            // Drop the weakest, oldest entry to keep saves bounded.
+            int drop = 0;
+            for (int i = 1; i < Memories.Count; i++)
+            {
+                if (Memories[i].Strength < Memories[drop].Strength
+                    || (Memories[i].Strength == Memories[drop].Strength && Memories[i].GameHours < Memories[drop].GameHours))
+                    drop = i;
+            }
+            Memories.RemoveAt(drop);
+        }
+    }
+
+    /// <summary>
+    /// Removes a specific memory kind once it has been resolved in conversation (such as UnresolvedExchange).
+    /// </summary>
+    public bool RemoveMemory(MemoryKind kind)
+    {
+        for (int i = 0; i < Memories.Count; i++)
+        {
+            if (Memories[i].Kind == kind)
+            {
+                Memories.RemoveAt(i);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Returns the strongest memory that is relevant to <paramref name="topic"/>, or null if none fit.
+    /// </summary>
+    public SharedMemory? StrongestMemoryFor(DialogueTopic topic)
+    {
+        SharedMemory? best = null;
+        foreach (var m in Memories)
+        {
+            if (!SharedMemory.FitsTopic(m.Kind, topic)) continue;
+            if (best is null || m.Strength > best.Strength || (m.Strength == best.Strength && m.GameHours > best.GameHours))
+                best = m;
+        }
+        return best;
+    }
+
+    public void Write(BinaryWriter w)
+    {
+        w.Write(Warmth);
+        w.Write(Trust);
+        w.Write(Respect);
+        w.Write(GraceWarmth);
+        w.Write(GraceTrust);
+        w.Write(GraceRespect);
+        w.Write(LastInteractionHour);
+        w.Write(AvoidUntilHour);
+        w.Write(LastDecayHour);
+        w.Write(RecentSignalTag);
+        w.Write(RecentSignalCount);
+        w.Write(RecentSignalHour);
+        w.Write(Memories.Count);
+        foreach (var m in Memories)
+        {
+            w.Write((byte)m.Kind);
+            w.Write(m.GameHours);
+            w.Write(m.Detail);
+            w.Write(m.Strength);
+        }
+        w.Write(Acquainted);
+    }
+
+    public static BondRecord Read(BinaryReader r, int saveVersion = 4)
+    {
+        var bond = new BondRecord
+        {
+            Warmth = r.ReadInt32(),
+            Trust = r.ReadInt32(),
+            Respect = r.ReadInt32(),
+        };
+        if (saveVersion >= 2)
+        {
+            bond.GraceWarmth = r.ReadInt32();
+            bond.GraceTrust = r.ReadInt32();
+            bond.GraceRespect = r.ReadInt32();
+            bond.LastInteractionHour = r.ReadDouble();
+            bond.AvoidUntilHour = r.ReadDouble();
+            bond.LastDecayHour = r.ReadDouble();
+            bond.RecentSignalTag = r.ReadByte();
+            bond.RecentSignalCount = r.ReadInt32();
+            bond.RecentSignalHour = r.ReadDouble();
+        }
+        else
+        {
+            bond.LastInteractionHour = r.ReadDouble();
+        }
+        for (int n = r.ReadInt32(); n > 0; n--)
+            bond.Memories.Add(new SharedMemory((MemoryKind)r.ReadByte(), r.ReadDouble(), r.ReadString(), r.ReadInt32()));
+        bond.Acquainted = saveVersion >= 4 ? r.ReadBoolean() : true;
+        return bond;
+    }
+
+    public void Hash(ref StateHasher hasher)
+    {
+        hasher.Add(Warmth);
+        hasher.Add(Trust);
+        hasher.Add(Respect);
+        hasher.Add(GraceWarmth);
+        hasher.Add(GraceTrust);
+        hasher.Add(GraceRespect);
+        hasher.Add((long)Math.Round(LastInteractionHour * 100.0));
+        hasher.Add((long)Math.Round(AvoidUntilHour * 100.0));
+        hasher.Add((int)RecentSignalTag);
+        hasher.Add(RecentSignalCount);
+        hasher.Add(Acquainted);
+        hasher.Add(Memories.Count);
+        foreach (var m in Memories)
+        {
+            hasher.Add((int)m.Kind);
+            hasher.Add(m.Strength);
+            hasher.Add(Rng.StableHash(m.Detail));
+        }
+    }
+}

@@ -1,0 +1,1195 @@
+{
+  "packId": "lv_expansion_combat_world",
+  "version": "0.6.0",
+  "pools": {
+    "battle.stoic.open": [
+      {
+        "id": "x10_bat_sto_o_01",
+        "text": "Check your armor straps. Torn buckles fail in the next clash.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "x10_bat_sto_o_02",
+        "text": "Clean blades before the blood dries on them.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "x10_bat_sto_o_03",
+        "text": "Take a breath, scan the hills, and tend the worst wounds.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bat_sto_o_04",
+        "text": "Good spacing out there. Kept us from getting flanked.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "x10_bat_sto_o_05",
+        "text": "No wasted motion. That is how we survive.",
+        "stance": "Neutral"
+      }
+    ],
+    "battle.drywit.open": [
+      {
+        "id": "x10_bat_dry_o_01",
+        "text": "I give their ambush a two out of ten. Bold effort, dreadful finish.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "x10_bat_dry_o_02",
+        "text": "Remind me to send them a bill for the bandages we just burned.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bat_dry_o_03",
+        "text": "Well, that certainly got the blood pumping. Mostly theirs, thankfully.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bat_dry_o_04",
+        "text": "Look on the bright side: free scrap metal and a little cardio.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "x10_bat_dry_o_05",
+        "text": "Another thrilling reminder that running away is always an option we bravely ignored.",
+        "stance": "Neutral"
+      }
+    ],
+    "battle.prickly.open": [
+      {
+        "id": "x10_bat_pri_o_01",
+        "text": "Never ends with these idiots. One group drops and another shows up.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "x10_bat_pri_o_02",
+        "text": "My edge is nicked from their cheap armor. Waste of steel.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "x10_bat_pri_o_03",
+        "text": "Check if they carried anything decent before we leave them to the vultures.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "x10_bat_pri_o_04",
+        "text": "Next person who swings wild near my head gets an elbow.",
+        "stance": "Accusing"
+      }
+    ],
+    "battle.warmhearted.open": [
+      {
+        "id": "x10_bat_war_o_01",
+        "text": "Heart is still racing, but we all made it through. Thank goodness.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bat_war_o_02",
+        "text": "Check on your neighbor before you check the loot.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "x10_bat_war_o_03",
+        "text": "You all fought so bravely out there. Let us get everyone patched up.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "x10_bat_war_o_04",
+        "text": "Nobody gets left bleeding. Grab the kits!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "battle.guarded.open": [
+      {
+        "id": "x10_bat_gua_o_01",
+        "text": "Check their pockets for crossbows and disarm the conscious ones.",
+        "stance": "Wary"
+      },
+      {
+        "id": "x10_bat_gua_o_02",
+        "text": "Blood draws beasts. Do not camp on a fresh battlefield.",
+        "stance": "Wary"
+      },
+      {
+        "id": "x10_bat_gua_o_03",
+        "text": "Keep one pair of eyes off the loot and on the horizon.",
+        "stance": "Wary"
+      }
+    ],
+    "battle.rattled.open": [
+      {
+        "id": "x10_bat_rat_o_01",
+        "text": "Are we sure none of them are playing dead? Check them!",
+        "stance": "Wary"
+      },
+      {
+        "id": "x10_bat_rat_o_02",
+        "text": "Thought that heavy hit was going to take my head off!",
+        "stance": "Wary"
+      },
+      {
+        "id": "x10_bat_rat_o_03",
+        "text": "Let us grab the medkits and get somewhere with walls, please!",
+        "stance": "Wary"
+      }
+    ],
+    "battle.blunt.open": [
+      {
+        "id": "x10_bat_blu_o_01",
+        "text": "Clean fight. Move on.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "x10_bat_blu_o_02",
+        "text": "Disarm them. Patch up.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "x10_bat_blu_o_03",
+        "text": "Still standing. Good.",
+        "stance": "Reassuring"
+      }
+    ],
+    "battle.brash.open": [
+      {
+        "id": "x10_bat_bra_o_01",
+        "text": "Did you see that swing?! Sent them flying!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_bat_bra_o_02",
+        "text": "That is what happens when you step to this crew!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_bat_bra_o_03",
+        "text": "Barely broke a sweat! Bring on the next bunch!",
+        "stance": "Bragging",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bat_bra_o_04",
+        "text": "My servos did not even heat up! Too easy!",
+        "stance": "Bragging",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "combat.taunt.brash": [
+      {
+        "id": "x10_ct_bra_01",
+        "text": "Come on! Show me something worth blocking!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_ct_bra_02",
+        "text": "You are going straight into the dirt!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_ct_bra_03",
+        "text": "Hit me harder! I barely felt that!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_ct_bra_04",
+        "text": "Wrong squad, wrong road, wrong day!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_ct_bra_05",
+        "text": "Drop that toothpick and run while you still have legs!",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.taunt.prickly": [
+      {
+        "id": "x10_ct_pri_01",
+        "text": "Should have kept walking, idiot!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "x10_ct_pri_02",
+        "text": "I am going to make you regret drawing that!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "x10_ct_pri_03",
+        "text": "Get your filthy blade off me!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "x10_ct_pri_04",
+        "text": "Crawl back to whatever hole you came from!",
+        "stance": "Accusing"
+      }
+    ],
+    "combat.taunt.drywit": [
+      {
+        "id": "x10_ct_dry_01",
+        "text": "Fascinating technique! Did a goat teach you?",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_ct_dry_02",
+        "text": "You dropped your guard! And probably your pride!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_ct_dry_03",
+        "text": "Careful, you nearly scratched my cloak!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_ct_dry_04",
+        "text": "Surely you brought backup better than this!",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.taunt.blunt": [
+      {
+        "id": "x10_ct_blu_01",
+        "text": "Bad move.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "x10_ct_blu_02",
+        "text": "Your guard is open.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_ct_blu_03",
+        "text": "Stay down next time.",
+        "stance": "Accusing"
+      }
+    ],
+    "combat.taunt.stoic": [
+      {
+        "id": "x10_ct_sto_01",
+        "text": "Drop your weapon and walk away.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "x10_ct_sto_02",
+        "text": "You cannot break this line.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "x10_ct_sto_03",
+        "text": "Stand down before you lose a limb.",
+        "stance": "Wary"
+      }
+    ],
+    "combat.ally_down.stoic": [
+      {
+        "id": "x10_ad_sto_01",
+        "text": "Step in front of {subject}! Hold the ground!",
+        "stance": "Wary"
+      },
+      {
+        "id": "x10_ad_sto_02",
+        "text": "Do not let them touch {subject}! Close the gap!",
+        "stance": "Wary"
+      }
+    ],
+    "combat.ally_down.warmhearted": [
+      {
+        "id": "x10_ad_war_01",
+        "text": "{subject} needs help right now! Push them back!",
+        "stance": "Wary"
+      },
+      {
+        "id": "x10_ad_war_02",
+        "text": "Stay with us, {subject}! We are right here!",
+        "stance": "Reassuring"
+      }
+    ],
+    "combat.ally_down.brash": [
+      {
+        "id": "x10_ad_bra_01",
+        "text": "Hands off {subject}, you bastards! Fight me!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "x10_ad_bra_02",
+        "text": "Nobody drops one of ours for free! Cover {subject}!",
+        "stance": "Accusing"
+      }
+    ],
+    "combat.ally_down.prickly": [
+      {
+        "id": "x10_ad_pri_01",
+        "text": "Get over to {subject} before they drop for good!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "x10_ad_pri_02",
+        "text": "Cover {subject}! Quit standing around!",
+        "stance": "Accusing"
+      }
+    ],
+    "combat.ally_down.guarded": [
+      {
+        "id": "x10_ad_gua_01",
+        "text": "Shield {subject}! Pull them out of the line!",
+        "stance": "Wary"
+      }
+    ],
+    "combat.ally_down.rattled": [
+      {
+        "id": "x10_ad_rat_01",
+        "text": "{subject} went down! Somebody stop them!",
+        "stance": "Wary"
+      }
+    ],
+    "combat.ally_down.drywit": [
+      {
+        "id": "x10_ad_dry_01",
+        "text": "{subject} is down! Somebody grab a medkit and a bigger sword!",
+        "stance": "Wary"
+      }
+    ],
+    "combat.ally_down.blunt": [
+      {
+        "id": "x10_ad_blu_01",
+        "text": "Protect {subject}.",
+        "stance": "Wary"
+      }
+    ],
+    "situation.weather.dust": [
+      {
+        "id": "x10_wx_dust_01",
+        "text": "Grit is chewing straight through my scarf. Keep moving.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_wx_dust_02",
+        "text": "Hold onto your packs. Gusts like this knock stragglers off the path.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "x10_wx_dust_03",
+        "text": "Zero visibility out there. Follow the boots ahead of you.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "x10_wx_dust_04",
+        "text": "Dust storms always feel like the desert trying to bury us alive.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": false,
+          "voice": "Rattled,Warmhearted"
+        }
+      },
+      {
+        "id": "x10_wx_dust_05",
+        "text": "Cleaning sand out of these joints is going to take ages.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "situation.weather.acid": [
+      {
+        "id": "x10_wx_acid_01",
+        "text": "My coat is smoking! Get under shelter before this burns through!",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_wx_acid_02",
+        "text": "Acid rain eats cheap leather in minutes. Move!",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_wx_acid_03",
+        "text": "Keep your eyes shielded and do not touch the puddles!",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_wx_acid_04",
+        "text": "Acid rain again. Watching organics run for cover never gets old.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "robot": true,
+          "voice": "DryWit,Brash"
+        }
+      }
+    ],
+    "situation.weather.rain": [
+      {
+        "id": "x10_wx_rain_01",
+        "text": "Wet clothes weigh twice as much on a long march.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_wx_rain_02",
+        "text": "At least the rain washes the road dust off our armor.",
+        "stance": "Reassuring",
+        "specificity": 2
+      },
+      {
+        "id": "x10_wx_rain_03",
+        "text": "Mud is pulling at my boots every step.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_wx_rain_04",
+        "text": "Check your bowstrings and blades once we get dry.",
+        "stance": "Neutral",
+        "specificity": 2
+      }
+    ],
+    "situation.weather.gas": [
+      {
+        "id": "x10_wx_gas_01",
+        "text": "Tie cloth over your nose and get clear of this cloud!",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_wx_gas_02",
+        "text": "Eyes are watering like crazy! Out of the mist, move!",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_wx_gas_03",
+        "text": "Toxic cloud ahead. I can scout through it while you all stay upwind.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "situation.weather.burning": [
+      {
+        "id": "x10_wx_burn_01",
+        "text": "Watch the sky! Those beams turn armor into ovens!",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "x10_wx_burn_02",
+        "text": "Stay in the shadows of the rocks until the glare passes!",
+        "stance": "Wary",
+        "specificity": 2
+      }
+    ],
+    "situation.activity.building": [
+      {
+        "id": "x10_act_bld_01",
+        "text": "Brace that corner post tight. We are building to last.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_bld_02",
+        "text": "Every wall we raise is one less raid getting into our stores.",
+        "stance": "Reassuring",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_bld_03",
+        "text": "Pass another iron plate! Almost got this frame closed up.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_bld_04",
+        "text": "Sweat now, sleep safe later.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "situation.activity.crafting": [
+      {
+        "id": "x10_act_crf_01",
+        "text": "Heat is right, hammer is steady. Good piece taking shape.",
+        "stance": "Reassuring",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_crf_02",
+        "text": "Keep the forge fed and the steel clean.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_crf_03",
+        "text": "Every rivet counts when someone swings a plank at your ribs.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_act_crf_04",
+        "text": "Better gear means fewer hits taken later. Worth every hour at the anvil.",
+        "stance": "Reassuring",
+        "specificity": 2
+      }
+    ],
+    "situation.activity.farming": [
+      {
+        "id": "x10_act_frm_01",
+        "text": "Green shoots in wasteland soil. Best sight on the whole map.",
+        "stance": "Reassuring",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_frm_02",
+        "text": "Keep the wells pumping so the plots do not crack dry.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_frm_03",
+        "text": "Good food keeps the squad sharp. Worth the sore back.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "situation.activity.mining": [
+      {
+        "id": "x10_act_min_01",
+        "text": "Good clean ore seam here. Keep the bins coming.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_min_02",
+        "text": "Dusty work, steady pay. Keeps the forge humming.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_min_03",
+        "text": "Hands are blistered, bin is full. Fair trade.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "situation.activity.researching": [
+      {
+        "id": "x10_act_res_01",
+        "text": "These ancient diagrams skip half the steps, like they assumed we still had factories.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_res_02",
+        "text": "Knowledge wins wars before steel even meets.",
+        "stance": "Reassuring",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_res_03",
+        "text": "One more breakthrough and we can upgrade half the outpost.",
+        "stance": "Reassuring",
+        "specificity": 2
+      }
+    ],
+    "situation.activity.hauling": [
+      {
+        "id": "x10_act_haul_01",
+        "text": "Keep the paths clear! Heavy load coming through.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_haul_02",
+        "text": "One crate at a time, whole base stays running.",
+        "stance": "Reassuring",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_haul_03",
+        "text": "My shoulders are going to look like boulders after all this hauling.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "situation.activity.looting": [
+      {
+        "id": "x10_act_loot_01",
+        "text": "Leave the rusted junk, take the medkits and decent steel.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_loot_02",
+        "text": "Check their boots and belts too. People hide cats everywhere.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_act_loot_03",
+        "text": "Quick hands. Do not linger over the bodies.",
+        "stance": "Wary",
+        "specificity": 2
+      }
+    ],
+    "situation.body.hungry": [
+      {
+        "id": "x10_bod_hng_01",
+        "text": "Belly is rumbling loud enough to alert the whole valley.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bod_hng_02",
+        "text": "Can we please hit a bar or a food stall soon? I am running on fumes.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bod_hng_03",
+        "text": "Everything looks faintly edible when you are this hungry.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "robot": false,
+          "voice": "DryWit"
+        }
+      },
+      {
+        "id": "x10_bod_hng_04",
+        "text": "Hard to keep a tight guard when your stomach is cramping.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "situation.body.bleeding": [
+      {
+        "id": "x10_bod_bld_01",
+        "text": "Need a fresh wrap before I get dizzy.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bod_bld_02",
+        "text": "Blood is soaking right into my boots. Patch me soon.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "situation.body.missing_limb": [
+      {
+        "id": "x10_bod_mlmb_01",
+        "text": "Do not pity me for missing a limb. Just point me at a good robotics shop.",
+        "stance": "Bragging",
+        "specificity": 2
+      },
+      {
+        "id": "x10_bod_mlmb_02",
+        "text": "Takes a bit more balance, still not slowing this squad down.",
+        "stance": "Reassuring",
+        "specificity": 2
+      }
+    ],
+    "situation.body.prosthetic": [
+      {
+        "id": "x10_bod_pros_01",
+        "text": "Steel limb never bruises, never cramps, and hits like a sledge.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bod_pros_02",
+        "text": "Keep a repair kit handy for my replacement limb, just in case.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bod_pros_03",
+        "text": "Funny how fast you forget which arm is flesh and which is iron.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "situation.body.sneaking": [
+      {
+        "id": "x10_bod_snk_01",
+        "text": "Keep your silhouette low and watch the lamps.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "x10_bod_snk_02",
+        "text": "One loose pebble gives us away. Step soft.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "x10_bod_snk_03",
+        "text": "Easy, quiet, out of sight.",
+        "stance": "Wary",
+        "specificity": 2
+      }
+    ],
+    "situation.body.swimming": [
+      {
+        "id": "x10_bod_swm_01",
+        "text": "Keep your chin up and kick steady!",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bod_swm_02",
+        "text": "Everything in my pack is going to smell like river weed.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "x10_bod_swm_03",
+        "text": "Water pressure is nothing to a solid frame. Meet you on the bank.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "situation.status.wanted": [
+      {
+        "id": "x10_st_wnt_01",
+        "text": "Keep an eye on the bounty hunters loitering near the gates.",
+        "stance": "Wary",
+        "specificity": 2
+      },
+      {
+        "id": "x10_st_wnt_02",
+        "text": "My face is probably nailed to half the police boards in this region.",
+        "stance": "Neutral",
+        "specificity": 2
+      },
+      {
+        "id": "x10_st_wnt_03",
+        "text": "High bounty just means we made the right people angry.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "when": {
+          "voice": "Brash,DryWit"
+        }
+      }
+    ],
+    "situation.status.ex_slave": [
+      {
+        "id": "x10_st_exsl_01",
+        "text": "Never going back into a slave camp. Not alive.",
+        "stance": "Accusing",
+        "specificity": 2
+      },
+      {
+        "id": "x10_st_exsl_02",
+        "text": "Every mile of open road tastes sweeter after wearing chains.",
+        "stance": "Reassuring",
+        "specificity": 2
+      }
+    ],
+    "culture.shek": [
+      {
+        "id": "x10_cul_shek_01",
+        "text": "A warrior's worth is weighed in steel, not in soft excuses.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "x10_cul_shek_02",
+        "text": "Do not bow your horns to merchant tricks.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_shek_03",
+        "text": "Good heavy steel in the hand steadies the heart.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "x10_cul_shek_04",
+        "text": "Let the flatskins haggle over crumbs; we take what we can hold.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_shek_05",
+        "text": "Honor is kept in the dirt and blood, not in quiet halls.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "topic": "AfterBattle,TavernChatter"
+        }
+      }
+    ],
+    "culture.hive": [
+      {
+        "id": "x10_cul_hive_01",
+        "text": "Good trade makes everybody happy! Bad trade makes everybody swing swords.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_hive_02",
+        "text": "Keep moving, keep trading, keep all limbs attached!",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_hive_03",
+        "text": "Hive legs were built to run fast when big ugly things chase us.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "inSettlement": false,
+          "topic": "TavernChatter"
+        }
+      },
+      {
+        "id": "x10_cul_hive_04",
+        "text": "No-hives carry so much heavy metal! How do they run away?",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "x10_cul_hive_05",
+        "text": "Glad to have a strong squad! Better than wandering alone.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      }
+    ],
+    "culture.skeleton": [
+      {
+        "id": "x10_cul_skel_01",
+        "text": "Most ruins out here were shiny cities before the dust took them.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "inSettlement": false,
+          "topic": "TavernChatter"
+        }
+      },
+      {
+        "id": "x10_cul_skel_02",
+        "text": "Keep your joints oiled and your memory clear. That is enough.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_skel_03",
+        "text": "Organics worry so much about hunger and cold. Must be exhausting.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_skel_04",
+        "text": "Time wears down mountains; a few bandits are nothing new.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "topic": "AfterBattle,TavernChatter"
+        }
+      },
+      {
+        "id": "x10_cul_skel_05",
+        "text": "Repair beds are rare. Treat your frame like you cannot replace it, because you cannot.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "topic": "PatchingUp,TavernChatter"
+        }
+      }
+    ],
+    "culture.holynation": [
+      {
+        "id": "x10_cul_hn_01",
+        "text": "Keep your heart steady and your blade clean for the light.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "x10_cul_hn_02",
+        "text": "A plain meal shared in peace is Okran's finest mercy.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter"
+        }
+      },
+      {
+        "id": "x10_cul_hn_03",
+        "text": "Beware the dark wastes; shadow creeps in where faith grows thin.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "inSettlement": false,
+          "topic": "TavernChatter"
+        }
+      },
+      {
+        "id": "x10_cul_hn_04",
+        "text": "Walk straight, speak honest, and hold no truck with thieves.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      }
+    ],
+    "culture.swamp": [
+      {
+        "id": "x10_cul_swamp_01",
+        "text": "Out in the mire, you learn to hear a spider stepping through reeds from fifty paces.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_swamp_02",
+        "text": "Never owe cats to a Shark gang boss unless you like swimming with weights.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_swamp_03",
+        "text": "Dry ground feels weird under my boots after all that mud.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_swamp_04",
+        "text": "Swamp grit sticks to everything, just like old debts.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      }
+    ],
+    "culture.unitedcities": [
+      {
+        "id": "x10_cul_uc_01",
+        "text": "In the Great Desert, water and cats are the same thing: run out of either and you are finished.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_uc_02",
+        "text": "Nobles ride past in silk while the sand swallows everyone else.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_uc_03",
+        "text": "Pay the gate fee with a smile and keep your real business quiet.",
+        "stance": "Wary",
+        "specificity": 2,
+        "when": {
+          "inTown": true,
+          "topic": "RoadArrival,TavernChatter"
+        }
+      },
+      {
+        "id": "x10_cul_uc_04",
+        "text": "Trade caravans are the lifeblood of the dunes. Stay on their tracks.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "inSettlement": false,
+          "topic": "TavernChatter"
+        }
+      }
+    ],
+    "culture.neutral": [
+      {
+        "id": "x10_cul_wast_01",
+        "text": "No banner feeds you out here. Only your own hands and your crew.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_wast_02",
+        "text": "Every road in this wasteland leads to either a town or an ambush.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_wast_03",
+        "text": "Keep your boots mended and your eyes on the skyline.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "x10_cul_wast_04",
+        "text": "Surviving another stretch is victory enough out here.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "when": {
+          "topic": "AfterBattle,TavernChatter"
+        }
+      }
+    ]
+  }
+}

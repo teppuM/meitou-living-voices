@@ -1,0 +1,2147 @@
+{
+  "packId": "lv_combat_crisis",
+  "version": "0.6.0",
+  "pools": {
+    "battle.stoic.open": [
+      {
+        "id": "bat_sto_o_01",
+        "text": "Fight is over. Check your gear and check your limbs.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_sto_o_02",
+        "text": "Clean work. Wipe your blade and scan the ground.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_sto_o_03",
+        "text": "Still standing. That is what matters.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_sto_o_04",
+        "text": "Count heads before we move.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_sto_o_05",
+        "text": "Hold formation a moment. Make sure nobody gets back up.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_sto_o_06",
+        "text": "Bandage the worst cuts first.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_sto_o_07",
+        "text": "Check your plating for deep cracks before we march.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bat_sto_o_08",
+        "text": "Took some hits, kept our ground. Good discipline.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Wounded"
+        }
+      },
+      {
+        "id": "bat_sto_o_09",
+        "text": "Steady your breathing. It is done.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Rattled",
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_sto_o_10",
+        "text": "Heavy fight. Patch up and keep moving.",
+        "stance": "Grumbling",
+        "when": {
+          "mood": "Weary"
+        }
+      },
+      {
+        "id": "bat_sto_o_11",
+        "text": "Clean win. Do not get careless on the next one.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Buoyant"
+        }
+      }
+    ],
+    "battle.stoic.reply": [
+      {
+        "id": "bat_sto_r_01",
+        "text": "All here. Blade is clean.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_sto_r_02",
+        "text": "Still upright. Ready to move when the wounded are wrapped.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_sto_r_03",
+        "text": "Good fight. Nobody broke rank.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_sto_r_04",
+        "text": "Watching the downed ones. None of them are twitching.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_sto_r_05",
+        "text": "Hydraulics intact. Minor scratches.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "battle.drywit.open": [
+      {
+        "id": "bat_dry_o_01",
+        "text": "Well, that was invigorating. Anyone missing anything important?",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_dry_o_02",
+        "text": "They certainly arrived with more confidence than they left with.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_dry_o_03",
+        "text": "Another thrilling exercise in not dying.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_dry_o_04",
+        "text": "Always polite of them to bring their own loot straight to us.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_dry_o_05",
+        "text": "Remind me never to pick a fight with us.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_dry_o_06",
+        "text": "Check if anyone needs stitching before we start bragging.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_dry_o_07",
+        "text": "Not a single vital circuit popped. I call that a tidy afternoon.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bat_dry_o_08",
+        "text": "I think I donated more blood than I planned to.",
+        "stance": "Grumbling",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_dry_o_09",
+        "text": "That went cleaner than it had any right to.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Buoyant"
+        }
+      }
+    ],
+    "battle.drywit.reply": [
+      {
+        "id": "bat_dry_r_01",
+        "text": "All fingers accounted for. Mostly.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_dry_r_02",
+        "text": "All servos accounted for. Mostly.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bat_dry_r_03",
+        "text": "Let us loot fast before their friends show up.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_dry_r_04",
+        "text": "I have had worse warmups.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_dry_r_05",
+        "text": "Glad we are the ones still talking.",
+        "stance": "Reassuring"
+      }
+    ],
+    "battle.prickly.open": [
+      {
+        "id": "bat_pri_o_01",
+        "text": "Idiots got what they asked for.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "bat_pri_o_02",
+        "text": "Next crew that jumps us gets the same treatment.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "bat_pri_o_03",
+        "text": "Ruined my gear for a bunch of nobodies.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "bat_pri_o_04",
+        "text": "Watch where you swing next time. Nearly clipped me.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "bat_pri_o_05",
+        "text": "Check the bodies and let us get out of here.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "bat_pri_o_06",
+        "text": "Got blood all over my coat. Fantastic.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_pri_o_07",
+        "text": "Scratched up my hull for nothing.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bat_pri_o_08",
+        "text": "Took a nasty hit there. Patch it quick.",
+        "stance": "Grumbling",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      }
+    ],
+    "battle.prickly.reply": [
+      {
+        "id": "bat_pri_r_01",
+        "text": "Done and dusted. Move on.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "bat_pri_r_02",
+        "text": "At least we are not the ones lying in the dirt.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "bat_pri_r_03",
+        "text": "Grab what is worth carrying and let us go.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "bat_pri_r_04",
+        "text": "Quit hovering and wrap your own cuts.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "battle.warmhearted.open": [
+      {
+        "id": "bat_war_o_01",
+        "text": "Everyone alright? Sound off!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_war_o_02",
+        "text": "Thank goodness that is over. Check each other for bleeding.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_war_o_03",
+        "text": "You all held together out there. Proud of this squad.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_war_o_04",
+        "text": "Take a breath. Nobody gets left bleeding on the ground.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_war_o_05",
+        "text": "Glad you are still standing. That got close.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_war_o_06",
+        "text": "My hull can take hits, so check on the fleshies first.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bat_war_o_07",
+        "text": "Bandages out, right now. Nobody toughs out a deep cut.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_war_o_08",
+        "text": "We pulled through without losing anyone. Best outcome we could ask for.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Buoyant"
+        }
+      }
+    ],
+    "battle.warmhearted.reply": [
+      {
+        "id": "bat_war_r_01",
+        "text": "Still here! Just a few scrapes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_war_r_02",
+        "text": "We had each other's backs. That is what saved us.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_war_r_03",
+        "text": "Grab the medkits, I will help patch up.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_war_r_04",
+        "text": "Glad you made it through too.",
+        "stance": "Reassuring"
+      }
+    ],
+    "battle.guarded.open": [
+      {
+        "id": "bat_gua_o_01",
+        "text": "Do not celebrate yet. Noise draws scavengers.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_gua_o_02",
+        "text": "Check the perimeter first, loot second.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_gua_o_03",
+        "text": "Make sure they stay down. Disarm the dangerous ones.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_gua_o_04",
+        "text": "We are still exposed here. Patch up fast and move.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_gua_o_05",
+        "text": "Watch the ridge. Could be a second group.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_gua_o_06",
+        "text": "Bleeding out in the open is how squads vanish. Move.",
+        "stance": "Wary",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      }
+    ],
+    "battle.guarded.reply": [
+      {
+        "id": "bat_gua_r_01",
+        "text": "Perimeter looks clear for now.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_gua_r_02",
+        "text": "Agreed. Grab the essentials and shift position.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_gua_r_03",
+        "text": "Keeping eyes on the treeline.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_gua_r_04",
+        "text": "Right. Never linger on a fresh fight.",
+        "stance": "Wary"
+      }
+    ],
+    "battle.rattled.open": [
+      {
+        "id": "bat_rat_o_01",
+        "text": "Is it over? Are they all down?",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_rat_o_02",
+        "text": "That was way too close. My knees are still shaking.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_rat_o_03",
+        "text": "Let us get out of here before another group hears the clash!",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_rat_o_04",
+        "text": "Did anybody get hit bad? Tell me we are all okay.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_rat_o_05",
+        "text": "My gyro is still wobbling from that hit. Let us move.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bat_rat_o_06",
+        "text": "I am bleeding pretty bad here. Need a bandage soon.",
+        "stance": "Wary",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      }
+    ],
+    "battle.rattled.reply": [
+      {
+        "id": "bat_rat_r_01",
+        "text": "Yeah, yeah, I am still standing. Barely.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bat_rat_r_02",
+        "text": "Thank goodness we won that one.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bat_rat_r_03",
+        "text": "Patch up quick and let us leave this spot.",
+        "stance": "Wary"
+      }
+    ],
+    "battle.blunt.open": [
+      {
+        "id": "bat_blu_o_01",
+        "text": "Done. Check wounds.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_blu_o_02",
+        "text": "They dropped. Good.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_blu_o_03",
+        "text": "Loot quick. Move on.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_blu_o_04",
+        "text": "Still breathing. Good enough.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bat_blu_o_05",
+        "text": "Still running. Good enough.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bat_blu_o_06",
+        "text": "Wrap the cuts. Do not stall.",
+        "stance": "Neutral",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      }
+    ],
+    "battle.blunt.reply": [
+      {
+        "id": "bat_blu_r_01",
+        "text": "Fine here.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_blu_r_02",
+        "text": "Good fight. Moving.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bat_blu_r_03",
+        "text": "Grabbing supplies.",
+        "stance": "Neutral"
+      }
+    ],
+    "battle.brash.open": [
+      {
+        "id": "bat_bra_o_01",
+        "text": "Hah! Did you see them fold? Not even close!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "bat_bra_o_02",
+        "text": "Who is next? My blade barely warmed up!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "bat_bra_o_03",
+        "text": "They picked the wrong squad to test!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "bat_bra_o_04",
+        "text": "Clean sweep! That is how you end a scrap.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "bat_bra_o_05",
+        "text": "Still standing tall. Nothing they swung even slowed me down.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "bat_bra_o_06",
+        "text": "A few new dents, twice as many bodies on the dirt. Worth it!",
+        "stance": "Bragging",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bat_bra_o_07",
+        "text": "Bled a little, hit a lot harder. Fair trade!",
+        "stance": "Bragging",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      }
+    ],
+    "battle.brash.reply": [
+      {
+        "id": "bat_bra_r_01",
+        "text": "Hah! Told you we would flatten them.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "bat_bra_r_02",
+        "text": "Not bad at all. Next round will be even faster.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "bat_bra_r_03",
+        "text": "Grab their best steel and let us roll!",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.taunt.brash": [
+      {
+        "id": "ct_bra_01",
+        "text": "Is that all you have got?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_bra_02",
+        "text": "Stand still so I can finish this!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_bra_03",
+        "text": "You swing like a starving drifter!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_bra_04",
+        "text": "Picked the wrong day to block our road!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_bra_05",
+        "text": "Come on! Hit me like you mean it!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_bra_06",
+        "text": "Stay down or take another one!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_bra_07",
+        "text": "That guard of yours is wide open!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_bra_08",
+        "text": "You call that steel?! Watch this!",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.taunt.prickly": [
+      {
+        "id": "ct_pri_01",
+        "text": "Get out of my way, scum!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_pri_02",
+        "text": "You want a piece of me? Take it!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_pri_03",
+        "text": "Should have stayed in the dirt where you belong!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_pri_04",
+        "text": "Keep swinging and lose that arm!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_pri_05",
+        "text": "Sick of pests like you!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_pri_06",
+        "text": "Drop your blade before I break it over you!",
+        "stance": "Accusing"
+      }
+    ],
+    "combat.taunt.drywit": [
+      {
+        "id": "ct_dry_01",
+        "text": "Was that supposed to be a parry?",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_dry_02",
+        "text": "Lovely footwork. Shame about the rest.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_dry_03",
+        "text": "Do let me know when you start trying!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_dry_04",
+        "text": "You really should have stayed home!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_dry_05",
+        "text": "Careful, you might hurt yourself swinging like that!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_dry_06",
+        "text": "Bold strategy, blocking with your face!",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.taunt.blunt": [
+      {
+        "id": "ct_blu_01",
+        "text": "Stay down.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_blu_02",
+        "text": "Too slow.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_blu_03",
+        "text": "Wrong fight.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_blu_04",
+        "text": "Drop it.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_blu_05",
+        "text": "My turn.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_blu_06",
+        "text": "Done yet?",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.taunt.stoic": [
+      {
+        "id": "ct_sto_01",
+        "text": "Yield now or fall.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_sto_02",
+        "text": "Your stance is broken.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ct_sto_03",
+        "text": "Step aside.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_sto_04",
+        "text": "End this cleanly.",
+        "stance": "Neutral"
+      }
+    ],
+    "combat.taunt.any": [
+      {
+        "id": "ct_any_01",
+        "text": "Back off!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_any_02",
+        "text": "Not going down easy!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_any_03",
+        "text": "You asked for this!",
+        "stance": "Accusing"
+      }
+    ],
+    "combat.taunt.culture.shek": [
+      {
+        "id": "ct_cul_shek_01",
+        "text": "Show me your steel, flatskin!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_cul_shek_02",
+        "text": "Fight with honor or die in the dust!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_cul_shek_03",
+        "text": "For Kral's memory, strike harder!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_cul_shek_04",
+        "text": "Stand and trade blows like a warrior!",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.taunt.culture.holynation": [
+      {
+        "id": "ct_cul_hn_01",
+        "text": "Okran's light breaks the wicked!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_cul_hn_02",
+        "text": "Repent on your knees!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_cul_hn_03",
+        "text": "The flame purges your shadow!",
+        "stance": "Accusing"
+      }
+    ],
+    "combat.taunt.culture.skeleton": [
+      {
+        "id": "ct_cul_sk_01",
+        "text": "Target balance compromised. Continuing engagement.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ct_cul_sk_02",
+        "text": "Your blades dull faster than my plating.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_cul_sk_03",
+        "text": "Centuries of combat data, and you swing like that.",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.taunt.culture.hive": [
+      {
+        "id": "ct_cul_hv_01",
+        "text": "Bad trade! Very bad trade for you!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_cul_hv_02",
+        "text": "Stay back from the group!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_cul_hv_03",
+        "text": "Hive steel still cuts!",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.taunt.culture.swamp": [
+      {
+        "id": "ct_cul_sw_01",
+        "text": "We bleed harder than you in the mud!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ct_cul_sw_02",
+        "text": "Try that in Shark and see how long you last!",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.taunt.culture.unitedcities": [
+      {
+        "id": "ct_cul_uc_01",
+        "text": "Know your betters, gutter trash!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ct_cul_uc_02",
+        "text": "Your bounty is as good as spent!",
+        "stance": "Bragging"
+      }
+    ],
+    "combat.ally_down.stoic": [
+      {
+        "id": "ad_sto_01",
+        "text": "{subject} is down! Cover them!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_sto_02",
+        "text": "Hold the line over {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_sto_03",
+        "text": "{subject} lost a limb! Get a medic in now!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true
+        }
+      },
+      {
+        "id": "ad_sto_04",
+        "text": "Protect {subject}! Do not let them finish the job!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_sto_05",
+        "text": "Commander {subject} is down! Close ranks!",
+        "stance": "Wary",
+        "when": {
+          "rankDelta": "superior"
+        }
+      }
+    ],
+    "combat.ally_down.warmhearted": [
+      {
+        "id": "ad_war_01",
+        "text": "{subject}! Hold on, we are coming!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_war_02",
+        "text": "No! Get them off {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ad_war_03",
+        "text": "{subject} is hurt bad! Somebody grab a medkit!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_war_04",
+        "text": "{subject} lost a limb! Get a medic in now, hurry!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true
+        }
+      },
+      {
+        "id": "ad_war_05",
+        "text": "Hang in there, {subject}! Do not give up!",
+        "stance": "Reassuring"
+      }
+    ],
+    "combat.ally_down.brash": [
+      {
+        "id": "ad_bra_01",
+        "text": "Hey! Nobody drops {subject} and walks away!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ad_bra_02",
+        "text": "You just made a big mistake hitting {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ad_bra_03",
+        "text": "Get up, {subject}, I am taking their head for that!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ad_bra_04",
+        "text": "They took {subject}'s limb! Tear them apart!",
+        "stance": "Accusing",
+        "when": {
+          "subjectLostLimb": true
+        }
+      }
+    ],
+    "combat.ally_down.prickly": [
+      {
+        "id": "ad_pri_01",
+        "text": "Damn it, {subject} is down! Move!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ad_pri_02",
+        "text": "Keep your eyes open, they just dropped {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "ad_pri_03",
+        "text": "Great, {subject} is out cold. Cover the gap!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "ad_pri_04",
+        "text": "{subject} lost a limb! Finish these bastards!",
+        "stance": "Accusing",
+        "when": {
+          "subjectLostLimb": true
+        }
+      }
+    ],
+    "combat.ally_down.drywit": [
+      {
+        "id": "ad_dry_01",
+        "text": "{subject} just hit the dirt! Somebody cover them!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_dry_02",
+        "text": "Not the best time for a nap, {subject}! Cover them!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_dry_03",
+        "text": "{subject} is missing a piece! Medic, now!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true
+        }
+      }
+    ],
+    "combat.ally_down.guarded": [
+      {
+        "id": "ad_gua_01",
+        "text": "{subject} is down! Watch the flank!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_gua_02",
+        "text": "Pull {subject} back before they get swarmed!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_gua_03",
+        "text": "{subject} lost a limb! Secure the perimeter!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true
+        }
+      }
+    ],
+    "combat.ally_down.rattled": [
+      {
+        "id": "ad_rat_01",
+        "text": "Oh no, {subject} is down! Help them!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_rat_02",
+        "text": "{subject} is not moving! Somebody get over there!",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_rat_03",
+        "text": "They cut off {subject}'s limb! Oh no, oh no!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true
+        }
+      }
+    ],
+    "combat.ally_down.blunt": [
+      {
+        "id": "ad_blu_01",
+        "text": "{subject} down. Cover.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_blu_02",
+        "text": "Get {subject} up.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ad_blu_03",
+        "text": "{subject} lost a limb. Medic now.",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true
+        }
+      }
+    ],
+    "combat.ally_down.any": [
+      {
+        "id": "ad_any_01",
+        "text": "{subject} is down! Watch their back!",
+        "stance": "Wary"
+      }
+    ],
+    "patch.open.stoic": [
+      {
+        "id": "pat_sto_o_01",
+        "text": "Appreciated. Tie it tight so it holds.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_sto_o_02",
+        "text": "Thanks. Patch the worst of it and I can walk.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_sto_o_03",
+        "text": "Good hands. Seal the joint and I am back in action.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "pat_sto_o_04",
+        "text": "Weld the seam tight. Cosmetics can wait.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "pat_sto_o_05",
+        "text": "Easy on the wrap. Just keep it clean.",
+        "stance": "Wary",
+        "when": {
+          "trust": "Low",
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_sto_o_06",
+        "text": "Do not waste kits. Just stop the leak.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "patch.open.drywit": [
+      {
+        "id": "pat_dry_o_01",
+        "text": "Try to leave fewer scars than they did, if you please.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_dry_o_02",
+        "text": "Always lovely when someone keeps my insides on the inside.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_dry_o_03",
+        "text": "Splendid. Nothing says friendship like emergency field welding.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "pat_dry_o_04",
+        "text": "Careful with the torch, I am still using that wiring.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "pat_dry_o_05",
+        "text": "Do tell me you actually know how to tie a bandage.",
+        "stance": "Wary",
+        "when": {
+          "trust": "Low",
+          "robot": false
+        }
+      }
+    ],
+    "patch.open.prickly": [
+      {
+        "id": "pat_pri_o_01",
+        "text": "Easy! You are pulling too hard.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_pri_o_02",
+        "text": "Just wrap it and get it over with.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_pri_o_03",
+        "text": "Watch the pliers! That is a live line.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "pat_pri_o_04",
+        "text": "Yeah, yeah, thanks. Just finish it.",
+        "stance": "Neutral",
+        "when": {
+          "trust": "NotLow"
+        }
+      }
+    ],
+    "patch.open.warmhearted": [
+      {
+        "id": "pat_war_o_01",
+        "text": "Thank you so much. I really needed that.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "pat_war_o_02",
+        "text": "You have gentle hands. I owe you one.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_war_o_03",
+        "text": "Appreciate the repair work. Really saved my frame.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "pat_war_o_04",
+        "text": "Don't know what I would do without you patching me up.",
+        "stance": "Reassuring",
+        "when": {
+          "trust": "High"
+        }
+      }
+    ],
+    "patch.open.guarded": [
+      {
+        "id": "pat_gua_o_01",
+        "text": "Quick and tight. No time to linger.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_gua_o_02",
+        "text": "Keep it moving. Seal the breach and stay alert.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "pat_gua_o_03",
+        "text": "Thanks. I will remember this.",
+        "stance": "Reassuring",
+        "when": {
+          "trust": "NotLow"
+        }
+      },
+      {
+        "id": "pat_gua_o_04",
+        "text": "Watch your hands. Just wrap it.",
+        "stance": "Wary",
+        "when": {
+          "trust": "Low"
+        }
+      }
+    ],
+    "patch.open.rattled": [
+      {
+        "id": "pat_rat_o_01",
+        "text": "Ow! Careful, careful, that stings!",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_rat_o_02",
+        "text": "Is it bad? Tell me it is not as bad as it looks.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_rat_o_03",
+        "text": "Thank you, thank you! Thought I was done for.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "pat_rat_o_04",
+        "text": "My sensors are screaming. Please tell me that plate will hold.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "patch.open.blunt": [
+      {
+        "id": "pat_blu_o_01",
+        "text": "Wrap it tight.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_blu_o_02",
+        "text": "Weld it shut.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "pat_blu_o_03",
+        "text": "Good. Thanks.",
+        "stance": "Reassuring",
+        "when": {
+          "trust": "NotLow"
+        }
+      },
+      {
+        "id": "pat_blu_o_04",
+        "text": "Hurry up.",
+        "stance": "Grumbling",
+        "when": {
+          "trust": "Low"
+        }
+      }
+    ],
+    "patch.open.brash": [
+      {
+        "id": "pat_bra_o_01",
+        "text": "Patch it quick! I am not done fighting yet.",
+        "stance": "Bragging",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_bra_o_02",
+        "text": "Barely a scratch. Tape it down and let me move.",
+        "stance": "Bragging",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_bra_o_03",
+        "text": "Hammer the plate back flat and I am good to go!",
+        "stance": "Bragging",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "pat_bra_o_04",
+        "text": "Owe you a drink for the quick stitch.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "trust": "NotLow"
+        }
+      }
+    ],
+    "patch.reply.stoic": [
+      {
+        "id": "pat_sto_r_01",
+        "text": "Hold still. Almost done.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "pat_sto_r_02",
+        "text": "Bandage is set. Keep weight off it.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "pat_sto_r_03",
+        "text": "Plating is sealed. Test the joint slowly.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "pat_sto_r_04",
+        "text": "You will live. Stay upright.",
+        "stance": "Reassuring"
+      }
+    ],
+    "patch.reply.drywit": [
+      {
+        "id": "pat_dry_r_01",
+        "text": "Hold still or I am charging extra for the artwork.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "pat_dry_r_02",
+        "text": "Good as new. Well, good as mildly used.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "pat_dry_r_03",
+        "text": "There. Try not to collect any more holes right away.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "pat_dry_r_04",
+        "text": "Bolted and sealed. Good for another century.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      }
+    ],
+    "patch.reply.prickly": [
+      {
+        "id": "pat_pri_r_01",
+        "text": "Stop squirming and let me finish.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "pat_pri_r_02",
+        "text": "Maybe block next time so I do not have to play nurse.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "pat_pri_r_03",
+        "text": "There. Done. Do not tear it open.",
+        "stance": "Neutral"
+      }
+    ],
+    "patch.reply.warmhearted": [
+      {
+        "id": "pat_war_r_01",
+        "text": "Almost finished. You are going to be fine.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "pat_war_r_02",
+        "text": "Take it slow. Let the bandage do its job.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "pat_war_r_03",
+        "text": "There, sealed up neat and tight. Take care of yourself.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "pat_war_r_04",
+        "text": "Always glad to patch you up. Just stay safe.",
+        "stance": "Reassuring"
+      }
+    ],
+    "patch.reply.guarded": [
+      {
+        "id": "pat_gua_r_01",
+        "text": "Done. Stay low until we are clear.",
+        "stance": "Wary"
+      },
+      {
+        "id": "pat_gua_r_02",
+        "text": "Wrapped tight. Watch your footing.",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "pat_gua_r_03",
+        "text": "Patched. Keep your guard up.",
+        "stance": "Wary"
+      }
+    ],
+    "patch.reply.rattled": [
+      {
+        "id": "pat_rat_r_01",
+        "text": "Hold still, hold still, I have almost got it!",
+        "stance": "Wary"
+      },
+      {
+        "id": "pat_rat_r_02",
+        "text": "There, the bleeding is slowing down. Breathe.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "pat_rat_r_03",
+        "text": "I think that will hold! Please stay behind cover.",
+        "stance": "Wary"
+      }
+    ],
+    "patch.reply.blunt": [
+      {
+        "id": "pat_blu_r_01",
+        "text": "Hold still.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "pat_blu_r_02",
+        "text": "Done. Stand up.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "pat_blu_r_03",
+        "text": "Will hold.",
+        "stance": "Reassuring"
+      }
+    ],
+    "patch.reply.brash": [
+      {
+        "id": "pat_bra_r_01",
+        "text": "There! Good enough to get back in the scrap.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "pat_bra_r_02",
+        "text": "Stop whining, I have seen worse on a training dummy.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "pat_bra_r_03",
+        "text": "Patched up solid. Now let us pay them back.",
+        "stance": "Bragging"
+      }
+    ],
+    "patch.reply.any": [
+      {
+        "id": "pat_any_r_01",
+        "text": "Hold still. Nearly done.",
+        "stance": "Reassuring"
+      }
+    ],
+    "patch.bystander.stoic": [
+      {
+        "id": "pat_bys_sto_01",
+        "text": "I have watch while you finish.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "pat_bys_sto_02",
+        "text": "Take your time. Perimeter is clear.",
+        "stance": "Reassuring"
+      }
+    ],
+    "patch.bystander.drywit": [
+      {
+        "id": "pat_bys_dry_01",
+        "text": "Try to look intact before we walk into town.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "pat_bys_dry_02",
+        "text": "I will stand guard and try not to look queasy.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_bys_dry_03",
+        "text": "Keeping watch. Let me know if you need spare wire.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "patch.bystander.prickly": [
+      {
+        "id": "pat_bys_pri_01",
+        "text": "Hurry it up so we can move.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "pat_bys_pri_02",
+        "text": "Keep watch, do not all huddle on one spot.",
+        "stance": "Wary"
+      }
+    ],
+    "patch.bystander.warmhearted": [
+      {
+        "id": "pat_bys_war_01",
+        "text": "Hang in there. We are not moving till you are ready.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "pat_bys_war_02",
+        "text": "Glad we still had clean kits left.",
+        "stance": "Reassuring"
+      }
+    ],
+    "patch.bystander.guarded": [
+      {
+        "id": "pat_bys_gua_01",
+        "text": "Watching the approaches. Finish fast.",
+        "stance": "Wary"
+      },
+      {
+        "id": "pat_bys_gua_02",
+        "text": "Keep low while they bandage you.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "patch.bystander.rattled": [
+      {
+        "id": "pat_bys_rat_01",
+        "text": "Is the bleeding stopping? Tell me it is stopping.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "pat_bys_rat_02",
+        "text": "I will watch the ridge. Just hurry, please.",
+        "stance": "Wary"
+      }
+    ],
+    "patch.bystander.blunt": [
+      {
+        "id": "pat_bys_blu_01",
+        "text": "Watching the flank.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "pat_bys_blu_02",
+        "text": "Finish quick.",
+        "stance": "Neutral"
+      }
+    ],
+    "patch.bystander.brash": [
+      {
+        "id": "pat_bys_bra_01",
+        "text": "You will walk it off. Tougher than you look.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "pat_bys_bra_02",
+        "text": "Next fight, let me take the front.",
+        "stance": "Bragging"
+      }
+    ],
+    "patch.bystander.any": [
+      {
+        "id": "pat_bys_any_01",
+        "text": "Keeping watch while you patch up.",
+        "stance": "Reassuring"
+      }
+    ],
+    "grief.stoic.open": [
+      {
+        "id": "grf_sto_o_01",
+        "text": "Another good boot empty. We carry their name forward.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_sto_o_02",
+        "text": "Quiet for a moment. They earned that much.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_sto_o_03",
+        "text": "Hard loss. Do not let it break our stride.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_sto_o_04",
+        "text": "They stood their ground to the end. Respect that.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.stoic.reply": [
+      {
+        "id": "grf_sto_r_01",
+        "text": "They will not be forgotten.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_sto_r_02",
+        "text": "We keep walking. It is what they would want.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_sto_r_03",
+        "text": "Rest easy. We hold the line from here.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.drywit.open": [
+      {
+        "id": "grf_dry_o_01",
+        "text": "No jokes for this one. Just a quiet road and an empty spot.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_dry_o_02",
+        "text": "Always takes the decent ones first, this rotten place.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_dry_o_03",
+        "text": "Going to feel too quiet without them around.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.drywit.reply": [
+      {
+        "id": "grf_dry_r_01",
+        "text": "Yeah. Not much left to laugh about right now.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_dry_r_02",
+        "text": "Pour one out when we make town.",
+        "stance": "Somber",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "grf_dry_r_03",
+        "text": "I will log their name so it does not fade.",
+        "stance": "Somber",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "grief.prickly.open": [
+      {
+        "id": "grf_pri_o_01",
+        "text": "Should not have gone down like that. Damn this place.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_pri_o_02",
+        "text": "Leave me be for a minute. Lost a good one.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_pri_o_03",
+        "text": "World takes everything worth keeping sooner or later.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.prickly.reply": [
+      {
+        "id": "grf_pri_r_01",
+        "text": "Yeah. Nothing fair about it.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_pri_r_02",
+        "text": "Keep moving. Standing here will not bring them back.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.warmhearted.open": [
+      {
+        "id": "grf_war_o_01",
+        "text": "Still feels unreal that they are gone.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_war_o_02",
+        "text": "They deserved a kinder road than this.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_war_o_03",
+        "text": "Stay close, everyone. We need each other after a loss like that.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.warmhearted.reply": [
+      {
+        "id": "grf_war_r_01",
+        "text": "We will remember them. Every mile.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_war_r_02",
+        "text": "I am here. Take all the time you need.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.guarded.open": [
+      {
+        "id": "grf_gua_o_01",
+        "text": "Hard reminder of what happens out here. Remember them.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_gua_o_02",
+        "text": "One less pair of eyes watching our backs. Heavy loss.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.guarded.reply": [
+      {
+        "id": "grf_gua_r_01",
+        "text": "We honor them by staying alive.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_gua_r_02",
+        "text": "Agreed. Do not let their loss be for nothing.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.rattled.open": [
+      {
+        "id": "grf_rat_o_01",
+        "text": "I cannot stop thinking about how fast that happened.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_rat_o_02",
+        "text": "They were right beside us and now they are gone.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.rattled.reply": [
+      {
+        "id": "grf_rat_r_01",
+        "text": "Just stay close. Please do not let us lose anyone else.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_rat_r_02",
+        "text": "I know. It hurts.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.blunt.open": [
+      {
+        "id": "grf_blu_o_01",
+        "text": "Good fighter. Bad end.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_blu_o_02",
+        "text": "Empty spot in the line. Hurts.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.blunt.reply": [
+      {
+        "id": "grf_blu_r_01",
+        "text": "Rest in peace.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_blu_r_02",
+        "text": "We keep going.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.brash.open": [
+      {
+        "id": "grf_bra_o_01",
+        "text": "Damn it. They fought hard. Deserved better than dirt.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_bra_o_02",
+        "text": "Whoever put them down has a debt coming.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.brash.reply": [
+      {
+        "id": "grf_bra_r_01",
+        "text": "We make sure their name means something.",
+        "stance": "Somber"
+      },
+      {
+        "id": "grf_bra_r_02",
+        "text": "Next drink is for them.",
+        "stance": "Somber",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "grf_bra_r_03",
+        "text": "I will remember how they fought.",
+        "stance": "Somber",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "grief.any.open": [
+      {
+        "id": "grf_any_o_01",
+        "text": "Quiet for a moment. We lost one of ours.",
+        "stance": "Somber"
+      }
+    ],
+    "grief.any.reply": [
+      {
+        "id": "grf_any_r_01",
+        "text": "We carry their memory.",
+        "stance": "Somber"
+      }
+    ],
+    "crime.open.stoic": [
+      {
+        "id": "crm_sto_o_01",
+        "text": "Put that back. We do not need guards on our necks.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "crm_sto_o_02",
+        "text": "Keep your hands to yourself. You put the whole squad at risk.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "crm_sto_o_03",
+        "text": "Do not drag our name through the mud for petty loot.",
+        "stance": "Accusing"
+      }
+    ],
+    "crime.open.drywit": [
+      {
+        "id": "crm_dry_o_01",
+        "text": "Subtle. Practically invisible, except for everyone watching.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "crm_dry_o_02",
+        "text": "Planning to pay our bail too, or just winging it?",
+        "stance": "Accusing"
+      },
+      {
+        "id": "crm_dry_o_03",
+        "text": "If we end up in cages over that, I am blaming you loudly.",
+        "stance": "Accusing"
+      }
+    ],
+    "crime.open.prickly": [
+      {
+        "id": "crm_pri_o_01",
+        "text": "Are you trying to get us all locked up?!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "crm_pri_o_02",
+        "text": "Keep your sticky fingers off things when guards are standing right there!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "crm_pri_o_03",
+        "text": "If the watch comes running, you are on your own!",
+        "stance": "Accusing"
+      }
+    ],
+    "crime.open.warmhearted": [
+      {
+        "id": "crm_war_o_01",
+        "text": "Hey, please do not do that. Folks here have it hard enough.",
+        "stance": "Wary"
+      },
+      {
+        "id": "crm_war_o_02",
+        "text": "That is not who we are. Put it down before someone gets hurt.",
+        "stance": "Wary"
+      }
+    ],
+    "crime.open.guarded": [
+      {
+        "id": "crm_gua_o_01",
+        "text": "Too many eyes here. Stop that before we burn the whole town.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "crm_gua_o_02",
+        "text": "You just painted a target on every single one of us.",
+        "stance": "Accusing"
+      }
+    ],
+    "crime.open.rattled": [
+      {
+        "id": "crm_rat_o_01",
+        "text": "Stop! The guards are going to see! We are going to get arrested!",
+        "stance": "Wary"
+      },
+      {
+        "id": "crm_rat_o_02",
+        "text": "Please put it back, I cannot handle a prison cell!",
+        "stance": "Wary"
+      }
+    ],
+    "crime.open.blunt": [
+      {
+        "id": "crm_blu_o_01",
+        "text": "Stop. Guards are right there.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "crm_blu_o_02",
+        "text": "Do not get us jailed.",
+        "stance": "Accusing"
+      }
+    ],
+    "crime.open.brash": [
+      {
+        "id": "crm_bra_o_01",
+        "text": "If you are going to steal, at least do not get caught like an amateur!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "crm_bra_o_02",
+        "text": "Pick a real fight if you want loot, not pocket scraps!",
+        "stance": "Accusing"
+      }
+    ],
+    "crime.open.any": [
+      {
+        "id": "crm_any_o_01",
+        "text": "Watch what you are doing! You will bring the guards down on us.",
+        "stance": "Accusing"
+      }
+    ],
+    "crime.bystander.stoic": [
+      {
+        "id": "crm_bys_sto_01",
+        "text": "Keep it quiet. Do not draw the watch.",
+        "stance": "Wary"
+      },
+      {
+        "id": "crm_bys_sto_02",
+        "text": "Enough. Settle it before the guards hear.",
+        "stance": "Wary"
+      }
+    ],
+    "crime.bystander.drywit": [
+      {
+        "id": "crm_bys_dry_01",
+        "text": "Do not mind me, just practicing my innocent face.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "crm_bys_dry_02",
+        "text": "I suddenly do not know either of you.",
+        "stance": "Neutral"
+      }
+    ],
+    "crime.bystander.prickly": [
+      {
+        "id": "crm_bys_pri_01",
+        "text": "Leave me out of your mess.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "crm_bys_pri_02",
+        "text": "Both of you shut up before the guards notice.",
+        "stance": "Accusing"
+      }
+    ],
+    "crime.bystander.warmhearted": [
+      {
+        "id": "crm_bys_war_01",
+        "text": "Let us just walk away calmly before this gets worse.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "crm_bys_war_02",
+        "text": "No need to shout, just leave it be.",
+        "stance": "Reassuring"
+      }
+    ],
+    "crime.bystander.guarded": [
+      {
+        "id": "crm_bys_gua_01",
+        "text": "Eyes on the guards. Be ready to walk fast.",
+        "stance": "Wary"
+      },
+      {
+        "id": "crm_bys_gua_02",
+        "text": "Drop it and act normal.",
+        "stance": "Wary"
+      }
+    ],
+    "crime.bystander.rattled": [
+      {
+        "id": "crm_bys_rat_01",
+        "text": "Oh no, oh no, let us leave right now!",
+        "stance": "Wary"
+      },
+      {
+        "id": "crm_bys_rat_02",
+        "text": "Act casual! Nobody look at the guards!",
+        "stance": "Wary"
+      }
+    ],
+    "crime.bystander.blunt": [
+      {
+        "id": "crm_bys_blu_01",
+        "text": "Keep walking.",
+        "stance": "Wary"
+      },
+      {
+        "id": "crm_bys_blu_02",
+        "text": "Not worth a bounty.",
+        "stance": "Wary"
+      }
+    ],
+    "crime.bystander.brash": [
+      {
+        "id": "crm_bys_bra_01",
+        "text": "If the watch wants a scrap over this, fine by me.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "crm_bys_bra_02",
+        "text": "Move along before it gets dull.",
+        "stance": "Neutral"
+      }
+    ],
+    "crime.bystander.any": [
+      {
+        "id": "crm_bys_any_01",
+        "text": "Do not make trouble for us.",
+        "stance": "Wary"
+      }
+    ]
+  }
+}

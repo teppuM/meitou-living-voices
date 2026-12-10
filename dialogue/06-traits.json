@@ -1,0 +1,2316 @@
+{
+  "packId": "lv_traits_38",
+  "version": "0.6.0",
+  "pools": {
+    "trait.thrifty": [
+      {
+        "id": "tr_thrifty_01",
+        "text": "Prices out here are highway robbery. Keep your coin tied shut.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "thrifty",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_thrifty_02",
+        "text": "Patch what we already own before buying anything new.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "thrifty",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_thrifty_03",
+        "text": "Every cat we save on junk is a cat for proper steel.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "thrifty",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_thrifty_04",
+        "text": "Compare two shops before spending a single coin.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "thrifty",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_thrifty_05",
+        "text": "Do not throw away half-spent bandages. Roll them tight.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "thrifty",
+        "when": {
+          "topic": "PatchingUp,AfterBattle",
+          "robot": false
+        }
+      },
+      {
+        "id": "tr_thrifty_06",
+        "text": "Half this salvage still sells if we clean the rust off.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "thrifty",
+        "when": {
+          "topic": "AfterBattle,TavernChatter"
+        }
+      }
+    ],
+    "trait.greedy": [
+      {
+        "id": "tr_greedy_01",
+        "text": "Make sure the spoils get split fair. I did not take hits for pocket lint.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "greedy",
+        "when": {
+          "topic": "TavernChatter,AfterBattle",
+          "robot": false
+        }
+      },
+      {
+        "id": "tr_greedy_02",
+        "text": "Make sure the salvage gets split fair. I did not dent my plating for scraps.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "greedy",
+        "when": {
+          "topic": "TavernChatter,AfterBattle",
+          "robot": true
+        }
+      },
+      {
+        "id": "tr_greedy_03",
+        "text": "Check their packs twice. People always miss the good pieces.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "greedy",
+        "when": {
+          "topic": "AfterBattle,TavernChatter"
+        }
+      },
+      {
+        "id": "tr_greedy_04",
+        "text": "If there is no profit at the end of this road, we are on the wrong road.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "greedy",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_greedy_05",
+        "text": "Look at the gear on these merchants. Worth more than a whole outpost.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "greedy",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_greedy_06",
+        "text": "Everything out here has a price. Make sure we are the ones collecting it.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "greedy",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.loyal": [
+      {
+        "id": "tr_loyal_01",
+        "text": "We came out here together, and we walk back together.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "loyal",
+        "when": {
+          "topic": "TavernChatter,AfterBattle,PatchingUp"
+        }
+      },
+      {
+        "id": "tr_loyal_02",
+        "text": "You have my back on this road, rough stretches and all.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "loyal",
+        "when": {
+          "topic": "TavernChatter,AfterBattle,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_loyal_03",
+        "text": "I do not walk out on my own crew. Simple as that.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "loyal",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_loyal_04",
+        "text": "Whatever comes over that ridge, we face it side by side.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "loyal",
+        "when": {
+          "topic": "TavernChatter,RoadArrival,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_loyal_05",
+        "text": "Stick with the squad and nobody gets left in the dirt.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "loyal",
+        "when": {
+          "topic": "TavernChatter,AfterBattle,PatchingUp"
+        }
+      },
+      {
+        "id": "tr_loyal_06",
+        "text": "My word is good. Where this crew goes, I go.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "loyal",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.fickle": [
+      {
+        "id": "tr_fickle_01",
+        "text": "Starting to wonder if we backed the right plan out here.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "fickle",
+        "when": {
+          "topic": "TavernChatter,RoadArrival,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_fickle_02",
+        "text": "If this stretch stays this miserable, I am not promising how long I stick around.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "fickle",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_fickle_03",
+        "text": "Every town looks better than the one we are standing in.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "fickle",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_fickle_04",
+        "text": "Maybe we should try a different route. This one feels stale.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "fickle",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_fickle_05",
+        "text": "I reserve the right to change my mind if things go sideways.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "fickle",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_fickle_06",
+        "text": "One bad fight and suddenly everybody wants to stay put. Not me.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "fickle",
+        "when": {
+          "topic": "AfterBattle,TavernChatter"
+        }
+      }
+    ],
+    "trait.spendthrift": [
+      {
+        "id": "tr_spendthrift_01",
+        "text": "First decent counter we see, I am buying a proper round.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "spendthrift",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_spendthrift_02",
+        "text": "What is the point of carrying cats across the desert if you never spend them?",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "spendthrift",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_spendthrift_03",
+        "text": "Life is too short out here to eat dry dust when real food is on the shelf.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "spendthrift",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_spendthrift_04",
+        "text": "If the weapon shop has something shiny, do not try to stop me.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "spendthrift",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_spendthrift_05",
+        "text": "Heavy pockets just slow you down. Better to trade them for good gear.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "spendthrift",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_spendthrift_06",
+        "text": "A few extra cats for comfort is never wasted.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "spendthrift",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.jack_of_all_trades": [
+      {
+        "id": "tr_jack_of_all_trades_01",
+        "text": "Hand me the wrench or the blade, either way it gets done.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "jack_of_all_trades",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_jack_of_all_trades_02",
+        "text": "Pick up enough half-skills on the road and you never end up helpless.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "jack_of_all_trades",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_jack_of_all_trades_03",
+        "text": "Cooking, smithing, patching leather, swinging steel. Might as well learn it all.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "jack_of_all_trades",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_jack_of_all_trades_04",
+        "text": "Welding, hauling, scouting, fighting. Versatility keeps a frame running.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "jack_of_all_trades",
+        "when": {
+          "robot": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_jack_of_all_trades_05",
+        "text": "Specialists get stuck when the one tool they know breaks.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "jack_of_all_trades",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_jack_of_all_trades_06",
+        "text": "Point me at whatever job nobody else wants to touch.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "jack_of_all_trades",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.workhorse": [
+      {
+        "id": "tr_workhorse_01",
+        "text": "Rest later. There is still daylight left to get things done.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "workhorse",
+        "when": {
+          "night": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_workhorse_02",
+        "text": "Standing around makes my legs stiffer than hauling ever does.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "workhorse",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_workhorse_03",
+        "text": "Standing idle stiffens my servos worse than hauling ever does.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "workhorse",
+        "when": {
+          "robot": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_workhorse_04",
+        "text": "Load me up. I can carry another crate without slowing down.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "workhorse",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_workhorse_05",
+        "text": "Idle hands do not build walls or fill storage.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "workhorse",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_workhorse_06",
+        "text": "Give me a steady shift over sitting idle any time.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "workhorse",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.idler": [
+      {
+        "id": "tr_idler_01",
+        "text": "Feels like a good stretch to sit down and let someone else haul for a bit.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "idler",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_idler_02",
+        "text": "Nobody ever fell over from taking five extra minutes in the shade.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "idler",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_idler_03",
+        "text": "Why sprint when walking gets you to the exact same dust?",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "idler",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_idler_04",
+        "text": "Conserving energy is a survival skill. That is my story anyway.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "idler",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_idler_05",
+        "text": "If a bench is open, I am claiming it first.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "idler",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_idler_06",
+        "text": "Work will still be sitting right there after we take a breather.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "idler",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.hardy": [
+      {
+        "id": "tr_hardy_01",
+        "text": "Barely broke the skin. Wrap it tight and let us keep moving.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "hardy",
+        "when": {
+          "robot": false,
+          "topic": "PatchingUp,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_hardy_02",
+        "text": "Takes a lot more than a few cuts to put me on a stretcher.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "hardy",
+        "when": {
+          "robot": false,
+          "topic": "PatchingUp,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_hardy_03",
+        "text": "Bruises fade. Keep walking.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "hardy",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_hardy_04",
+        "text": "Bad water, hard ground, cold wind. None of it slows me down.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "hardy",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_hardy_05",
+        "text": "Still got plenty left in the tank. Push on.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "hardy",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_hardy_06",
+        "text": "A little pain just tells you you are still breathing.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "hardy",
+        "when": {
+          "robot": false,
+          "topic": "PatchingUp,AfterBattle"
+        }
+      }
+    ],
+    "trait.heavy_sleeper": [
+      {
+        "id": "tr_heavy_sleeper_01",
+        "text": "Wake me when the sun is actually up. Dawn is nobody's friend.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "heavy_sleeper",
+        "when": {
+          "robot": false,
+          "morning": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_heavy_sleeper_02",
+        "text": "Give me a flat patch of shade and I could sleep right through a raid.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "heavy_sleeper",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_heavy_sleeper_03",
+        "text": "If we find real beds in this town, do not expect to see me for a while.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "heavy_sleeper",
+        "when": {
+          "robot": false,
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_heavy_sleeper_04",
+        "text": "My eyes are already drifting shut. Let us camp soon.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "heavy_sleeper",
+        "when": {
+          "robot": false,
+          "night": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_heavy_sleeper_05",
+        "text": "Nothing beats a deep nap after a long march.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "heavy_sleeper",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_heavy_sleeper_06",
+        "text": "Just nudge me twice if trouble starts while I am dozing.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "heavy_sleeper",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter"
+        }
+      }
+    ],
+    "trait.well_liked": [
+      {
+        "id": "tr_well_liked_01",
+        "text": "Good to see friendly faces still left in this dust.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "well_liked",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_well_liked_02",
+        "text": "Hard roads feel half as long with decent company.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "well_liked",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_well_liked_03",
+        "text": "Always easy to strike up a good word with folks in this town.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "well_liked",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_well_liked_04",
+        "text": "Treat people decent and half of them remember you when it counts.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "well_liked",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_well_liked_05",
+        "text": "Glad we get along so well. Makes every stop feel lighter.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "well_liked",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_well_liked_06",
+        "text": "A warm word opens more doors than a crowbar.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "well_liked",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.troublemaker": [
+      {
+        "id": "tr_troublemaker_01",
+        "text": "Too quiet around here. Somebody is bound to lose their temper sooner or later.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "troublemaker",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_troublemaker_02",
+        "text": "Careful, keep glaring like that and we will make a scene.",
+        "stance": "Accusing",
+        "specificity": 2,
+        "trait": "troublemaker",
+        "when": {
+          "warmth": "NotHigh",
+          "topic": "TavernChatter"
+        }
+      },
+      {
+        "id": "tr_troublemaker_03",
+        "text": "Half these town guards walk like they are begging to be tripped.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "troublemaker",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_troublemaker_04",
+        "text": "Rules are mostly suggestions made by people who cannot swing a sword.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "troublemaker",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_troublemaker_05",
+        "text": "If nobody starts a brawl in here soon, I might have to volunteer.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "troublemaker",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter"
+        }
+      },
+      {
+        "id": "tr_troublemaker_06",
+        "text": "Peace and quiet is overrated. Give me a little chaos.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "troublemaker",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      }
+    ],
+    "trait.recruiter": [
+      {
+        "id": "tr_recruiter_01",
+        "text": "More boots on the road means better odds for all of us.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "recruiter",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_recruiter_02",
+        "text": "Stick close and learn the rhythm, you will fit right in.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "recruiter",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_recruiter_03",
+        "text": "Always worth checking the bar stools for drifters who know how to hold a blade.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "recruiter",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_recruiter_04",
+        "text": "Good hands are worth more than gold out here. Keep an eye out for new recruits.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "recruiter",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_recruiter_05",
+        "text": "Everybody starts green. Give them decent gear and they turn into fighters.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "recruiter",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_recruiter_06",
+        "text": "A bigger crew means shorter watches and safer nights.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "recruiter",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.light_fingered": [
+      {
+        "id": "tr_light_fingered_01",
+        "text": "People leave half their pockets unfastened in markets like this. Asking for trouble.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "light_fingered",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_light_fingered_02",
+        "text": "Amazing how many shopkeepers turn their backs on the good shelf.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "light_fingered",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_light_fingered_03",
+        "text": "Locks are just puzzles for people with steady wrists.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "light_fingered",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_light_fingered_04",
+        "text": "Relax. Nobody misses what they never counted.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "light_fingered",
+        "when": {
+          "topic": "CrimeReaction,TavernChatter"
+        }
+      },
+      {
+        "id": "tr_light_fingered_05",
+        "text": "Fast hands beat heavy pockets every time.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "light_fingered",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_light_fingered_06",
+        "text": "If it is not nailed down, it is practically begging to travel.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "light_fingered",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter"
+        }
+      }
+    ],
+    "trait.corrupt": [
+      {
+        "id": "tr_corrupt_01",
+        "text": "Every rule out here has a price tag if you know who to ask.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "corrupt",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_corrupt_02",
+        "text": "A few cats in the right palm solves problems faster than steel.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "corrupt",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_corrupt_03",
+        "text": "Honesty is lovely until you see what the dishonest folks are wearing.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "corrupt",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_corrupt_04",
+        "text": "Nobody at the top got there by playing clean.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "corrupt",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_corrupt_05",
+        "text": "Keep a little side purse for bribes. Cheaper than a cell.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "corrupt",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_corrupt_06",
+        "text": "Law is just whoever has the bigger stick and the deeper pockets.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "corrupt",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      }
+    ],
+    "trait.upright": [
+      {
+        "id": "tr_upright_01",
+        "text": "We keep our hands clean and our word straight. That is what separates us from bandits.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "upright",
+        "when": {
+          "topic": "TavernChatter,RoadArrival,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_upright_02",
+        "text": "Do it right or do not do it at all.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "upright",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_upright_03",
+        "text": "If we start stealing from honest towns, we are no better than raiders.",
+        "stance": "Accusing",
+        "specificity": 2,
+        "trait": "upright",
+        "when": {
+          "topic": "CrimeReaction,TavernChatter"
+        }
+      },
+      {
+        "id": "tr_upright_04",
+        "text": "Pay fair for what you take. Keeps your sleep clean.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "upright",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_upright_05",
+        "text": "Hold to a code, even when nobody is watching.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "upright",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_upright_06",
+        "text": "A clean name is worth more than stolen cats.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "upright",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      }
+    ],
+    "trait.gossip": [
+      {
+        "id": "tr_gossip_01",
+        "text": "Did you hear what the locals were whispering near the gate? Wild stuff.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "gossip",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_gossip_02",
+        "text": "Always listen at the bar. Half the continent's secrets leak over cheap grog.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "gossip",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter",
+          "robot": false
+        }
+      },
+      {
+        "id": "tr_gossip_03",
+        "text": "Somebody in this town definitely has a story they are trying to hide.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "gossip",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_gossip_04",
+        "text": "Funny who turns up talking to whom when they think nobody notices.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "gossip",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_gossip_05",
+        "text": "Word travels faster than caravans out here if you keep your ears open.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "gossip",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_gossip_06",
+        "text": "I could tell you three rumors about this place before we finish sitting down.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "gossip",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter"
+        }
+      }
+    ],
+    "trait.snitch": [
+      {
+        "id": "tr_snitch_01",
+        "text": "If anybody breaks the rules here, I am not taking the fall for them.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "snitch",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_snitch_02",
+        "text": "Better to tell the guards straight than let the whole squad take a bounty.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "snitch",
+        "when": {
+          "topic": "CrimeReaction,TavernChatter"
+        }
+      },
+      {
+        "id": "tr_snitch_03",
+        "text": "I notice who cuts corners. Do not think I do not.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "snitch",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_snitch_04",
+        "text": "Keep your business legal around me and we will not have a problem.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "snitch",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_snitch_05",
+        "text": "I am not lying to a patrol for anybody.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "snitch",
+        "when": {
+          "topic": "CrimeReaction,TavernChatter"
+        }
+      }
+    ],
+    "trait.paranoid": [
+      {
+        "id": "tr_paranoid_01",
+        "text": "Somebody has been eyeing our packs since we walked in.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "paranoid",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_paranoid_02",
+        "text": "Do not tell strangers where we are headed. Ever.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "paranoid",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_paranoid_03",
+        "text": "Too convenient how quiet this stretch is. Smells like a setup.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "paranoid",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_paranoid_04",
+        "text": "Check your water before you drink it. Never know who poured it.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "paranoid",
+        "when": {
+          "robot": false,
+          "inSettlement": true,
+          "topic": "TavernChatter"
+        }
+      },
+      {
+        "id": "tr_paranoid_05",
+        "text": "Half the smiles in this town have knives behind them.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "paranoid",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_paranoid_06",
+        "text": "Always assume somebody is tracking our footprints.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "paranoid",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.shrewd": [
+      {
+        "id": "tr_shrewd_01",
+        "text": "Watch the supply lines, not the slogans. Tells you who is really winning.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "shrewd",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_shrewd_02",
+        "text": "Buy cheap where it is common, haul it where they are desperate. Easy cats.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "shrewd",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_shrewd_03",
+        "text": "Look at the hinges and the boots before you judge what a merchant is worth.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "shrewd",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_shrewd_04",
+        "text": "Never show your best cards in the first round of a deal or a fight.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "shrewd",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_shrewd_05",
+        "text": "Every risk has an angle. Find the angle before you step in.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "shrewd",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_shrewd_06",
+        "text": "Count the guards, check the prices, read the room.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "shrewd",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.soft_hearted": [
+      {
+        "id": "tr_soft_hearted_01",
+        "text": "Hard seeing folks out here with nothing to eat. Wish we could help more of them.",
+        "stance": "Somber",
+        "specificity": 2,
+        "trait": "soft_hearted",
+        "when": {
+          "topic": "TavernChatter,RoadArrival",
+          "robot": false
+        }
+      },
+      {
+        "id": "tr_soft_hearted_02",
+        "text": "Make sure nobody in our crew goes without bandages or a warm meal.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "soft_hearted",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,PatchingUp"
+        }
+      },
+      {
+        "id": "tr_soft_hearted_03",
+        "text": "Even enemies bleed the same. Glad when a fight ends without corpses.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "soft_hearted",
+        "when": {
+          "topic": "AfterBattle,PatchingUp",
+          "robot": false
+        }
+      },
+      {
+        "id": "tr_soft_hearted_04",
+        "text": "Kindness costs nothing and means everything in a place this rough.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "soft_hearted",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_soft_hearted_05",
+        "text": "Check on the quiet ones too. They hurt just as much as the loud ones.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "soft_hearted",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_soft_hearted_06",
+        "text": "Let us not turn cruel just because the world is.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "soft_hearted",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      }
+    ],
+    "trait.silver_tongue": [
+      {
+        "id": "tr_silver_tongue_01",
+        "text": "Let me do the talking at the counter. I can shave a few hundred cats off any price.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "silver_tongue",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_silver_tongue_02",
+        "text": "Half the fights out here could be talked down with the right smile.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "silver_tongue",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_silver_tongue_03",
+        "text": "Good charm beats a heavy purse when the gate watch gets moody.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "silver_tongue",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_silver_tongue_04",
+        "text": "Say it smooth enough and folks will thank you for taking their last cat.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "silver_tongue",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_silver_tongue_05",
+        "text": "Words are a weapon too, and they never need sharpening.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "silver_tongue",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_silver_tongue_06",
+        "text": "Give me two minutes with the bartender and we will know every safe road in the region.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "silver_tongue",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter"
+        }
+      }
+    ],
+    "trait.strict": [
+      {
+        "id": "tr_strict_01",
+        "text": "Check your straps, clean your blade, keep your spacing. No sloppy habits.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "strict",
+        "when": {
+          "topic": "TavernChatter,RoadArrival,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_strict_02",
+        "text": "Discipline keeps squads standing when luck runs dry.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "strict",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_strict_03",
+        "text": "Orders exist for a reason. Follow them clean.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "strict",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_strict_04",
+        "text": "Sloppiness in camp turns into casualties on the road.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "strict",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_strict_05",
+        "text": "Keep your gear in order. A dull edge is a personal failure.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "strict",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_strict_06",
+        "text": "Straighten up. We do not look like ragged bandits.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "strict",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.zealous": [
+      {
+        "id": "tr_zealous_01",
+        "text": "Hold fast to conviction. Doubt is what breaks people out here.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "zealous",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_zealous_02",
+        "text": "Every step on this road has a purpose if you keep faith.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "zealous",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_zealous_03",
+        "text": "Half measures are for cowards. Commit completely or step aside.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "zealous",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_zealous_04",
+        "text": "The wicked fall sooner or later. Make sure we are on the righteous side.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "zealous",
+        "when": {
+          "topic": "AfterBattle,TavernChatter"
+        }
+      },
+      {
+        "id": "tr_zealous_05",
+        "text": "Stay pure in intent and steady in action.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "zealous",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.organized": [
+      {
+        "id": "tr_organized_01",
+        "text": "Keep the medkits in the top pocket so nobody is digging while someone bleeds.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "organized",
+        "when": {
+          "topic": "TavernChatter,PatchingUp,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_organized_02",
+        "text": "Sorted the packs by weight. Makes marching twice as smooth.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "organized",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_organized_03",
+        "text": "Count the rations, count the bolts, count the cats. No surprises.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "organized",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_organized_04",
+        "text": "A tidy pack saves ten seconds, and ten seconds saves a limb.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "organized",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_organized_05",
+        "text": "Everything in its place. Chaos is optional.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "organized",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_organized_06",
+        "text": "Inventory is clean and accounted for. Ready when you are.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "organized",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.stalwart": [
+      {
+        "id": "tr_stalwart_01",
+        "text": "Let them come. I am not moving an inch.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "stalwart",
+        "when": {
+          "topic": "TavernChatter,AfterBattle,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_stalwart_02",
+        "text": "Panic never saved anybody. Hold the line.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "stalwart",
+        "when": {
+          "topic": "AfterBattle,TavernChatter"
+        }
+      },
+      {
+        "id": "tr_stalwart_03",
+        "text": "Storms pass, raiders break, and we are still standing.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "stalwart",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_stalwart_04",
+        "text": "Do not flinch when the numbers look ugly. That is when steadiness wins.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "stalwart",
+        "when": {
+          "topic": "AfterBattle,TavernChatter"
+        }
+      },
+      {
+        "id": "tr_stalwart_05",
+        "text": "Steady pulse, steady blade. Nothing shakes me.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "stalwart",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_stalwart_06",
+        "text": "Steady frame, steady blade. Nothing shakes me.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "stalwart",
+        "when": {
+          "robot": true,
+          "topic": "TavernChatter,AfterBattle"
+        }
+      }
+    ],
+    "trait.cautious": [
+      {
+        "id": "tr_cautious_01",
+        "text": "Scout the ridge before we commit to the pass.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cautious",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_cautious_02",
+        "text": "No shame in walking around a fight we do not need.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cautious",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_cautious_03",
+        "text": "Check our medkits before we leave town. Never march short.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cautious",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_cautious_04",
+        "text": "Slow and alive beats fast and buried.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cautious",
+        "when": {
+          "topic": "TavernChatter,RoadArrival,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_cautious_05",
+        "text": "Always keep a clean way out before stepping through a doorway.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cautious",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter"
+        }
+      },
+      {
+        "id": "tr_cautious_06",
+        "text": "Measure twice, step once. Wasteland punishes guesses.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cautious",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.sharp_eyed": [
+      {
+        "id": "tr_sharp_eyed_01",
+        "text": "Spotted dust kicking up way out on the flats. Keep an eye on it.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "sharp_eyed",
+        "when": {
+          "inSettlement": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_sharp_eyed_02",
+        "text": "Two guards on that wall have rusty crossbows. Good to know.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "sharp_eyed",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_sharp_eyed_03",
+        "text": "Fresh bootprints on the trail. Small group, moving fast.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "sharp_eyed",
+        "when": {
+          "inSettlement": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_sharp_eyed_04",
+        "text": "Notice how that merchant's eyes darted to the back crate? Interesting.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "sharp_eyed",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_sharp_eyed_05",
+        "text": "Little details give away an ambush before the first shout.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "sharp_eyed",
+        "when": {
+          "topic": "TavernChatter,RoadArrival,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_sharp_eyed_06",
+        "text": "Nothing moves within a hundred paces without me clocking it.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "sharp_eyed",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.gullible": [
+      {
+        "id": "tr_gullible_01",
+        "text": "The trader at the gate swore that rusted sword was an antique! Seemed honest enough.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "gullible",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_gullible_02",
+        "text": "I like to give folks the benefit of the doubt. Most people are decent underneath.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "gullible",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_gullible_03",
+        "text": "Hey, if a stranger offers a shortcut, maybe they really are just being helpful!",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "gullible",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_gullible_04",
+        "text": "Wait, were they being sarcastic just now? Hard to tell.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "gullible",
+        "when": {
+          "topic": "TavernChatter"
+        }
+      },
+      {
+        "id": "tr_gullible_05",
+        "text": "He looked me right in the eye and promised it was a bargain.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "gullible",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.loner": [
+      {
+        "id": "tr_loner_01",
+        "text": "Too many voices in one place gives me a headache.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "loner",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_loner_02",
+        "text": "I do my job best with a little empty air around me.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "loner",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_loner_03",
+        "text": "Nothing personal. I just prefer quiet over crowds.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "loner",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_loner_04",
+        "text": "Give me an open watch post away from the chatter.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "loner",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_loner_05",
+        "text": "We do not have to fill every silent minute with talk.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "trait": "loner",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.fast_friend": [
+      {
+        "id": "tr_fast_friend_01",
+        "text": "Feels like I have known this crew forever already!",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "fast_friend",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_fast_friend_02",
+        "text": "Pull up a chair, tell me where you came from before all this.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "fast_friend",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter"
+        }
+      },
+      {
+        "id": "tr_fast_friend_03",
+        "text": "Nothing better than turning strangers into good company.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "fast_friend",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_fast_friend_04",
+        "text": "Stick around us and you will never eat alone.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "fast_friend",
+        "when": {
+          "robot": false,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_fast_friend_05",
+        "text": "Always room for one more friend around the fire.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "fast_friend",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.cliquish": [
+      {
+        "id": "tr_cliquish_01",
+        "text": "I stick with the folks I already know. Outsiders can prove themselves first.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cliquish",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_cliquish_02",
+        "text": "Our inner circle holds together. Everybody else stays at arm's length.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cliquish",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_cliquish_03",
+        "text": "Not keen on letting every random drifter into our business.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "cliquish",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_cliquish_04",
+        "text": "Trust stays inside the crew. Simple rule.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cliquish",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_cliquish_05",
+        "text": "Keep it among ourselves. No need to mingle with the whole tavern.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cliquish",
+        "when": {
+          "inSettlement": true,
+          "topic": "TavernChatter"
+        }
+      }
+    ],
+    "trait.grudge_holder": [
+      {
+        "id": "tr_grudge_holder_01",
+        "text": "I have a long memory for anyone who crosses me.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "grudge_holder",
+        "when": {
+          "topic": "TavernChatter,AfterBattle,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_grudge_holder_02",
+        "text": "Forgive and forget is for people who like getting stabbed twice.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "grudge_holder",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_grudge_holder_03",
+        "text": "Every slight stays written down until it is paid back in full.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "grudge_holder",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_grudge_holder_04",
+        "text": "Do not think an apology erases a bad turn.",
+        "stance": "Accusing",
+        "specificity": 2,
+        "trait": "grudge_holder",
+        "when": {
+          "warmth": "Low",
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_grudge_holder_05",
+        "text": "People show you who they are once. Believe them.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "grudge_holder",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.forgiving": [
+      {
+        "id": "tr_forgiving_01",
+        "text": "No use carrying old grit into the next mile. Let us call it settled.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "forgiving",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_forgiving_02",
+        "text": "Everybody slips up out here. What matters is how you mend it.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "forgiving",
+        "when": {
+          "topic": "TavernChatter,PatchingUp"
+        }
+      },
+      {
+        "id": "tr_forgiving_03",
+        "text": "Holding grudges weighs more than iron plates. Drop them.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "forgiving",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_forgiving_04",
+        "text": "Give folks a second chance when they earn it.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "forgiving",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_forgiving_05",
+        "text": "Life is too hard already to stay bitter over small slights.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "forgiving",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.peacemaker": [
+      {
+        "id": "tr_peacemaker_01",
+        "text": "Take a moment before anybody says something we regret.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "peacemaker",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_peacemaker_02",
+        "text": "We have enough enemies outside the walls without snapping at each other.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "peacemaker",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_peacemaker_03",
+        "text": "Easy now. Both sides have a point, so let us cool off.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "peacemaker",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_peacemaker_04",
+        "text": "Lower the voices and keep the squad together.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "peacemaker",
+        "when": {
+          "topic": "TavernChatter,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_peacemaker_05",
+        "text": "A calm word stops a bad day from turning worse.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "peacemaker",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.deferential": [
+      {
+        "id": "tr_deferential_01",
+        "text": "You know this road better than I do. Lead on.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "deferential",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_deferential_02",
+        "text": "Just tell me where you need me and I will handle it.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "deferential",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_deferential_03",
+        "text": "Happy to follow your lead. You have kept us alive so far.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "deferential",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_deferential_04",
+        "text": "No need to ask twice. Consider it done.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "deferential",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_deferential_05",
+        "text": "I trust your judgment on this.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "deferential",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.cynical": [
+      {
+        "id": "tr_cynical_01",
+        "text": "Do not get your hopes up. This continent loves ruining good plans.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "cynical",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_cynical_02",
+        "text": "Wait for the catch. There is always a catch.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cynical",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_cynical_03",
+        "text": "Nobody does favors out here without wanting twice as much back.",
+        "stance": "Wary",
+        "specificity": 2,
+        "trait": "cynical",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_cynical_04",
+        "text": "Good news usually just means the bad news is running late.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "cynical",
+        "when": {
+          "topic": "TavernChatter,AfterBattle"
+        }
+      },
+      {
+        "id": "tr_cynical_05",
+        "text": "Every noble speech ends in somebody getting taxed or robbed.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "trait": "cynical",
+        "when": {
+          "inTown": true,
+          "topic": "TavernChatter,RoadArrival"
+        }
+      }
+    ],
+    "trait.protective": [
+      {
+        "id": "tr_protective_01",
+        "text": "Stay behind me if trouble kicks off. Nobody touches my crew.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "protective",
+        "when": {
+          "topic": "TavernChatter,AfterBattle,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_protective_02",
+        "text": "Anybody lays a hand on one of ours answers to me.",
+        "stance": "Bragging",
+        "specificity": 2,
+        "trait": "protective",
+        "when": {
+          "topic": "TavernChatter,AfterBattle,CrimeReaction"
+        }
+      },
+      {
+        "id": "tr_protective_03",
+        "text": "Stick close to my shoulder. I am watching out for you.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "protective",
+        "when": {
+          "topic": "TavernChatter,RoadArrival,PatchingUp"
+        }
+      },
+      {
+        "id": "tr_protective_04",
+        "text": "Count heads before we step out the gate. Nobody gets left behind.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "protective",
+        "when": {
+          "topic": "TavernChatter,RoadArrival"
+        }
+      },
+      {
+        "id": "tr_protective_05",
+        "text": "You patch the wounds, I will keep anything with teeth off your back.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "trait": "protective",
+        "when": {
+          "topic": "PatchingUp,AfterBattle"
+        }
+      }
+    ]
+  }
+}

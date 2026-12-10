@@ -1,0 +1,19 @@
+# Living Voices
+
+A standalone MeitouClient code mod that gives every living humanoid character in Kenshi a deterministic personality, behavioral and social traits, directional relationships, shared memories, and dynamic multi-speaker dialogue (no large language model required).
+
+## Features
+- **Deterministic personalities:** Every humanoid rolls a speaking Voice Archetype (including the rare `Literally Silent` voice), four continuous temperament axes (`Warmth`, `Boldness`, `Pride`, `Cadence`), a cultural speech tag, and live mood driven by wounds, hunger, battle, and loss. Ships with 59 dialogue-verified canonical presets (`presets/vanilla-uniques.json`) plus a stable-seed fallback for all unique characters.
+- **38 behavioral and social traits:** Characters roll 1 to 3 non-conflicting traits that start hidden and reveal organically through behavior and conversation.
+- **Directional regard and shared memories:** Characters track separate `Warmth`, `Trust`, and `Respect` toward each individual they interact with, along with topic-gated shared memories (life-saving first aid, carrying allies out of danger, cage rescues, shared combat, friendly fire, witnessed crimes, lost friends, shared roads, and unresolved arguments).
+- **Hierarchy and faction standing:** Supports `RankTier` deference and command (`Auto`, `Slave`, `Recruit`, `Member`, `Officer`, `Commander`), stranger introductions, nameless-NPC bond gating, and live faction-standing tone bias.
+- **Overridable JSON dialogue packs:** Ships with 2,349 templates across 311 pools in 11 JSON packs (`dialogue/*.json`) supporting `merge`, `replacePools`, and `replaceAll` for mods and total conversions.
+- **Character editor and in-game inspector:** Customize Voice, Speech Culture, Personality Axes, and Traits on the Face tab; right-click any character for `Personality & bonds` to inspect their profile, revealed traits, bonds, and chatter log.
+- **Modder interop:** Exposes a zero-dependency reflection API (`LivingVoices.LivingVoicesApi`, `ApiVersion = 1`, documented in `MODDER_API.md`) and an optional write-only `PZAMeitouChronicle` bridge (`src/ChronicleBridge.cs`).
+
+## Building
+Requires .NET 11 SDK and an official MeitouClient release (`0.27.0` or newer):
+
+```bash
+dotnet build src/LivingVoices.csproj -c Release -p:MeitouBin=/path/to/MeitouClient/
+```

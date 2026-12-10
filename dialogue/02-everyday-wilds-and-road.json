@@ -1,0 +1,1858 @@
+{
+  "packId": "lv_everyday_wilds_road",
+  "version": "0.6.0",
+  "pools": {
+    "wilds.stoic.open": [
+      {
+        "id": "wld_sto_o_01",
+        "text": "Open country. Watch the ridgelines.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_sto_o_02",
+        "text": "Keep a steady pace. No point burning out on the flats.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_sto_o_03",
+        "text": "Wind carries far out here. Stay alert.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_sto_o_04",
+        "text": "Long stretch ahead. Check your footing.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_sto_o_05",
+        "text": "No walls out here. We watch our own backs.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_sto_o_06",
+        "text": "Horizon looks clear for now.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_sto_o_07",
+        "text": "Keep the group tight on open ground.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_sto_o_08",
+        "text": "Dust in the wind. Good cover for trouble.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_sto_o_09",
+        "text": "Conserve your water on this stretch.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_sto_o_10",
+        "text": "Save your breath for the climb.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_sto_o_11",
+        "text": "Sun is hard on bare skin out here.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "night": false
+        }
+      },
+      {
+        "id": "wld_sto_o_12",
+        "text": "Grit gets into every seam out here. Keep moving.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_sto_o_13",
+        "text": "Long walk, steady stride. My frame does not mind the miles.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_sto_o_14",
+        "text": "Watch the dark dips between the rocks.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_sto_o_15",
+        "text": "Cold wind after sundown. Keep moving.",
+        "stance": "Neutral",
+        "when": {
+          "night": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_sto_o_16",
+        "text": "Stars are clear overhead. Good for keeping our bearings.",
+        "stance": "Neutral",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_sto_o_17",
+        "text": "Cool air while it lasts. Make good miles before noon.",
+        "stance": "Neutral",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "wld_sto_o_18",
+        "text": "Good to walk this road beside someone steady.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_sto_o_19",
+        "text": "As long as we keep our heads, this waste will not take us.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_sto_o_20",
+        "text": "Keep up and keep quiet.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_sto_o_21",
+        "text": "Heavy miles. Keep putting one boot ahead of the other.",
+        "stance": "Grumbling",
+        "when": {
+          "mood": "Weary",
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_sto_o_22",
+        "text": "Wounds slow the pace. Do not push past your limit.",
+        "stance": "Wary",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_sto_o_23",
+        "text": "Good pace. We are making solid ground.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Buoyant"
+        }
+      },
+      {
+        "id": "wld_sto_o_24",
+        "text": "Keep eyes on the flanks. Not everyone on this trail is friendly.",
+        "stance": "Wary",
+        "when": {
+          "trust": "Low"
+        }
+      }
+    ],
+    "wilds.stoic.reply": [
+      {
+        "id": "wld_sto_r_01",
+        "text": "Eyes open. Keeping pace.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_sto_r_02",
+        "text": "Right. Stay on the high ground where we can.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_sto_r_03",
+        "text": "Agreed. No sense rushing into an ambush.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_sto_r_04",
+        "text": "Steady as it goes.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_sto_r_05",
+        "text": "Got the rear covered.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_sto_r_06",
+        "text": "Clear on my side.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_sto_r_07",
+        "text": "Water is fine. Keep moving.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_sto_r_08",
+        "text": "Servos are clean. Keep moving.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_sto_r_09",
+        "text": "Glad you are on watch too.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_sto_r_10",
+        "text": "Fine. Just keep walking.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_sto_r_11",
+        "text": "Dark stretch. Stay close.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_sto_r_12",
+        "text": "Good light for marching.",
+        "stance": "Neutral",
+        "when": {
+          "morning": true
+        }
+      }
+    ],
+    "wilds.drywit.open": [
+      {
+        "id": "wld_dry_o_01",
+        "text": "Rocks, dust, more rocks. Whoever designed this landscape really committed to a theme.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_o_02",
+        "text": "Ah, the scenic route. Nothing for miles except things with teeth.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_o_03",
+        "text": "If a Beak Thing walks over that dune, I am officially blaming our navigator.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_o_04",
+        "text": "Lovely breeze. Mostly sand, slight hint of despair.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_o_05",
+        "text": "Nothing builds character like walking across empty dirt with fifty pounds of scrap.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_dry_o_06",
+        "text": "Wait, did we pass that exact same jagged rock already, or do they breed out here?",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_o_07",
+        "text": "The wilderness really makes you appreciate walls. And roofs. And chairs.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_o_08",
+        "text": "If we see smoke, it is either a camp or somebody's terrible afternoon.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_o_09",
+        "text": "Every horizon out here looks like it owes somebody money.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_o_10",
+        "text": "My boots are now more dust than leather.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_dry_o_11",
+        "text": "At least nothing out here is charging us gate tax.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_o_12",
+        "text": "Good news: my chassis cannot get sunburned. Bad news: sand in every joint.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_dry_o_13",
+        "text": "Walking through empty dunes for hours. Thrilling use of ancient robotics.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_dry_o_14",
+        "text": "Walking in the pitch dark. Surely nothing hungry is out here.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_dry_o_15",
+        "text": "Sunrise over the wasteland. Same dust, slightly prettier color.",
+        "stance": "Neutral",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "wld_dry_o_16",
+        "text": "At least I get to trudge across the middle of nowhere with good company.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_dry_o_17",
+        "text": "Feel free to walk ten paces ahead. Purely for scouting, of course.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_dry_o_18",
+        "text": "My legs have officially resigned. I am walking on sheer stubbornness.",
+        "stance": "Grumbling",
+        "when": {
+          "mood": "Weary",
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_dry_o_19",
+        "text": "Limping through open country. Really living the dream.",
+        "stance": "Grumbling",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_dry_o_20",
+        "text": "Clear skies, zero ambushes so far. Almost suspicious.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Buoyant"
+        }
+      },
+      {
+        "id": "wld_dry_o_21",
+        "text": "Something out there is watching us. Or it is a bush. Fifty-fifty.",
+        "stance": "Wary",
+        "when": {
+          "trust": "Low"
+        }
+      }
+    ],
+    "wilds.drywit.reply": [
+      {
+        "id": "wld_dry_r_01",
+        "text": "Do not forget the scenic rust.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_r_02",
+        "text": "We really know how to pick vacation spots.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_r_03",
+        "text": "Keep walking. The sooner we leave this dust behind, the better.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_r_04",
+        "text": "Optimism looks weird on you out here.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_r_05",
+        "text": "As long as nothing fast notices us, I call it a win.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_dry_r_06",
+        "text": "Fair point. Watching the ridge.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_dry_r_07",
+        "text": "At least we are suffering in style.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_dry_r_08",
+        "text": "Riveting trail commentary.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_dry_r_09",
+        "text": "In the dark, every boulder looks like an ambush.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_dry_r_10",
+        "text": "Too early for jokes, apparently.",
+        "stance": "Neutral",
+        "when": {
+          "morning": true
+        }
+      }
+    ],
+    "wilds.prickly.open": [
+      {
+        "id": "wld_pri_o_01",
+        "text": "Grit in my collar, grit in my boots, grit in my teeth.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_pri_o_02",
+        "text": "Hate open ground. Nowhere to duck if trouble shows up.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "wld_pri_o_03",
+        "text": "Wind is chewing straight through my gear.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "wld_pri_o_04",
+        "text": "How much further is this wretched trail?",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "wld_pri_o_05",
+        "text": "Every ridge out here looks like an ambush waiting to happen.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_pri_o_06",
+        "text": "Stop dawdling. Standing still in the wilds is asking to get jumped.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "wld_pri_o_07",
+        "text": "Sun is baking my skull. Ready for shade.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "night": false
+        }
+      },
+      {
+        "id": "wld_pri_o_08",
+        "text": "Dust is clogging my vents. Hate this terrain.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_pri_o_09",
+        "text": "Wind is howling straight through my casing.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_pri_o_10",
+        "text": "Marching in the dark is a fool's errand.",
+        "stance": "Grumbling",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_pri_o_11",
+        "text": "Too early to be trudging through gravel.",
+        "stance": "Grumbling",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "wld_pri_o_12",
+        "text": "Stay near me on this stretch. At least you do not lag behind.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_pri_o_13",
+        "text": "Stop kicking dust onto my boots.",
+        "stance": "Accusing",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_pri_o_14",
+        "text": "My legs are raw. Better be shelter at the end of this.",
+        "stance": "Grumbling",
+        "when": {
+          "mood": "Weary",
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_pri_o_15",
+        "text": "Walking on fresh cuts. Wonderful.",
+        "stance": "Grumbling",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_pri_o_16",
+        "text": "Do not let your guard down just because the trail is quiet.",
+        "stance": "Wary",
+        "when": {
+          "trust": "Low"
+        }
+      }
+    ],
+    "wilds.prickly.reply": [
+      {
+        "id": "wld_pri_r_01",
+        "text": "Yeah, I can see that. Just keep moving.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "wld_pri_r_02",
+        "text": "Save the complaining for when we stop.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "wld_pri_r_03",
+        "text": "Quit slowing down and we get there faster.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "wld_pri_r_04",
+        "text": "Eyes forward. Less talk.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "wld_pri_r_05",
+        "text": "Fine. Watch the left flank then.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_pri_r_06",
+        "text": "At least you are paying attention.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_pri_r_07",
+        "text": "Keep walking and leave me out of it.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_pri_r_08",
+        "text": "Dark out here. Stop chattering.",
+        "stance": "Grumbling",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "wilds.warmhearted.open": [
+      {
+        "id": "wld_war_o_01",
+        "text": "Stick together out here. Nobody gets left behind.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_o_02",
+        "text": "Big sky out here. Makes our troubles look a little smaller.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_o_03",
+        "text": "Sing out if you need to slow the pace. We move as a group.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_o_04",
+        "text": "Check your water skins. Easy to forget to drink on the march.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_war_o_05",
+        "text": "Keep an eye on the stragglers. Rough footing on these slopes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_o_06",
+        "text": "Long road, sure, but we have each other's backs.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_o_07",
+        "text": "Breeze feels nice once you catch a rhythm.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_war_o_08",
+        "text": "Quiet out on the flats. Good time to clear your head.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_o_09",
+        "text": "Let me take the heavier pack if anyone is wearing down.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_war_o_10",
+        "text": "My legs do not tire. Tell me if anyone needs a breather.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_war_o_11",
+        "text": "Stay close in the dark. Easy to lose sight of each other.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_war_o_12",
+        "text": "Fresh morning air out here. Good time to make miles.",
+        "stance": "Reassuring",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "wld_war_o_13",
+        "text": "Honestly glad to have you walking beside me out here.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_war_o_14",
+        "text": "We make a good team on the road.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_war_o_15",
+        "text": "Watch your step out here, even if we are not talking much.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_war_o_16",
+        "text": "Rough stretch. We will find a camp spot soon.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Weary"
+        }
+      },
+      {
+        "id": "wld_war_o_17",
+        "text": "Take it easy on that wound. No sense tearing stitches on a march.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_war_o_18",
+        "text": "Clear trail and good pace. Spirits are high.",
+        "stance": "Reassuring",
+        "when": {
+          "mood": "Buoyant"
+        }
+      }
+    ],
+    "wilds.warmhearted.reply": [
+      {
+        "id": "wld_war_r_01",
+        "text": "Right behind you. Doing alright.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_r_02",
+        "text": "Good looking out. Keeping close.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_r_03",
+        "text": "Makes the miles pass easier with good company.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_r_04",
+        "text": "Agreed. Let us keep a steady pace.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_r_05",
+        "text": "Tell me if you need a hand with your pack.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_war_r_06",
+        "text": "Always glad to walk with you.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_war_r_07",
+        "text": "Heard you. Staying alert.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_war_r_08",
+        "text": "Staying close till sunrise.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "wilds.guarded.open": [
+      {
+        "id": "wld_gua_o_01",
+        "text": "Tracks in the dirt. Could be traders, could be bandits.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_o_02",
+        "text": "Stay off the skyline. No need to advertise ourselves.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_o_03",
+        "text": "Watch the gullies. Good place for an ambush.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_o_04",
+        "text": "Keep weapons loose in the scabbard out here.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_o_05",
+        "text": "Too quiet. Birds usually make more noise than this.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_o_06",
+        "text": "Do not bunch up on narrow trails.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_o_07",
+        "text": "Check behind us now and then. People like to trail squads.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_o_08",
+        "text": "No cover for half a mile. Keep moving.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_o_09",
+        "text": "Scanning the ridge. Keep the formation tight.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_gua_o_10",
+        "text": "Night travel hides us, and hides everything else too.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_gua_o_11",
+        "text": "Early light casts long shadows. Watch the rocks.",
+        "stance": "Wary",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "wld_gua_o_12",
+        "text": "You watch the left, I will watch the right. Good rhythm.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_gua_o_13",
+        "text": "Stay in my line of sight. I do not like losing track of people.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_gua_o_14",
+        "text": "Tired squads get ambushed. Shake it off.",
+        "stance": "Wary",
+        "when": {
+          "mood": "Weary"
+        }
+      },
+      {
+        "id": "wld_gua_o_15",
+        "text": "Blood scent carries in the wilds. Keep moving.",
+        "stance": "Wary",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      }
+    ],
+    "wilds.guarded.reply": [
+      {
+        "id": "wld_gua_r_01",
+        "text": "Saw it too. Watching the flank.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_r_02",
+        "text": "Agreed. Keep spacing tight.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_r_03",
+        "text": "Eyes on the ridge. Moving.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_r_04",
+        "text": "Not letting my guard down out here.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_gua_r_05",
+        "text": "Good eye. Stay sharp.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_gua_r_06",
+        "text": "I am watching my own side.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_gua_r_07",
+        "text": "Darkness cuts both ways. Keep quiet.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "wilds.rattled.open": [
+      {
+        "id": "wld_rat_o_01",
+        "text": "Did something just move behind that rock?",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_rat_o_02",
+        "text": "Hate how open it is out here. We stick out like sore thumbs.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_rat_o_03",
+        "text": "Please tell me we are close to a town.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_rat_o_04",
+        "text": "Every shadow out here looks like a pack of hungry bandits.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_rat_o_05",
+        "text": "Let us not wander too far from the main trail.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_rat_o_06",
+        "text": "My heart is pounding and nothing has even attacked us yet.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_rat_o_07",
+        "text": "Are those bones on the ground? Let us walk faster.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_rat_o_08",
+        "text": "My proximity alerts keep twitching on the wind. Hate this stretch.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_rat_o_09",
+        "text": "Can barely see ten paces ahead in this dark.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_rat_o_10",
+        "text": "Thank goodness the sun is up. Night on the road is awful.",
+        "stance": "Reassuring",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "wld_rat_o_11",
+        "text": "Glad you are right here. Feels less awful with you nearby.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_rat_o_12",
+        "text": "Can we please pick up the pace? My legs are shaking.",
+        "stance": "Wary",
+        "when": {
+          "mood": "Weary",
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_rat_o_13",
+        "text": "I am still bleeding and we are miles from a bed.",
+        "stance": "Wary",
+        "when": {
+          "mood": "Wounded",
+          "robot": false
+        }
+      }
+    ],
+    "wilds.rattled.reply": [
+      {
+        "id": "wld_rat_r_01",
+        "text": "Right behind you. Do not walk too fast.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_rat_r_02",
+        "text": "Okay, okay, keeping my eyes open.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_rat_r_03",
+        "text": "Tell me the second you spot trouble.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_rat_r_04",
+        "text": "Just keep moving. The sooner we see walls, the better.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_rat_r_05",
+        "text": "Thanks. Staying close to you.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_rat_r_06",
+        "text": "Please do not stop in the dark.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "wilds.blunt.open": [
+      {
+        "id": "wld_blu_o_01",
+        "text": "Long walk. Keep moving.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_blu_o_02",
+        "text": "Watch the hills.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_blu_o_03",
+        "text": "Dust everywhere. Shut your mouth and walk.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_blu_o_04",
+        "text": "No cover here. Pick up the pace.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_blu_o_05",
+        "text": "Stay on the trail.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_blu_o_06",
+        "text": "Check your boots and keep up.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_blu_o_07",
+        "text": "Grit in the joints. Keep walking.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_blu_o_08",
+        "text": "Dark trail. Watch your step.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_blu_o_09",
+        "text": "Cool morning. Good for miles.",
+        "stance": "Neutral",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "wld_blu_o_10",
+        "text": "Good pace. Keep it steady.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_blu_o_11",
+        "text": "Stop lagging.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_blu_o_12",
+        "text": "Legs hurt. Town better be close.",
+        "stance": "Grumbling",
+        "when": {
+          "mood": "Weary",
+          "robot": false
+        }
+      }
+    ],
+    "wilds.blunt.reply": [
+      {
+        "id": "wld_blu_r_01",
+        "text": "Right.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_blu_r_02",
+        "text": "Moving.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_blu_r_03",
+        "text": "Got it. Watching the flank.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wld_blu_r_04",
+        "text": "Keep walking.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wld_blu_r_05",
+        "text": "Solid pace.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_blu_r_06",
+        "text": "Quiet. Keep moving.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "wilds.brash.open": [
+      {
+        "id": "wld_bra_o_01",
+        "text": "Wide open road! Let something try jumping us.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "wld_bra_o_02",
+        "text": "Boring stretch. Not a single bandit brave enough to show their face.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "wld_bra_o_03",
+        "text": "Good weather for a march and even better for a scrap.",
+        "stance": "Bragging",
+        "when": {
+          "night": false
+        }
+      },
+      {
+        "id": "wld_bra_o_04",
+        "text": "Keep up! We are not strolling through a garden.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "wld_bra_o_05",
+        "text": "Half these ridges look like bandit country. Suits me fine.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "wld_bra_o_06",
+        "text": "Let the dust fly. Feels good to stretch our legs.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_bra_o_07",
+        "text": "Nothing out here can dent this hull.",
+        "stance": "Bragging",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wld_bra_o_08",
+        "text": "Dark trail just means raiders do not see us coming either.",
+        "stance": "Bragging",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "wld_bra_o_09",
+        "text": "Sunrise and open country. Let us burn some miles!",
+        "stance": "Bragging",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "wld_bra_o_10",
+        "text": "Best squad on the flats. Nobody touches us.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_bra_o_11",
+        "text": "Quit dragging your feet back there.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low",
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_bra_o_12",
+        "text": "Feet are barking, sure, but I am not stopping first.",
+        "stance": "Bragging",
+        "when": {
+          "mood": "Weary",
+          "robot": false
+        }
+      },
+      {
+        "id": "wld_bra_o_13",
+        "text": "Good pace! Feels like we own this road.",
+        "stance": "Bragging",
+        "when": {
+          "mood": "Buoyant"
+        }
+      }
+    ],
+    "wilds.brash.reply": [
+      {
+        "id": "wld_bra_r_01",
+        "text": "Hah! Right behind you.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_bra_r_02",
+        "text": "Bring it on. Road was getting dull anyway.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "wld_bra_r_03",
+        "text": "Keep that pace up and we will beat sundown.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wld_bra_r_04",
+        "text": "Now that is the attitude.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "wld_bra_r_05",
+        "text": "Do not worry about me. Watch your own footing.",
+        "stance": "Bragging",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "wld_bra_r_06",
+        "text": "Dark does not slow me down.",
+        "stance": "Bragging",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "road.stoic.open": [
+      {
+        "id": "rd_sto_o_01",
+        "text": "Gates ahead. Keep our weapons slung and our heads up.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_sto_o_02",
+        "text": "Made it in one piece. Check supplies while we are inside.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_sto_o_03",
+        "text": "Walls in sight. Good place to trade and restock.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_sto_o_04",
+        "text": "Slow the pace through the gate. No need to spook the guards.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_sto_o_05",
+        "text": "Town air. Better than open sand for a bit.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_sto_o_06",
+        "text": "Check the repair bench if they have one.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "rd_sto_o_07",
+        "text": "Good to reach shelter before the night gets any darker.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "rd_sto_o_08",
+        "text": "Gates at night. Keep hands visible for the sentries.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "rd_sto_o_09",
+        "text": "Morning arrival. Shops should be opening up.",
+        "stance": "Neutral",
+        "when": {
+          "morning": true
+        }
+      }
+    ],
+    "road.stoic.reply": [
+      {
+        "id": "rd_sto_r_01",
+        "text": "Agreed. Restock first, rest second.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_sto_r_02",
+        "text": "Good march. Glad to see solid walls.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_sto_r_03",
+        "text": "Weapons slung. Ready to trade.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_sto_r_04",
+        "text": "Right. Keep an eye on the gate guards.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_sto_r_05",
+        "text": "Good timing before the dark settles.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "road.drywit.open": [
+      {
+        "id": "rd_dry_o_01",
+        "text": "Civilization! Or at least a wall with slightly fewer bandits inside it.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_dry_o_02",
+        "text": "Look, roofs! Try not to stare, we will look like bumpkins.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_dry_o_03",
+        "text": "Gate guards look thrilled to see us. Truly a warm welcome.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_dry_o_04",
+        "text": "Time to trade half our loot for overpriced rations.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rd_dry_o_05",
+        "text": "Let us see if this town has a bar that does not smell like wet leather.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rd_dry_o_06",
+        "text": "Time to see if the local tech hunter actually carries decent repair kits.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "rd_dry_o_07",
+        "text": "Rolling in after dark. Always makes a wonderful first impression on the watch.",
+        "stance": "Neutral",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "rd_dry_o_08",
+        "text": "Just in time for the merchants to wake up and rob us politely.",
+        "stance": "Neutral",
+        "when": {
+          "morning": true
+        }
+      }
+    ],
+    "road.drywit.reply": [
+      {
+        "id": "rd_dry_r_01",
+        "text": "Lower your expectations and you will never be disappointed.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_dry_r_02",
+        "text": "A roof is a roof. I am not picky.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_dry_r_03",
+        "text": "Let us sell the junk before our backs give out.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rd_dry_r_04",
+        "text": "Try to look harmless for the guards.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_dry_r_05",
+        "text": "At least the gate is open.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "road.prickly.open": [
+      {
+        "id": "rd_pri_o_01",
+        "text": "Finally. Thought this road was never going to end.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "rd_pri_o_02",
+        "text": "Great, another dusty town full of staring guards.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "rd_pri_o_03",
+        "text": "Let us buy what we need and get out before the locals annoy me.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "rd_pri_o_04",
+        "text": "Gate watch better not try shaking us down.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_pri_o_05",
+        "text": "Do not waste cats on junk here.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "rd_pri_o_06",
+        "text": "Arriving in the dark. Half the shops are probably shut anyway.",
+        "stance": "Grumbling",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "road.prickly.reply": [
+      {
+        "id": "rd_pri_r_01",
+        "text": "Yeah, let us make this quick.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "rd_pri_r_02",
+        "text": "Fine by me. Sell the loot and move.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "rd_pri_r_03",
+        "text": "Just keep moving through the gate.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "rd_pri_r_04",
+        "text": "Hope the prices are not a complete joke.",
+        "stance": "Grumbling"
+      }
+    ],
+    "road.warmhearted.open": [
+      {
+        "id": "rd_war_o_01",
+        "text": "Made it! Good to see friendly walls ahead.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_war_o_02",
+        "text": "We are here, everyone. Time for food, water, and a real bench.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rd_war_o_03",
+        "text": "Always a relief walking through a town gate in one piece.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_war_o_04",
+        "text": "Let us get patched up and restocked while we have the chance.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_war_o_05",
+        "text": "Made it inside. My frame is fine, so let the rest of you sit first.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "rd_war_o_06",
+        "text": "Glad we reached lights before the night dragged on.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "rd_war_o_07",
+        "text": "Fresh morning in a new town. Good feeling.",
+        "stance": "Reassuring",
+        "when": {
+          "morning": true
+        }
+      }
+    ],
+    "road.warmhearted.reply": [
+      {
+        "id": "rd_war_r_01",
+        "text": "Sure is good to see a roof again.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_war_r_02",
+        "text": "Everyone earned a rest after that march.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_war_r_03",
+        "text": "Let us hit the shops and grab some rations.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rd_war_r_04",
+        "text": "Glad we all made it in together.",
+        "stance": "Reassuring"
+      }
+    ],
+    "road.guarded.open": [
+      {
+        "id": "rd_gua_o_01",
+        "text": "New town. Check who owns the gate before relaxing.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_gua_o_02",
+        "text": "Hands off hilts through the checkpoint. Watch the turrets.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_gua_o_03",
+        "text": "Keep packs zipped. Towns have more pickpockets than the wilds.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_gua_o_04",
+        "text": "Note the nearest tavern and the fastest way back out.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_gua_o_05",
+        "text": "Entering after dark. Watch the alleys.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "road.guarded.reply": [
+      {
+        "id": "rd_gua_r_01",
+        "text": "Already checking the gatehouse.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_gua_r_02",
+        "text": "Pack is secure. Stay sharp.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_gua_r_03",
+        "text": "Good call. Do not split up too far.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_gua_r_04",
+        "text": "Watching the rooftops.",
+        "stance": "Wary"
+      }
+    ],
+    "road.rattled.open": [
+      {
+        "id": "rd_rat_o_01",
+        "text": "Walls! Actual walls! Never been so glad to see a gate.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_rat_o_02",
+        "text": "Get inside quick before something follows us up to the checkpoint.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_rat_o_03",
+        "text": "Are the guards friendly here? Please tell me they are friendly.",
+        "stance": "Wary"
+      },
+      {
+        "id": "rd_rat_o_04",
+        "text": "Thank goodness we made it off the road before the dark swallowed us.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "road.rattled.reply": [
+      {
+        "id": "rd_rat_r_01",
+        "text": "Right behind you, straight through the gate.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_rat_r_02",
+        "text": "Feels so much better with guards nearby.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_rat_r_03",
+        "text": "Let us find the tavern and sit down.",
+        "stance": "Neutral"
+      }
+    ],
+    "road.blunt.open": [
+      {
+        "id": "rd_blu_o_01",
+        "text": "Town. Sell, buy, rest.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_blu_o_02",
+        "text": "Gates ahead. Weapons away.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_blu_o_03",
+        "text": "Made it. Get supplies.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_blu_o_04",
+        "text": "Check the bar and the shops. Move.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_blu_o_05",
+        "text": "Dark arrival. Find a bed.",
+        "stance": "Neutral",
+        "when": {
+          "night": true,
+          "robot": false
+        }
+      }
+    ],
+    "road.blunt.reply": [
+      {
+        "id": "rd_blu_r_01",
+        "text": "Right. Shops first.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_blu_r_02",
+        "text": "Agreed. Move inside.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_blu_r_03",
+        "text": "Weapons stowed.",
+        "stance": "Neutral"
+      }
+    ],
+    "road.brash.open": [
+      {
+        "id": "rd_bra_o_01",
+        "text": "Back in town! Time to spend some cats and see who is looking for work.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "rd_bra_o_02",
+        "text": "Made it through without breaking a sweat. Where is the tavern?",
+        "stance": "Bragging",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rd_bra_o_03",
+        "text": "Look at those gate guards eyeing our gear. They know we mean business.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "rd_bra_o_04",
+        "text": "Drop the loot, grab the best steel they sell, and let us roll.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "rd_bra_o_05",
+        "text": "Rolling in under the stars. Dramatic entrance.",
+        "stance": "Bragging",
+        "when": {
+          "night": true
+        }
+      }
+    ],
+    "road.brash.reply": [
+      {
+        "id": "rd_bra_r_01",
+        "text": "Hah! Lead the way.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "rd_bra_r_02",
+        "text": "Let us see if this town has anything worth buying.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "rd_bra_r_03",
+        "text": "First round is on whoever carried the least.",
+        "stance": "Bragging",
+        "when": {
+          "robot": false
+        }
+      }
+    ]
+  }
+}
