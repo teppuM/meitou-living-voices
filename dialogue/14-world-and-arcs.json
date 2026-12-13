@@ -1,0 +1,2747 @@
+{
+  "packId": "lv_expansion_world_and_arcs",
+  "version": "0.7.0",
+  "properStarts": [
+    "Rebirth"
+  ],
+  "regions": {
+    "fog_islands": [
+      "Fog Islands",
+      "18890-rebirth.mod"
+    ],
+    "vain": [
+      "Vain",
+      "42192-rebirth.mod"
+    ],
+    "gut": [
+      "Gut",
+      "55674-rebirth.mod"
+    ],
+    "cannibal_plains": [
+      "Cannibal Plains",
+      "42254-rebirth.mod",
+      "Darkfinger",
+      "55659-rebirth.mod",
+      "Hidden Forest",
+      "48748-rebirth.mod",
+      "Northern Coast",
+      "48746-rebirth.mod"
+    ],
+    "deadlands": [
+      "Deadlands",
+      "48456-Newwworld.mod"
+    ],
+    "swamp": [
+      "The Swamp",
+      "48447-Newwworld.mod",
+      "South Wetlands",
+      "51380-rebirth.mod"
+    ],
+    "venge": [
+      "Venge",
+      "55678-rebirth.mod"
+    ],
+    "great_desert": [
+      "The Great Desert",
+      "55621-rebirth.mod",
+      "Skimsands",
+      "56111-rebirth.mod",
+      "Heng",
+      "55648-rebirth.mod"
+    ],
+    "ashlands": [
+      "Ashlands",
+      "48462-Newwworld.mod"
+    ],
+    "okran_valley": [
+      "Okran's Pride",
+      "18876-rebirth.mod",
+      "Okran's Gulf",
+      "18006-rebirth.mod",
+      "Okran's Valley",
+      "43922-rebirth.mod"
+    ]
+  },
+  "wealth": {
+    "broke": 0,
+    "getting_by": 1500,
+    "loaded": 35000
+  },
+  "pools": {
+    "memory.grew_bolder": [
+      {
+        "id": "mem_bold_01",
+        "text": "Used to flinch when blades cleared leather, {listener}. Look at you holding line.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_bold_02",
+        "text": "Remember when every ridge shadow spooked you, {listener}? Steady as iron now.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_bold_03",
+        "text": "You've developed an alarming lack of self-preservation lately, {listener}. Respect.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_bold_04",
+        "text": "Quit shaking in fights, did you, {listener}? About time your spine set.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_bold_05",
+        "text": "Noticed you don't step back when packs rush anymore, {listener}. Good.",
+        "stance": "Reassuring",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_bold_06",
+        "text": "How'd you stop panicking out here, {listener}?! Teach me that trick!",
+        "stance": "Reassuring",
+        "when": {
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "mem_bold_07",
+        "text": "Fear burned out of you somewhere back down trail, {listener}. Happens.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_bold_08",
+        "text": "Your shadow stopped trembling in bad wind, {listener}. Iron set inside you!",
+        "stance": "Reassuring",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "mem_bold_09",
+        "text": "Watched you step straight into that charge, {listener}. Not the greenhorn we met.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_bold_10",
+        "text": "Hah! {listener} went from ducking swings to hunting front rank!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_bold_11",
+        "text": "Hard roads forged real grit in you, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_bold_12",
+        "text": "Barely recognize the cautious drifter you started out as, {listener}.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_bold_13",
+        "text": "Count on your flank holding now, {listener}. Earned that.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "mem_bold_14",
+        "text": "Took twenty scraps, yet you found real steel underneath, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "mem_bold_15",
+        "text": "Old sensors logged hesitation in your stance once, {listener}. Gone now.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_bold_16",
+        "text": "Blood and miles turned you into a proper frontline fighter, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "memory.hardened": [
+      {
+        "id": "mem_hard_01",
+        "text": "Wastes filed the soft edges right off you, {listener}.",
+        "stance": "Somber",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_hard_02",
+        "text": "Used to smile easier before those rough stretches, {listener}.",
+        "stance": "Somber",
+        "when": {
+          "robot": false,
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_hard_03",
+        "text": "Getting downright frosty lately, {listener}. Almost competing with me.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_hard_04",
+        "text": "Cold eyes suit survival better anyway, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_hard_05",
+        "text": "Nothing rattles or softens you anymore, {listener}. Little eerie, honestly.",
+        "stance": "Wary",
+        "when": {
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "mem_hard_06",
+        "text": "All business and cold margins from you lately, {listener}. Desert teaches fast.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_hard_07",
+        "text": "Frost settled into your aura after those bad miles, {listener}.",
+        "stance": "Somber",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "mem_hard_08",
+        "text": "Lost the gentle talk, kept the sharp blade, {listener}. Fair trade out here.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_hard_09",
+        "text": "Hard country hardens decent folk. Still glad you're with us, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_hard_10",
+        "text": "You speak shorter and cut meaner than you used to, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "mem_hard_11",
+        "text": "Mercy got expensive back down the road, didn't it, {listener}?",
+        "stance": "Somber",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_hard_12",
+        "text": "Don't let the grit turn you hollow completely, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "mem_hard_13",
+        "text": "Tough shell grew over you, {listener}. Keeps blades out, at least.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "mem_hard_14",
+        "text": "Heard how flat you answered back there, {listener}. Roads left marks.",
+        "stance": "Somber"
+      },
+      {
+        "id": "mem_hard_15",
+        "text": "Even steel tempers brittle if cooled too hard, {listener}. Watch yourself.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_hard_16",
+        "text": "Scars changed how you look at strangers, {listener}. Can't blame you.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "memory.warmed_up": [
+      {
+        "id": "mem_warm_01",
+        "text": "Never pictured you checking on everyone's packs, {listener}. Good shift.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_warm_02",
+        "text": "Careful, {listener}, keep acting decent and you'll ruin your mean reputation.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_warm_03",
+        "text": "Used to bark whenever anyone neared your camp spot, {listener}. Softening up?",
+        "stance": "Neutral",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_warm_04",
+        "text": "Took miles of shared dirt before you trusted this crew, {listener}. Glad you did.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_warm_05",
+        "text": "Noticed you sharing spare rations without grumbling, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_warm_06",
+        "text": "Used to be terrified talking to you, {listener}! Way kinder lately!",
+        "stance": "Reassuring",
+        "when": {
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "mem_warm_07",
+        "text": "Even bitter veterans thaw a degree around steady company, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_warm_08",
+        "text": "Thorns folded flat on your spirit lately, {listener}! Good camp weather!",
+        "stance": "Reassuring",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "mem_warm_09",
+        "text": "You actually treat this squad like kin now, {listener}. Means plenty.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "mem_warm_10",
+        "text": "Cold wall dropped around us, {listener}. Good seeing.",
+        "stance": "Reassuring",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_warm_11",
+        "text": "Hah! Caught {listener} looking out for the rookies! Knew you cared!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "personalWarmth": "NotLow"
+        }
+      },
+      {
+        "id": "mem_warm_12",
+        "text": "Rare seeing wastelanders grow warmer instead of meaner, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "mem_warm_13",
+        "text": "Trust took real work earning from you, {listener}. Worth every league.",
+        "stance": "Reassuring",
+        "when": {
+          "trust": "High"
+        }
+      },
+      {
+        "id": "mem_warm_14",
+        "text": "Glad you decided we were worth sticking up for, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "mem_warm_15",
+        "text": "Even old iron runs smoother alongside trusted frames, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_warm_16",
+        "text": "Nice hearing an easy word from you after hard miles, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "memory.humbled": [
+      {
+        "id": "mem_humb_01",
+        "text": "Dropped the loud boasting, kept the solid work, {listener}. Respect that.",
+        "stance": "Reassuring",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_humb_02",
+        "text": "Hitting the dirt once or twice cured your invincible streak nicely, {listener}.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_humb_03",
+        "text": "You measure odds before charging now, {listener}. Smarter fighter for it.",
+        "stance": "Reassuring",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_humb_04",
+        "text": "Wastes humble everyone who survives long enough, {listener}. Welcome aboard.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_humb_05",
+        "text": "Proud watching you trade flashy swings for real teamwork, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "mem_humb_06",
+        "text": "Glad you quit daring every patrol to test us, {listener}! Breathing easier!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "mem_humb_07",
+        "text": "Less thunder in your talk, deeper roots in your stance, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "mem_humb_08",
+        "text": "Alright, {listener}, toning the ego down actually made your guard tighter!",
+        "stance": "Reassuring",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "mem_humb_09",
+        "text": "Getting knocked flat teaches lessons no sparring partner can, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "mem_humb_10",
+        "text": "Quiet competence suits you ten times better than bragging, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "mem_humb_11",
+        "text": "Stopped chasing solo glory and started watching flanks, {listener}. Solid.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "mem_humb_12",
+        "text": "Hard beatdowns break fools and sharpen real survivors, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "mem_humb_13",
+        "text": "Notice you check medkits before talking big now, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "mem_humb_14",
+        "text": "Humility keeps limbs attached out here, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "mem_humb_15",
+        "text": "Recalibrated your limits after those heavy dents, {listener}. Wise.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_humb_16",
+        "text": "Earned real respect once you quit demanding it loud, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "situation.biome.fog_islands": [
+      {
+        "id": "bio_fog_01",
+        "text": "White mist hides thirty fogmen inside ten paces. Stay bunched.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_fog_02",
+        "text": "Hear that distant screeching off the peaks? Keep moving toward high ground.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_fog_03",
+        "text": "Charming fog. Zero visibility and cannibal stick-bugs on every ridge.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_fog_04",
+        "text": "Don't chase lone silhouettes into the mist! That's how poles fill up!",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_fog_05",
+        "text": "Hate this damp grey soup! Come out and fight plain, cowards!",
+        "stance": "Accusing",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_fog_06",
+        "text": "Stay within arm's reach, everyone. Nobody gets dragged into deathyards.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_fog_07",
+        "text": "Lost swarms wander these hollows forever. Don't join the chorus.",
+        "stance": "Somber",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_fog_08",
+        "text": "Fog dampens sound and fools optical range. Watch close quarters.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bio_fog_09",
+        "text": "Cold mist clings straight to your skin. Hate what smells us through it.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_fog_10",
+        "text": "Mongrel's lanterns shine high for a reason. Never lose the ridge path.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_fog_11",
+        "text": "If one fogman spots us, forty follow the shriek. Cut silent and move.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_fog_12",
+        "text": "Swear the white haze shapes faces if you stare too long.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_fog_13",
+        "text": "Check rear rank every twenty steps! Fog swallows stragglers whole!",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_fog_14",
+        "text": "Deadhive princes hunt fresh limbs down those craters. Skirt the rims.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_fog_15",
+        "text": "Steel out before entering low basins. Visibility's dead zero.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_fog_16",
+        "text": "Nothing profitable lives in these basins except escaping alive.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      }
+    ],
+    "situation.biome.vain": [
+      {
+        "id": "bio_vain_01",
+        "text": "Red rain, red mud, and beak things sprinting under the canopy. Eyes high.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_vain_02",
+        "text": "Long necks clear thirty paces before you blink. Watch the treeline!",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_vain_03",
+        "text": "Lovely crimson rivers, provided you ignore what drinks from 'em.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_vain_04",
+        "text": "Follow the Hiver lantern huts if gutter packs start chasing us!",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_vain_05",
+        "text": "Red mud's caking half my boots! Worse than swamp muck!",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_vain_06",
+        "text": "Crimson moisture coats every joint seam. Wipe seals at next halt.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bio_vain_07",
+        "text": "Gorgeous strange canopy out here, deadly beaks underneath!",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_vain_08",
+        "text": "Let a gutter poke its long neck down! Good meat and hides!",
+        "stance": "Bragging",
+        "when": {
+          "robot": false,
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_vain_09",
+        "text": "Stay near hard cover so beak things can't hit full sprint.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_vain_10",
+        "text": "Acid pools hide right beside red riverbanks. Test your footing.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_vain_11",
+        "text": "Western Hive caravans run fast through Vain for very good reasons.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bio_vain_12",
+        "text": "Keep wounded people center-rank. Blood scent carries wet on Jungle wind.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_vain_13",
+        "text": "Every rustle in those giant pods sounds thirty paces wide!",
+        "stance": "Wary",
+        "when": {
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "bio_vain_14",
+        "text": "Gutter eggs fetch fat cats if nobody gets eaten collecting 'em.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_vain_15",
+        "text": "Everything green or red in this gorge wants a bite.",
+        "stance": "Grumbling",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_vain_16",
+        "text": "Canopy blocks long sightlines. Listen for heavy three-toed strides.",
+        "stance": "Wary"
+      }
+    ],
+    "situation.biome.gut": [
+      {
+        "id": "bio_gut_01",
+        "text": "Blue sand and iron trees look peaceful right until six nests wake up.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_gut_02",
+        "text": "Wall-to-wall beak thing country. Sprint smart or bleed flat.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_gut_03",
+        "text": "Never seen sand that bright blue! Shame every hill hatches monsters!",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_gut_04",
+        "text": "Counted four white necks over one dune! Keep low, keep quiet!",
+        "stance": "Wary",
+        "when": {
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "bio_gut_05",
+        "text": "Metallic trees ring weird when wind hits 'em. Stay sharp.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_gut_06",
+        "text": "Rich hides and fat bounties on eggs here, for crews fast enough!",
+        "stance": "Bragging",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_gut_07",
+        "text": "One downed runner on these blue dunes draws beaks for half a league.",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_gut_08",
+        "text": "Blue grit packs fine inside ankle joints. Keep stride crisp.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bio_gut_09",
+        "text": "Beautiful coast, lethal tenants. Typical wasteland real estate.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_gut_10",
+        "text": "Stick tight together! Solo drifters don't cross these blue sands alive!",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_gut_11",
+        "text": "Hate enemies taller than siege towers that outrun horses!",
+        "stance": "Grumbling",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_gut_12",
+        "text": "Avoid white nest mounds unless everyone's ready for war.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_gut_13",
+        "text": "Iron branches offer zero climbing shelter from long necks.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_gut_14",
+        "text": "Watch the blue ridges! Those silhouettes move deceptive fast!",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_gut_15",
+        "text": "Every step past these iron trees earns real survivor bragging rights!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "personalWarmth": "NotLow"
+        }
+      },
+      {
+        "id": "bio_gut_16",
+        "text": "Quiet formation. Waking one nest wakes three.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      }
+    ],
+    "situation.biome.cannibal_plains": [
+      {
+        "id": "bio_can_01",
+        "text": "Painted mobs charge blind without armor. Hold line and cut clean.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_can_02",
+        "text": "Totem poles ahead. Nobody gets dragged off conscious or unconscious.",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_can_03",
+        "text": "At least Dust Bandits only want your lunch, not you as lunch.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_can_04",
+        "text": "Don't let 'em surround us! I'm not ending up in a meat cage!",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "bio_can_05",
+        "text": "Let painted savages rush open ground! My steel mows dozens!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_can_07",
+        "text": "Screaming hordes carrying clubs, zero sense, endless numbers.",
+        "stance": "Somber",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_can_08",
+        "text": "Zero ransom margins out here. Pure survival math.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_can_09",
+        "text": "Smoke from painted camps smells wrong across three valleys.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_can_10",
+        "text": "Watch downed allies twice as fierce here! Snatchers run while others brawl!",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_can_11",
+        "text": "Dead villages everywhere up north. Keep crossbows loaded.",
+        "stance": "Somber"
+      },
+      {
+        "id": "bio_can_12",
+        "text": "They swing wide and reckless. Punish every charge.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_can_13",
+        "text": "Stay clear of totem ridges unless we're clearing cages.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_can_14",
+        "text": "Hundred screaming lunatics and not five cats among 'em!",
+        "stance": "Grumbling",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_can_15",
+        "text": "Keep stamina in reserve. Waves out here chain straight together.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_can_16",
+        "text": "Hold tight formation! Stragglers disappear fast on these plains!",
+        "stance": "Wary"
+      }
+    ],
+    "situation.biome.deadlands": [
+      {
+        "id": "bio_dead_01",
+        "text": "Acid sky and black iron sludge. Wrap skin tight or melt slow.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_dead_02",
+        "text": "Old empire workshops rust quiet in the black rain. Home ground, once.",
+        "stance": "Somber",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bio_dead_03",
+        "text": "Delightful climate. Even the puddles dissolve boot leather.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_dead_04",
+        "text": "Frames walk unbothered through acid haze. Keep your hoods pulled tight.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bio_dead_05",
+        "text": "My skin's stinging through three layers! Don't dawdle in open rain!",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "bio_dead_06",
+        "text": "Ancient tech locked inside those ruins pays fortunes if we survive.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_dead_07",
+        "text": "Lightning, black oil, broken titans. World's graveyard.",
+        "stance": "Somber",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_dead_08",
+        "text": "Watch ruined workshop vaults! Security spiders cut limbs clean off!",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_dead_09",
+        "text": "Zero food, zero clean water, hundred ways to corrode.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_dead_10",
+        "text": "Somewhere through this gloom sits Black Desert City.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bio_dead_11",
+        "text": "Step round the black pools unless your legs are solid iron.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_dead_12",
+        "text": "Every rusted girder out here outlived whoever built it.",
+        "stance": "Somber",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_dead_13",
+        "text": "Ancient cores fetch top cats if iron spiders don't shred us first!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "personalWarmth": "NotLow"
+        }
+      },
+      {
+        "id": "bio_dead_14",
+        "text": "Hear thunder rolling across dead metal? Spine-tingling country!",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_dead_15",
+        "text": "Check acid burns under every ruin overhang we pass.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_dead_16",
+        "text": "Move brisk between shelters. Open Deadlands chews unprotected crews.",
+        "stance": "Wary"
+      }
+    ],
+    "situation.biome.swamp": [
+      {
+        "id": "bio_swp_01",
+        "text": "Red swamp spiders lurk flat under shallow duckweed. Watch the waterline.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_swp_02",
+        "text": "Muck sucks boots deep and tree roots block clean retreats.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_swp_03",
+        "text": "Silt and stagnant water corrode lower bearings. Check seals often.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bio_swp_04",
+        "text": "Humid rot, gang tolls, and red-backed spiders. Lovely detour.",
+        "stance": "Grumbling",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_swp_05",
+        "text": "Did that water ripple against the current?! Stay on dry roots!",
+        "stance": "Wary",
+        "when": {
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "bio_swp_06",
+        "text": "Watch for Red Sabres and Swamp Ninjas in blind root ambushes.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_swp_07",
+        "text": "Shark's gang politics reach deep into these bogs. Walk smart.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_swp_08",
+        "text": "Canopy's dark even at midday. Keep formation tight through reeds!",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_swp_09",
+        "text": "Let swamp gangs jump out! Saves wading sideways hunting 'em!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_swp_10",
+        "text": "Bogs swallow heavy armor and proud plans alike.",
+        "stance": "Somber",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_swp_11",
+        "text": "Swamp gas bubbles tell where old wrecks sank beneath the mud.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_swp_12",
+        "text": "Cross deep channels fast. Swimming slow invites red mandibles.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_swp_13",
+        "text": "Red bog spiders hit harder than beasts twice their size. Cut 'em early!",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_swp_15",
+        "text": "Every lantern glow in this mire is either a village or bait.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_swp_16",
+        "text": "Keep crossbows dry and eyes aimed at water level.",
+        "stance": "Wary"
+      }
+    ],
+    "situation.biome.venge": [
+      {
+        "id": "bio_vng_01",
+        "text": "Glassed dunes mean sky beams strike under open sun. Move smart.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_vng_02",
+        "text": "Look up before crossing wide flats! Daytime sky scorches plate and stone!",
+        "stance": "Wary",
+        "when": {
+          "hours": "5-23"
+        }
+      },
+      {
+        "id": "bio_vng_03",
+        "text": "Clear stars over Venge. Safe crossing while those sky beams go dark.",
+        "stance": "Reassuring",
+        "when": {
+          "hours": "23-5"
+        }
+      },
+      {
+        "id": "bio_vng_04",
+        "text": "Even ancient plating scorches under Venge beams. Respect the glare.",
+        "stance": "Wary",
+        "when": {
+          "robot": true,
+          "hours": "5-23"
+        }
+      },
+      {
+        "id": "bio_vng_05",
+        "text": "Nothing like dodging columns of burning sky to liven a stroll.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow",
+          "hours": "5-23"
+        }
+      },
+      {
+        "id": "bio_vng_06",
+        "text": "Wait for dark or sprint between rock shadows! Sky fire's insane!",
+        "stance": "Wary",
+        "when": {
+          "boldness": "Low",
+          "hours": "5-23"
+        }
+      },
+      {
+        "id": "bio_vng_07",
+        "text": "Headless thralls wander these scorched bowls. Watch ruined clusters.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_vng_08",
+        "text": "Old world left an angry weapon spinning overhead and forgot the switch.",
+        "stance": "Somber",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_vng_09",
+        "text": "Sand fused straight into black glass under our heels.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_vng_10",
+        "text": "Crossing Venge after dark feels like walking across a quiet furnace!",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "hours": "23-5"
+        }
+      },
+      {
+        "id": "bio_vng_11",
+        "text": "Outran sky fire and broken thralls! What else you got, desert?!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_vng_12",
+        "text": "Check burn salves and repair kits. Venge taxes slow feet hard.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_vng_13",
+        "text": "Zero shade across these white basins. Push fast to the border rocks.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_vng_14",
+        "text": "Broken thralls swing relentless without heads or fear. Smash 'em clean.",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_vng_15",
+        "text": "Keep everyone bunched in night marches across Venge.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh",
+          "hours": "23-5"
+        }
+      },
+      {
+        "id": "bio_vng_16",
+        "text": "Glassed craters everywhere. Don't linger in open bowls.",
+        "stance": "Wary"
+      }
+    ],
+    "situation.biome.great_desert": [
+      {
+        "id": "bio_des_01",
+        "text": "Watch smooth mounds in the dunes. Skimmers bury right beside trails.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_des_03",
+        "text": "Spot a noble banner with rifle escorts, veer two dunes wide.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_des_04",
+        "text": "Nobles shoot drifters for sport out here! Keep off high dune crests!",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "bio_des_05",
+        "text": "Empire turf runs on fat purses. Look solvent or look invisible.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_des_08",
+        "text": "Big dunes roll clean for leagues! Great visibility for spotting fights!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "personalWarmth": "NotLow"
+        }
+      },
+      {
+        "id": "bio_des_09",
+        "text": "Manhunters prowl these routes looking for wounded crews to shackle.",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_des_10",
+        "text": "Dunes walk fifty paces west every storm, burying old caravan roads.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_des_11",
+        "text": "Never look broke near a Samurai sergeant. Poverty's illegal here.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_des_12",
+        "text": "Skimmer claws slice deep if one erupts underfoot. Probe soft sand.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_des_13",
+        "text": "Rebel farmers and slavers clash constantly round these oases.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bio_des_14",
+        "text": "Keep water skins full crossing between Empire cities.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_des_15",
+        "text": "Crest each dune low before committing the whole pack.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_des_16",
+        "text": "Wide sky, shifting sand, sharp taxes.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      }
+    ],
+    "situation.biome.ashlands": [
+      {
+        "id": "bio_ash_01",
+        "text": "White ash snowing over dead domes. End of the old world right here.",
+        "stance": "Somber",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_ash_02",
+        "text": "Choking gas clouds roll through. Without sealed masks, lungs won't last.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_ash_03",
+        "text": "Second Empire domes still stand beneath the ash. Heavy history.",
+        "stance": "Somber",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bio_ash_04",
+        "text": "Legion thralls march these wastes in hundreds. Pick engagements clean.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_ash_05",
+        "text": "Walking through snow made of burned empires. Cheerful destination.",
+        "stance": "Somber",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_ash_06",
+        "text": "Few crews ever march this deep and walk back out! Legendary ground!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "personalWarmth": "NotLow"
+        }
+      },
+      {
+        "id": "bio_ash_07",
+        "text": "Every dome hums with thousand-year ghosts and heavy iron.",
+        "stance": "Somber",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_ash_08",
+        "text": "Priceless ancient cores inside those domes, guarded by armies of iron.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_ash_09",
+        "text": "Ash muffles footsteps till an entire legion looms out of grey haze!",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "bio_ash_10",
+        "text": "Check everyone's repair kits twice. Retreat from Ashlands takes leagues.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_ash_11",
+        "text": "Cleanser units and ancient legions roam out here. Heavy weapons ready.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_ash_12",
+        "text": "Ash coats armor white inside ten paces. Watch your spacing.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bio_ash_13",
+        "text": "Cat-Lon's shadow still hangs heavy across every cracked dome.",
+        "stance": "Somber"
+      },
+      {
+        "id": "bio_ash_14",
+        "text": "Zero towns, zero traders, zero mercy out here. Pure grit.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_ash_15",
+        "text": "Sensors read ancient power signatures under half these ash drifts.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bio_ash_16",
+        "text": "Hold tight ranks. Falling behind in ash country is permanent.",
+        "stance": "Wary"
+      }
+    ],
+    "situation.biome.okran_valley": [
+      {
+        "id": "bio_okr_01",
+        "text": "Green fields look gentle, yet Paladin patrols judge outsiders hard.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_okr_02",
+        "text": "Skeleton frames draw instant steel in Okran's green valley. Stay sharp!",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bio_okr_03",
+        "text": "Lush river soil funded by Rebirth chains. Watch every white tabard.",
+        "stance": "Somber",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_okr_04",
+        "text": "Keep prosthetic limbs cloaked or give Paladins wide berth!",
+        "stance": "Wary",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "bio_okr_05",
+        "text": "Strange seeing actual green crops after leagues of alkali dust!",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_okr_06",
+        "text": "Smile pious or steer wide. Inquisitors lack a sense of humor.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_okr_07",
+        "text": "One wrong answer to a Holy patrol turns green roads crimson fast!",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "bio_okr_08",
+        "text": "Hate sanctimonious zealots eyeing our bags on open roads!",
+        "stance": "Grumbling",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_okr_09",
+        "text": "River raptors graze the banks thick here. Easy leather, nuisance packs.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bio_okr_10",
+        "text": "Fertile dirt watered by centuries of strict dogma.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "bio_okr_11",
+        "text": "Check who walks point before approaching any Okranite patrol.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_okr_12",
+        "text": "Easy marching on soft grass, dangerous laws behind every farmstead.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "bio_okr_13",
+        "text": "Keep non-human squadmates screened from road checkpoints here.",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_okr_14",
+        "text": "Clean river breeze, heavy Paladin steel.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "bio_okr_15",
+        "text": "Let zealots swing first if they want a lesson in humility!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "bio_okr_16",
+        "text": "Stay off main shrine roads unless our cover holds tight.",
+        "stance": "Wary"
+      }
+    ],
+    "situation.wealth.broke": [
+      {
+        "id": "wlt_brk_01",
+        "text": "Purse is practically hollow. Next salvage run needs to pay real cats.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_brk_02",
+        "text": "Counting single cats like sacred relics. Truly living the dream.",
+        "stance": "Grumbling",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_brk_03",
+        "text": "Dead broke, notched iron, empty bags! Time to go take somebody's haul!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_brk_04",
+        "text": "Scrape together whatever copper's left for bandages and dry rations.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_brk_05",
+        "text": "Zero operating capital left. Let's find high-margin salvage quick.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_brk_06",
+        "text": "Can't even afford cheap repair kits if a joint cracks right now!",
+        "stance": "Wary",
+        "when": {
+          "robot": true,
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "wlt_brk_07",
+        "text": "Can't even afford stale chewsticks if we hit town empty-handed!",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "wlt_brk_08",
+        "text": "Light pockets keep footsteps nimble, till hunger catches up!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_brk_09",
+        "text": "Broke drifters attract fewer cutpockets, if you enjoy silver linings.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_brk_10",
+        "text": "Every bolt we fire costs cats we don't own. Make swings count.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_brk_11",
+        "text": "Sick of patching rusted junk because our purse echoes!",
+        "stance": "Grumbling",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_brk_12",
+        "text": "Lean stretch, everyone. Stick together and we'll rebuild our stake.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_brk_13",
+        "text": "Don't window-shop in {town} with three cats to our name.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true,
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_brk_14",
+        "text": "Empty pouches sharpen ambition faster than speeches.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_brk_15",
+        "text": "Strip every scrap blade we find till the kitty recovers.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "wlt_brk_16",
+        "text": "Avoid Empire tax territory while our pockets sit this flat.",
+        "stance": "Wary"
+      },
+      {
+        "id": "wlt_brk_17",
+        "text": "Started with nothing before, climbed out fine. Do it again.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_brk_18",
+        "text": "Broke, dusty, and still dangerous.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      }
+    ],
+    "situation.wealth.getting_by": [
+      {
+        "id": "wlt_mid_01",
+        "text": "Spare medkits in the pack and cats for supplies. Solid footing.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_mid_02",
+        "text": "Solvent enough to eat, broke enough nobody hires assassins. Sweet spot.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_mid_03",
+        "text": "Purse carries decent weight now. Keep building the reserve.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_mid_04",
+        "text": "Feels great affording real gear without counting single coppers!",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_mid_05",
+        "text": "Decent stake so far! Time to upgrade toward heavier steel!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_mid_06",
+        "text": "Enough cats to buy medkits, which means trouble's bound to bill us.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_mid_07",
+        "text": "Don't blow our working cushion on frivolous junk.",
+        "stance": "Grumbling",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_mid_08",
+        "text": "Steady coin flow keeps repair kits stocked and joints quiet.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wlt_mid_09",
+        "text": "Comfortable middle ground: fed, armed, and beneath noble notice.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_mid_10",
+        "text": "Relief knowing one bad toll won't bankrupt the squad anymore!",
+        "stance": "Reassuring",
+        "when": {
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "wlt_mid_11",
+        "text": "Balanced pouches hum steady luck on trade roads.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_mid_12",
+        "text": "Keep half our cats reserved for emergency kits.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_mid_13",
+        "text": "Working crew with working iron. Respectable enough.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_mid_14",
+        "text": "Fair margins lately. Let's keep compounding 'em.",
+        "stance": "Reassuring",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_mid_15",
+        "text": "Good feeling walking past {town}'s stalls able to buy.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "wlt_mid_16",
+        "text": "Not rich, not starving. Best band in the wastes.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "wlt_mid_17",
+        "text": "Gear's holding up clean now that maintenance stays funded.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wlt_mid_18",
+        "text": "Steady haul after steady haul builds real staying power.",
+        "stance": "Reassuring"
+      }
+    ],
+    "situation.wealth.loaded": [
+      {
+        "id": "wlt_rch_01",
+        "text": "Heavy coin and masterwork gear draw eyes. Stay sharper, not softer.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_rch_02",
+        "text": "Look at us: top-grade steel, fat purses, and zero excuse for losing!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_rch_03",
+        "text": "Remember scraping rusted clubs for chewsticks? Look at our kit now!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_rch_04",
+        "text": "Rich enough to buy half {town}, still sleeping beside drawn steel.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true,
+          "robot": false,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_rch_05",
+        "text": "Fat cat-strings jingle loud. Every cutthroat within miles hears it.",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_rch_06",
+        "text": "Fine edges and heavy purses never stop a lucky bolt. Stay humble.",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_rch_07",
+        "text": "Finally carrying blades that don't chip on cheap bandit iron.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_rch_08",
+        "text": "Liquid capital like ours opens noble gates and buys quiet guards.",
+        "stance": "Bragging",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_rch_09",
+        "text": "Masterwork seals and surplus repair kits. Rare luxury across eras.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "wlt_rch_10",
+        "text": "Heavy gold bends fate weird if crews forget hunger's lessons.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_rch_11",
+        "text": "Earned every cat in this purse through hard marches together.",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_rch_12",
+        "text": "Loaded packs, clean plate, top-tier supplies. Keep discipline tight.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_rch_13",
+        "text": "Half the mercenaries in {town} eye our gear green with envy!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true,
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_rch_14",
+        "text": "Being rich out here just upgrades the class of raiders chasing us!",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_rch_15",
+        "text": "Don't flash full coin strings at merchant counters.",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "wlt_rch_16",
+        "text": "Best steel money buys feels wasted on ragged road gangs.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "wlt_rch_17",
+        "text": "Well-funded, well-armored, ready for deep-map expeditions.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "wlt_rch_18",
+        "text": "Long climb from rags to gear like this.",
+        "stance": "Reassuring"
+      }
+    ],
+    "situation.carrying.ally": [
+      {
+        "id": "car_aly_01",
+        "text": "Got our wounded secured on my shoulder. Cover my blind flank.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_aly_02",
+        "text": "Carrying our downed comrade steady. Clear a path to safe beds!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "car_aly_03",
+        "text": "Frame load's balanced. Hauling our injured clear without slowing stride.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "car_aly_04",
+        "text": "Dead weight's heavy when they wear plate! Keep trouble off my back!",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_aly_05",
+        "text": "Hang on up there! Carrying you straight out of danger!",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "car_aly_06",
+        "text": "Do wake up soon. You're heavier than your combat record suggested.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_aly_07",
+        "text": "Please don't let raiders rush me while both hands carry our wounded!",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "car_aly_08",
+        "text": "Nobody gets left in the dirt! Hauling 'em out myself!",
+        "stance": "Bragging",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_aly_09",
+        "text": "Taken turns getting carried before. Fair paying the debt back.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_aly_10",
+        "text": "Carrying a hurt comrade keeps their thread tied to the line!",
+        "stance": "Reassuring",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "car_aly_11",
+        "text": "Fighting one-handed under a teammate's weight cuts reach. Screen me.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "car_aly_12",
+        "text": "Head straight for beds in {town} so they mend proper.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "car_aly_13",
+        "text": "Still breathing on my shoulder. Keep moving steady.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "car_aly_14",
+        "text": "Damaged ally's locked secure across my chassis. Press on.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "car_aly_15",
+        "text": "Watch my right side while I'm hauling our own!",
+        "stance": "Wary"
+      },
+      {
+        "id": "car_aly_16",
+        "text": "Not dropping a squadmate for anything chasing us.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "car_aly_17",
+        "text": "Shift pack weight off me if you want faster pace with a rider.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "car_aly_18",
+        "text": "Almost to safe ground. Hang tough.",
+        "stance": "Reassuring"
+      }
+    ],
+    "situation.carrying.captive": [
+      {
+        "id": "car_cap_01",
+        "text": "Captive's starting to stir. Check their bindings before they kick free.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_cap_02",
+        "text": "Quiet ride over my shoulder beats bleeding out back there.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_cap_03",
+        "text": "Squirm once on my shoulder and get dropped headfirst!",
+        "stance": "Accusing",
+        "when": {
+          "robot": false,
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_cap_04",
+        "text": "Prisoner's dead weight slows turning speed. Watch flanks.",
+        "stance": "Wary"
+      },
+      {
+        "id": "car_cap_05",
+        "text": "Hope their faction didn't send trackers after this one!",
+        "stance": "Wary",
+        "when": {
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "car_cap_06",
+        "text": "Live cargo always complicates gate questions in {town}.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_cap_07",
+        "text": "Check that our prisoner's disarm was thorough. Hidden knives cut deep.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_cap_08",
+        "text": "Hauling live enemies feels strange, hope we've got a clear plan!",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "car_cap_09",
+        "text": "Captive's breathing steady enough. Won't expire en route.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_cap_10",
+        "text": "Carrying an enemy's shadow twists trail luck interesting ways!",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "car_cap_11",
+        "text": "Chassis barely notices the extra prisoner weight.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "car_cap_12",
+        "text": "Keep town watch eyes off my shoulder unless this prisoner's legal!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "car_cap_13",
+        "text": "Got live baggage aboard. Keep formation alert.",
+        "stance": "Wary"
+      },
+      {
+        "id": "car_cap_14",
+        "text": "If they wake up swinging, I'm dropping 'em flat.",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_cap_15",
+        "text": "Valuable leverage slung right here, provided we reach destination.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_cap_16",
+        "text": "Hah! Tamed 'em fast enough once steel landed!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_cap_17",
+        "text": "Watch behind us. Allies sometimes trail captured fighters.",
+        "stance": "Wary"
+      },
+      {
+        "id": "car_cap_18",
+        "text": "Secure haul so far. Keep marching.",
+        "stance": "Neutral"
+      }
+    ],
+    "situation.carrying.bounty": [
+      {
+        "id": "car_bnt_01",
+        "text": "Live bounty slung secure. Walk straight to the police chief's cages.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_bnt_02",
+        "text": "Carrying ten thousand cats worth of bad decisions on my shoulder.",
+        "stance": "Bragging",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_bnt_03",
+        "text": "Hah! Squirm all you want, bounty! Your face pays our next tab!",
+        "stance": "Bragging",
+        "when": {
+          "robot": false,
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_bnt_04",
+        "text": "Don't let this bounty bleed out before the sergeant signs our payout!",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_bnt_05",
+        "text": "Delivering {town}'s wanted target straight to the guardhouse!",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true,
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "car_bnt_06",
+        "text": "Please wake up AFTER we lock the jail cage latch!",
+        "stance": "Wary",
+        "when": {
+          "boldness": "Low"
+        }
+      },
+      {
+        "id": "car_bnt_07",
+        "text": "Keep bandages tight on the bounty. Dead turn-ins pay half or zero.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_bnt_08",
+        "text": "Wanted poster sketched 'em uglier than real life, cats spend clean regardless.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_bnt_09",
+        "text": "Glad taking a dangerous raider off the roads and getting paid straight!",
+        "stance": "Reassuring",
+        "when": {
+          "personalWarmth": "NotLow",
+          "pride": "NotHigh"
+        }
+      },
+      {
+        "id": "car_bnt_10",
+        "text": "Heavy bounty on my frame, zero fatigue on the march.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "car_bnt_11",
+        "text": "Outlaw karma rides straight into iron bars, cat-strings jingling!",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow"
+        }
+      },
+      {
+        "id": "car_bnt_12",
+        "text": "Watch for gang ambushes trying to spring our payday on the road.",
+        "stance": "Wary",
+        "when": {
+          "cadence": "Low",
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_bnt_13",
+        "text": "Cleanest cats in the wastes: hauling wanted outlaws to {town}'s cells.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "car_bnt_14",
+        "text": "One cage click away from a fat purse.",
+        "stance": "Neutral",
+        "when": {
+          "cadence": "NotLow",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_bnt_15",
+        "text": "Make sure we bring this bounty to the right faction's jurisdiction!",
+        "stance": "Wary",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_bnt_16",
+        "text": "Every kick from this outlaw reminds me how fat the reward reads!",
+        "stance": "Bragging",
+        "when": {
+          "boldness": "High",
+          "pride": "NotLow"
+        }
+      },
+      {
+        "id": "car_bnt_17",
+        "text": "Outlaws hunt, hunters haul, clerks pay. Endless cycle.",
+        "stance": "Neutral",
+        "when": {
+          "personalWarmth": "NotHigh"
+        }
+      },
+      {
+        "id": "car_bnt_18",
+        "text": "Guard my flanks till this bounty's locked behind iron.",
+        "stance": "Wary"
+      }
+    ]
+  }
+}

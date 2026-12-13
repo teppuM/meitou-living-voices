@@ -101,6 +101,8 @@ public sealed class LivingVoicesUi : IUiExtension
         string moodPart = pv.Mood == MoodKind.Steady ? "" : $" ({PersonalityProfile.MoodLabel(pv.Mood)})";
         yield return new UiCharacterLine("Voice", $"{PersonalityProfile.VoiceLabel(pv.Voice)}{moodPart}",
             Tooltip: $"Warmth {pv.Warmth:+0;-0;0}, Boldness {pv.Boldness:+0;-0;0}, Pride {pv.Pride:+0;-0;0}, Cadence {pv.Cadence:+0;-0;0}. Right-click -> Personality & bonds to inspect.");
+        yield return new UiCharacterLine("Personality", StockPersonality.NameOf(pv.BasePersonality),
+            Tooltip: "Kenshi's own personality for this character, from the game's data. It decides which voices and traits they roll; set those directly in the character editor to override it.");
 
         if (pv.Traits.Count > 0)
         {
@@ -313,12 +315,18 @@ public sealed class LivingVoicesUi : IUiExtension
             {
                 var tr = focus.Traits[ti];
                 if (!tr.Known) { hiddenCount++; continue; }
-                string tag = tr.Criminal ? $"{HexBad}[Criminal] " : tr.Social ? $"{HexGold}[Social] " : "";
-                scroll.Children.Add(new UiNode(keys.Node($"trait-{ti}"), UiNodeKind.Label)
+                string tagWord = tr.Criminal ? "[Criminal] " : tr.Social ? "[Social] " : "";
+                string tag = tagWord.Length == 0 ? "" : (tr.Criminal ? HexBad : HexGold) + tagWord;
+                // Labels do not wrap: the summary is laid out over as many lines as it needs (TraitLineChars a line).
+                var lines = WrapWords(tr.Summary, TraitLineChars - 2 - tagWord.Length - tr.Name.Length - 2, TraitLineChars - 6);
+                for (int li = 0; li < lines.Count; li++)
                 {
-                    Placement = P(UiLength.Fill, 20f), Style = keys.Text,
-                    Text = $"  {tag}{HexBright}{Esc(tr.Name)}{HexDim}: {Esc(tr.Summary)}",
-                });
+                    scroll.Children.Add(new UiNode(keys.Node(li == 0 ? $"trait-{ti}" : $"trait-{ti}-{li}"), UiNodeKind.Label)
+                    {
+                        Placement = P(UiLength.Fill, 20f), Style = keys.Text,
+                        Text = li == 0 ? $"  {tag}{HexBright}{Esc(tr.Name)}{HexDim}: {Esc(lines[0])}" : $"      {HexDim}{Esc(lines[li])}",
+                    });
+                }
             }
             if (hiddenCount > 0)
             {
@@ -375,7 +383,13 @@ public sealed class LivingVoicesUi : IUiExtension
             scroll.Children.Add(new UiNode(keys.Node("bonds-empty"), UiNodeKind.Label)
             {
                 Placement = P(UiLength.Fill, 24f), Style = keys.Note,
-                Text = "  No personal bonds recorded yet. Fighting side by side, bandaging, carrying, trading, or traveling together builds bonds.",
+                Text = "  No personal bonds recorded yet.",
+            });
+            // Two lines: the window is about 100 characters of this text wide, and one line ran past its edge.
+            scroll.Children.Add(new UiNode(keys.Node("bonds-empty-how"), UiNodeKind.Label)
+            {
+                Placement = P(UiLength.Fill, 24f), Style = keys.Note,
+                Text = "  Fighting side by side, bandaging, carrying, trading or traveling together builds them.",
             });
             return;
         }
@@ -416,7 +430,7 @@ public sealed class LivingVoicesUi : IUiExtension
             scroll.Children.Add(new UiNode(keys.Node("log-empty"), UiNodeKind.Label)
             {
                 Placement = P(UiLength.Fill, 26f), Style = keys.Note,
-                Text = "  No dynamic lines spoken yet. Press a topic button on the Profile tab or run 'lv banter' in the console.",
+                Text = "  No dynamic lines spoken yet. Press a topic button on the Profile tab.",
             });
             return;
         }
@@ -443,10 +457,13 @@ public sealed class LivingVoicesUi : IUiExtension
             });
             if (!string.IsNullOrEmpty(e.Trace))
             {
+                // Labels do not clip, so a long trace ran past the window's edge: show its start, the whole in the tooltip.
                 row.Children.Add(new UiNode(keys.Node($"log-trace-{idx}"), UiNodeKind.Label)
                 {
                     Placement = P(new UiLength(-12f, 1f), 16f, 10f, 38f), Style = keys.Note,
-                    Text = $"{HexDim}{Esc(e.Trace)}",
+                    Text = $"{HexDim}{Esc(ShortTrace(e.Trace))}",
+                    Tooltip = e.Trace.Length > TraceShown ? e.Trace : "",
+                    Pickable = e.Trace.Length > TraceShown,
                 });
             }
             scroll.Children.Add(row);
@@ -454,5 +471,35 @@ public sealed class LivingVoicesUi : IUiExtension
     }
 
     static string AxisText(int v) => v >= 20 ? $"{HexGood}{v:+0}{HexInk}" : v <= -20 ? $"{HexBad}{v:+0}{HexInk}" : $"{HexDim}{v:+0;-0;0}{HexInk}";
+    // The most trace characters that fit the Chatter tab's width at the Note style.
+    const int TraceShown = 84;
+    static string ShortTrace(string trace) => trace.Length <= TraceShown ? trace : trace[..(TraceShown - 3)] + "...";
     static string Esc(string text) => text.IndexOf('#') >= 0 ? text.Replace("#", "##") : text;
+
+    /// <summary>The characters of body text a line of the window holds, with room to spare (labels do not wrap).</summary>
+    const int TraitLineChars = 88;
+
+    /// <summary>
+    /// Splits <paramref name="text"/> at spaces into lines of at most <paramref name="first"/> characters, then <paramref name="rest"/>
+    /// (a word longer than a line gets a line of its own).
+    /// </summary>
+    internal static List<string> WrapWords(string text, int first, int rest)
+    {
+        var lines = new List<string>();
+        var line = new System.Text.StringBuilder();
+        int width = Math.Max(first, 10);
+        foreach (string word in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            if (line.Length > 0 && line.Length + 1 + word.Length > width)
+            {
+                lines.Add(line.ToString());
+                line.Clear();
+                width = Math.Max(rest, 10);
+            }
+            if (line.Length > 0) line.Append(' ');
+            line.Append(word);
+        }
+        if (line.Length > 0 || lines.Count == 0) lines.Add(line.ToString());
+        return lines;
+    }
 }

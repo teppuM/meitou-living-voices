@@ -3,16 +3,19 @@
 A standalone MeitouClient code mod that gives every living humanoid character in Kenshi a deterministic personality, behavioral and social traits, directional relationships, shared memories, and dynamic multi-speaker dialogue (no large language model required).
 
 ## Features
-- **Deterministic personalities:** Every humanoid rolls a speaking Voice Archetype (including the rare `Literally Silent` voice), four continuous temperament axes (`Warmth`, `Boldness`, `Pride`, `Cadence`), a cultural speech tag, and live mood driven by wounds, hunger, battle, and loss. Ships with 59 dialogue-verified canonical presets (`presets/vanilla-uniques.json`) plus a stable-seed fallback for all unique characters.
+- **Deterministic personalities:** Every humanoid rolls one of 13 speaking voices (including `Earnest`, `Fatalist`, `Smooth`, `Eccentric` and the rare `Literally Silent`), four continuous temperament axes (`Warmth`, `Boldness`, `Pride`, `Cadence`), a cultural speech tag, and live mood driven by wounds, hunger, battle, and loss. Ships with 59 dialogue-verified canonical presets (`presets/vanilla-uniques.json`) plus a stable-seed fallback for all unique characters.
+- **Personality growth:** Hard fights make characters bolder, knockouts and lost limbs humble them, losing friends hardens them, and kindness warms them; squadmates notice when someone changes (Mod Settings `Personality growth`).
+- **Talk about the world:** Lines for ten regions out on the road, the town a character is in, the faction just fought, the friend who died, the crime seen, the squad's money, and who is being carried.
 - **38 behavioral and social traits:** Characters roll 1 to 3 non-conflicting traits that start hidden and reveal organically through behavior and conversation.
 - **Directional regard and shared memories:** Characters track separate `Warmth`, `Trust`, and `Respect` toward each individual they interact with, along with topic-gated shared memories (life-saving first aid, carrying allies out of danger, cage rescues, shared combat, friendly fire, witnessed crimes, lost friends, shared roads, and unresolved arguments).
 - **Hierarchy and faction standing:** Supports `RankTier` deference and command (`Auto`, `Slave`, `Recruit`, `Member`, `Officer`, `Commander`), stranger introductions, nameless-NPC bond gating, and live faction-standing tone bias.
-- **Overridable JSON dialogue packs:** Ships with 2,389 templates across 316 pools in 12 JSON packs (`dialogue/*.json`) supporting `merge`, `replacePools`, and `replaceAll` for mods and total conversions.
-- **Character editor and in-game inspector:** Customize Voice, Speech Culture, Personality Axes, and Traits on the Face tab; right-click any character for `Personality & bonds` to inspect their profile, revealed traits, bonds, and chatter log.
+- **Overridable JSON dialogue packs:** Ships with 7,638 templates across 459 pools in 15 JSON packs (`dialogue/*.json`) supporting `merge`, `replacePools`, and `replaceAll` for mods and total conversions. Voices, regions, money tiers and hour limits are pack data too (`MODDER_API.md`).
+- **Character editor and in-game inspector:** Customize Voice, Speech Culture, Personality Axes, and up to three Traits on the Face tab; right-click any character for `Personality & bonds` to inspect their profile, revealed traits, bonds, and chatter log.
+- **Multiplayer:** Runs on the server; joined players see the same talk, the inspector and their own clan's chatter log, and can only change characters in squads their clan commands.
 - **Modder interop:** Exposes a zero-dependency reflection API (`LivingVoices.LivingVoicesApi`, `ApiVersion = 1`, documented in `MODDER_API.md`), an optional write-only `PZAMeitouChronicle` bridge (`src/ChronicleBridge.cs`), and an optional read-only `The Wasteland Remembers` (`WastelandApi`) bridge (`src/WastelandBridge.cs`) for town heat, active hunts, and named rivals in road and tavern banter.
 
 ## Building
-Requires .NET 11 SDK and an official MeitouClient release (`0.27.0` or newer):
+Requires .NET 11 SDK and an official MeitouClient release (`0.27.1` or newer; until it is out, the `0.27.1-nightly.20261213` nightlies):
 
 ```bash
 dotnet build src/LivingVoices.csproj -c Release -p:MeitouBin=/path/to/MeitouClient/

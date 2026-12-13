@@ -6,7 +6,7 @@ namespace LivingVoices;
 public sealed record CharacterPreset(
     string? RecordId,
     string? Name,
-    VoiceArchetype? Voice,
+    string? Voice, // a voice id or label, resolved when applied so voice packs may load in any order
     CultureTag? Culture,
     int? Warmth,
     int? Boldness,
@@ -71,7 +71,7 @@ public static class CharacterPresets
             string? name = GetStr(el, "name");
             if (string.IsNullOrWhiteSpace(recordId) && string.IsNullOrWhiteSpace(name)) continue;
 
-            VoiceArchetype? voice = ParseEnum<VoiceArchetype>(GetStr(el, "voice"));
+            string? voice = GetStr(el, "voice")?.Trim();
             CultureTag? culture = ParseEnum<CultureTag>(GetStr(el, "culture"));
             RankTier? rank = ParseEnum<RankTier>(GetStr(el, "rank"));
 

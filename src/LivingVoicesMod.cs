@@ -11,7 +11,7 @@ public sealed class LivingVoicesSettings
     [Setting("Ambient chatter enabled", Hint = "Allow squadmates to start idle tavern and wilderness conversations on their own.")]
     public bool AmbientChatterEnabled { get; set; } = true;
 
-    [Setting("Ambient chatter interval (sec)", Hint = "Minimum game seconds between organic ambient conversations (higher = quieter travel; at 3x speed, 120s is about 40 real seconds).", Min = 30, Max = 600, Step = 15)]
+    [Setting("Ambient chatter interval (sec)", Hint = "Average game seconds between organic ambient conversations; each gap is random, from half to one and a half times this (higher = quieter travel; at 3x speed, 120s is about 40 real seconds).", Min = 30, Max = 600, Step = 15)]
     public int AmbientCooldownSeconds { get; set; } = 120;
 
     [Setting("Combat barks enabled", Hint = "Allow mid-combat enemy taunts and ally-down callouts.")]
@@ -19,6 +19,9 @@ public sealed class LivingVoicesSettings
 
     [Setting("Combat bark cooldown (sec)", Hint = "Minimum game seconds between mid-combat barks across the squad.", Min = 5, Max = 60, Step = 5)]
     public int CombatBarkCooldownSeconds { get; set; } = 10;
+
+    [Setting("Personality growth", Hint = "Let lived events slowly move a squadmate's personality: fights survived make them bolder, beatings humble them, losing friends hardens them, kindness thaws them.")]
+    public bool PersonalityGrowth { get; set; } = true;
 }
 
 /// <summary>
@@ -33,24 +36,45 @@ public sealed class LivingVoicesMod : IMod
         LivingVoicesSystem.Settings = settings;
         LivingVoicesSystem.Context = context;
         LivingVoicesSystem.RollPurpose = context.RngPurpose;
-        CharacterPresets.LoadFolder(Path.Combine(context.Folder, "presets"), context.Log);
+        // Dialogue first: its packs declare the voices that presets name.
         DialogueLibrary.LoadFolder(Path.Combine(context.Folder, "dialogue"), context.Log);
+        CharacterPresets.LoadFolder(Path.Combine(context.Folder, "presets"), context.Log);
         context.AddSystem(LivingVoicesSystem.ModId, LivingVoicesSystem.Create, SystemAnchor.End);
         context.AddUi(new LivingVoicesUi());
-        context.AddFrame(frame => LivingVoicesUi.UiScale = frame.UiScale);
+        LivingVoicesNet.Register(context);
+        context.AddFrame(frame =>
+        {
+            LivingVoicesUi.UiScale = frame.UiScale;
+            // A joined player's game runs no mod systems: the server's view arrives with each snapshot. Nothing here may stop
+            // the frame callback (the interface would stop updating), so a fault is logged once and the frame goes on.
+            try
+            {
+                WorldSnapshot? snapshot = null;
+                try { snapshot = frame.Snapshot; } catch (NullReferenceException) { } // no game yet (title screen)
+                LivingVoicesNet.PickUp(snapshot);
+            }
+            catch (Exception e) when (e is not OutOfMemoryException)
+            {
+                if (!s_pickUpFaulted) context.Log($"[LivingVoices] Could not take the server's view: {e.GetType().Name}: {e.Message}");
+                s_pickUpFaulted = true;
+            }
+        });
         CharacterEditorHooks.Register(context);
         RegisterConsoleCommands(context);
         if (context.HasDependency("fiefdom"))
             FiefdomBridge.TryAttach(context);
         string fiefdomNote = FiefdomBridge.IsAttached ? "Fiefdom bridge active" : "standalone (Fiefdom not loaded)";
-        context.Log($"[LivingVoices] Initialized (v0.6.5, save format 4; 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs, {fiefdomNote}).");
+        context.Log($"[LivingVoices] Initialized (v0.7.0, save format 6; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs, {fiefdomNote}).");
     }
+
+    // The frame callback's pick-up of the server's view faulted once (logged once).
+    static bool s_pickUpFaulted;
 
     static void RegisterConsoleCommands(ModContext context)
     {
         context.AddConsoleCommand(
             "lv",
-            "lv <status|inspect|traits|reveal|trait <add|remove> <id>|banter [topic]|log|trace|regard <w> <t> <r>|memory <kind>>",
+            "lv <status|voices|inspect|traits|reveal|trait <add|remove> <id>|banter [topic]|log|close|trace|regard <w> <t> <r>|memory <kind>>",
             "Inspect and test Living Voices personalities, traits, directional bonds, shared memories, and dynamic dialogue exchanges.",
             cmd =>
             {
@@ -62,6 +86,15 @@ public sealed class LivingVoicesMod : IMod
                 {
                     case "status":
                         return $"Living Voices: {view.ProfileCount} profiles, {view.BondCount} bonds, {view.ChatterLog.Count} chatter lines logged, {DialogueLibrary.TotalLineCount} templates in {DialogueLibrary.PackCount} packs ({DialogueLibrary.PoolCount} pools).";
+
+                    case "voices":
+                    {
+                        // The voices the packs declare, and every profiled character's voice (by id, as saves store it).
+                        string loaded = string.Join(", ", VoiceRegistry.Active.Select(v => v.Id));
+                        var who = view.ByLastingId.Values.OrderBy(p => p.Name, StringComparer.Ordinal)
+                            .Select(p => $"{p.Name}={VoiceRegistry.IdOf(p.Voice)}");
+                        return $"Voices ({VoiceRegistry.Active.Count}): {loaded} | {view.ProfileCount} profiled: {string.Join(", ", who)}";
+                    }
 
                     case "packs":
                         return DialogueLibrary.PackCount == 0
@@ -77,7 +110,7 @@ public sealed class LivingVoicesMod : IMod
                         LivingVoicesUi.OpenFor(pv.LastingId);
                         string traitText = pv.Traits.Count == 0 ? "none"
                             : string.Join(", ", pv.Traits.Select(t => $"{t.Name}{(t.Known ? "" : " [hidden]")}"));
-                        return $"{pv.Name}: {PersonalityProfile.VoiceLabel(pv.Voice)} (W:{pv.Warmth} B:{pv.Boldness} P:{pv.Pride} C:{pv.Cadence}), Mood={pv.Mood}, Traits=[{traitText}], Bonds={pv.Bonds.Count}.";
+                        return $"{pv.Name}: {PersonalityProfile.VoiceLabel(pv.Voice)} (W:{pv.Warmth} B:{pv.Boldness} P:{pv.Pride} C:{pv.Cadence}), Mood={pv.Mood}, Rank={pv.Rank}, Traits=[{traitText}], Bonds={pv.Bonds.Count}, {pv.Place}.";
                     }
 
                     case "traits":
@@ -121,9 +154,13 @@ public sealed class LivingVoicesMod : IMod
                         int count = parts.Count > 1 && int.TryParse(parts[1], out int n) && n > 0 ? n
                             : (parts.Count > 1 && parts[1].Equals("all", StringComparison.OrdinalIgnoreCase) ? view.ChatterLog.Count : 12);
                         var tail = view.ChatterLog.Skip(Math.Max(0, view.ChatterLog.Count - count))
-                            .Select(e => $"{e.SpeakerName}{(string.IsNullOrEmpty(e.ListenerName) ? "" : "->" + e.ListenerName)} [{e.Voice}/{e.Topic}]: \"{e.Text}\"");
+                            .Select(e => $"{e.SpeakerName}{(string.IsNullOrEmpty(e.ListenerName) ? "" : "->" + e.ListenerName)} [{PersonalityProfile.VoiceLabel(e.Voice)}/{e.Topic}]: \"{e.Text}\"");
                         return string.Join(" | ", tail);
                     }
+
+                    case "close":
+                        LivingVoicesUi.Close();
+                        return "Living Voices window closed.";
 
                     case "trace":
                     {
@@ -165,7 +202,7 @@ public sealed class LivingVoicesMod : IMod
                     }
 
                     default:
-                        return "Usage: lv <status|inspect|traits|reveal|trait <add|remove> <id>|rank <tier>|banter [topic]|log|trace|regard <w> <t> <r>|memory <kind>>";
+                        return "Usage: lv <status|voices|inspect|traits|reveal|trait <add|remove> <id>|rank <tier>|banter [topic]|log|close|trace|regard <w> <t> <r>|memory <kind>>";
                 }
             });
     }

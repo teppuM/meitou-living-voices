@@ -35,6 +35,10 @@ public static class LivingVoicesApi
         nameof(MemoryKind.SharedRoads),
         nameof(MemoryKind.LostMutualFriend),
         nameof(MemoryKind.UnresolvedExchange),
+        nameof(MemoryKind.GrewBolder),
+        nameof(MemoryKind.Hardened),
+        nameof(MemoryKind.WarmedUp),
+        nameof(MemoryKind.Humbled),
     ];
     static readonly string[] s_coveredTopics =
     [

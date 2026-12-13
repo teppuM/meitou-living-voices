@@ -2,60 +2,77 @@
   "packId": "lv_everyday_tavern",
   "version": "0.6.0",
   "properStarts": [
+    "Admag",
+    "Ashlands",
+    "Bast",
+    "Bayan",
+    "Blackshifters",
+    "Blister",
+    "Brink",
+    "Bugmaster",
+    "Cat-Lon",
+    "Catun",
+    "Chitrin",
+    "Clownsteady",
+    "Deadlands",
+    "Empire",
+    "Esata",
+    "Eyesocket",
+    "Fogmen",
+    "Grayflayers",
+    "Greenlander",
+    "Heft",
+    "Heng",
+    "Hive",
+    "Hiver",
+    "Hivers",
+    "Hounds",
+    "Hub",
     "I",
-    "I'm",
-    "I'll",
-    "I've",
-    "I'd",
+    "Inquisitor",
+    "Kenshi",
+    "Kral",
+    "Machinist",
+    "Machinists",
+    "Moll",
+    "Mongrel",
+    "Mourn",
+    "Narko",
+    "Obedience",
     "Okran",
     "Okranite",
-    "Narko",
-    "Shek",
-    "Hiver",
-    "Skeleton",
-    "Greenlander",
-    "Scorchlander",
-    "Kenshi",
-    "Swamp",
-    "Ashlands",
-    "Hub",
-    "Squin",
-    "Shark",
-    "Stack",
-    "Blister",
-    "Bad",
-    "Heng",
-    "Stoat",
-    "Sho-Battai",
-    "Cat-Lon",
-    "Bugmaster",
-    "Dust",
-    "Starving",
-    "Kral",
-    "Queen",
-    "Empire",
-    "Mongrel",
-    "Flats",
-    "Mourn",
-    "Admag",
-    "Bark",
-    "Heft",
-    "World's",
-    "Black",
-    "Venge",
-    "Fog",
-    "Beak",
-    "Leviathan",
+    "Okranites",
     "Paladin",
-    "Inquisitor",
+    "Paladins",
+    "Phoenix",
+    "Queen",
     "Samurai",
-    "Noble"
+    "Savant",
+    "Scorchlander",
+    "Shark",
+    "Shek",
+    "Shinobi",
+    "Sho-Battai",
+    "Simion",
+    "Skeleton",
+    "Skeletons",
+    "Skimsands",
+    "Squin",
+    "Stoat",
+    "Stobe",
+    "Swamp",
+    "Swampers",
+    "Tengu",
+    "Tinfist",
+    "Vain",
+    "Venge",
+    "Wend"
   ],
   "pools": {
     "tavern.stoic.open": [
       {
         "id": "tav_sto_o_01",
-        "text": "Quiet room. Good place to catch our breath.",
+        "text": "Quiet room. Good spot to catch our breath.",
         "stance": "Neutral",
         "when": {
           "indoors": true,
@@ -64,7 +81,7 @@
       },
       {
         "id": "tav_sto_o_02",
-        "text": "Roof over our heads. Better than the open sand.",
+        "text": "Solid roof overhead. Beats open sand.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -72,17 +89,17 @@
       },
       {
         "id": "tav_sto_o_03",
-        "text": "Good time to check straps and edges while it is calm.",
+        "text": "Check your straps and edges while it's calm.",
         "stance": "Neutral"
       },
       {
         "id": "tav_sto_o_04",
-        "text": "Keep our gear close and our heads clear.",
+        "text": "Keep our kit close and our heads clear.",
         "stance": "Neutral"
       },
       {
         "id": "tav_sto_o_05",
-        "text": "Town walls hold for now. Make use of the pause.",
+        "text": "{town}'s walls hold for now. Use the pause.",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -90,22 +107,25 @@
       },
       {
         "id": "tav_sto_o_06",
-        "text": "Steady ground under our boots. Good enough.",
-        "stance": "Neutral"
+        "text": "Firm ground underfoot. That'll do.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
       },
       {
         "id": "tav_sto_o_07",
-        "text": "No alarms, no shouts. I will take a calm stretch.",
+        "text": "No alarms, no steel drawn. I'll take the quiet.",
         "stance": "Neutral"
       },
       {
         "id": "tav_sto_o_08",
-        "text": "Sit straight, check the clasps, let the dust settle.",
+        "text": "Check the clasps and let the road dust settle.",
         "stance": "Neutral"
       },
       {
         "id": "tav_sto_o_09",
-        "text": "Good shelter. Rest while the gate holds.",
+        "text": "Decent shelter. Rest while the gate holds.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -113,7 +133,7 @@
       },
       {
         "id": "tav_sto_o_10",
-        "text": "Nothing rushing us right now. Breathe.",
+        "text": "Nothing pushing us right now. Breathe easy.",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -121,7 +141,7 @@
       },
       {
         "id": "tav_sto_o_11",
-        "text": "Walls are solid here. Keep watch all the same.",
+        "text": "Walls look solid in {town}. Keep watch anyway.",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -129,7 +149,7 @@
       },
       {
         "id": "tav_sto_o_12",
-        "text": "A quiet hour in town is worth ten on the flats.",
+        "text": "A quiet stop in {town} beats ten miles on the flats.",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -137,7 +157,7 @@
       },
       {
         "id": "tav_sto_o_13",
-        "text": "Check your water skins before we head back out.",
+        "text": "Top off your waterskins before we march out.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -145,7 +165,7 @@
       },
       {
         "id": "tav_sto_o_14",
-        "text": "Eat while the food is in reach.",
+        "text": "Eat while there's food in reach.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -153,7 +173,7 @@
       },
       {
         "id": "tav_sto_o_15",
-        "text": "Warm bench, dry boots. No complaints.",
+        "text": "Dry bench, dry boots. Can't complain.",
         "stance": "Neutral",
         "when": {
           "robot": false,
@@ -162,15 +182,16 @@
       },
       {
         "id": "tav_sto_o_16",
-        "text": "Clean oil and a quiet corner. That will do.",
+        "text": "Clean oil and a quiet corner. That'll do.",
         "stance": "Neutral",
         "when": {
-          "robot": true
+          "robot": true,
+          "indoors": true
         }
       },
       {
         "id": "tav_sto_o_17",
-        "text": "Good time to clear grit from the joints.",
+        "text": "Good chance to scrape road grit out of the joints.",
         "stance": "Neutral",
         "when": {
           "robot": true
@@ -178,7 +199,7 @@
       },
       {
         "id": "tav_sto_o_18",
-        "text": "Frame is holding steady. Let the cooling fans run.",
+        "text": "Frame's holding steady. Good time to cool down.",
         "stance": "Neutral",
         "when": {
           "robot": true
@@ -186,7 +207,7 @@
       },
       {
         "id": "tav_sto_o_19",
-        "text": "No rush. My servos can use the idle cycle.",
+        "text": "No rush. My servos needed the halt.",
         "stance": "Neutral",
         "when": {
           "robot": true
@@ -194,39 +215,43 @@
       },
       {
         "id": "tav_sto_o_20",
-        "text": "Late watch. Keep the lamps trimmed and the door in sight.",
+        "text": "Late watch. Keep the lamp low and the door in view.",
         "stance": "Neutral",
         "when": {
-          "night": true
+          "night": true,
+          "indoors": true
         }
       },
       {
         "id": "tav_sto_o_21",
-        "text": "Dark outside the shutters. Best stay sharp.",
+        "text": "Dark past the shutters. Stay sharp.",
         "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "indoors": true
         }
       },
       {
         "id": "tav_sto_o_22",
-        "text": "Night settles heavy on these walls.",
+        "text": "Night settles heavy over {town}.",
         "stance": "Neutral",
         "when": {
-          "night": true
+          "night": true,
+          "inTown": true
         }
       },
       {
         "id": "tav_sto_o_23",
-        "text": "Early light on the courtyard. Time to move soon.",
+        "text": "First light on the street. We'll move soon.",
         "stance": "Neutral",
         "when": {
-          "morning": true
+          "morning": true,
+          "inTown": true
         }
       },
       {
         "id": "tav_sto_o_24",
-        "text": "First light. Pack tight before the heat builds.",
+        "text": "Dawn's breaking. Pack tight before the glare hits.",
         "stance": "Neutral",
         "when": {
           "morning": true
@@ -234,7 +259,7 @@
       },
       {
         "id": "tav_sto_o_25",
-        "text": "Good company makes a dull stop easier to bear.",
+        "text": "Good company makes a dull stop easy to bear.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -242,7 +267,7 @@
       },
       {
         "id": "tav_sto_o_26",
-        "text": "Glad you are on this side of the table.",
+        "text": "Glad you're sitting on our side of the table.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
@@ -251,7 +276,7 @@
       },
       {
         "id": "tav_sto_o_27",
-        "text": "We have held together through worse. Sit easy.",
+        "text": "We've held through worse than this. Sit easy.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -259,7 +284,7 @@
       },
       {
         "id": "tav_sto_o_28",
-        "text": "Keep your corner and I will keep mine.",
+        "text": "Keep your space and I'll keep mine.",
         "stance": "Wary",
         "when": {
           "warmth": "Low"
@@ -267,7 +292,7 @@
       },
       {
         "id": "tav_sto_o_29",
-        "text": "Say what you need to say and leave it at that.",
+        "text": "Say what needs saying and leave it there.",
         "stance": "Wary",
         "when": {
           "warmth": "Low"
@@ -275,7 +300,7 @@
       },
       {
         "id": "tav_sto_o_30",
-        "text": "Long march in these bones. Sit while we can.",
+        "text": "Hard miles in these bones. Sit while we can.",
         "stance": "Grumbling",
         "when": {
           "mood": "Weary",
@@ -284,7 +309,7 @@
       },
       {
         "id": "tav_sto_o_31",
-        "text": "Joints are grinding. Need a short halt.",
+        "text": "Hip joints are grinding. Need a short halt.",
         "stance": "Grumbling",
         "when": {
           "mood": "Weary",
@@ -293,7 +318,7 @@
       },
       {
         "id": "tav_sto_o_32",
-        "text": "Bandages are holding. Give the cuts a quiet stretch.",
+        "text": "Wraps are holding. Don't pull the stitches.",
         "stance": "Neutral",
         "when": {
           "mood": "Wounded",
@@ -302,7 +327,7 @@
       },
       {
         "id": "tav_sto_o_33",
-        "text": "Plating took a beating. Need a repair kit when we can.",
+        "text": "Plating took a beating. Need a repair kit soon.",
         "stance": "Neutral",
         "when": {
           "mood": "Wounded",
@@ -311,7 +336,7 @@
       },
       {
         "id": "tav_sto_o_34",
-        "text": "Things went our way. Keep a level head anyway.",
+        "text": "Things went our way. Keep a level head all the same.",
         "stance": "Reassuring",
         "when": {
           "mood": "Buoyant"
@@ -319,7 +344,7 @@
       },
       {
         "id": "tav_sto_o_35",
-        "text": "Solid work out there. Take the breather.",
+        "text": "Solid work out there. Take the pause.",
         "stance": "Reassuring",
         "when": {
           "mood": "Buoyant"
@@ -327,10 +352,62 @@
       },
       {
         "id": "tav_sto_o_36",
-        "text": "Stay alert. Even safe walls have cracks.",
+        "text": "Stay alert. Even thick walls have cracks.",
         "stance": "Wary",
         "when": {
-          "trust": "Low"
+          "trust": "Low",
+          "inSettlement": true
+        }
+      },
+      {
+        "id": "tav_sto_o_37",
+        "text": "{town}'s quiet enough. Check the shops before we roll.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_sto_o_38",
+        "text": "Count our medkits before anyone buys grog.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "tav_sto_o_39",
+        "text": "Good steel and a calm bench. Rare pairing.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_sto_o_40",
+        "text": "You've earned your keep on this road, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "tav_sto_o_41",
+        "text": "Rations are thin. Don't waste crumbs.",
+        "stance": "Wary",
+        "when": {
+          "hungry": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "tav_sto_o_42",
+        "text": "Keep my face out of the lantern light. Bounty's still warm.",
+        "stance": "Wary",
+        "when": {
+          "wanted": true,
+          "indoors": true
         }
       }
     ],
@@ -342,42 +419,54 @@
       },
       {
         "id": "tav_sto_r_02",
-        "text": "Agreed. Rest while it lasts.",
-        "stance": "Reassuring"
+        "text": "Agreed. Rest while it holds.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_sto_r_03",
-        "text": "No argument from me.",
-        "stance": "Neutral"
+        "text": "No argument here.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_sto_r_04",
-        "text": "Keep it steady and we will be fine.",
+        "text": "Keep it steady and we'll manage.",
         "stance": "Reassuring"
       },
       {
         "id": "tav_sto_r_05",
-        "text": "Right. Better to mend gear in peace than in a scrap.",
+        "text": "Right. Better to mend kit here than mid-scrap.",
         "stance": "Neutral"
       },
       {
         "id": "tav_sto_r_06",
-        "text": "True enough. Towns are for catching up, not getting soft.",
-        "stance": "Neutral"
+        "text": "True. {town}'s for resupply, not getting soft.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "tav_sto_r_07",
-        "text": "I hear you. Let us not waste the quiet.",
+        "text": "Heard you. Let's not waste the quiet.",
         "stance": "Neutral"
       },
       {
         "id": "tav_sto_r_08",
-        "text": "Good call. Check the packs before we step back out.",
-        "stance": "Neutral"
+        "text": "Good call. Check the packs before we head out.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_sto_r_09",
-        "text": "Could be worse. At least the wind stays outside.",
+        "text": "Could be worse. At least the wind's outside.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -385,7 +474,7 @@
       },
       {
         "id": "tav_sto_r_10",
-        "text": "Same here. A calm bench is rare enough.",
+        "text": "Same here. A quiet bench doesn't come cheap.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -401,7 +490,7 @@
       },
       {
         "id": "tav_sto_r_12",
-        "text": "Agreed. My joints could use a quick scrape too.",
+        "text": "Agreed. My joints need a scrape too.",
         "stance": "Neutral",
         "when": {
           "robot": true
@@ -409,15 +498,16 @@
       },
       {
         "id": "tav_sto_r_13",
-        "text": "Good. Glad we see it the same way.",
+        "text": "Glad we see it the same way.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_sto_r_14",
-        "text": "You have the right of it. Take a moment.",
+        "text": "You've got the right of it. Sit easy.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -433,7 +523,7 @@
       },
       {
         "id": "tav_sto_r_16",
-        "text": "Keep your voice down and we are fine.",
+        "text": "Keep your voice down and we're fine.",
         "stance": "Wary",
         "when": {
           "warmth": "Low"
@@ -444,12 +534,14 @@
         "text": "Late enough to keep one eye on the door.",
         "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "indoors": true,
+          "robot": false
         }
       },
       {
         "id": "tav_sto_r_18",
-        "text": "Dawn comes fast. Ready when you are.",
+        "text": "Dawn comes quick. Ready when you are.",
         "stance": "Neutral",
         "when": {
           "morning": true
@@ -457,31 +549,58 @@
       },
       {
         "id": "tav_sto_r_19",
-        "text": "We earned a pause. Sit.",
+        "text": "We earned the halt. Sit.",
         "stance": "Reassuring",
         "when": {
-          "mood": "Weary"
+          "mood": "Weary",
+          "indoors": true
         }
       },
       {
         "id": "tav_sto_r_20",
-        "text": "Let the bruises settle before we push again.",
+        "text": "Let the bruises settle before we push on.",
         "stance": "Reassuring",
         "when": {
           "mood": "Wounded",
           "robot": false
         }
+      },
+      {
+        "id": "tav_sto_r_21",
+        "text": "Watch remains clear. Take your time.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "tav_sto_r_22",
+        "text": "We'll sort supplies in {town}, then move.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_sto_r_23",
+        "text": "My frame's steady. Take the rest if you need it.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "tav_sto_r_24",
+        "text": "Noted, {listener}. Keep sharp.",
+        "stance": "Neutral"
       }
     ],
     "tavern.drywit.open": [
       {
         "id": "tav_dry_o_01",
-        "text": "Nothing on fire, nobody screaming. Practically a holiday.",
+        "text": "Nothing burning, nobody screaming. Practically a feast day.",
         "stance": "Neutral"
       },
       {
         "id": "tav_dry_o_02",
-        "text": "Look at that, four walls and a floor that is not trying to eat us.",
+        "text": "Four walls and a floor that isn't trying to eat us.",
         "stance": "Neutral",
         "when": {
           "indoors": true,
@@ -490,7 +609,7 @@
       },
       {
         "id": "tav_dry_o_03",
-        "text": "I almost forgot what a chair feels like.",
+        "text": "I'd almost forgotten what a chair feels like.",
         "stance": "Neutral",
         "when": {
           "indoors": true,
@@ -499,7 +618,7 @@
       },
       {
         "id": "tav_dry_o_04",
-        "text": "The decor is mostly dust, with a bold accent of older dust.",
+        "text": "Fine decor in here. Dust, accented with older dust.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -507,7 +626,7 @@
       },
       {
         "id": "tav_dry_o_05",
-        "text": "Prices in this town could make a bandit blush.",
+        "text": "{town}'s prices could make a highwayman blush.",
         "stance": "Grumbling",
         "when": {
           "inTown": true
@@ -515,7 +634,7 @@
       },
       {
         "id": "tav_dry_o_06",
-        "text": "Everyone here looks like they owe somebody cats.",
+        "text": "Half this crowd looks like they owe somebody cats.",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -523,12 +642,12 @@
       },
       {
         "id": "tav_dry_o_07",
-        "text": "Remarkable. A whole stretch without someone swinging a rusty pipe at us.",
+        "text": "Miracles happen. Nobody's swung a rusted pipe at us yet.",
         "stance": "Neutral"
       },
       {
         "id": "tav_dry_o_08",
-        "text": "If the bar keep waters this down any further, it will qualify as a bath.",
+        "text": "Water this grog down any further and it's bathwater.",
         "stance": "Grumbling",
         "when": {
           "indoors": true,
@@ -537,7 +656,7 @@
       },
       {
         "id": "tav_dry_o_09",
-        "text": "Nothing says hospitality like a guard sizing up your backpack.",
+        "text": "Nothing says welcome to {town} like a guard eyeing our packs.",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -545,12 +664,12 @@
       },
       {
         "id": "tav_dry_o_10",
-        "text": "I would say we look respectable, if anyone here knew the word.",
+        "text": "I'd call us respectable, if anyone here knew the word.",
         "stance": "Neutral"
       },
       {
         "id": "tav_dry_o_11",
-        "text": "My favorite part of town life is the faint smell of scorched meat and bad decisions.",
+        "text": "Ah, {town}. Burnt meat, spilled grog, and bad choices.",
         "stance": "Neutral",
         "when": {
           "inTown": true,
@@ -559,7 +678,7 @@
       },
       {
         "id": "tav_dry_o_12",
-        "text": "A lovely establishment. Only two crooked tables and one suspicious stain.",
+        "text": "Classy spot. Only two crooked tables and one mystery stain.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -567,7 +686,7 @@
       },
       {
         "id": "tav_dry_o_13",
-        "text": "My chassis has seen finer lounges, mostly before they collapsed.",
+        "text": "I've stood in grander halls, mostly before they fell down.",
         "stance": "Neutral",
         "when": {
           "indoors": true,
@@ -576,7 +695,7 @@
       },
       {
         "id": "tav_dry_o_14",
-        "text": "Fascinating how organics pay cats for fermented grain just to walk worse.",
+        "text": "Still funny watching fleshies pay cats just to walk crooked.",
         "stance": "Neutral",
         "when": {
           "indoors": true,
@@ -585,7 +704,7 @@
       },
       {
         "id": "tav_dry_o_15",
-        "text": "No corrosion in here, which puts this room ahead of half the continent.",
+        "text": "Dry roof, no acid leaks. Puts this place ahead of half the map.",
         "stance": "Neutral",
         "when": {
           "indoors": true,
@@ -594,23 +713,25 @@
       },
       {
         "id": "tav_dry_o_16",
-        "text": "Midnight in a border town. Always where the best ideas happen.",
+        "text": "Late watch in {town}. Where all the wisest mistakes start.",
         "stance": "Neutral",
         "when": {
-          "night": true
+          "night": true,
+          "inTown": true
         }
       },
       {
         "id": "tav_dry_o_17",
-        "text": "Sun is barely up and this place already looks tired.",
+        "text": "Sun's barely up and this street already looks worn out.",
         "stance": "Neutral",
         "when": {
-          "morning": true
+          "morning": true,
+          "inTown": true
         }
       },
       {
         "id": "tav_dry_o_18",
-        "text": "Good company, mediocre roof. I have settled for worse.",
+        "text": "Good company, crooked roof. I've settled for worse.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
@@ -619,7 +740,7 @@
       },
       {
         "id": "tav_dry_o_19",
-        "text": "If we survive long enough, we might even afford decent boots.",
+        "text": "Live much longer and we might even afford matching gear.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -627,7 +748,7 @@
       },
       {
         "id": "tav_dry_o_20",
-        "text": "Always a pleasure trading wit with someone who actually keeps up.",
+        "text": "Nice trading remarks with someone who actually keeps up.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -635,15 +756,16 @@
       },
       {
         "id": "tav_dry_o_21",
-        "text": "Try not to look too delighted by my company.",
+        "text": "Don't look too thrilled to be sharing the room with me.",
         "stance": "Grumbling",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "indoors": true
         }
       },
       {
         "id": "tav_dry_o_22",
-        "text": "Riveting silence. Truly the height of conversation.",
+        "text": "Frosty silence. Always my favorite talk.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
@@ -651,7 +773,7 @@
       },
       {
         "id": "tav_dry_o_23",
-        "text": "My feet are filing a formal complaint.",
+        "text": "My feet are staging a mutiny.",
         "stance": "Grumbling",
         "when": {
           "mood": "Weary",
@@ -660,7 +782,7 @@
       },
       {
         "id": "tav_dry_o_24",
-        "text": "My leg actuators are making a sound that definitely costs cats.",
+        "text": "My knee joint's making a noise that definitely costs cats.",
         "stance": "Grumbling",
         "when": {
           "mood": "Weary",
@@ -669,7 +791,7 @@
       },
       {
         "id": "tav_dry_o_25",
-        "text": "Nothing like fresh bandages to tie an outfit together.",
+        "text": "Nothing pulls an outfit together like fresh bloodstained wraps.",
         "stance": "Neutral",
         "when": {
           "mood": "Wounded",
@@ -678,7 +800,7 @@
       },
       {
         "id": "tav_dry_o_26",
-        "text": "A few new dents. Adds character, supposedly.",
+        "text": "A couple fresh dents. Adds character, or so they tell me.",
         "stance": "Neutral",
         "when": {
           "mood": "Wounded",
@@ -687,7 +809,7 @@
       },
       {
         "id": "tav_dry_o_27",
-        "text": "Things are going suspiciously well. Nobody jinx it.",
+        "text": "Things are going far too smoothly. Nobody say it out loud.",
         "stance": "Reassuring",
         "when": {
           "mood": "Buoyant"
@@ -695,7 +817,7 @@
       },
       {
         "id": "tav_dry_o_28",
-        "text": "Do not look now, but I think we are actually ahead for once.",
+        "text": "Don't look now, {listener}, I think we're actually ahead.",
         "stance": "Reassuring",
         "when": {
           "mood": "Buoyant"
@@ -703,50 +825,109 @@
       },
       {
         "id": "tav_dry_o_29",
-        "text": "Funny how everyone in here suddenly stops talking when we walk past.",
+        "text": "Funny how the whole room goes quiet whenever we walk past.",
+        "stance": "Wary",
+        "when": {
+          "trust": "Low",
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_dry_o_30",
+        "text": "Charming crowd. I'm counting my pouches twice.",
         "stance": "Wary",
         "when": {
           "trust": "Low"
         }
       },
       {
-        "id": "tav_dry_o_30",
-        "text": "Charming crowd. I am counting my pockets twice.",
+        "id": "tav_dry_o_31",
+        "text": "If {town} had softer benches, we'd never leave.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true,
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_dry_o_32",
+        "text": "My belly thinks my throat's been cut. Where's the food?",
+        "stance": "Grumbling",
+        "when": {
+          "hungry": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "tav_dry_o_33",
+        "text": "Walking into {town} with a price on my head keeps things lively.",
         "stance": "Wary",
         "when": {
-          "trust": "Low"
+          "wanted": true,
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_dry_o_34",
+        "text": "You actually know what you're doing, {listener}. Rare gift.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "tav_dry_o_35",
+        "text": "Oil's black as tar, joints still turn. Good enough for {town}.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true,
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_dry_o_36",
+        "text": "Still beats squatting in a cage.",
+        "stance": "Reassuring",
+        "when": {
+          "exSlave": true
         }
       }
     ],
     "tavern.drywit.reply": [
       {
         "id": "tav_dry_r_01",
-        "text": "High praise for this corner of the map.",
-        "stance": "Neutral"
+        "text": "High praise for this corner of the dirt.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_dry_r_02",
-        "text": "Careful, you almost sound optimistic.",
-        "stance": "Neutral"
+        "text": "Careful, {listener}, you almost sound hopeful.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_dry_r_03",
-        "text": "Do not get too comfortable. The road gets jealous.",
+        "text": "Don't get too cozy. The road gets jealous.",
         "stance": "Neutral"
       },
       {
         "id": "tav_dry_r_04",
-        "text": "If that is the bar we are setting, we cleared it by an inch.",
+        "text": "Low bar, and yet we cleared it with room to spare.",
         "stance": "Neutral"
       },
       {
         "id": "tav_dry_r_05",
-        "text": "You have a real gift for stating the grimly obvious.",
+        "text": "You've got a real knack for stating the obvious.",
         "stance": "Neutral"
       },
       {
         "id": "tav_dry_r_06",
-        "text": "I will take dull over bleeding any hour.",
+        "text": "I'll take boredom over bleeding out any time.",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -754,7 +935,7 @@
       },
       {
         "id": "tav_dry_r_07",
-        "text": "I will take dull over sparking hydraulics any hour.",
+        "text": "I'll take boredom over cracked plating any time.",
         "stance": "Reassuring",
         "when": {
           "robot": true
@@ -762,28 +943,33 @@
       },
       {
         "id": "tav_dry_r_08",
-        "text": "Now there is a plan I can get behind.",
-        "stance": "Reassuring"
+        "text": "Now there's a plan I won't argue with.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_dry_r_09",
-        "text": "At least the company makes up for the scenery.",
+        "text": "At least the company makes up for the furnishings.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "indoors": true
         }
       },
       {
         "id": "tav_dry_r_10",
-        "text": "See, this is why I keep you around.",
+        "text": "See, that's why we keep you around.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_dry_r_11",
-        "text": "Thrilling as ever.",
+        "text": "Delightful chat, truly.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
@@ -791,7 +977,7 @@
       },
       {
         "id": "tav_dry_r_12",
-        "text": "Do not strain yourself being polite.",
+        "text": "Don't strain anything trying to sound pleasant.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
@@ -799,7 +985,7 @@
       },
       {
         "id": "tav_dry_r_13",
-        "text": "My aching back seconds that motion.",
+        "text": "My sore back seconds that.",
         "stance": "Grumbling",
         "when": {
           "mood": "Weary",
@@ -808,7 +994,7 @@
       },
       {
         "id": "tav_dry_r_14",
-        "text": "Late hour, thin patience. Fair enough.",
+        "text": "Late watch, thin patience. Fair enough.",
         "stance": "Neutral",
         "when": {
           "night": true
@@ -816,16 +1002,15 @@
       },
       {
         "id": "tav_dry_r_15",
-        "text": "Morning people should be taxed.",
+        "text": "Dawn cheer ought to carry a fine.",
         "stance": "Grumbling",
         "when": {
-          "morning": true,
-          "robot": false
+          "morning": true
         }
       },
       {
         "id": "tav_dry_r_16",
-        "text": "Enjoy the roof while nobody is charging rent by the minute.",
+        "text": "Enjoy the roof before somebody invents a roof tax.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -833,22 +1018,56 @@
       },
       {
         "id": "tav_dry_r_17",
-        "text": "I am keeping one eye on the door just to stay in practice.",
+        "text": "Keeping the doorway in sight, purely out of habit.",
         "stance": "Wary",
         "when": {
-          "trust": "Low"
+          "trust": "Low",
+          "indoors": true
         }
       },
       {
         "id": "tav_dry_r_18",
-        "text": "A rare moment of sense. Let us savor it.",
+        "text": "A flash of good sense. Let's not waste it.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "tav_dry_r_19",
+        "text": "{town} hasn't robbed us blind yet. Small mercies.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_dry_r_20",
+        "text": "Long as nobody starts a bar fight, I'm happy.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_dry_r_21",
+        "text": "Hard to argue when you're right.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "tav_dry_r_22",
+        "text": "We're upright and unchained. I'll call it even.",
         "stance": "Neutral"
       }
     ],
     "tavern.prickly.open": [
       {
         "id": "tav_pri_o_01",
-        "text": "Place is cramped and loud. Hate sitting around.",
+        "text": "Cramped room, loud mouths. Hate sitting idle.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
@@ -856,7 +1075,7 @@
       },
       {
         "id": "tav_pri_o_02",
-        "text": "Half these locals are staring. Wish they would mind their own business.",
+        "text": "Half of {town} is staring at us. Mind your own plates.",
         "stance": "Grumbling",
         "when": {
           "inTown": true
@@ -864,7 +1083,7 @@
       },
       {
         "id": "tav_pri_o_03",
-        "text": "Floor is filthy, prices are a joke, and we are still here.",
+        "text": "Filthy floor, crooked prices, and we're still parked here.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
@@ -872,7 +1091,7 @@
       },
       {
         "id": "tav_pri_o_04",
-        "text": "Too many elbows in one room.",
+        "text": "Too many elbows packed into one room.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
@@ -880,12 +1099,12 @@
       },
       {
         "id": "tav_pri_o_05",
-        "text": "Do not ask me to make small talk. I am not in the mood.",
+        "text": "Don't rope me into small talk. Not in the mood.",
         "stance": "Grumbling"
       },
       {
         "id": "tav_pri_o_06",
-        "text": "Every merchant in this town acts like they are doing us a favor.",
+        "text": "Every trader in {town} acts like they're doing us a favor.",
         "stance": "Grumbling",
         "when": {
           "inTown": true
@@ -893,20 +1112,24 @@
       },
       {
         "id": "tav_pri_o_07",
-        "text": "Sitting idle just gives people ideas.",
-        "stance": "Wary"
-      },
-      {
-        "id": "tav_pri_o_08",
-        "text": "If one more bystander bumps my shoulder, we are having words.",
-        "stance": "Grumbling",
+        "text": "Sitting still just gives local cutpurses ideas.",
+        "stance": "Wary",
         "when": {
           "inTown": true
         }
       },
       {
+        "id": "tav_pri_o_08",
+        "text": "Next drunk who bumps my shoulder loses teeth.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true,
+          "robot": false
+        }
+      },
+      {
         "id": "tav_pri_o_09",
-        "text": "Air in here is thick enough to chew.",
+        "text": "Air in here smells like wet leather and stale sweat.",
         "stance": "Grumbling",
         "when": {
           "indoors": true,
@@ -915,7 +1138,7 @@
       },
       {
         "id": "tav_pri_o_10",
-        "text": "Food here tastes like dry leather and regret.",
+        "text": "Grub here chews like boiled boot leather.",
         "stance": "Grumbling",
         "when": {
           "indoors": true,
@@ -924,7 +1147,7 @@
       },
       {
         "id": "tav_pri_o_11",
-        "text": "Everything in this room is sticky or rusted.",
+        "text": "Everything in this dump is sticky or rusted shut.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
@@ -932,15 +1155,16 @@
       },
       {
         "id": "tav_pri_o_12",
-        "text": "Even the dust in this town is irritating.",
+        "text": "Even the dust in {town} gets on my last nerve.",
         "stance": "Grumbling",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "robot": false
         }
       },
       {
         "id": "tav_pri_o_13",
-        "text": "Condensation in here is bad for my seals. Let us not linger.",
+        "text": "Damp air's bad for my casing. Let's not rot in here.",
         "stance": "Grumbling",
         "when": {
           "indoors": true,
@@ -949,7 +1173,7 @@
       },
       {
         "id": "tav_pri_o_14",
-        "text": "People keep tapping my hull like I am a statue. Annoying.",
+        "text": "Locals keep eyeing my frame like scrap metal. Annoying.",
         "stance": "Grumbling",
         "when": {
           "inTown": true,
@@ -958,15 +1182,16 @@
       },
       {
         "id": "tav_pri_o_15",
-        "text": "Dark out and everyone in here still has too much to say.",
+        "text": "Pitch dark out and these fools still won't shut up.",
         "stance": "Grumbling",
         "when": {
-          "night": true
+          "night": true,
+          "indoors": true
         }
       },
       {
         "id": "tav_pri_o_16",
-        "text": "Too early for chatter. Leave it alone.",
+        "text": "Too early for chatter. Leave it be.",
         "stance": "Grumbling",
         "when": {
           "morning": true
@@ -974,23 +1199,25 @@
       },
       {
         "id": "tav_pri_o_17",
-        "text": "You are less unbearable than the rest of this crowd, I will give you that.",
+        "text": "You're less annoying than the rest of this room. Barely.",
         "stance": "Neutral",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "indoors": true
         }
       },
       {
         "id": "tav_pri_o_18",
-        "text": "Stay close. At least you know how to shut up when it counts.",
+        "text": "Sit here. At least you know when to stay quiet.",
         "stance": "Neutral",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "indoors": true
         }
       },
       {
         "id": "tav_pri_o_19",
-        "text": "Do not hover over me.",
+        "text": "Quit hovering behind me.",
         "stance": "Accusing",
         "when": {
           "warmth": "Low"
@@ -998,7 +1225,7 @@
       },
       {
         "id": "tav_pri_o_20",
-        "text": "Find another corner to stand in.",
+        "text": "Go stand somewhere else.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
@@ -1006,16 +1233,17 @@
       },
       {
         "id": "tav_pri_o_21",
-        "text": "My legs are cooked and this bench is splintered.",
+        "text": "Legs are dead and this bench is full of splinters.",
         "stance": "Grumbling",
         "when": {
           "mood": "Weary",
-          "robot": false
+          "robot": false,
+          "indoors": true
         }
       },
       {
         "id": "tav_pri_o_22",
-        "text": "Whole body aches. Do not poke at me.",
+        "text": "Everything hurts. Don't bump the bandages.",
         "stance": "Grumbling",
         "when": {
           "mood": "Wounded",
@@ -1024,7 +1252,7 @@
       },
       {
         "id": "tav_pri_o_23",
-        "text": "Dented plating and zero patience. Great combination.",
+        "text": "Bent plating and thin patience. Keep clear.",
         "stance": "Grumbling",
         "when": {
           "mood": "Wounded",
@@ -1033,7 +1261,7 @@
       },
       {
         "id": "tav_pri_o_24",
-        "text": "Went better than expected. Do not let it go to your head.",
+        "text": "Went smooth for once. Don't let it make you sloppy.",
         "stance": "Neutral",
         "when": {
           "mood": "Buoyant"
@@ -1041,42 +1269,87 @@
       },
       {
         "id": "tav_pri_o_25",
-        "text": "Do not trust half the faces in this room.",
+        "text": "Don't trust half the faces in this room.",
         "stance": "Wary",
         "when": {
-          "trust": "Low"
+          "trust": "Low",
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_pri_o_26",
+        "text": "Belly's empty and the counter service is glacial.",
+        "stance": "Grumbling",
+        "when": {
+          "hungry": true,
+          "indoors": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "tav_pri_o_27",
+        "text": "{town}'s guards keep eyeing us. Buy supplies and move.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_pri_o_28",
+        "text": "My metal arm's pinching at the socket again.",
+        "stance": "Grumbling",
+        "when": {
+          "prosthetic": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "tav_pri_o_29",
+        "text": "You handle yourself alright, {listener}. Don't get smug.",
+        "stance": "Neutral",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "tav_pri_o_30",
+        "text": "Watch the door. Bounty hunters love dumps like this.",
+        "stance": "Wary",
+        "when": {
+          "wanted": true,
+          "indoors": true
         }
       }
     ],
     "tavern.prickly.reply": [
       {
         "id": "tav_pri_r_01",
-        "text": "Yeah, whatever. Just do not drag this out.",
+        "text": "Yeah, fine. Just don't drag it out.",
         "stance": "Grumbling"
       },
       {
         "id": "tav_pri_r_02",
-        "text": "Easy for you to say.",
+        "text": "Easy enough for you to say.",
         "stance": "Grumbling"
       },
       {
         "id": "tav_pri_r_03",
-        "text": "Not everything needs a speech.",
+        "text": "Not every pause needs a speech.",
         "stance": "Grumbling"
       },
       {
         "id": "tav_pri_r_04",
-        "text": "Fine. Just keep your gear out of my way.",
+        "text": "Fine. Just keep your pack out of my way.",
         "stance": "Grumbling"
       },
       {
         "id": "tav_pri_r_05",
-        "text": "If we are done talking, let us actually do something.",
+        "text": "If we're done talking, let's get moving.",
         "stance": "Grumbling"
       },
       {
         "id": "tav_pri_r_06",
-        "text": "Sure. Wake me when something useful happens.",
+        "text": "Wake me when something worth hearing happens.",
         "stance": "Grumbling",
         "when": {
           "robot": false
@@ -1084,7 +1357,7 @@
       },
       {
         "id": "tav_pri_r_07",
-        "text": "Noted. Still do not like this place.",
+        "text": "Heard you. Still don't like {town}.",
         "stance": "Grumbling",
         "when": {
           "inTown": true
@@ -1092,28 +1365,33 @@
       },
       {
         "id": "tav_pri_r_08",
-        "text": "Hmph. Suppose you are not completely wrong.",
-        "stance": "Neutral"
+        "text": "Hmph. You aren't wrong, for once.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_pri_r_09",
-        "text": "Fair. You actually make sense once in a while.",
+        "text": "Fair. You talk sense now and then.",
         "stance": "Neutral",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_pri_r_10",
-        "text": "Fine. Sit here if you want.",
+        "text": "Fine. Pull up a seat if you want.",
         "stance": "Neutral",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "indoors": true
         }
       },
       {
         "id": "tav_pri_r_11",
-        "text": "Keep your opinions to yourself.",
+        "text": "Keep your thoughts to yourself.",
         "stance": "Accusing",
         "when": {
           "warmth": "Low"
@@ -1121,7 +1399,7 @@
       },
       {
         "id": "tav_pri_r_12",
-        "text": "Did I ask for your commentary?",
+        "text": "Did I ask what you thought?",
         "stance": "Accusing",
         "when": {
           "warmth": "Low"
@@ -1129,15 +1407,16 @@
       },
       {
         "id": "tav_pri_r_13",
-        "text": "Too tired to argue with you right now.",
+        "text": "Too worn out to argue with you right now.",
         "stance": "Grumbling",
         "when": {
-          "mood": "Weary"
+          "mood": "Weary",
+          "robot": false
         }
       },
       {
         "id": "tav_pri_r_14",
-        "text": "Late enough to drop the chatter.",
+        "text": "Late enough to cut the chatter.",
         "stance": "Grumbling",
         "when": {
           "night": true
@@ -1145,7 +1424,7 @@
       },
       {
         "id": "tav_pri_r_15",
-        "text": "Do not start with me at first light.",
+        "text": "Don't start with me at dawn.",
         "stance": "Grumbling",
         "when": {
           "morning": true
@@ -1153,17 +1432,47 @@
       },
       {
         "id": "tav_pri_r_16",
-        "text": "Keep your voice low. Ears everywhere.",
+        "text": "Lower your voice. Too many listeners.",
         "stance": "Wary",
         "when": {
           "trust": "Low"
+        }
+      },
+      {
+        "id": "tav_pri_r_17",
+        "text": "Long as the gear gets mended, I don't care.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "tav_pri_r_18",
+        "text": "Just buy what we need and clear {town}'s gate.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_pri_r_19",
+        "text": "My joints need oil more than talk.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "tav_pri_r_20",
+        "text": "Alright, {listener}. Point taken.",
+        "stance": "Neutral",
+        "when": {
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       }
     ],
     "tavern.warmhearted.open": [
       {
         "id": "tav_war_o_01",
-        "text": "Feels good to sit under a roof for a bit.",
+        "text": "Feels good sitting under a real roof for a spell.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -1171,7 +1480,7 @@
       },
       {
         "id": "tav_war_o_02",
-        "text": "Catch your breath while we have the chance. Everyone earned it.",
+        "text": "Catch your breath while it's quiet. Everyone earned it.",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -1179,7 +1488,7 @@
       },
       {
         "id": "tav_war_o_03",
-        "text": "Nice to hear normal voices instead of steel for a change.",
+        "text": "Good hearing normal chatter in {town} instead of clashing steel.",
         "stance": "Reassuring",
         "when": {
           "inTown": true
@@ -1187,7 +1496,7 @@
       },
       {
         "id": "tav_war_o_04",
-        "text": "Hope everyone gets a proper meal before we head back out.",
+        "text": "Let's get everyone a real meal before we hit the road.",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -1195,7 +1504,7 @@
       },
       {
         "id": "tav_war_o_05",
-        "text": "Stretch your legs and take the load off. The road will wait.",
+        "text": "Rest your legs and drop the packs. The dust'll wait.",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -1203,7 +1512,7 @@
       },
       {
         "id": "tav_war_o_06",
-        "text": "Good to see folks still keeping the lights on out here.",
+        "text": "Good seeing {town} still keeping the lamps lit.",
         "stance": "Reassuring",
         "when": {
           "inTown": true
@@ -1211,7 +1520,7 @@
       },
       {
         "id": "tav_war_o_07",
-        "text": "Pull up a stool. No need to stand on ceremony.",
+        "text": "Grab a stool, {listener}. No need to stand guard indoors.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -1219,12 +1528,15 @@
       },
       {
         "id": "tav_war_o_08",
-        "text": "Quiet moments like this are what keep a squad sane.",
-        "stance": "Reassuring"
+        "text": "Quiet breathers like this keep a crew from cracking.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
       },
       {
         "id": "tav_war_o_09",
-        "text": "Grab some water and let your shoulders drop.",
+        "text": "Pass the water round and let your shoulders drop.",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -1232,12 +1544,15 @@
       },
       {
         "id": "tav_war_o_10",
-        "text": "Check in on each other while it is peaceful.",
-        "stance": "Reassuring"
+        "text": "Check on each other while we've got calm walls around us.",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": true
+        }
       },
       {
         "id": "tav_war_o_11",
-        "text": "Even a rough tavern feels like home with the right crew.",
+        "text": "Even a rough bar feels warm with the right crew.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -1245,7 +1560,7 @@
       },
       {
         "id": "tav_war_o_12",
-        "text": "Good shelter. Glad we made it in without trouble.",
+        "text": "Solid roof, quiet floor. Glad we made it in clean.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -1253,7 +1568,7 @@
       },
       {
         "id": "tav_war_o_13",
-        "text": "My optics do not get tired, but it is good to see the rest of you resting.",
+        "text": "My frame doesn't wear down, so sit first and rest.",
         "stance": "Reassuring",
         "when": {
           "robot": true
@@ -1261,7 +1576,7 @@
       },
       {
         "id": "tav_war_o_14",
-        "text": "Take a breather. I can keep watch while you recharge.",
+        "text": "Take the pause. I'll keep watch while you recover.",
         "stance": "Reassuring",
         "when": {
           "robot": true
@@ -1269,15 +1584,16 @@
       },
       {
         "id": "tav_war_o_15",
-        "text": "Quiet cycle in here. Good for everyone's nerves.",
+        "text": "Calm room. Good chance for the crew to steady up.",
         "stance": "Reassuring",
         "when": {
-          "robot": true
+          "robot": true,
+          "indoors": true
         }
       },
       {
         "id": "tav_war_o_16",
-        "text": "Warm lamps against the dark. Glad we are inside for the night.",
+        "text": "Warm lamps against the dark. Glad we're indoors.",
         "stance": "Reassuring",
         "when": {
           "night": true,
@@ -1286,7 +1602,7 @@
       },
       {
         "id": "tav_war_o_17",
-        "text": "Late hour. Rest easy while the watch is calm.",
+        "text": "Late watch is quiet. Take some rest while it holds.",
         "stance": "Reassuring",
         "when": {
           "night": true
@@ -1294,7 +1610,7 @@
       },
       {
         "id": "tav_war_o_18",
-        "text": "Fresh morning. Hope the road treats us kindly.",
+        "text": "Clean dawn light. Hope the trail treats us gentler.",
         "stance": "Reassuring",
         "when": {
           "morning": true
@@ -1302,7 +1618,7 @@
       },
       {
         "id": "tav_war_o_19",
-        "text": "Good to see you still smiling through all this.",
+        "text": "Good seeing you hold up through all this, {listener}.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1310,7 +1626,7 @@
       },
       {
         "id": "tav_war_o_20",
-        "text": "Honestly, I would not trade this crew for anything.",
+        "text": "Wouldn't trade this crew for a noble's purse.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1318,7 +1634,7 @@
       },
       {
         "id": "tav_war_o_21",
-        "text": "Stick close. Always glad when you are in the room.",
+        "text": "Pull up close. Always easier when you're nearby.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1326,15 +1642,16 @@
       },
       {
         "id": "tav_war_o_22",
-        "text": "I know things are tense between us, but we can still share a roof.",
+        "text": "Things are stiff between us, sure, but we can share a roof.",
         "stance": "Neutral",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "indoors": true
         }
       },
       {
         "id": "tav_war_o_23",
-        "text": "We do not have to be best friends to take a breather in peace.",
+        "text": "We don't have to like each other to rest in peace.",
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
@@ -1342,7 +1659,7 @@
       },
       {
         "id": "tav_war_o_24",
-        "text": "You look worn out. Sit down and let me watch the packs.",
+        "text": "You look worn through. Sit down, I've got the bags.",
         "stance": "Reassuring",
         "when": {
           "mood": "Weary",
@@ -1351,7 +1668,7 @@
       },
       {
         "id": "tav_war_o_25",
-        "text": "Rough stretch on the legs. Take a real rest.",
+        "text": "Hard miles on the feet. Take a real sit-down.",
         "stance": "Reassuring",
         "when": {
           "mood": "Weary",
@@ -1360,16 +1677,17 @@
       },
       {
         "id": "tav_war_o_26",
-        "text": "Take it easy on those bandages. No rushing.",
+        "text": "Go easy on those wraps. No tearing stitches indoors.",
         "stance": "Reassuring",
         "when": {
           "mood": "Wounded",
-          "robot": false
+          "robot": false,
+          "indoors": true
         }
       },
       {
         "id": "tav_war_o_27",
-        "text": "Take care of those dents before we push again.",
+        "text": "Let's hammer those dents straight before we march out.",
         "stance": "Reassuring",
         "when": {
           "mood": "Wounded",
@@ -1378,7 +1696,7 @@
       },
       {
         "id": "tav_war_o_28",
-        "text": "Feels like our luck is finally turning.",
+        "text": "Feels like our luck's finally turning a corner.",
         "stance": "Reassuring",
         "when": {
           "mood": "Buoyant"
@@ -1386,63 +1704,120 @@
       },
       {
         "id": "tav_war_o_29",
-        "text": "Look at us, still standing and still together. Good feeling.",
+        "text": "All of us upright and under one roof. Can't ask for better.",
         "stance": "Reassuring",
         "when": {
-          "mood": "Buoyant"
+          "mood": "Buoyant",
+          "indoors": true
         }
       },
       {
         "id": "tav_war_o_30",
-        "text": "Stay close together. This place feels a little uneasy.",
+        "text": "Stay close together. {town} has an uneasy edge right now.",
         "stance": "Wary",
         "when": {
-          "trust": "Low"
+          "trust": "Low",
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_war_o_31",
+        "text": "Anyone running short on dried meat? Take half of mine.",
+        "stance": "Reassuring",
+        "when": {
+          "hungry": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "tav_war_o_32",
+        "text": "Feels good walking {town} without shackles biting in.",
+        "stance": "Reassuring",
+        "when": {
+          "exSlave": true,
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_war_o_33",
+        "text": "You've kept this outfit steady, {listener}. Means a lot.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "tav_war_o_34",
+        "text": "Let's check the general store in {town} for clean kits.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
         }
       }
     ],
     "tavern.warmhearted.reply": [
       {
         "id": "tav_war_r_01",
-        "text": "Right there with you. Good to pause.",
-        "stance": "Reassuring"
+        "text": "Right with you. Good to pause.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_war_r_02",
-        "text": "Couldn't agree more. Let us enjoy the calm.",
-        "stance": "Reassuring"
+        "text": "Couldn't agree more. Let's use the quiet.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_war_r_03",
-        "text": "Glad you said it. Everyone needed to hear that.",
-        "stance": "Reassuring"
+        "text": "Glad you said it, {listener}. Needed hearing.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring",
+          "warmth": "NotLow"
+        }
       },
       {
         "id": "tav_war_r_04",
-        "text": "Makes the rough miles worth it, doesn't it?",
-        "stance": "Reassuring"
+        "text": "Makes the hard miles worth walking, doesn't it?",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_war_r_05",
-        "text": "Take your time. Nobody is rushing you.",
-        "stance": "Reassuring"
+        "text": "Take your time. Nobody's rushing us out the door.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
       },
       {
         "id": "tav_war_r_06",
-        "text": "That is the spirit. Rest up while we can.",
-        "stance": "Reassuring"
+        "text": "That's the spirit. Rest while we've got shelter.",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": true,
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_war_r_07",
-        "text": "Good thinking. Let us get everyone fed and sorted.",
+        "text": "Good call. Let's get everybody fed and sorted.",
         "stance": "Reassuring",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_war_r_08",
-        "text": "I will keep an eye on things while you rest.",
+        "text": "I'll watch the gear while the rest of you settle.",
         "stance": "Reassuring",
         "when": {
           "robot": true
@@ -1450,23 +1825,25 @@
       },
       {
         "id": "tav_war_r_09",
-        "text": "Always good talking with you.",
+        "text": "Always good talking things over with you.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_war_r_10",
-        "text": "You always know how to steady the room.",
+        "text": "You always know how to steady the crew.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_war_r_11",
-        "text": "Fair enough. I will give you some space.",
+        "text": "Fair enough. I'll leave you some room.",
         "stance": "Neutral",
         "when": {
           "warmth": "Low"
@@ -1474,15 +1851,16 @@
       },
       {
         "id": "tav_war_r_12",
-        "text": "Heard you. No hard feelings.",
+        "text": "Heard you. No bad blood from me.",
         "stance": "Neutral",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "robot": false
         }
       },
       {
         "id": "tav_war_r_13",
-        "text": "Sit down before you keel over. We have time.",
+        "text": "Sit before you drop. We've got the watch covered.",
         "stance": "Reassuring",
         "when": {
           "mood": "Weary",
@@ -1491,7 +1869,7 @@
       },
       {
         "id": "tav_war_r_14",
-        "text": "Sleep well if you can. Night is quiet.",
+        "text": "Get some sleep if you can. Watch is calm.",
         "stance": "Reassuring",
         "when": {
           "night": true,
@@ -1500,7 +1878,7 @@
       },
       {
         "id": "tav_war_r_15",
-        "text": "Morning light looks good on this crew.",
+        "text": "Dawn light suits this crew.",
         "stance": "Reassuring",
         "when": {
           "morning": true
@@ -1508,17 +1886,47 @@
       },
       {
         "id": "tav_war_r_16",
-        "text": "Let us stay sharp anyway, just in case.",
+        "text": "Let's stay alert all the same, just in case.",
         "stance": "Wary",
         "when": {
           "trust": "Low"
+        }
+      },
+      {
+        "id": "tav_war_r_17",
+        "text": "{town}'s treated us alright so far. Let's restock clean.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_war_r_18",
+        "text": "No rush at all. Let the dust settle.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "tav_war_r_19",
+        "text": "Heard you. I'll keep watch on my side.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "tav_war_r_20",
+        "text": "You've got good instincts, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       }
     ],
     "tavern.guarded.open": [
       {
         "id": "tav_gua_o_01",
-        "text": "Sit with your back to the wall. Habit worth keeping.",
+        "text": "Sit with your back to solid stone. Habit worth keeping.",
         "stance": "Wary",
         "when": {
           "indoors": true
@@ -1526,7 +1934,7 @@
       },
       {
         "id": "tav_gua_o_02",
-        "text": "Count the exits before you drop your pack.",
+        "text": "Count the doors before you unbuckle your pack.",
         "stance": "Wary",
         "when": {
           "indoors": true
@@ -1534,7 +1942,7 @@
       },
       {
         "id": "tav_gua_o_03",
-        "text": "Towns look calm right up until they are not.",
+        "text": "{town} looks calm right up until steel comes out.",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -1542,7 +1950,7 @@
       },
       {
         "id": "tav_gua_o_04",
-        "text": "Keep your coin pouch inside your coat.",
+        "text": "Keep your cats tucked inside your coat in {town}.",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -1550,20 +1958,20 @@
       },
       {
         "id": "tav_gua_o_05",
-        "text": "Quiet crowd. Could mean peace, could mean somebody is waiting.",
+        "text": "Quiet room. Either peaceful, or somebody's waiting.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "indoors": true
         }
       },
       {
         "id": "tav_gua_o_06",
-        "text": "Watch the hands, not the smiles.",
+        "text": "Watch people's hands, never their smiles.",
         "stance": "Wary"
       },
       {
         "id": "tav_gua_o_07",
-        "text": "Do not leave gear unattended, even behind friendly gates.",
+        "text": "Don't leave packs unguarded, even behind friendly gates.",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -1571,7 +1979,7 @@
       },
       {
         "id": "tav_gua_o_08",
-        "text": "Keep conversations light. Walls in these places are thin.",
+        "text": "Keep talk thin. Walls in places like this leak.",
         "stance": "Wary",
         "when": {
           "indoors": true
@@ -1579,15 +1987,16 @@
       },
       {
         "id": "tav_gua_o_09",
-        "text": "Two ways out of here. Good to know both.",
+        "text": "Know your way out before the second cup.",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "robot": false
         }
       },
       {
         "id": "tav_gua_o_10",
-        "text": "Drink from your own skin if you do not know the keeper.",
+        "text": "Drink from your own canteen if you don't trust the counter.",
         "stance": "Wary",
         "when": {
           "indoors": true,
@@ -1596,7 +2005,7 @@
       },
       {
         "id": "tav_gua_o_11",
-        "text": "Stay fed, stay light, stay ready to move.",
+        "text": "Eat light, pack tight, stay ready to move.",
         "stance": "Wary",
         "when": {
           "robot": false
@@ -1604,7 +2013,7 @@
       },
       {
         "id": "tav_gua_o_12",
-        "text": "Locals are watching our weapons. Keep them slung.",
+        "text": "Guards in {town} are sizing up our blades. Keep them slung.",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -1612,7 +2021,7 @@
       },
       {
         "id": "tav_gua_o_13",
-        "text": "Keep my diagnostic port covered in public. Too many scavengers around.",
+        "text": "Keep spare repair kits hidden. Tech scavengers watch Skeletons.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -1621,23 +2030,24 @@
       },
       {
         "id": "tav_gua_o_14",
-        "text": "Sensors read calm, which never means safe.",
+        "text": "Quiet streets don't mean safe streets. Keep scanning.",
         "stance": "Wary",
         "when": {
-          "robot": true
+          "inTown": true
         }
       },
       {
         "id": "tav_gua_o_15",
-        "text": "Night draws the wrong kind of traffic to the gate.",
+        "text": "Dark brings desperate folk toward the gates.",
         "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "inTown": true
         }
       },
       {
         "id": "tav_gua_o_16",
-        "text": "Dark streets hide too much. Keep tight indoors.",
+        "text": "Alleys hide too much after sundown. Stay inside.",
         "stance": "Wary",
         "when": {
           "night": true,
@@ -1646,7 +2056,7 @@
       },
       {
         "id": "tav_gua_o_17",
-        "text": "Early hour is quiet. Best time to spot who is watching.",
+        "text": "Dawn's quiet. Easiest time to spot who's lingering.",
         "stance": "Wary",
         "when": {
           "morning": true
@@ -1654,7 +2064,7 @@
       },
       {
         "id": "tav_gua_o_18",
-        "text": "I do not trust many people, so take it seriously when I say you are solid.",
+        "text": "I don't trust easy, {listener}, so hear me: you're solid.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1662,7 +2072,7 @@
       },
       {
         "id": "tav_gua_o_19",
-        "text": "With you watching the other side, I can almost relax.",
+        "text": "With you covering the blind side, I can almost rest.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1670,7 +2080,7 @@
       },
       {
         "id": "tav_gua_o_20",
-        "text": "Keep your distance and we will not have a problem.",
+        "text": "Keep three paces clear and we won't have trouble.",
         "stance": "Wary",
         "when": {
           "warmth": "Low"
@@ -1678,7 +2088,7 @@
       },
       {
         "id": "tav_gua_o_21",
-        "text": "I am not sharing plans with people I barely trust.",
+        "text": "I don't talk routes with people I don't trust.",
         "stance": "Wary",
         "when": {
           "warmth": "Low"
@@ -1686,7 +2096,7 @@
       },
       {
         "id": "tav_gua_o_22",
-        "text": "Tired people make sloppy mistakes. Stay awake.",
+        "text": "Worn-out crews miss tells. Stay sharp.",
         "stance": "Wary",
         "when": {
           "mood": "Weary",
@@ -1695,7 +2105,7 @@
       },
       {
         "id": "tav_gua_o_23",
-        "text": "Wounded is when vultures notice you. Hide the limp.",
+        "text": "Limping in public draws vultures. Hide the wound.",
         "stance": "Wary",
         "when": {
           "mood": "Wounded",
@@ -1704,7 +2114,7 @@
       },
       {
         "id": "tav_gua_o_24",
-        "text": "Good run, sure. Still do not drop your guard.",
+        "text": "Clean run so far. Don't let it make us careless.",
         "stance": "Neutral",
         "when": {
           "mood": "Buoyant"
@@ -1712,22 +2122,58 @@
       },
       {
         "id": "tav_gua_o_25",
-        "text": "Too many eyes in here. Keep it brief.",
+        "text": "Too many strangers listening. Keep it short.",
         "stance": "Wary",
         "when": {
           "trust": "Low"
+        }
+      },
+      {
+        "id": "tav_gua_o_26",
+        "text": "Bounty hunters work taverns first. Watch the corner tables.",
+        "stance": "Wary",
+        "when": {
+          "wanted": true,
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_gua_o_27",
+        "text": "Check {town}'s gate watch before we haul anything valuable.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_gua_o_28",
+        "text": "Slavers still work the roads outside. Don't travel sloppy.",
+        "stance": "Wary",
+        "when": {
+          "exSlave": true
+        }
+      },
+      {
+        "id": "tav_gua_o_29",
+        "text": "Respect how clean you keep your watch, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
         }
       }
     ],
     "tavern.guarded.reply": [
       {
         "id": "tav_gua_r_01",
-        "text": "Maybe. Still keeping an eye on the door.",
-        "stance": "Wary"
+        "text": "Maybe. Still watching the doorway.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
       },
       {
         "id": "tav_gua_r_02",
-        "text": "Good. Just do not get careless.",
+        "text": "Fair. Just don't get careless.",
         "stance": "Wary"
       },
       {
@@ -1737,30 +2183,34 @@
       },
       {
         "id": "tav_gua_r_04",
-        "text": "Hope you are right. I still check the corners.",
-        "stance": "Wary"
-      },
-      {
-        "id": "tav_gua_r_05",
-        "text": "Keep it quiet and keep it moving.",
-        "stance": "Wary"
-      },
-      {
-        "id": "tav_gua_r_06",
-        "text": "Calm does not last. Use it while it holds.",
-        "stance": "Wary"
-      },
-      {
-        "id": "tav_gua_r_07",
-        "text": "Smart. Never put all your gear on the floor.",
-        "stance": "Neutral",
+        "text": "Hope so. I'm still checking the corners.",
+        "stance": "Wary",
         "when": {
           "indoors": true
         }
       },
       {
+        "id": "tav_gua_r_05",
+        "text": "Keep it low and keep it brief.",
+        "stance": "Wary"
+      },
+      {
+        "id": "tav_gua_r_06",
+        "text": "Calm never holds long. Use it smart.",
+        "stance": "Wary"
+      },
+      {
+        "id": "tav_gua_r_07",
+        "text": "Smart. Never unstrap every bag at once.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true,
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
         "id": "tav_gua_r_08",
-        "text": "Fair point. I will take the watch near the door.",
+        "text": "Right. I'll take the seat facing the door.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -1768,23 +2218,26 @@
       },
       {
         "id": "tav_gua_r_09",
-        "text": "You have good instincts. Glad you are here.",
+        "text": "Good instincts, {listener}. Glad you're here.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_gua_r_10",
-        "text": "I trust your read on this room.",
+        "text": "I trust your read on {town}.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "inTown": true,
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_gua_r_11",
-        "text": "Keep your eyes to yourself.",
+        "text": "Mind your own sector.",
         "stance": "Wary",
         "when": {
           "warmth": "Low"
@@ -1792,7 +2245,7 @@
       },
       {
         "id": "tav_gua_r_12",
-        "text": "I heard you. No need to repeat it.",
+        "text": "Heard you the first time.",
         "stance": "Wary",
         "when": {
           "warmth": "Low"
@@ -1800,7 +2253,7 @@
       },
       {
         "id": "tav_gua_r_13",
-        "text": "Rest in shifts if we have to. Not all at once.",
+        "text": "Rest in shifts, never all together.",
         "stance": "Wary",
         "when": {
           "mood": "Weary"
@@ -1808,7 +2261,7 @@
       },
       {
         "id": "tav_gua_r_14",
-        "text": "Night is no time to drop our guard.",
+        "text": "After dark's the worst time to go soft.",
         "stance": "Wary",
         "when": {
           "night": true
@@ -1816,17 +2269,44 @@
       },
       {
         "id": "tav_gua_r_15",
-        "text": "Watch the streets at first light. Patrols rotate.",
+        "text": "Watch the gate change at dawn. Guards get sloppy.",
         "stance": "Wary",
         "when": {
-          "morning": true
+          "morning": true,
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_gua_r_16",
+        "text": "Quiet room's fine. Keep steel in reach.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_gua_r_17",
+        "text": "Agreed. Buy supplies in {town} and don't flash coin.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true,
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "tav_gua_r_18",
+        "text": "My frame's ready if the room turns ugly.",
+        "stance": "Wary",
+        "when": {
+          "robot": true,
+          "indoors": true
         }
       }
     ],
     "tavern.rattled.open": [
       {
         "id": "tav_rat_o_01",
-        "text": "Thank goodness for solid walls. My nerves needed a roof.",
+        "text": "Thank goodness for thick walls. Needed off that road.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -1834,7 +2314,7 @@
       },
       {
         "id": "tav_rat_o_02",
-        "text": "Are the gates locked? Just checking.",
+        "text": "{town}'s gates stay barred against raiders, right?",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -1842,12 +2322,15 @@
       },
       {
         "id": "tav_rat_o_03",
-        "text": "Feels strange being somewhere nobody is chasing us.",
-        "stance": "Neutral"
+        "text": "Feels strange sitting somewhere nothing's chasing us.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
       },
       {
         "id": "tav_rat_o_04",
-        "text": "Did you hear that outside, or was that just the wind?",
+        "text": "Was that shouting outside, or just the wind?",
         "stance": "Wary",
         "when": {
           "indoors": true
@@ -1855,12 +2338,12 @@
       },
       {
         "id": "tav_rat_o_05",
-        "text": "Let us not rush back out there. A little peace will not hurt.",
+        "text": "Let's not rush back out. Quiet won't kill us.",
         "stance": "Neutral"
       },
       {
         "id": "tav_rat_o_06",
-        "text": "My hands are still shaking a bit. Need a minute.",
+        "text": "Hands won't quit shaking yet. Give me a second.",
         "stance": "Wary",
         "when": {
           "robot": false
@@ -1868,7 +2351,7 @@
       },
       {
         "id": "tav_rat_o_07",
-        "text": "Every time the door creaks my heart jumps.",
+        "text": "Every time that door creaks my heart jumps.",
         "stance": "Wary",
         "when": {
           "indoors": true,
@@ -1877,7 +2360,7 @@
       },
       {
         "id": "tav_rat_o_08",
-        "text": "Town guards look tough enough, right? Please say yes.",
+        "text": "The watch in {town} can hold the gate, can't they?",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -1885,7 +2368,7 @@
       },
       {
         "id": "tav_rat_o_09",
-        "text": "Let us sit near the back, away from the doorway.",
+        "text": "Let's sit near the back wall, clear of the door.",
         "stance": "Wary",
         "when": {
           "indoors": true
@@ -1893,7 +2376,7 @@
       },
       {
         "id": "tav_rat_o_10",
-        "text": "Could really use a hot bowl and zero surprises.",
+        "text": "Hot food and zero surprises. That's all I'm asking.",
         "stance": "Neutral",
         "when": {
           "indoors": true,
@@ -1902,7 +2385,7 @@
       },
       {
         "id": "tav_rat_o_11",
-        "text": "My threat-tracking loop is still spiking. Need a quiet cycle.",
+        "text": "Joints are still rattling from the road. Need a calm stop.",
         "stance": "Wary",
         "when": {
           "robot": true
@@ -1910,7 +2393,7 @@
       },
       {
         "id": "tav_rat_o_12",
-        "text": "Too many footsteps outside. Keep the door in view.",
+        "text": "Too much heavy clanking outside. Watch the doorway.",
         "stance": "Wary",
         "when": {
           "indoors": true,
@@ -1919,15 +2402,16 @@
       },
       {
         "id": "tav_rat_o_13",
-        "text": "Hate how dark it gets once the sun drops.",
+        "text": "Hate how black it gets past the walls after sundown.",
         "stance": "Wary",
         "when": {
-          "night": true
+          "night": true,
+          "inSettlement": true
         }
       },
       {
         "id": "tav_rat_o_14",
-        "text": "Night noises always sound like raiders to me.",
+        "text": "Every scrape after dark sounds like raiders to me.",
         "stance": "Wary",
         "when": {
           "night": true
@@ -1935,7 +2419,7 @@
       },
       {
         "id": "tav_rat_o_15",
-        "text": "Glad the sun is back up. Everything looks less awful in daylight.",
+        "text": "Sun's up, thank goodness. Everything looks worse in the dark.",
         "stance": "Reassuring",
         "when": {
           "morning": true
@@ -1943,7 +2427,7 @@
       },
       {
         "id": "tav_rat_o_16",
-        "text": "Honestly feel a lot steadier when you are nearby.",
+        "text": "Always settle down quicker when you're nearby, {listener}.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1951,7 +2435,7 @@
       },
       {
         "id": "tav_rat_o_17",
-        "text": "Thanks for not making fun of me when I jump at shadows.",
+        "text": "Thanks for not mocking me when I jump at noise.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1959,7 +2443,7 @@
       },
       {
         "id": "tav_rat_o_18",
-        "text": "Please do not sneak up on me like that.",
+        "text": "Don't walk up behind me quiet like that.",
         "stance": "Wary",
         "when": {
           "warmth": "Low"
@@ -1967,15 +2451,16 @@
       },
       {
         "id": "tav_rat_o_19",
-        "text": "Everything feels heavy. Can we just sit a while?",
+        "text": "Everything's dragging. Can we just sit still a bit?",
         "stance": "Grumbling",
         "when": {
-          "mood": "Weary"
+          "mood": "Weary",
+          "indoors": true
         }
       },
       {
         "id": "tav_rat_o_20",
-        "text": "Stitches are pulling. Really do not want another fight.",
+        "text": "Stitches keep pulling. Really can't take another scrap.",
         "stance": "Wary",
         "when": {
           "mood": "Wounded",
@@ -1984,25 +2469,62 @@
       },
       {
         "id": "tav_rat_o_21",
-        "text": "We actually made it in one piece. What a relief.",
+        "text": "We actually walked into {town} intact. What a relief.",
         "stance": "Reassuring",
         "when": {
-          "mood": "Buoyant"
+          "mood": "Buoyant",
+          "inTown": true
         }
       },
       {
         "id": "tav_rat_o_22",
-        "text": "People in here are looking at us funny. Should we leave?",
+        "text": "Folks across the room keep eyeing us. Should we move?",
         "stance": "Wary",
         "when": {
-          "trust": "Low"
+          "trust": "Low",
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_rat_o_23",
+        "text": "Did that guard just look at my face? Bounty's making me sweat.",
+        "stance": "Wary",
+        "when": {
+          "wanted": true,
+          "inTown": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "tav_rat_o_24",
+        "text": "Stomach's twisting. Tell me we've got cats for food.",
+        "stance": "Wary",
+        "when": {
+          "hungry": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "tav_rat_o_25",
+        "text": "You know how to keep us alive, {listener}. Sticking by you.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "tav_rat_o_26",
+        "text": "Still check my wrists sometimes, just making sure the irons are gone.",
+        "stance": "Wary",
+        "when": {
+          "exSlave": true
         }
       }
     ],
     "tavern.rattled.reply": [
       {
         "id": "tav_rat_r_01",
-        "text": "Right, right. Trying to breathe.",
+        "text": "Right, right. Catching my breath.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -2010,53 +2532,65 @@
       },
       {
         "id": "tav_rat_r_02",
-        "text": "Hope so. I really hope so.",
+        "text": "Hope you're right. Really hope so.",
         "stance": "Wary"
       },
       {
         "id": "tav_rat_r_03",
-        "text": "Okay. Staying put sounds like the smartest plan.",
-        "stance": "Neutral"
+        "text": "Alright. Staying put sounds smart to me.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_rat_r_04",
-        "text": "Good. If you are calm, I can try to be calm.",
-        "stance": "Reassuring"
+        "text": "If you aren't worried, I'll try not to be.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_rat_r_05",
-        "text": "Just tell me if you see trouble coming, alright?",
+        "text": "Just warn me fast if anything looks wrong, alright?",
         "stance": "Wary"
       },
       {
         "id": "tav_rat_r_06",
-        "text": "I will stay right beside you. Safer in a group.",
+        "text": "Sticking right beside the group. Safer that way.",
         "stance": "Neutral"
       },
       {
         "id": "tav_rat_r_07",
-        "text": "Yeah, a quiet stop is exactly what I needed.",
-        "stance": "Reassuring"
+        "text": "Yeah, a quiet roof was overdue.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true,
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_rat_r_08",
-        "text": "Thanks. Hearing that actually helps.",
+        "text": "Thanks, {listener}. Hearing that helps.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_rat_r_09",
-        "text": "You always keep me from panicking.",
+        "text": "You're good at keeping me from bolting.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_rat_r_10",
-        "text": "Look, I am just being careful, alright?",
+        "text": "Look, caution keeps people alive, alright?",
         "stance": "Wary",
         "when": {
           "warmth": "Low"
@@ -2064,7 +2598,7 @@
       },
       {
         "id": "tav_rat_r_11",
-        "text": "Just let me catch my breath first.",
+        "text": "Let me get my wind back first.",
         "stance": "Wary",
         "when": {
           "mood": "Weary",
@@ -2073,7 +2607,7 @@
       },
       {
         "id": "tav_rat_r_12",
-        "text": "Wake me if anything happens. Actually, no, do not let anything happen.",
+        "text": "Wake me if trouble starts. Better yet, don't let it start.",
         "stance": "Wary",
         "when": {
           "night": true,
@@ -2082,7 +2616,7 @@
       },
       {
         "id": "tav_rat_r_13",
-        "text": "Daylight helps. A little.",
+        "text": "Daylight helps. A bit, anyway.",
         "stance": "Neutral",
         "when": {
           "morning": true
@@ -2090,22 +2624,43 @@
       },
       {
         "id": "tav_rat_r_14",
-        "text": "Let us stick close. I do not like the looks we are getting.",
+        "text": "Stay close. Don't like the stares in here.",
         "stance": "Wary",
         "when": {
-          "trust": "Low"
+          "trust": "Low",
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_rat_r_15",
+        "text": "Long as {town}'s gates hold, I'm fine.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_rat_r_16",
+        "text": "My frame's steady enough now. Let's stay under cover.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true,
+          "indoors": true
         }
       }
     ],
     "tavern.blunt.open": [
       {
         "id": "tav_blu_o_01",
-        "text": "Sit. Rest. Move when ready.",
-        "stance": "Neutral"
+        "text": "Sit. Rest. March when ready.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
       },
       {
         "id": "tav_blu_o_02",
-        "text": "Good roof. Bad floor. Still beats sand.",
+        "text": "Sound roof. Dirty floor. Beats sand.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -2113,7 +2668,7 @@
       },
       {
         "id": "tav_blu_o_03",
-        "text": "Eat, patch up, check blades.",
+        "text": "Eat, wrap cuts, check steel.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -2121,7 +2676,7 @@
       },
       {
         "id": "tav_blu_o_04",
-        "text": "Clean oil, check bolts, move on.",
+        "text": "Oil joints, check bolts, move on.",
         "stance": "Neutral",
         "when": {
           "robot": true
@@ -2129,7 +2684,7 @@
       },
       {
         "id": "tav_blu_o_05",
-        "text": "Quiet town. Good.",
+        "text": "{town}'s quiet. Good.",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -2137,12 +2692,12 @@
       },
       {
         "id": "tav_blu_o_06",
-        "text": "No trouble here. Let us keep it that way.",
+        "text": "No trouble here. Keep it that way.",
         "stance": "Neutral"
       },
       {
         "id": "tav_blu_o_07",
-        "text": "Stock up while the shop is open.",
+        "text": "Restock while {town}'s stalls are open.",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -2150,17 +2705,20 @@
       },
       {
         "id": "tav_blu_o_08",
-        "text": "Packs are heavy. Sort them now.",
+        "text": "Packs are cluttered. Sort them.",
         "stance": "Neutral"
       },
       {
         "id": "tav_blu_o_09",
-        "text": "Enough standing around. Sit or work.",
-        "stance": "Neutral"
+        "text": "Quit hovering. Sit or work.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
       },
       {
         "id": "tav_blu_o_10",
-        "text": "Water is cheap here. Fill up.",
+        "text": "Water's here. Fill the skins.",
         "stance": "Neutral",
         "when": {
           "inTown": true,
@@ -2169,7 +2727,7 @@
       },
       {
         "id": "tav_blu_o_11",
-        "text": "Food first. Talk later.",
+        "text": "Food first. Talk after.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -2177,7 +2735,7 @@
       },
       {
         "id": "tav_blu_o_12",
-        "text": "Keep your gear dry.",
+        "text": "Keep the kit dry.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -2185,7 +2743,7 @@
       },
       {
         "id": "tav_blu_o_13",
-        "text": "Dark out. Stay inside till we need to move.",
+        "text": "Dark out. Stay under roof.",
         "stance": "Neutral",
         "when": {
           "night": true,
@@ -2194,7 +2752,7 @@
       },
       {
         "id": "tav_blu_o_14",
-        "text": "Night watch. Stay awake.",
+        "text": "Night watch. Stay sharp.",
         "stance": "Wary",
         "when": {
           "night": true
@@ -2202,7 +2760,7 @@
       },
       {
         "id": "tav_blu_o_15",
-        "text": "Sun is up. Time to move.",
+        "text": "Sun's up. Pack the bags.",
         "stance": "Neutral",
         "when": {
           "morning": true
@@ -2210,7 +2768,7 @@
       },
       {
         "id": "tav_blu_o_16",
-        "text": "You pull your weight. Good.",
+        "text": "You pull your weight, {listener}. Good.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -2218,7 +2776,7 @@
       },
       {
         "id": "tav_blu_o_17",
-        "text": "Good crew. No dead weight.",
+        "text": "Solid crew. Zero slackers.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -2226,7 +2784,7 @@
       },
       {
         "id": "tav_blu_o_18",
-        "text": "Say less. Do more.",
+        "text": "Less talk. More work.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
@@ -2234,7 +2792,7 @@
       },
       {
         "id": "tav_blu_o_19",
-        "text": "Stay out of my space.",
+        "text": "Step back. Giving me crowding.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
@@ -2242,16 +2800,17 @@
       },
       {
         "id": "tav_blu_o_20",
-        "text": "Legs are done. Need a seat.",
+        "text": "Legs are spent. Taking a bench.",
         "stance": "Grumbling",
         "when": {
           "mood": "Weary",
-          "robot": false
+          "robot": false,
+          "indoors": true
         }
       },
       {
         "id": "tav_blu_o_21",
-        "text": "Servos need rest. Short stop.",
+        "text": "Servos grinding. Short halt.",
         "stance": "Grumbling",
         "when": {
           "mood": "Weary",
@@ -2260,7 +2819,7 @@
       },
       {
         "id": "tav_blu_o_22",
-        "text": "Still sore. Need bandages, not talk.",
+        "text": "Cuts ache. Bandages, not chatter.",
         "stance": "Grumbling",
         "when": {
           "mood": "Wounded",
@@ -2269,7 +2828,7 @@
       },
       {
         "id": "tav_blu_o_23",
-        "text": "Good work. Keep it up.",
+        "text": "Clean run. Keep it up.",
         "stance": "Reassuring",
         "when": {
           "mood": "Buoyant"
@@ -2277,10 +2836,45 @@
       },
       {
         "id": "tav_blu_o_24",
-        "text": "Shady crowd. Watch your pack.",
+        "text": "Rough crowd. Watch your pack.",
         "stance": "Wary",
         "when": {
           "trust": "Low"
+        }
+      },
+      {
+        "id": "tav_blu_o_25",
+        "text": "Need rations. Stomach's empty.",
+        "stance": "Grumbling",
+        "when": {
+          "hungry": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "tav_blu_o_26",
+        "text": "Bounty's hot. Keep low in {town}.",
+        "stance": "Wary",
+        "when": {
+          "wanted": true,
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_blu_o_27",
+        "text": "You lead clean, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "tav_blu_o_28",
+        "text": "Check repair kits before we leave {town}.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true,
+          "inTown": true
         }
       }
     ],
@@ -2288,7 +2882,10 @@
       {
         "id": "tav_blu_r_01",
         "text": "Agreed.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_blu_r_02",
@@ -2298,39 +2895,52 @@
       {
         "id": "tav_blu_r_03",
         "text": "Makes sense.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_blu_r_04",
-        "text": "Good. Let us do that.",
-        "stance": "Neutral"
+        "text": "Good. Do it.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_blu_r_05",
-        "text": "No point arguing. Do it.",
+        "text": "Plain enough.",
         "stance": "Neutral"
       },
       {
         "id": "tav_blu_r_06",
-        "text": "Fair enough. Rest up.",
-        "stance": "Reassuring"
+        "text": "Fair. Rest up.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_blu_r_07",
-        "text": "Less talk, more rest.",
+        "text": "Less talk. Rest.",
         "stance": "Neutral"
       },
       {
         "id": "tav_blu_r_08",
-        "text": "Good call.",
-        "stance": "Reassuring"
+        "text": "Smart call.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_blu_r_09",
-        "text": "Glad we agree.",
+        "text": "With you.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
@@ -2351,7 +2961,7 @@
       },
       {
         "id": "tav_blu_r_12",
-        "text": "Not interested.",
+        "text": "Don't care.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
@@ -2359,15 +2969,16 @@
       },
       {
         "id": "tav_blu_r_13",
-        "text": "Too tired to chat.",
+        "text": "Too beat to talk.",
         "stance": "Grumbling",
         "when": {
-          "mood": "Weary"
+          "mood": "Weary",
+          "robot": false
         }
       },
       {
         "id": "tav_blu_r_14",
-        "text": "Keep watch. Night is long.",
+        "text": "Watch the dark.",
         "stance": "Wary",
         "when": {
           "night": true
@@ -2375,17 +2986,33 @@
       },
       {
         "id": "tav_blu_r_15",
-        "text": "Up and moving. Good.",
+        "text": "Packed and ready.",
         "stance": "Neutral",
         "when": {
           "morning": true
+        }
+      },
+      {
+        "id": "tav_blu_r_16",
+        "text": "Stock up in {town}, then march.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_blu_r_17",
+        "text": "Frame's ready.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
         }
       }
     ],
     "tavern.brash.open": [
       {
         "id": "tav_bra_o_01",
-        "text": "Too quiet in here. Feels like everyone is half asleep.",
+        "text": "Dead quiet in here! Did the whole bar keel over?",
         "stance": "Bragging",
         "when": {
           "indoors": true
@@ -2393,7 +3020,7 @@
       },
       {
         "id": "tav_bra_o_02",
-        "text": "Give me a hot meal and a stiff drink, then point me at the next fight.",
+        "text": "Hot meat, strong grog, then point me at the next brawl!",
         "stance": "Bragging",
         "when": {
           "indoors": true,
@@ -2402,7 +3029,7 @@
       },
       {
         "id": "tav_bra_o_03",
-        "text": "Look at these locals staring. Let them look.",
+        "text": "Locals in {town} keep staring. Let 'em look!",
         "stance": "Bragging",
         "when": {
           "inTown": true
@@ -2410,20 +3037,21 @@
       },
       {
         "id": "tav_bra_o_04",
-        "text": "Nothing wrong with a breather, long as we do not grow roots.",
+        "text": "Short halt's fine, long as we don't grow roots.",
         "stance": "Neutral"
       },
       {
         "id": "tav_bra_o_05",
-        "text": "Bet half this tavern has never left the town walls.",
+        "text": "Bet half this bar's never stepped past {town}'s gates.",
         "stance": "Bragging",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "inTown": true
         }
       },
       {
         "id": "tav_bra_o_06",
-        "text": "We walk in covered in road dust and the whole room clears space. Love it.",
+        "text": "We walk in caked in road grit and tables clear fast. Love it.",
         "stance": "Bragging",
         "when": {
           "indoors": true
@@ -2431,12 +3059,12 @@
       },
       {
         "id": "tav_bra_o_07",
-        "text": "Patch the armor, sharpen the steel, and let us find something worth hitting.",
+        "text": "Hammer the plates, whet the blades, and let's find real work.",
         "stance": "Bragging"
       },
       {
         "id": "tav_bra_o_08",
-        "text": "If the food is decent, I might even stay polite.",
+        "text": "Feed me decent stew and I might even behave.",
         "stance": "Neutral",
         "when": {
           "indoors": true,
@@ -2445,7 +3073,7 @@
       },
       {
         "id": "tav_bra_o_09",
-        "text": "A roof is nice, sure, but I did not sign up to sit on benches.",
+        "text": "Roofs are fine, sure, I just didn't sign on to warm benches.",
         "stance": "Grumbling",
         "when": {
           "indoors": true
@@ -2453,7 +3081,7 @@
       },
       {
         "id": "tav_bra_o_10",
-        "text": "Check out the bounties while we are in town. Easy cats.",
+        "text": "Check {town}'s bounty board! Easy cats waiting out there.",
         "stance": "Bragging",
         "when": {
           "inTown": true
@@ -2461,7 +3089,7 @@
       },
       {
         "id": "tav_bra_o_11",
-        "text": "Oil up the joints and let us roll. This room is dull.",
+        "text": "Oil the joints and let's roll. Sitting indoors bores me stiff.",
         "stance": "Bragging",
         "when": {
           "indoors": true,
@@ -2470,7 +3098,7 @@
       },
       {
         "id": "tav_bra_o_12",
-        "text": "Still gleaming under the dust. Nothing breaks this frame.",
+        "text": "Still shining under the dust. Nothing cracks this frame!",
         "stance": "Bragging",
         "when": {
           "robot": true
@@ -2478,66 +3106,73 @@
       },
       {
         "id": "tav_bra_o_13",
-        "text": "Night is just starting and half the town is already hiding.",
+        "text": "Night's barely started and half of {town}'s barred the shutters.",
         "stance": "Bragging",
         "when": {
-          "night": true
+          "night": true,
+          "inTown": true
         }
       },
       {
         "id": "tav_bra_o_14",
-        "text": "Sun is up! Let us quit sitting around and make some noise.",
+        "text": "Sun's up! Off the benches and let's stir up the road!",
         "stance": "Bragging",
         "when": {
-          "morning": true
+          "morning": true,
+          "indoors": true
         }
       },
       {
         "id": "tav_bra_o_15",
-        "text": "Now this is a crew worth drinking with!",
+        "text": "Now here's a crew worth raising a mug with!",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
-          "robot": false
+          "robot": false,
+          "indoors": true
         }
       },
       {
         "id": "tav_bra_o_16",
-        "text": "Best company on this side of the map. No contest.",
+        "text": "Toughest outfit in {town}, hands down.",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "inTown": true
         }
       },
       {
         "id": "tav_bra_o_17",
-        "text": "Quit scowling over there. If you want to test me, say so.",
+        "text": "Quit glaring across the room. Got something to test, step up.",
         "stance": "Accusing",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "indoors": true
         }
       },
       {
         "id": "tav_bra_o_18",
-        "text": "Yeah, yeah, even I need five minutes off my feet.",
+        "text": "Alright, alright, even my legs want a bench now and then.",
         "stance": "Grumbling",
         "when": {
           "mood": "Weary",
-          "robot": false
+          "robot": false,
+          "indoors": true
         }
       },
       {
         "id": "tav_bra_o_19",
-        "text": "A few scratches will not keep me on a stool for long.",
+        "text": "Couple fresh cuts won't pin me to a stool for long.",
         "stance": "Bragging",
         "when": {
           "mood": "Wounded",
-          "robot": false
+          "robot": false,
+          "indoors": true
         }
       },
       {
         "id": "tav_bra_o_20",
-        "text": "Dents just prove I was in the thick of it.",
+        "text": "Dented chestplate just proves I took the front line!",
         "stance": "Bragging",
         "when": {
           "mood": "Wounded",
@@ -2546,7 +3181,7 @@
       },
       {
         "id": "tav_bra_o_21",
-        "text": "We are unstoppable right now. Next crew that tries us is in for a surprise.",
+        "text": "We're rolling hot! Pity the next gang that tries us.",
         "stance": "Bragging",
         "when": {
           "mood": "Buoyant"
@@ -2554,27 +3189,68 @@
       },
       {
         "id": "tav_bra_o_22",
-        "text": "Whole room looks twitchy. Let them try something.",
+        "text": "Room's full of shifty stares. Let 'em try their luck.",
         "stance": "Wary",
         "when": {
-          "trust": "Low"
+          "trust": "Low",
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_bra_o_23",
+        "text": "Get some meat on the table before I eat the counter!",
+        "stance": "Grumbling",
+        "when": {
+          "hungry": true,
+          "indoors": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "tav_bra_o_24",
+        "text": "Poster on {town}'s wall doesn't even get my good side!",
+        "stance": "Bragging",
+        "when": {
+          "wanted": true,
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_bra_o_25",
+        "text": "Metal limb hits twice as hard in a bar brawl!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true,
+          "robot": false,
+          "indoors": true
+        }
+      },
+      {
+        "id": "tav_bra_o_26",
+        "text": "You've got real grit, {listener}. Glad you're swinging with us.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
         }
       }
     ],
     "tavern.brash.reply": [
       {
         "id": "tav_bra_r_01",
-        "text": "Hah! Now you are talking.",
-        "stance": "Reassuring"
+        "text": "Hah! Now you're talking!",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring,Bragging"
+        }
       },
       {
         "id": "tav_bra_r_02",
-        "text": "Fine, fine, we take a breather. Then we move.",
+        "text": "Fine, short halt. Then we hit the road.",
         "stance": "Neutral"
       },
       {
         "id": "tav_bra_r_03",
-        "text": "You worry too much. We can handle anything in this town.",
+        "text": "Relax! Nothing in {town} wants a piece of us.",
         "stance": "Bragging",
         "when": {
           "inTown": true
@@ -2582,36 +3258,42 @@
       },
       {
         "id": "tav_bra_r_04",
-        "text": "Good call. Full belly, heavy swing.",
+        "text": "Smart call. Full belly, heavier swing!",
         "stance": "Reassuring",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_bra_r_05",
-        "text": "Good call. Tight bolts, heavy swing.",
+        "text": "Smart call. Tight bolts, heavier swing!",
         "stance": "Reassuring",
         "when": {
-          "robot": true
+          "robot": true,
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_bra_r_06",
-        "text": "Count me in. Just do not let us get soft.",
-        "stance": "Reassuring"
+        "text": "I'm in. Just don't let us go soft.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "tav_bra_r_07",
-        "text": "I like how you think.",
+        "text": "Like the way you think, {listener}!",
         "stance": "Reassuring",
         "when": {
-          "warmth": "High"
+          "warmth": "High",
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "tav_bra_r_08",
-        "text": "Always ready to roll with you.",
+        "text": "Ready to roll whenever you call it.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -2619,15 +3301,16 @@
       },
       {
         "id": "tav_bra_r_09",
-        "text": "Keep talking like that and see where it gets you.",
+        "text": "Keep flapping your jaw and see where it lands you.",
         "stance": "Accusing",
         "when": {
-          "warmth": "Low"
+          "warmth": "Low",
+          "robot": false
         }
       },
       {
         "id": "tav_bra_r_10",
-        "text": "Save the lecture for someone who cares.",
+        "text": "Save the lecture for somebody softer.",
         "stance": "Grumbling",
         "when": {
           "warmth": "Low"
@@ -2635,16 +3318,17 @@
       },
       {
         "id": "tav_bra_r_11",
-        "text": "Alright, alright, my legs can use the bench.",
+        "text": "Fair enough, my feet won't turn down a bench.",
         "stance": "Neutral",
         "when": {
           "mood": "Weary",
-          "robot": false
+          "robot": false,
+          "indoors": true
         }
       },
       {
         "id": "tav_bra_r_12",
-        "text": "Night or day, makes no difference to me.",
+        "text": "Dark or noon, doesn't slow me down.",
         "stance": "Bragging",
         "when": {
           "night": true
@@ -2652,7 +3336,7 @@
       },
       {
         "id": "tav_bra_r_13",
-        "text": "Up before the dust settles. That is how I like it.",
+        "text": "Moving before the dust settles. That's how we win!",
         "stance": "Bragging",
         "when": {
           "morning": true
@@ -2660,10 +3344,26 @@
       },
       {
         "id": "tav_bra_r_14",
-        "text": "Let them stare. Means they know better than to start anything.",
+        "text": "Let 'em stare. Means they know better than to test us.",
         "stance": "Bragging",
         "when": {
           "trust": "Low"
+        }
+      },
+      {
+        "id": "tav_bra_r_15",
+        "text": "Grab supplies in {town} and let's find real action.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "tav_bra_r_16",
+        "text": "Keep pushing that tone and find out.",
+        "stance": "Accusing",
+        "when": {
+          "warmth": "Low"
         }
       }
     ]

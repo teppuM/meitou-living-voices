@@ -9,8 +9,13 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <NoWarn>$(NoWarn);CS8524</NoWarn>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <MeitouBin Condition="'$(MeitouBin)' == ''">$(MSBuildThisFileDirectory)../../../official/Meitou-0.26.3-nightly.20261205-win-x64/Meitou-0.26.3-nightly.20261205-win-x64/</MeitouBin>
+    <MeitouBin Condition="'$(MeitouBin)' == ''">$(MSBuildThisFileDirectory)../../../official/Meitou-0.27.1-nightly.20261213-win-x64/Meitou-0.27.1-nightly.20261213-win-x64/</MeitouBin>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The dialogue audit tests the editor rows and the chatter gaps directly. -->
+    <InternalsVisibleTo Include="DialogueAudit" />
+  </ItemGroup>
 
   <Target Name="RequireReleaseGame" BeforeTargets="ResolveAssemblyReferences">
     <GetAssemblyIdentity AssemblyFiles="$(MeitouBin)MeitouClient.dll">

@@ -36,6 +36,31 @@ public enum ActivityKind : byte
 }
 
 /// <summary>
+/// The crime a crime line is about, in the mod's own terms (<see cref="DialogueTokens.KindOf"/> maps the game's crime codes,
+/// whose numbering and names are the engine's). Packs name these in a line's <c>crime</c> condition, alongside the groups
+/// <c>Stealing</c> and <c>Violence</c>. Numbers are permanent.
+/// </summary>
+public enum SpokenCrime : byte
+{
+    None = 0,
+    Theft = 1,
+    Burglary = 2,
+    CropTheft = 3,
+    UniformTheft = 4,
+    Fencing = 5,
+    Smuggling = 6,
+    Looting = 7,
+    Trespassing = 8,
+    Assault = 9,
+    Murder = 10,
+    AttackingNoble = 11,
+    Enslaving = 12,
+    Kidnapping = 13,
+    Jailbreak = 14,
+    FreeingPrisoners = 15,
+}
+
+/// <summary>
 /// Filter predicate for a JSON-defined dialogue line. Every null field is ignored (matches anything).
 /// Pre-parsed at load time into value fields so runtime evaluation does zero string parsing or allocation.
 /// </summary>
@@ -64,19 +89,31 @@ public sealed class DialogueCondition
     public bool? SubjectLostLimb { get; init; }
     public bool? RoomFormal { get; init; }
     public bool? RoomGuarded { get; init; }
+    // Game hours, from HoursFrom up to (not including) HoursTo, wrapping past midnight when From > To; -1 = any.
+    public sbyte HoursFrom { get; init; } = -1;
+    public sbyte HoursTo { get; init; } = -1;
 
     public byte WeatherMask { get; init; } // 0 = any; bit (1 << (int)WeatherKind)
     public ushort ActivityMask { get; init; } // 0 = any; bit (1 << (int)ActivityKind)
+    public ushort CrimeMask { get; init; } // 0 = any; bit (1 << (int)SpokenCrime); a turn with no crime never matches
     public byte MoodMask { get; init; } // 0 = any; bit (1 << (int)MoodKind)
     public byte WarmthMask { get; init; } // 0 = any; bit (1 << (int)RegardBand)
     public byte TrustMask { get; init; } // 0 = any; bit (1 << (int)RegardBand)
     public byte RespectMask { get; init; } // 0 = any; bit (1 << (int)RegardBand)
-    public byte VoiceMask { get; init; } // 0 = any; bit (1 << (int)VoiceArchetype)
+    // The speaker's own personality sliders, as bands (PersonalityProfile.AxisBand): 0 = any; bit (1 << (int)RegardBand)
+    public byte PersonalWarmthMask { get; init; }
+    public byte BoldnessMask { get; init; }
+    public byte PrideMask { get; init; }
+    public byte CadenceMask { get; init; }
+    public ulong VoiceMask { get; init; } // 0 = any; bit (1 << VoiceDef.Index), VoiceRegistry.UnknownVoiceBit for a name no pack declares
     public byte CultureMask { get; init; } // 0 = any; bit (1 << (int)CultureTag)
     public ushort TopicMask { get; init; } // 0 = any; bit (1 << (int)DialogueTopic)
     public byte PrevStanceMask { get; init; } // 0 = any; bit (1 << (int)TurnStance)
-    public sbyte RankDeltaSign { get; init; } // 0 = any, 1 = >0 (superior), -1 = <0 (subordinate), 2 = ==0 (peer)
-    public sbyte FactionRelSign { get; init; } // 0 = any, 1 = >=50 (allied), -1 = <=-25 (hostile), 2 = neutral
+    // Lists, any one matching, like every other list condition ("neutral,hostile"); 0 = any.
+    public byte RankDeltaMask { get; init; } // RankSuperior (listener outranks), RankSubordinate, RankPeer
+    public byte FactionRelMask { get; init; } // RelAllied (>= 50), RelHostile (<= -25), RelNeutral (between)
+    public const byte RankSuperior = 1, RankSubordinate = 2, RankPeer = 4;
+    public const byte RelAllied = 1, RelHostile = 2, RelNeutral = 4;
 
     public bool Matches(
         PersonalityProfile speaker,
@@ -114,32 +151,40 @@ public sealed class DialogueCondition
         if (SubjectLostLimb.HasValue && SubjectLostLimb.Value != ctx.SubjectLostLimb) return false;
         if (RoomFormal.HasValue && RoomFormal.Value != roomFormal) return false;
         if (RoomGuarded.HasValue && RoomGuarded.Value != roomGuarded) return false;
+        if (HoursFrom >= 0 && !InHours(ctx.Hour, HoursFrom, HoursTo)) return false;
 
         if (WeatherMask != 0 && (WeatherMask & (1 << (int)ctx.Weather)) == 0) return false;
         if (ActivityMask != 0 && (ActivityMask & (1 << (int)ctx.Activity)) == 0) return false;
+        if (CrimeMask != 0 && (CrimeMask & (1 << (int)ctx.Crime)) == 0) return false;
         if (MoodMask != 0 && (MoodMask & (1 << (int)mood)) == 0) return false;
         if (WarmthMask != 0 && (WarmthMask & (1 << (int)warmth)) == 0) return false;
         if (TrustMask != 0 && (TrustMask & (1 << (int)trust)) == 0) return false;
         if (RespectMask != 0 && (RespectMask & (1 << (int)respect)) == 0) return false;
-        if (VoiceMask != 0 && (VoiceMask & (1 << (int)speaker.Voice)) == 0) return false;
+        if (PersonalWarmthMask != 0 && (PersonalWarmthMask & (1 << (int)PersonalityProfile.AxisBand(speaker.Warmth))) == 0) return false;
+        if (BoldnessMask != 0 && (BoldnessMask & (1 << (int)PersonalityProfile.AxisBand(speaker.Boldness))) == 0) return false;
+        if (PrideMask != 0 && (PrideMask & (1 << (int)PersonalityProfile.AxisBand(speaker.Pride))) == 0) return false;
+        if (CadenceMask != 0 && (CadenceMask & (1 << (int)PersonalityProfile.AxisBand(speaker.Cadence))) == 0) return false;
+        if (VoiceMask != 0 && (VoiceMask & (1UL << VoiceRegistry.Get(speaker.Voice).Index)) == 0) return false;
         if (CultureMask != 0 && (CultureMask & (1 << (int)speaker.Culture)) == 0) return false;
         if (TopicMask != 0 && (TopicMask & (1 << (int)topic)) == 0) return false;
         if (PrevStanceMask != 0 && (PrevStanceMask & (1 << (int)prevStance)) == 0) return false;
 
-        if (RankDeltaSign != 0)
+        if (RankDeltaMask != 0)
         {
-            if (RankDeltaSign == 1 && ctx.RankDelta <= 0) return false;
-            if (RankDeltaSign == -1 && ctx.RankDelta >= 0) return false;
-            if (RankDeltaSign == 2 && ctx.RankDelta != 0) return false;
+            byte rank = ctx.RankDelta > 0 ? RankSuperior : ctx.RankDelta < 0 ? RankSubordinate : RankPeer;
+            if ((RankDeltaMask & rank) == 0) return false;
         }
-        if (FactionRelSign != 0)
+        if (FactionRelMask != 0)
         {
-            if (FactionRelSign == 1 && ctx.FactionRelation < 50) return false;
-            if (FactionRelSign == -1 && ctx.FactionRelation > -25) return false;
-            if (FactionRelSign == 2 && (ctx.FactionRelation >= 50 || ctx.FactionRelation <= -25)) return false;
+            byte rel = ctx.FactionRelation >= 50 ? RelAllied : ctx.FactionRelation <= -25 ? RelHostile : RelNeutral;
+            if ((FactionRelMask & rel) == 0) return false;
         }
         return true;
     }
+
+    /// <summary>Whether <paramref name="hour"/> lies in [from, to), wrapping past midnight when from is after to.</summary>
+    public static bool InHours(int hour, int from, int to) =>
+        from <= to ? hour >= from && hour < to : hour >= from || hour < to;
 }
 
 /// <summary>
@@ -151,7 +196,8 @@ public readonly record struct DialogueLineDef(
     TurnStance Stance,
     int Specificity,
     string? TraitId,
-    DialogueCondition? When);
+    DialogueCondition? When,
+    byte Needs = 0);
 
 /// <summary>
 /// Overridable, multi-pack JSON dialogue library.
@@ -219,12 +265,29 @@ public static class DialogueLibrary
             .ThenBy(p => Path.GetFileName(p), StringComparer.OrdinalIgnoreCase)
             .ToList();
 
-        int loaded = 0;
+        // Every pack's voices first, then every pack's lines, so a line may name a voice that a later pack declares.
+        var packs = new List<(DialoguePackDto Dto, string Label)>(files.Count);
         foreach (string file in files)
         {
-            if (LoadPackFile(file, log))
-                loaded++;
+            string label = Path.GetFileName(file);
+            string json;
+            try
+            {
+                json = File.ReadAllText(file);
+            }
+            catch (Exception ex)
+            {
+                log?.Invoke($"[LivingVoices] Failed to read dialogue pack '{file}': {ex.Message}");
+                continue;
+            }
+            if (Parse(json, label, log) is { } dto) packs.Add((dto, label));
         }
+        foreach (var (dto, label) in packs)
+            ApplyVoices(dto, label, log);
+        int loaded = 0;
+        foreach (var (dto, label) in packs)
+            if (ApplyPools(dto, label, log))
+                loaded++;
         return loaded;
     }
 
@@ -242,7 +305,15 @@ public static class DialogueLibrary
         }
     }
 
+    /// <summary>Loads one pack: its voices, then its lines.</summary>
     public static bool LoadPackJson(string json, string sourceLabel = "external", Action<string>? log = null)
+    {
+        if (Parse(json, sourceLabel, log) is not { } dto) return false;
+        ApplyVoices(dto, sourceLabel, log);
+        return ApplyPools(dto, sourceLabel, log);
+    }
+
+    static DialoguePackDto? Parse(string json, string sourceLabel, Action<string>? log)
     {
         try
         {
@@ -253,12 +324,35 @@ public static class DialogueLibrary
                 AllowTrailingCommas = true,
             };
             var dto = JsonSerializer.Deserialize<DialoguePackDto>(json, opts);
-            if (dto is null)
-            {
-                log?.Invoke($"[LivingVoices] Dialogue pack '{sourceLabel}' was empty.");
-                return false;
-            }
+            if (dto is null) log?.Invoke($"[LivingVoices] Dialogue pack '{sourceLabel}' was empty.");
+            return dto;
+        }
+        catch (Exception ex)
+        {
+            log?.Invoke($"[LivingVoices] Failed to parse dialogue pack '{sourceLabel}': {ex.Message}");
+            return null;
+        }
+    }
 
+    /// <summary>A pack's <c>replaceVoices</c> withdraws every voice declared so far; its <c>voices</c> then declare or update voices.</summary>
+    static void ApplyVoices(DialoguePackDto dto, string sourceLabel, Action<string>? log)
+    {
+        if (dto.ReplaceVoices) VoiceRegistry.RemoveAll();
+        if (dto.ReplacePlaces || dto.Regions is not null || dto.Wealth is not null)
+            WorldPlaces.Apply(dto.Regions, dto.Wealth, dto.ReplacePlaces);
+        if (dto.Voices is null) return;
+        foreach (var v in dto.Voices)
+            if (v is not null) VoiceRegistry.Declare(v, sourceLabel, log);
+    }
+
+    static readonly SortedSet<string> s_unknownVoices = new(StringComparer.OrdinalIgnoreCase);
+
+    static bool ApplyPools(DialoguePackDto dto, string sourceLabel, Action<string>? log)
+    {
+        s_unknownVoices.Clear();
+        s_badHours.Clear();
+        try
+        {
             if (dto.ReplaceAll)
             {
                 Clear();
@@ -304,7 +398,8 @@ public static class DialogueLibrary
                         var stance = ParseStance(e.Stance);
                         int spec = e.Specificity ?? 1;
                         var cond = e.When is not null ? CompileCondition(e.When) : null;
-                        var def = new DialogueLineDef(e.Id.Trim(), e.Text.Trim(), stance, spec, e.Trait, cond);
+                        string text = e.Text.Trim();
+                        var def = new DialogueLineDef(e.Id.Trim(), text, stance, spec, e.Trait, cond, DialogueTokens.Needed(text));
 
                         if (byId is not null && byId.TryGetValue(def.RuleId, out int idx))
                         {
@@ -323,6 +418,10 @@ public static class DialogueLibrary
             string packId = string.IsNullOrWhiteSpace(dto.PackId) ? sourceLabel : dto.PackId.Trim();
             s_packIds.Add(packId);
             log?.Invoke($"[LivingVoices] Loaded dialogue pack '{packId}' ({sourceLabel}{(dto.ReplaceAll ? ", replaceAll" : "")}): {added} lines (total {TotalLineCount} across {PoolCount} pools).");
+            if (s_unknownVoices.Count > 0)
+                log?.Invoke($"[LivingVoices] Pack '{packId}' names voices no loaded pack declares ({string.Join(", ", s_unknownVoices)}); those lines stay silent.");
+            if (s_badHours.Count > 0)
+                log?.Invoke($"[LivingVoices] Pack '{packId}' has hours it cannot read ({string.Join(", ", s_badHours)}); write them as \"5-23\". Those lines ignore the hour.");
             return true;
         }
         catch (Exception ex)
@@ -334,6 +433,13 @@ public static class DialogueLibrary
 
     public static bool HasPool(string poolKey)
         => s_pools.TryGetValue(poolKey, out var list) && list.Count > 0;
+
+    /// <summary>
+    /// Test-only taps for the dialogue audit: every pool key the engine asks for (with the event names that turn knows,
+    /// <see cref="DialogueTokens"/> bits), and every line it offers as a candidate.
+    /// </summary>
+    public static Action<string, byte>? PoolAsked;
+    public static Action<string, DialogueLineDef>? LineOffered;
 
     public static void AppendMatching(
         string poolKey,
@@ -350,12 +456,18 @@ public static class DialogueLibrary
         TurnStance prevStance,
         in DialogueContext ctx)
     {
+        byte available = ctx.AvailableTokens;
+        PoolAsked?.Invoke(poolKey, available);
         if (!s_pools.TryGetValue(poolKey, out var list) || list.Count == 0) return;
         for (int i = 0; i < list.Count; i++)
         {
             var def = list[i];
+            if ((def.Needs & ~available) != 0) continue; // names an event value this turn does not know
             if (def.When is null || def.When.Matches(speaker, mood, warmth, trust, respect, roomFormal, roomGuarded, topic, isReply, prevStance, ctx))
+            {
                 dest.Add(def);
+                LineOffered?.Invoke(poolKey, def);
+            }
         }
     }
 
@@ -392,20 +504,41 @@ public static class DialogueLibrary
             SubjectLostLimb = d.SubjectLostLimb,
             RoomFormal = d.RoomFormal,
             RoomGuarded = d.RoomGuarded,
+            HoursFrom = ParseHours(d.Hours).From,
+            HoursTo = ParseHours(d.Hours).To,
             WeatherMask = ParseWeatherMask(d.Weather),
             ActivityMask = ParseActivityMask(d.Activity),
+            CrimeMask = ParseCrimeMask(d.Crime),
             MoodMask = ParseEnumMaskByte<MoodKind>(d.Mood),
             WarmthMask = ParseRegardMask(d.Warmth),
             TrustMask = ParseRegardMask(d.Trust),
             RespectMask = ParseRegardMask(d.Respect),
-            VoiceMask = ParseEnumMaskByte<VoiceArchetype>(d.Voice),
+            PersonalWarmthMask = ParseRegardMask(d.PersonalWarmth),
+            BoldnessMask = ParseRegardMask(d.Boldness),
+            PrideMask = ParseRegardMask(d.Pride),
+            CadenceMask = ParseRegardMask(d.Cadence),
+            VoiceMask = VoiceRegistry.ParseMask(d.Voice, tok => s_unknownVoices.Add(tok)),
             CultureMask = ParseEnumMaskByte<CultureTag>(d.Culture),
             TopicMask = ParseEnumMaskUShort<DialogueTopic>(d.Topic),
             PrevStanceMask = ParseEnumMaskByte<TurnStance>(d.PrevStance),
-            RankDeltaSign = ParseRankDelta(d.RankDelta),
-            FactionRelSign = ParseFactionRel(d.FactionRel),
+            RankDeltaMask = ParseListMask(d.RankDelta, ParseRankDelta),
+            FactionRelMask = ParseListMask(d.FactionRel, ParseFactionRel),
         };
     }
+
+    /// <summary>"5-23": from 5:00 up to 23:00; "23-5" wraps past midnight. Anything else matches any hour.</summary>
+    internal static (sbyte From, sbyte To) ParseHours(string? spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec)) return (-1, -1);
+        var parts = spec.Split('-', StringSplitOptions.TrimEntries);
+        if (parts.Length == 2 && int.TryParse(parts[0], out int from) && int.TryParse(parts[1], out int to)
+            && from is >= 0 and <= 23 && to is >= 0 and <= 24 && from != to)
+            return ((sbyte)from, (sbyte)to);
+        s_badHours.Add(spec.Trim());
+        return (-1, -1);
+    }
+
+    static readonly SortedSet<string> s_badHours = new(StringComparer.Ordinal);
 
     static byte ParseWeatherMask(string? spec)
     {
@@ -442,6 +575,27 @@ public static class DialogueLibrary
             {
                 mask |= (ushort)(1 << (int)a);
             }
+        }
+        return mask;
+    }
+
+    /// <summary>Crime groups a pack can name in place of listing every kind.</summary>
+    public static readonly IReadOnlyDictionary<string, SpokenCrime[]> CrimeGroups = new Dictionary<string, SpokenCrime[]>(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Stealing"] = [SpokenCrime.Theft, SpokenCrime.Burglary, SpokenCrime.CropTheft, SpokenCrime.UniformTheft, SpokenCrime.Looting],
+        ["Violence"] = [SpokenCrime.Assault, SpokenCrime.Murder, SpokenCrime.AttackingNoble],
+    };
+
+    static ushort ParseCrimeMask(string? spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec)) return 0;
+        ushort mask = 0;
+        foreach (string tok in spec.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (CrimeGroups.TryGetValue(tok, out var group))
+                foreach (var k in group) mask |= (ushort)(1 << (int)k);
+            else if (Enum.TryParse<SpokenCrime>(tok, ignoreCase: true, out var k) && k != SpokenCrime.None)
+                mask |= (ushort)(1 << (int)k);
         }
         return mask;
     }
@@ -486,19 +640,28 @@ public static class DialogueLibrary
         return mask;
     }
 
-    static sbyte ParseRankDelta(string? spec) => spec?.Trim().ToLowerInvariant() switch
+    static byte ParseListMask(string? spec, Func<string, byte> one)
     {
-        "superior" or "up" => 1,
-        "subordinate" or "down" => -1,
-        "peer" or "equal" => 2,
+        if (string.IsNullOrWhiteSpace(spec)) return 0;
+        byte mask = 0;
+        foreach (string tok in spec.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            mask |= one(tok.ToLowerInvariant());
+        return mask;
+    }
+
+    static byte ParseRankDelta(string tok) => tok switch
+    {
+        "superior" or "up" => DialogueCondition.RankSuperior,
+        "subordinate" or "down" => DialogueCondition.RankSubordinate,
+        "peer" or "equal" => DialogueCondition.RankPeer,
         _ => 0,
     };
 
-    static sbyte ParseFactionRel(string? spec) => spec?.Trim().ToLowerInvariant() switch
+    static byte ParseFactionRel(string tok) => tok switch
     {
-        "allied" or "friendly" => 1,
-        "hostile" or "enemy" => -1,
-        "neutral" => 2,
+        "allied" or "friendly" => DialogueCondition.RelAllied,
+        "hostile" or "enemy" => DialogueCondition.RelHostile,
+        "neutral" => DialogueCondition.RelNeutral,
         _ => 0,
     };
 
@@ -507,6 +670,11 @@ public static class DialogueLibrary
         public string? PackId { get; set; }
         public string? Version { get; set; }
         public bool ReplaceAll { get; set; }
+        public bool ReplaceVoices { get; set; }
+        public List<VoiceDto>? Voices { get; set; }
+        public bool ReplacePlaces { get; set; }
+        public Dictionary<string, List<string>>? Regions { get; set; }
+        public Dictionary<string, long>? Wealth { get; set; }
         public List<string>? ReplacePools { get; set; }
         public List<string>? ProperStarts { get; set; }
         public Dictionary<string, List<LineEntryDto>>? Pools { get; set; }
@@ -547,12 +715,18 @@ public static class DialogueLibrary
         public bool? SubjectLostLimb { get; set; }
         public bool? RoomFormal { get; set; }
         public bool? RoomGuarded { get; set; }
+        public string? Hours { get; set; }
         public string? Weather { get; set; }
         public string? Activity { get; set; }
+        public string? Crime { get; set; }
         public string? Mood { get; set; }
         public string? Warmth { get; set; }
         public string? Trust { get; set; }
         public string? Respect { get; set; }
+        public string? PersonalWarmth { get; set; }
+        public string? Boldness { get; set; }
+        public string? Pride { get; set; }
+        public string? Cadence { get; set; }
         public string? Voice { get; set; }
         public string? Culture { get; set; }
         public string? Topic { get; set; }

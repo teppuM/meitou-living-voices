@@ -67,7 +67,8 @@ public sealed record CharacterProfileView(
     MoodKind Mood,
     IReadOnlyList<TraitView> Traits,
     IReadOnlyList<BondView> Bonds,
-    RankTier Rank = RankTier.Auto);
+    RankTier Rank = RankTier.Auto,
+    string Place = "");
 
 /// <summary>Immutable snapshot published by <see cref="LivingVoicesSystem"/> for <see cref="LivingVoicesUi"/>.</summary>
 public sealed record LivingVoicesView(
@@ -77,6 +78,9 @@ public sealed record LivingVoicesView(
     int ProfileCount,
     int BondCount)
 {
+    /// <summary>True for a view a joined player's game read off the wire (multiplayer); false for one this machine's world built.</summary>
+    public bool Remote { get; init; }
+
     public static readonly LivingVoicesView Empty = new(
         new Dictionary<CharacterId, CharacterProfileView>(),
         new Dictionary<ulong, CharacterProfileView>(),
@@ -92,6 +96,7 @@ public sealed record LivingVoicesView(
 /// </summary>
 public sealed partial class LivingVoicesSystem :
     ITickSystem,
+    ISnapshotSource,
     IModSaveData,
     IWorldReady,
     IStateHashed,
@@ -107,7 +112,7 @@ public sealed partial class LivingVoicesSystem :
     IRecruitObserver
 {
     public const string ModId = "living_voices";
-    const int SaveVersion = 4;
+    const int SaveVersion = 6;
     const int ScanEvery = 60;
     const int DecayEvery = 600;
     const int ChatterEvery = 450; // 15 seconds between ambient group checks
@@ -150,6 +155,8 @@ public sealed partial class LivingVoicesSystem :
     readonly Dictionary<ulong, CampaignTown> _lastTown = [];
     readonly Dictionary<ulong, (int EnemyFaction, long Tick)> _recentFight = [];
     readonly Dictionary<(ulong A, ulong B), long> _recentFightCredit = [];
+    // The faction of the last person (never an animal) each character struck, for {enemy} in fight-aftermath lines.
+    readonly Dictionary<ulong, int> _lastPersonEnemy = [];
     readonly Dictionary<ulong, long> _recentHealCredit = [];
     readonly Dictionary<ulong, (ulong CarrierLid, long Tick)> _recentCarrier = [];
     readonly HashSet<ulong> _wasInCombat = [];
@@ -157,13 +164,31 @@ public sealed partial class LivingVoicesSystem :
     readonly Dictionary<(ulong Id, string TraitId), int> _lastTraitActDay = [];
     readonly List<(ulong LastingId, CharacterId Id, int Slot, string Name, Vector3 Pos, bool IsRobot, bool IsNamed, int Faction, int Rank)> _nearbyScratch = [];
     readonly Dictionary<ulong, long> _lastCombatBarkTick = [];
+    // Each player character's slave state at the last scan, to notice an enslavement (growth: friends harden).
+    readonly Dictionary<ulong, byte> _lastSlaveState = [];
+    // The worst odds each played faction's fighters have faced in their current fight, in tenths (enemies per fighter x 10); no
+    // entry when that faction is not fighting. One faction in a game of one's own; one per clan on a server.
+    readonly Dictionary<int, int> _fightOddsTenths = [];
+    // Per played faction while its fighters fight: fighters on their feet and the sum of their positions. Reused between scans.
+    readonly Dictionary<int, (int Mine, Vector3 Sum)> _fightScratch = [];
+    readonly List<int> _factionScratch = [];
+    // The view last handed to the snapshot (multiplayer), and the tick it was handed over.
+    LivingVoicesView? _netView;
+    long _netViewTick = long.MinValue;
+    // BIOME_GROUP id to its name, for packs that name regions by name.
+    Dictionary<string, string>? _biomeNames;
 
     readonly SpeechBridge _speech = new();
     long _firstSlowTick = -1;
-    long _lastRoadExchangeTick = -10000;
-    long _lastAmbientExchangeTick = -10000;
-    long _lastAfterBattleExchangeTick = -10000;
-    long _lastCombatBarkGlobalTick = -10000;
+    // When each played faction last had a road, ambient or after-battle exchange or a combat bark: the pacing is per faction,
+    // so on a server one clan's talk never uses up another's turn (one faction in a game of one's own). Not saved; a load
+    // starts them over, as before.
+    readonly Dictionary<int, long> _lastRoadExchange = [];
+    readonly Dictionary<int, long> _lastAmbientExchange = [];
+    readonly Dictionary<int, long> _lastAfterBattleExchange = [];
+    readonly Dictionary<int, long> _lastCombatBarkGlobal = [];
+
+    static long LastOf(Dictionary<int, long> ticks, int faction) => ticks.TryGetValue(faction, out long t) ? t : -10000;
     bool _dirty = true;
 
     public static ITickSystem Create(SystemBuildContext context) => new LivingVoicesSystem(context);
@@ -343,8 +368,8 @@ public sealed partial class LivingVoicesSystem :
                 case AddMemoryCommand m:
                     ApplyAddMemory(world, m);
                     break;
-                case RevealAllTraitsCommand:
-                    ApplyRevealAllTraits();
+                case RevealAllTraitsCommand ra:
+                    ApplyRevealAllTraits(world, LivingVoicesNet.SenderFaction(world, ra));
                     break;
                 case RevealCharacterTraitsCommand rc:
                     ApplyRevealCharacterTraits(rc.LastingId);
@@ -401,14 +426,21 @@ public sealed partial class LivingVoicesSystem :
         Log($"Revealed {count} hidden trait(s) on character #{lastingId}.");
     }
 
-    void ApplyRevealAllTraits()
+    /// <summary>
+    /// Reveals every hidden trait; from a joined player (<paramref name="onlyFaction"/> 0 or more), only on their own faction's
+    /// characters.
+    /// </summary>
+    void ApplyRevealAllTraits(World world, int onlyFaction)
     {
         int count = 0;
-        foreach (var p in _profiles.Values)
+        foreach (var (lid, p) in _profiles)
+        {
+            if (onlyFaction >= 0 && !IsOfFaction(world, lid, onlyFaction)) continue;
             for (int i = 0; i < p.Traits.Count; i++)
                 if (!p.Traits[i].Known) { p.Traits[i].Known = true; count++; }
+        }
         if (count > 0) _dirty = true;
-        Log($"Revealed {count} hidden trait(s) across {_profiles.Count} profile(s).");
+        Log($"Revealed {count} hidden trait(s) across {_profiles.Count} profile(s){(onlyFaction >= 0 ? $" of faction {onlyFaction}" : "")}.");
     }
 
     void ApplySetTrait(World world, SetTraitCommand cmd)
@@ -469,8 +501,19 @@ public sealed partial class LivingVoicesSystem :
         if (speaker.IsNone || !table.TryResolveNext(speaker, out int slot) || table.Cold(slot) is not { } cold || SquadRegistry.IsAnimal(cold))
             return;
 
+        // Asked-for talk skips the usual pacing. From a joined player, at most once every few seconds per seat, so one player
+        // cannot fill the server's speech with forced exchanges.
+        if (world.Players.SeatOf(cmd) is { Id: > 0 } seat)
+        {
+            if (world.Tick - LastOf(_lastJoinedBanter, seat.Id) < JoinedBanterGapTicks) return;
+            _lastJoinedBanter[seat.Id] = world.Tick;
+        }
         StartGroupExchange(world, speaker, slot, cold, cmd.Topic, force: true);
     }
+
+    // When each joined player's seat last asked for talk (not saved: a load starts them over, as the pacing does).
+    readonly Dictionary<int, long> _lastJoinedBanter = [];
+    const long JoinedBanterGapTicks = 90;
 
     void ApplyAdjustRegard(World world, AdjustRegardCommand cmd)
     {
@@ -552,7 +595,6 @@ public sealed partial class LivingVoicesSystem :
         long tick = world.Tick;
         if (_firstSlowTick < 0) _firstSlowTick = tick;
         bool warmedUp = tick - _firstSlowTick >= 180;
-        int playerFaction = world.Player.Faction;
 
         // Expire transient moods.
         if (_transientMoods.Count > 0)
@@ -568,11 +610,16 @@ public sealed partial class LivingVoicesSystem :
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (!table.Next[i].Alive || table.Cold(i) is not { } cold || SquadRegistry.IsAnimal(cold)) continue;
-            if (!cold.IsPlayer && cold.Faction != playerFaction) continue;
+            if (!cold.IsPlayer && !IsPlayed(world, cold.Faction)) continue;
 
             var cid = table.IdOf(i);
             ulong lid = world.LastingIds.GetOrGive(cid).Value;
             EnsureProfile(world, lid, cold);
+
+            // An enslavement hardens the friends who know of it. The first sight of a character only records its state.
+            if (_lastSlaveState.TryGetValue(lid, out byte wasSlave) && wasSlave != 1 && cold.SlaveState == 1)
+                HardenFriendsOf(world, lid);
+            _lastSlaveState[lid] = cold.SlaveState;
 
             // Detect entering a new town with nearby allies for SharedRoads memories (skipping initial load warm-up).
             var town = cold.StatusTown;
@@ -589,29 +636,162 @@ public sealed partial class LivingVoicesSystem :
             else if (_wasInCombat.Remove(lid))
             {
                 if (_recentFight.TryGetValue(lid, out var rf) && tick - rf.Tick <= 1800)
+                {
                     _combatEndedTick[lid] = tick;
+                    // Came through a real fight still standing: bolder, more so after facing worse than 1.3 enemies each.
+                    if (cold.Medical is { Dead: false, Incapacitated: false })
+                        Grow(world, lid, i, PersonalityGrowth.Axis.Boldness, _fightOddsTenths.GetValueOrDefault(cold.Faction) > 13 ? 35 : 20);
+                }
             }
             else if (warmedUp && _combatEndedTick.TryGetValue(lid, out long endedAt) && tick - endedAt >= 90)
             {
                 _combatEndedTick.Remove(lid);
-                if (tick - _lastAfterBattleExchangeTick >= AfterBattleCooldownTicks
+                if (tick - LastOf(_lastAfterBattleExchange, cold.Faction) >= AfterBattleCooldownTicks
                     && cold.Medical is { Dead: false, Incapacitated: false }
                     && StartGroupExchange(world, cid, i, cold, DialogueTopic.AfterBattle, force: false))
                 {
-                    _lastAfterBattleExchangeTick = tick;
+                    _lastAfterBattleExchange[cold.Faction] = tick;
                 }
             }
         }
+
+        // After the exits above have read them: the odds of the fight in progress, or none.
+        TrackFightOdds(world);
+    }
+
+    /// <summary>
+    /// The worst odds each played faction's fighters face in the fight in progress: hostile fighters still on their feet within
+    /// reach of that faction's fighters, per fighter, in tenths. One pass to group the fighters, then one per fighting faction
+    /// (one in a game of one's own), only while a player character fights.
+    /// </summary>
+    void TrackFightOdds(World world)
+    {
+        var table = world.Characters;
+        _fightScratch.Clear();
+        for (int i = 0; i < table.Next.Length; i++)
+        {
+            if (!table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true, InCombat: true } c || SquadRegistry.IsAnimal(c)) continue;
+            if (c.Medical is { Incapacitated: true }) continue;
+            var group = _fightScratch.GetValueOrDefault(c.Faction);
+            _fightScratch[c.Faction] = (group.Mine + 1, group.Sum + table.Next[i].Position);
+        }
+        // A faction with nobody fighting any more has no odds.
+        if (_fightOddsTenths.Count > 0)
+        {
+            _factionScratch.Clear();
+            foreach (int faction in _fightOddsTenths.Keys)
+                if (!_fightScratch.ContainsKey(faction)) _factionScratch.Add(faction);
+            foreach (int faction in _factionScratch) _fightOddsTenths.Remove(faction);
+        }
+        foreach (var (faction, group) in _fightScratch)
+        {
+            var centre = group.Sum / group.Mine;
+            int theirs = 0;
+            for (int i = 0; i < table.Next.Length; i++)
+            {
+                if (!table.Next[i].Alive || table.Cold(i) is not { InCombat: true } c || c.Faction == faction) continue;
+                if (c.Medical is { Incapacitated: true } || !_data.Relations.IsHostile(c.Faction, faction)) continue;
+                if (Vector3.DistanceSquared(centre, table.Next[i].Position) > 600f * 600f) continue;
+                theirs++;
+            }
+            _fightOddsTenths[faction] = Math.Max(_fightOddsTenths.GetValueOrDefault(faction), theirs * 10 / group.Mine);
+        }
+    }
+
+    /// <summary>Whether <paramref name="faction"/> is played: the player's own, or any clan's on a server.</summary>
+    internal static bool IsPlayed(World world, int faction) => faction == world.Player.Faction || world.Players.Of(faction) is not null;
+
+    /// <summary>The money of the played faction <paramref name="faction"/>; -1 for a faction nobody plays.</summary>
+    internal static long MoneyOf(World world, int faction) =>
+        world.Players.Of(faction)?.Money ?? (faction == world.Player.Faction ? world.Player.Money : -1);
+
+    /// <summary>
+    /// Whether the character <paramref name="lastingId"/> is in the world and on the played faction <paramref name="faction"/> (the
+    /// engine's rule, <see cref="LivingVoicesNet.SideOf"/>).
+    /// </summary>
+    static bool IsOfFaction(World world, ulong lastingId, int faction)
+    {
+        var cid = world.LastingIds.Find(new LastingId(lastingId));
+        return !cid.IsNone && world.Characters.TryResolveNext(cid, out int slot) && world.Characters.Cold(slot) is { } c
+            && LivingVoicesNet.SideOf(world, c)?.Index == faction;
+    }
+
+    /// <summary>
+    /// The view for a snapshot (multiplayer: what joined players' inspectors show). The newest view, but a new one at most every
+    /// <see cref="LivingVoicesNet.PublishEveryTicks"/> ticks, so chatter does not resend the whole view each tick. This machine's own
+    /// interface reads <see cref="View"/> directly and is not held back.
+    /// </summary>
+    public object? Publish(World world)
+    {
+        // Nobody joined (a game of one's own, or a server before its first player): nothing to send.
+        if (world.Players.Seats.Count <= 1) return null;
+        var view = View;
+        if (_netView is null || (!ReferenceEquals(view, _netView) && world.Tick - _netViewTick >= LivingVoicesNet.PublishEveryTicks))
+        {
+            _netView = view;
+            _netViewTick = world.Tick;
+        }
+        return _netView;
+    }
+
+    /// <summary>
+    /// One lived event's growth for the player character <paramref name="lid"/> (in table slot <paramref name="slot"/>). When it
+    /// carries an axis into a new band for the first time, squadmates close by remember seeing the change.
+    /// </summary>
+    void Grow(World world, ulong lid, int slot, PersonalityGrowth.Axis axis, int tenths)
+    {
+        if (!Settings.PersonalityGrowth || !_profiles.TryGetValue(lid, out var p)) return;
+        _dirty = true;
+        if (PersonalityGrowth.Nudge(p, axis, tenths) is not { } milestone) return;
+
+        var kind = PersonalityGrowth.MemoryOf(milestone);
+        var table = world.Characters;
+        var pos = table.Next[slot].Position;
+        int subjectFaction = table.Cold(slot)?.Faction ?? -1;
+        int seen = 0;
+        for (int i = 0; i < table.Next.Length; i++)
+        {
+            if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } ally || SquadRegistry.IsAnimal(ally)) continue;
+            if (ally.Faction != subjectFaction) continue;
+            if (Vector3.DistanceSquared(pos, table.Next[i].Position) > 220f * 220f) continue;
+            if (ally.Medical is { Incapacitated: true }) continue;
+            ulong aLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
+            if (aLid == lid) continue;
+            EnsureProfile(world, aLid, ally);
+            GetOrCreateBond(aLid, lid).AddMemory(kind, world.GameHours, "", strength: 5);
+            seen++;
+        }
+        string name = table.Cold(slot) is { } who ? DialogueName(who, lid) : lid.ToString();
+        Log($"{name}: {SharedMemory.Label(kind)} ({p.Summary()}); {seen} squadmates saw it.");
+    }
+
+    /// <summary>The friends of <paramref name="lid"/> (warmth 10 or more toward them, alive, the player's) harden at a loss.</summary>
+    void HardenFriendsOf(World world, ulong lid)
+    {
+        var table = world.Characters;
+        List<(ulong Lid, int Slot)>? friends = null;
+        foreach (var ((obs, tgt), bond) in _bonds)
+        {
+            if (tgt != lid || obs == lid || bond.Warmth < 10) continue;
+            var oc = world.LastingIds.Find(new LastingId(obs));
+            if (oc.IsNone || !table.TryResolveNext(oc, out int os) || !table.Next[os].Alive || table.Cold(os) is not { IsPlayer: true }) continue;
+            (friends ??= []).Add((obs, os));
+        }
+        if (friends is null) return;
+        foreach (var (fLid, fSlot) in friends)
+            Grow(world, fLid, fSlot, PersonalityGrowth.Axis.Warmth, -50);
     }
 
     void CreditRoadArrival(World world, ulong arrivalLid, int arrivalSlot, Vector3 at)
     {
         var table = world.Characters;
         var arrivalId = table.IdOf(arrivalSlot);
+        int arrivalFaction = table.Cold(arrivalSlot)?.Faction ?? -1;
         ulong companionLid = 0;
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (i == arrivalSlot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } other || SquadRegistry.IsAnimal(other)) continue;
+            if (other.Faction != arrivalFaction) continue;
             if (Vector3.DistanceSquared(at, table.Next[i].Position) > 180f * 180f) continue;
             ulong olid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
             if (olid == arrivalLid) continue;
@@ -627,11 +807,24 @@ public sealed partial class LivingVoicesSystem :
             companionLid = olid;
             _dirty = true;
         }
-        if (companionLid != 0 && world.Tick - _lastRoadExchangeTick >= 1800 && table.Cold(arrivalSlot) is { } arrivalCold)
+        if (companionLid != 0 && table.Cold(arrivalSlot) is { } arrivalCold && world.Tick - LastOf(_lastRoadExchange, arrivalCold.Faction) >= 1800)
         {
             if (StartGroupExchange(world, arrivalId, arrivalSlot, arrivalCold, DialogueTopic.RoadArrival, force: false))
-                _lastRoadExchangeTick = world.Tick;
+                _lastRoadExchange[arrivalCold.Faction] = world.Tick;
         }
+    }
+
+    /// <summary>
+    /// The quiet spell after the ambient exchange that started at <paramref name="lastTick"/>: anywhere from half to one and a
+    /// half times the interval setting, drawn from the world seed and that tick, so chatter is spaced out on average but never
+    /// on a fixed beat, and the same world always draws the same gaps.
+    /// </summary>
+    static long AmbientGapAfter(World world, long lastTick) => AmbientGap(world.Seed, lastTick, EffectiveAmbientCooldownTicks);
+
+    internal static long AmbientGap(ulong seed, long lastTick, long average)
+    {
+        ulong h = Rng.Hash(seed, (ulong)lastTick, RollPurpose, 0x47415055UL);
+        return average / 2 + Rng.Int(h, (int)average + 1);
     }
 
     void TryAmbientChatter(World world)
@@ -640,7 +833,6 @@ public sealed partial class LivingVoicesSystem :
         var table = world.Characters;
         long tick = world.Tick;
         if (_firstSlowTick < 0 || tick - _firstSlowTick < 300) return;
-        if (_speech.HasActiveChain || tick - _lastAmbientExchangeTick < EffectiveAmbientCooldownTicks) return;
         int len = table.Next.Length;
         if (len == 0) return;
 
@@ -653,6 +845,9 @@ public sealed partial class LivingVoicesSystem :
                 continue;
             if (SquadRegistry.IsAnimal(cold) || cold.InSomething == HeldState.Bed || cold.IsImprisoned || !cold.CarriedBy.IsNone) continue;
             if (cold.Medical.Bleeding > 0.1f) continue;
+            // This faction's people are talking already, or its quiet spell after the last exchange has not run out.
+            long lastAmbient = LastOf(_lastAmbientExchange, cold.Faction);
+            if (_speech.HasActiveChainFor(cold.Faction) || tick - lastAmbient < AmbientGapAfter(world, lastAmbient)) continue;
 
             var cid = table.IdOf(i);
             ulong lid = world.LastingIds.GetOrGive(cid).Value;
@@ -661,7 +856,7 @@ public sealed partial class LivingVoicesSystem :
 
             // Deterministically pick a chatter starter, modulated by social traits (Gossip/FastFriend/SilverTongue talk more; Loner rarely starts; Silent never starts).
             var prof = EnsureProfile(world, lid, cold);
-            if (prof.Voice == VoiceArchetype.Silent) continue;
+            if (VoiceRegistry.Get(prof.Voice).Silent) continue;
             int chatterOdds = prof.HasTrait(TraitCatalog.Loner) ? 18
                 : (prof.HasTrait(TraitCatalog.Gossip) || prof.HasTrait(TraitCatalog.FastFriend) || prof.HasTrait(TraitCatalog.SilverTongue)) ? 4
                 : 6;
@@ -670,7 +865,7 @@ public sealed partial class LivingVoicesSystem :
 
             if (StartGroupExchange(world, cid, i, cold, DialogueTopic.TavernChatter, force: false))
             {
-                _lastAmbientExchangeTick = tick;
+                _lastAmbientExchange[cold.Faction] = tick;
                 return; // At most one new ambient exchange started per check.
             }
         }
@@ -699,6 +894,9 @@ public sealed partial class LivingVoicesSystem :
         return (int)RankTier.Member;
     }
 
+    internal string FactionName(int faction) =>
+        faction >= 0 && faction < _data.Factions.Count ? _data.Factions[faction].Name ?? "" : "";
+
     internal int FactionRelationOf(int a, int b)
     {
         if (a == b) return 100;
@@ -715,11 +913,13 @@ public sealed partial class LivingVoicesSystem :
         string subjectName = "",
         bool lostLimb = false,
         int subjectRank = 0,
-        ulong subjectLid = 0)
+        ulong subjectLid = 0,
+        string enemyName = "",
+        bool subjectIsRobot = false)
     {
         if (!Settings.CombatBarksEnabled) return false;
         long tick = world.Tick;
-        if (tick - _lastCombatBarkGlobalTick < EffectiveCombatBarkGlobalTicks) return false;
+        if (tick - LastOf(_lastCombatBarkGlobal, speakerCold.Faction) < EffectiveCombatBarkGlobalTicks) return false;
         if (!SpeechBridge.CanSpeakNow(world, speaker, _dialogue) || _speech.HasPendingFor(speaker)) return false;
 
         ulong speakerLid = world.LastingIds.GetOrGive(speaker).Value;
@@ -727,10 +927,9 @@ public sealed partial class LivingVoicesSystem :
             return false;
 
         var profile = EnsureProfile(world, speakerLid, speakerCold);
-        if (profile.Voice == VoiceArchetype.Silent) return false;
-        if (topic == DialogueTopic.CombatTaunt
-            && profile.Voice is not (VoiceArchetype.Brash or VoiceArchetype.Prickly or VoiceArchetype.DryWit or VoiceArchetype.Blunt)
-            && profile.Boldness < 25)
+        var voice = VoiceRegistry.Get(profile.Voice);
+        if (voice.Silent) return false;
+        if (topic == DialogueTopic.CombatTaunt && profile.Boldness < voice.TauntMinBoldness)
             return false;
 
         int myRank = EffectiveRank(speakerCold, profile);
@@ -742,10 +941,11 @@ public sealed partial class LivingVoicesSystem :
 
         var ctx = BuildDialogueContext(
             world, speakerSlot, speakerCold, mood,
-            listenerIsRobot: false, isMedicReply: false, isBystanderReply: false,
+            listenerIsRobot: subjectIsRobot, isMedicReply: false, isBystanderReply: false, // a bark's "listener" is its subject
             factionRelation: 0, rankDelta: rankDelta, acquainted: true,
             speakerName: speakerName, subjectName: subjectName, subjectLostLimb: lostLimb,
-            speakerIsSlave: myRank == 0, listenerIsSlave: false);
+            speakerIsSlave: myRank == 0, listenerIsSlave: false)
+            with { EnemyName = enemyName };
 
         var budget = new ExchangeBudget();
         var turn = DialogueEngine.RenderTurn(
@@ -754,12 +954,12 @@ public sealed partial class LivingVoicesSystem :
             previousStance: TurnStance.Neutral, turnIndex: 0, budget, RecentOf(speakerLid), _globalRecentLines, ctx);
 
         _lastCombatBarkTick[speakerLid] = tick;
-        _lastCombatBarkGlobalTick = tick;
+        _lastCombatBarkGlobal[speakerCold.Faction] = tick;
         var scheduled = new ScheduledTurn(
             tick, speaker, speakerLid, speakerName, profile.Voice, mood,
             CharacterId.None, subjectLid, subjectName, topic, turn.Text, turn.Tension, turn.Trace,
             Large: topic == DialogueTopic.AllyDown, Interrupting: true);
-        _speech.QueueExchange(world, [scheduled], _dialogue);
+        _speech.QueueExchange(world, [scheduled], _dialogue, speakerCold.Faction);
         _dirty = true;
         return true;
     }
@@ -790,6 +990,12 @@ public sealed partial class LivingVoicesSystem :
         int townSite = !cold.StatusTown.IsNone && cold.StatusTown.Site >= 0 ? cold.StatusTown.Site : _data.TownAt(hot.Position);
         bool inTown = !cold.StatusTown.IsNone || townSite >= 0;
         string? townName = townSite >= 0 && townSite < _data.Sites.Count ? _data.Sites[townSite].Town.Name : null;
+        // {town} names only settled places people call by name: a town or village, never an outpost (the player's own base is
+        // one), a nest, ruins, a slave camp, a prison or a military base ("<the player's base>'s watch knows our faces").
+        string spokenTownName = townSite >= 0 && townSite < _data.Sites.Count
+            && _data.Sites[townSite].Town is { Type: Meitou.Data.Gameplay.TownType.Town or Meitou.Data.Gameplay.TownType.Village } spokenTown
+            ? spokenTown.ShownName()
+            : "";
         var twr = WastelandBridge.Query(townName);
 
         WeatherKind weather = cold.WeatherStrength > 0.05f ? cold.Weather switch
@@ -803,6 +1009,11 @@ public sealed partial class LivingVoicesSystem :
         } : WeatherKind.None;
 
         ActivityKind activity = ClassifyActivity((CharacterTask)hot.Task, cold.OperateFunctionality);
+
+        string region = RegionKeyAt(hot.Position);
+        // Money is the player's faction's: only its own people talk about it.
+        string wealthTier = MoneyOf(world, cold.Faction) is var money && money >= 0 ? WorldPlaces.WealthTier(money) : "";
+        CarryKind carry = CarriedKind(world, cold);
 
         bool hungry = !isRobot && cold.Medical is { ReallyHungry: true };
         bool bleeding = !isRobot && cold.Medical is { Bleeding: > 0.08f };
@@ -842,6 +1053,9 @@ public sealed partial class LivingVoicesSystem :
             HasMissingLimb: missingLimb,
             HasProsthetic: prosthetic,
             IsCarrying: !cold.Carrying.IsNone,
+            Carry: carry,
+            Region: region,
+            WealthTier: wealthTier,
             IsSwimming: cold.WaterState >= 2,
             IsSneaking: cold.StealthExposure != default,
             IsWanted: cold.Bounties is { Any: true },
@@ -850,7 +1064,44 @@ public sealed partial class LivingVoicesSystem :
             ActiveHuntKind: twr.ActiveHuntKind ?? "",
             ActiveHunterName: twr.ActiveHunterName ?? "",
             ActiveRivalName: twr.ActiveRivalName ?? "",
-            ActiveRivalPhase: twr.ActiveRivalPhase ?? "");
+            ActiveRivalPhase: twr.ActiveRivalPhase ?? "",
+            TownName: spokenTownName);
+    }
+
+    /// <summary>The region pool key (<c>situation.biome.&lt;key&gt;</c>) the packs give the region at <paramref name="at"/>; empty for none.</summary>
+    string RegionKeyAt(Vector3 at)
+    {
+        if (WorldPlaces.RegionCount == 0 || _data.BiomeGroupAt(new Vector2(at.X, at.Z)) is not { } biomeId) return "";
+        return WorldPlaces.RegionKey(biomeId, BiomeNameOf(biomeId));
+    }
+
+    /// <summary>A BIOME_GROUP's name in the game's language, from its id; null for an id the data does not hold.</summary>
+    string? BiomeNameOf(string biomeId)
+    {
+        _biomeNames ??= _data.Biomes is { } map
+            ? map.Groups.GroupBy(g => g.Id).ToDictionary(g => g.Key, g => g.First().Name, StringComparer.Ordinal)
+            : [];
+        return _biomeNames.TryGetValue(biomeId, out string? name) ? name : null;
+    }
+
+    /// <summary>The game's own name for the region at <paramref name="at"/>, for the inspector; "none" outside every region.</summary>
+    string RegionNameAt(Vector3 at)
+    {
+        if (_data.BiomeGroupAt(new Vector2(at.X, at.Z)) is not { } biomeId) return "none";
+        return BiomeNameOf(biomeId) ?? biomeId;
+    }
+
+    /// <summary>
+    /// Who <paramref name="carrier"/> carries: an ally (their own faction or an allied one), else someone with an unclaimed
+    /// bounty, else a captive. Nobody, a body or an animal is <see cref="CarryKind.None"/>.
+    /// </summary>
+    CarryKind CarriedKind(World world, CharacterCold carrier)
+    {
+        if (carrier.Carrying.IsNone || !world.Characters.TryResolveNext(carrier.Carrying, out int s)) return CarryKind.None;
+        if (world.Characters.Cold(s) is not { } carried || SquadRegistry.IsAnimal(carried) || carried.Medical is { Dead: true })
+            return CarryKind.None;
+        if (carried.Faction == carrier.Faction || FactionRelationOf(carrier.Faction, carried.Faction) >= 50) return CarryKind.Ally;
+        return carried.Bounties is { Any: true } ? CarryKind.Bounty : CarryKind.Captive;
     }
 
     static ActivityKind ClassifyActivity(CharacterTask task, string? func) => task switch
@@ -890,16 +1141,23 @@ public sealed partial class LivingVoicesSystem :
         CharacterCold starterCold,
         DialogueTopic topic,
         bool force,
-        CharacterId primaryListener = default)
+        CharacterId primaryListener = default,
+        string deadName = "",
+        SpokenCrime crime = SpokenCrime.None)
     {
         var table = world.Characters;
         long tick = world.Tick;
         ulong starterLid = world.LastingIds.GetOrGive(starter).Value;
+        // The faction the starter last fought, named in fight-aftermath lines ({enemy}).
+        string enemyName = topic == DialogueTopic.AfterBattle && _lastPersonEnemy.TryGetValue(starterLid, out int enemyFaction)
+            && _recentFight.TryGetValue(starterLid, out var lastFight) && lastFight.EnemyFaction == enemyFaction
+            ? FactionName(enemyFaction)
+            : "";
         if (!force && _lastSpokeTick.TryGetValue(starterLid, out long last) && tick - last < EffectiveSpeakerCooldownTicks) return false;
         if (!force && (!SpeechBridge.CanSpeakNow(world, starter, _dialogue) || _speech.HasPendingFor(starter))) return false;
 
         var starterProfile = EnsureProfile(world, starterLid, starterCold);
-        if (starterProfile.Voice == VoiceArchetype.Silent) return false;
+        if (VoiceRegistry.Get(starterProfile.Voice).Silent) return false;
         var origin = table.Next[starterSlot].Position;
         bool starterIndoors = world.Sight.Inside(starterSlot);
         int starterPlace = starterIndoors ? world.Sight.PlaceOf(starterSlot) : -1;
@@ -990,7 +1248,8 @@ public sealed partial class LivingVoicesSystem :
             factionRelation: starterFacRel, rankDelta: firstListenerRank - starterRank,
             acquainted: starterAcquainted, speakerName: starterName,
             subjectName: "", subjectLostLimb: false,
-            speakerIsSlave: starterRank == 0, listenerIsSlave: firstListenerRank == 0);
+            speakerIsSlave: starterRank == 0, listenerIsSlave: firstListenerRank == 0)
+            with { EnemyName = enemyName, DeadName = deadName, Crime = crime };
 
         RenderedTurn turn0 = DialogueEngine.RenderTurn(
             world.Seed + (ulong)tick, starterLid, RollPurpose, starterProfile, starterMood,
@@ -1045,7 +1304,7 @@ public sealed partial class LivingVoicesSystem :
                 hasGossip = true;
                 gossipLid = peer.LastingId;
             }
-            if (peerProfile.Voice == VoiceArchetype.Silent) continue;
+            if (VoiceRegistry.Get(peerProfile.Voice).Silent) continue;
             var peerMood = EffectiveMood(peer.LastingId, peerCold);
 
             // Pick the natural addressee for this reply:
@@ -1106,7 +1365,8 @@ public sealed partial class LivingVoicesSystem :
                 rankDelta: targetRank - peer.Rank,
                 acquainted: peerAcquainted, speakerName: peer.Name,
                 subjectName: "", subjectLostLimb: false,
-                speakerIsSlave: peer.Rank == 0, listenerIsSlave: targetRank == 0);
+                speakerIsSlave: peer.Rank == 0, listenerIsSlave: targetRank == 0)
+                with { EnemyName = enemyName, DeadName = deadName, Crime = crime };
 
             RenderedTurn reply = DialogueEngine.RenderTurn(
                 world.Seed + (ulong)tick, peer.LastingId, RollPurpose, peerProfile, peerMood,
@@ -1198,7 +1458,7 @@ public sealed partial class LivingVoicesSystem :
                 AdvanceOneHiddenTrait(_nearbyScratch[r].LastingId);
         }
 
-        _speech.QueueExchange(world, turns, _dialogue);
+        _speech.QueueExchange(world, turns, _dialogue, starterCold.Faction);
         _dirty = true;
         Log($"Queued {topic} exchange ({turns.Count} turns) starting with {starterCold.Name}: \"{turn0.Text}\" [{turn0.Trace}]");
         return true;
@@ -1370,7 +1630,8 @@ public sealed partial class LivingVoicesSystem :
         foreach (var (lid, profile) in _profiles)
         {
             var cid = world.LastingIds.Find(new LastingId(lid));
-            CharacterCold? cold = !cid.IsNone && table.TryResolveNext(cid, out int slot) && table.Next[slot].Alive ? table.Cold(slot) : null;
+            int slot = -1;
+            CharacterCold? cold = !cid.IsNone && table.TryResolveNext(cid, out slot) && table.Next[slot].Alive ? table.Cold(slot) : null;
             string name = cold?.Name ?? (names.TryGetValue(lid, out var cached) ? cached : $"Character #{lid}");
             MoodKind mood = cold is not null ? EffectiveMood(lid, cold) : GetMood(lid);
             IReadOnlyList<BondView> bonds = bondsByObserver.TryGetValue(lid, out var bl) ? bl : [];
@@ -1387,7 +1648,13 @@ public sealed partial class LivingVoicesSystem :
                     def?.Social ?? false,
                     def?.Criminal ?? false));
             }
-            var pv = new CharacterProfileView(cid, lid, name, profile.BasePersonality, profile.Voice, profile.Culture, profile.Warmth, profile.Boldness, profile.Pride, profile.Cadence, mood, traitViews, bonds, profile.Rank);
+            // Where the dialogue places them, for `lv inspect`: the region's pools, the money tier, who they carry.
+            string place = cold is null ? "" : string.Join(' ',
+                $"region={(RegionKeyAt(table.Next[slot].Position) is { Length: > 0 } rk ? rk : "-")} ({RegionNameAt(table.Next[slot].Position)})",
+                $"wealth={(MoneyOf(world, cold.Faction) is var money && money >= 0 && WorldPlaces.WealthTier(money) is { Length: > 0 } wt ? wt : "-")}",
+                $"carrying={(CarriedKind(world, cold) is var ck && ck != CarryKind.None ? DialogueEngine.CarryKey(ck) : cold.Carrying.IsNone ? "-" : "body")}",
+                $"growth={profile.Growth.Marked:x}");
+            var pv = new CharacterProfileView(cid, lid, name, profile.BasePersonality, profile.Voice, profile.Culture, profile.Warmth, profile.Boldness, profile.Pride, profile.Cadence, mood, traitViews, bonds, profile.Rank, place);
             byLid[lid] = pv;
             if (!cid.IsNone) byChar[cid] = pv;
         }
@@ -1410,16 +1677,19 @@ public sealed partial class LivingVoicesSystem :
         _lastTown.Clear();
         _recentFight.Clear();
         _recentFightCredit.Clear();
+        _lastPersonEnemy.Clear();
         _recentHealCredit.Clear();
         _recentCarrier.Clear();
         _wasInCombat.Clear();
         _lastCombatBarkTick.Clear();
-        _lastCombatBarkGlobalTick = -10000;
+        _lastCombatBarkGlobal.Clear();
         _combatEndedTick.Clear();
+        _lastSlaveState.Clear();
+        _fightOddsTenths.Clear();
         _firstSlowTick = -1;
-        _lastRoadExchangeTick = -10000;
-        _lastAmbientExchangeTick = -10000;
-        _lastAfterBattleExchangeTick = -10000;
+        _lastRoadExchange.Clear();
+        _lastAmbientExchange.Clear();
+        _lastAfterBattleExchange.Clear();
         _lastTraitActDay.Clear();
         _dirty = true;
         View = BuildView(world);
@@ -1469,6 +1739,8 @@ public sealed partial class LivingVoicesSystem :
         _transientMoods.Clear();
         _lastSpokeTick.Clear();
         _lastTraitActDay.Clear();
+        _lastSlaveState.Clear();
+        _fightOddsTenths.Clear();
         _speech.Clear();
 
         using var r = new BinaryReader(stream, System.Text.Encoding.UTF8, leaveOpen: true);

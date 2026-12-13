@@ -65,12 +65,111 @@ public readonly record struct DialogueContext(
     string ActiveHuntKind = "",
     string ActiveHunterName = "",
     string ActiveRivalName = "",
-    string ActiveRivalPhase = "")
+    string ActiveRivalPhase = "",
+    string TownName = "",
+    string EnemyName = "",
+    string DeadName = "",
+    SpokenCrime Crime = SpokenCrime.None,
+    string Region = "",
+    string WealthTier = "",
+    CarryKind Carry = CarryKind.None)
 {
     public static readonly DialogueContext Default = new();
+
+    /// <summary>The crime as the <c>{crime}</c> placeholder says it ("theft"); empty when no crime, or one with no fitting phrase.</summary>
+    public string CrimeWord => DialogueTokens.CrimeWord(Crime);
+
+    /// <summary>The event placeholders this turn can fill (<see cref="DialogueTokens"/> bits); a line needing any other is skipped.</summary>
+    public byte AvailableTokens =>
+        (byte)((TownName.Length > 0 ? DialogueTokens.Town : 0)
+            | (EnemyName.Length > 0 ? DialogueTokens.Enemy : 0)
+            | (DeadName.Length > 0 ? DialogueTokens.Dead : 0)
+            | (CrimeWord.Length > 0 ? DialogueTokens.Crime : 0));
     public bool InSettlementOrIndoors => Indoors || InTown;
     public bool IsMorning => Hour is >= 4 and <= 10;
     public bool IsNight => Hour is >= 19 or <= 4;
+}
+
+/// <summary>
+/// The event placeholders a line can carry that have no fallback word: a line using one is offered only when the turn knows
+/// the value (<c>{town}</c> in a town, <c>{enemy}</c> after a fight, <c>{dead}</c> while grieving, <c>{crime}</c> on a witnessed crime).
+/// </summary>
+public static class DialogueTokens
+{
+    public const byte Town = 1;
+    public const byte Enemy = 2;
+    public const byte Dead = 4;
+    public const byte Crime = 8;
+
+    /// <summary>Every placeholder the engine fills, for pack checks.</summary>
+    public static readonly string[] All = ["{speaker}", "{subject}", "{listener}", "{hunter}", "{hunt_kind}", "{rival}", "{town}", "{enemy}", "{dead}", "{crime}"];
+
+    public static byte Needed(string text)
+    {
+        if (!text.Contains('{')) return 0;
+        byte b = 0;
+        if (text.Contains("{town}", StringComparison.Ordinal)) b |= Town;
+        if (text.Contains("{enemy}", StringComparison.Ordinal)) b |= Enemy;
+        if (text.Contains("{dead}", StringComparison.Ordinal)) b |= Dead;
+        if (text.Contains("{crime}", StringComparison.Ordinal)) b |= Crime;
+        return b;
+    }
+
+    /// <summary>
+    /// A faction's name as a noun the way the game's own lines say it: "the Holy Nation", "the Dust Bandits".
+    /// Names that already open on "The" or carry a possessive ("Kral's Chosen") stay as they are.
+    /// </summary>
+    public static string EnemyPhrase(string factionName)
+    {
+        if (factionName.Length == 0) return "";
+        if (factionName.StartsWith("The ", StringComparison.OrdinalIgnoreCase) || factionName.Contains("'s ", StringComparison.Ordinal))
+            return factionName;
+        return "the " + factionName;
+    }
+
+    /// <summary>The mod's crime kind for one of the game's crime codes; <see cref="SpokenCrime.None"/> for codes it does not voice.</summary>
+    public static SpokenCrime KindOf(Meitou.Simulation.Crime.CrimeCode code) => code switch
+    {
+        Meitou.Simulation.Crime.CrimeCode.Theft => SpokenCrime.Theft,
+        Meitou.Simulation.Crime.CrimeCode.Burglary => SpokenCrime.Burglary,
+        Meitou.Simulation.Crime.CrimeCode.CropTheft => SpokenCrime.CropTheft,
+        Meitou.Simulation.Crime.CrimeCode.UniformTheft => SpokenCrime.UniformTheft,
+        Meitou.Simulation.Crime.CrimeCode.Fencing => SpokenCrime.Fencing,
+        Meitou.Simulation.Crime.CrimeCode.Smuggling => SpokenCrime.Smuggling,
+        Meitou.Simulation.Crime.CrimeCode.Looting => SpokenCrime.Looting,
+        Meitou.Simulation.Crime.CrimeCode.Trespassing => SpokenCrime.Trespassing,
+        Meitou.Simulation.Crime.CrimeCode.Assault => SpokenCrime.Assault,
+        Meitou.Simulation.Crime.CrimeCode.Murder => SpokenCrime.Murder,
+        Meitou.Simulation.Crime.CrimeCode.Treason => SpokenCrime.AttackingNoble,
+        Meitou.Simulation.Crime.CrimeCode.Enslaving => SpokenCrime.Enslaving,
+        Meitou.Simulation.Crime.CrimeCode.Kidnapping => SpokenCrime.Kidnapping,
+        Meitou.Simulation.Crime.CrimeCode.EscapingPrison => SpokenCrime.Jailbreak,
+        // The game labels both "Terrorism": code 7 is lifting a prisoner out of a cage, code 9 an assault on certain victims.
+        Meitou.Simulation.Crime.CrimeCode.Terrorism => SpokenCrime.FreeingPrisoners,
+        Meitou.Simulation.Crime.CrimeCode.Terrorism2 => SpokenCrime.Assault,
+        _ => SpokenCrime.None,
+    };
+
+    /// <summary>Plain noun phrase for a crime, fitting "That was {crime}." Empty for no crime.</summary>
+    public static string CrimeWord(SpokenCrime kind) => kind switch
+    {
+        SpokenCrime.Theft => "theft",
+        SpokenCrime.Burglary => "breaking in",
+        SpokenCrime.CropTheft => "crop theft",
+        SpokenCrime.UniformTheft => "stealing a uniform",
+        SpokenCrime.Fencing => "fencing stolen goods",
+        SpokenCrime.Smuggling => "smuggling",
+        SpokenCrime.Looting => "looting",
+        SpokenCrime.Trespassing => "trespassing",
+        SpokenCrime.Assault => "assault",
+        SpokenCrime.Murder => "murder",
+        SpokenCrime.AttackingNoble => "attacking a noble",
+        SpokenCrime.Enslaving => "slaving",
+        SpokenCrime.Kidnapping => "kidnapping",
+        SpokenCrime.Jailbreak => "a jailbreak",
+        SpokenCrime.FreeingPrisoners => "freeing prisoners",
+        _ => "",
+    };
 }
 
 /// <summary>
@@ -155,8 +254,9 @@ public static class DialogueEngine
         Queue<uint>? globalRecentLines = null,
         DialogueContext context = default)
     {
-        if (speaker.Voice == VoiceArchetype.Silent)
-            return new RenderedTurn("", TurnStance.Neutral, "silent_none", 0, "voice=Silent", false);
+        var voice = VoiceRegistry.Get(speaker.Voice);
+        if (voice.Silent)
+            return new RenderedTurn("", TurnStance.Neutral, "silent_none", 0, $"voice={voice.Id}", false);
 
         // Treat Skeleton culture as mechanical even when callers pass default context.
         bool isRobot = context.IsRobot || speaker.Culture == CultureTag.Skeleton;
@@ -174,7 +274,7 @@ public static class DialogueEngine
         {
             if (ctx.FactionRelation >= 50)
             {
-                if (speaker.Voice is not (VoiceArchetype.Prickly or VoiceArchetype.Guarded))
+                if (voice.WarmsToAllies)
                     warmth = RegardBand.High;
                 respect = RegardBand.High;
             }
@@ -195,12 +295,12 @@ public static class DialogueEngine
         // Hierarchy: speaking up to a superior raises deference unless the speaker is insubordinate.
         bool deferToSuperior = ctx.RankDelta > 0
             && !speaker.HasTrait(TraitCatalog.Troublemaker)
-            && !(speaker.Voice == VoiceArchetype.Brash && respect == RegardBand.Low);
+            && !(voice.DefiesSuperiorsWhenDisrespected && respect == RegardBand.Low);
         if (deferToSuperior)
             effectiveRespect = RegardBand.High;
 
         // Slave hierarchy: most characters treat a slave as dirt beneath the boot unless kind or personally warm.
-        bool kindToSlave = speaker.Voice == VoiceArchetype.Warmhearted
+        bool kindToSlave = voice.KindToSlaves
             || speaker.HasTrait(TraitCatalog.SoftHearted)
             || speaker.HasTrait(TraitCatalog.Forgiving)
             || speaker.HasTrait(TraitCatalog.Peacemaker)
@@ -214,11 +314,23 @@ public static class DialogueEngine
         if (roomGuarded && memory is { Kind: MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.PutMeToBed or MemoryKind.LostMutualFriend })
             memory = null;
 
+        // A remembered event names its own subject: the friend who died, the crime that was seen.
+        if (memory is { Kind: MemoryKind.LostMutualFriend, Detail.Length: > 0 } && ctx.DeadName.Length == 0)
+            ctx = ctx with { DeadName = memory.Detail };
+        else if (memory is { Kind: MemoryKind.WitnessedCrime } && ctx.Crime == SpokenCrime.None
+            && Enum.TryParse<Meitou.Simulation.Crime.CrimeCode>(memory.Detail, out var seenCrime))
+            ctx = ctx with { Crime = DialogueTokens.KindOf(seenCrime) };
+
         BeatIntent intent = IntentFor(topic, warmth, effectiveTrust, effectiveRespect, previousStance);
         var candidates = new List<DialogueLineDef>(32);
         var (sourceTag, consumedUnresolved) = BuildCandidates(
             candidates, speaker, mood, warmth, effectiveTrust, effectiveRespect,
-            roomFormal, roomGuarded, kindToSlave, memory, topic, isReply, previousStance, ctx);
+            roomFormal, roomGuarded, kindToSlave, memory, topic, isReply, previousStance, ctx, out var marks);
+
+        // Layered pick: the topic's own lines carry most turns; culture sayings, trait lines and situation lines each get a
+        // fixed share however many lines their pools hold, so a large overlay pool never crowds out the topic.
+        if (marks.Layered)
+            sourceTag = NarrowToLayer(candidates, marks, sourceTag, Meitou.Simulation.Rng.Hash(seed, speakerId, purpose, 0x4C41594552UL ^ (ulong)turnIndex));
 
         if (candidates.Count == 0)
             candidates.Add(FallbackLine);
@@ -243,11 +355,16 @@ public static class DialogueEngine
             && !speaker.HasTrait(TraitCatalog.Loner);
         string safeListenerName = (!isCombatBark && ctx.Acquainted) ? listenerName : "";
 
-        string renderedText = SubstituteTokens(chosen.Text, ctx.SpeakerName, ctx.SubjectName, safeListenerName, ctx.ActiveHunterName, ctx.ActiveHuntKind, ctx.ActiveRivalName);
-        string address = isCombatBark
+        string renderedText = SubstituteTokens(chosen.Text, ctx.SpeakerName, ctx.SubjectName, safeListenerName, ctx.ActiveHunterName, ctx.ActiveHuntKind, ctx.ActiveRivalName, ctx);
+        // A line that already names its listener takes no second address term ("Easy, Shryke, I still use those wires, pal.").
+        bool namesListener = chosen.Text.Contains("{listener}", StringComparison.Ordinal);
+        if (namesListener && safeListenerName.Length > 0)
+            budget.TryTakeAddressTerm(safeListenerName, isPetName: false);
+        string address = isCombatBark || namesListener
             ? ""
-            : PickAddressTerm(speaker.Voice, warmth, effectiveTrust, effectiveRespect, roomGuarded, allowPetNames, intent, safeListenerName, budget, deferToSuperior);
-        string final = AttachAddress(renderedText, address, intent);
+            : PickAddressTerm(voice, warmth, effectiveTrust, effectiveRespect, roomGuarded, allowPetNames, intent, safeListenerName, budget, deferToSuperior);
+        // A line opening on a placeholder opens on a name, which keeps its capital behind an address term.
+        string final = AttachAddress(renderedText, address, intent, keepFirstCapital: OpensOnName(chosen.Text, renderedText));
         final = CleanLine(final);
 
         bool introducedSelf = chosen.RuleId.StartsWith("intro_give_", StringComparison.Ordinal);
@@ -275,30 +392,98 @@ public static class DialogueEngine
         return new RenderedTurn(final, chosen.Stance, chosen.RuleId, tension, trace, consumedUnresolved, chosen.TraitId, introducedSelf);
     }
 
-    static string SubstituteTokens(
+    internal static string SubstituteTokens(
         string text,
         string speakerName,
         string subjectName,
         string listenerName,
         string hunterName = "",
         string huntKind = "",
-        string rivalName = "")
+        string rivalName = "",
+        in DialogueContext ctx = default)
     {
         if (!text.Contains('{')) return text;
         string s = text;
-        if (s.Contains("{speaker}", StringComparison.Ordinal))
-            s = s.Replace("{speaker}", string.IsNullOrEmpty(speakerName) ? "me" : speakerName, StringComparison.Ordinal);
-        if (s.Contains("{subject}", StringComparison.Ordinal))
-            s = s.Replace("{subject}", string.IsNullOrEmpty(subjectName) ? "them" : subjectName, StringComparison.Ordinal);
-        if (s.Contains("{listener}", StringComparison.Ordinal))
-            s = s.Replace("{listener}", string.IsNullOrEmpty(listenerName) ? "you" : listenerName, StringComparison.Ordinal);
-        if (s.Contains("{hunter}", StringComparison.Ordinal))
-            s = s.Replace("{hunter}", string.IsNullOrEmpty(hunterName) ? "the hunters" : hunterName, StringComparison.Ordinal);
-        if (s.Contains("{hunt_kind}", StringComparison.Ordinal))
-            s = s.Replace("{hunt_kind}", string.IsNullOrEmpty(huntKind) ? "hunters" : huntKind, StringComparison.Ordinal);
-        if (s.Contains("{rival}", StringComparison.Ordinal))
-            s = s.Replace("{rival}", string.IsNullOrEmpty(rivalName) ? "our rival" : rivalName, StringComparison.Ordinal);
+        // Event names: lines carrying these are only offered when the value is known (DialogueTokens), so no fallback word.
+        s = Fill(s, "{town}", ctx.TownName);
+        s = Fill(s, "{enemy}", DialogueTokens.EnemyPhrase(ctx.EnemyName));
+        s = Fill(s, "{dead}", ctx.DeadName);
+        s = Fill(s, "{crime}", ctx.CrimeWord);
+        if (string.IsNullOrEmpty(listenerName))
+        {
+            s = DropListenerAddress(s);
+            s = Fill(s, "{listener}'s", "your"); // "you's frame" otherwise
+        }
+        s = Fill(s, "{speaker}", string.IsNullOrEmpty(speakerName) ? "me" : speakerName);
+        s = Fill(s, "{subject}", string.IsNullOrEmpty(subjectName) ? "them" : subjectName);
+        s = Fill(s, "{listener}", string.IsNullOrEmpty(listenerName) ? "you" : listenerName);
+        s = Fill(s, "{hunter}", string.IsNullOrEmpty(hunterName) ? "the hunters" : hunterName);
+        s = Fill(s, "{hunt_kind}", string.IsNullOrEmpty(huntKind) ? "hunters" : huntKind);
+        s = Fill(s, "{rival}", string.IsNullOrEmpty(rivalName) ? "our rival" : rivalName);
         return s;
+    }
+
+    /// <summary>
+    /// With nobody listening, a line that addresses its listener by name loses the address rather than reading "..., you." or
+    /// "You, ...": ", {listener}" goes (closing or mid-sentence), and an opening "{listener}, " goes with the next word capitalized.
+    /// Any other {listener} (an object: "I trust {listener}") still reads "you".
+    /// </summary>
+    internal static string DropListenerAddress(string s)
+    {
+        const string Token = "{listener}";
+        if (!s.Contains(Token, StringComparison.Ordinal)) return s;
+        s = s.Replace(", " + Token, "", StringComparison.Ordinal);
+        if (s.StartsWith(Token + ", ", StringComparison.Ordinal) && s.Length > Token.Length + 2)
+        {
+            string rest = s[(Token.Length + 2)..];
+            s = char.ToUpperInvariant(rest[0]) + rest[1..];
+        }
+        return s;
+    }
+
+    /// <summary>Replaces every <paramref name="token"/>, capitalizing the value where it opens a sentence ("Halt. theft..." reads "Halt. Theft...").</summary>
+    static string Fill(string s, string token, string value)
+    {
+        int at = s.IndexOf(token, StringComparison.Ordinal);
+        if (at < 0) return s;
+        var sb = new StringBuilder(s.Length + value.Length);
+        int from = 0;
+        while (at >= 0)
+        {
+            sb.Append(s, from, at - from);
+            bool opensSentence = OpensSentence(s, at);
+            sb.Append(opensSentence && value.Length > 0 ? char.ToUpperInvariant(value[0]) + value[1..] : value);
+            from = at + token.Length;
+            at = s.IndexOf(token, from, StringComparison.Ordinal);
+        }
+        sb.Append(s, from, s.Length - from);
+        return sb.ToString();
+    }
+
+    static bool OpensSentence(string s, int at)
+    {
+        int i = at - 1;
+        while (i >= 0 && s[i] == ' ') i--;
+        if (i < 0) return true;
+        // After ". ", "! " or "? ", but not after an ellipsis, which carries the sentence on.
+        return s[i] is '!' or '?' || (s[i] == '.' && !(i >= 1 && s[i - 1] == '.'));
+    }
+
+    /// <summary>
+    /// True when the line opens on a placeholder that filled in a proper name, which keeps its capital behind an address term;
+    /// a crime word, a hunt kind or a fallback word ("them", "you") does not.
+    /// </summary>
+    static bool OpensOnName(string template, string rendered)
+    {
+        if (!template.StartsWith('{')) return false;
+        if (template.StartsWith("{crime}", StringComparison.Ordinal) || template.StartsWith("{hunt_kind}", StringComparison.Ordinal)) return false;
+        // "{enemy}" opens on the article it was given ("The Dust Bandits"), which reads "Ruka, the Dust Bandits" behind a name.
+        if (template.StartsWith("{enemy}", StringComparison.Ordinal) && rendered.StartsWith("The ", StringComparison.Ordinal)) return false;
+        foreach (string fallback in (ReadOnlySpan<string>)["Me", "Them", "You", "The hunters", "Our rival"])
+            if (rendered.StartsWith(fallback, StringComparison.Ordinal)
+                && (rendered.Length == fallback.Length || !char.IsLetter(rendered[fallback.Length])))
+                return false;
+        return true;
     }
 
     static (string SourceTag, bool ConsumedUnresolved) BuildCandidates(
@@ -315,9 +500,12 @@ public static class DialogueEngine
         DialogueTopic topic,
         bool isReply,
         TurnStance previousStance,
-        DialogueContext ctx)
+        DialogueContext ctx,
+        out LayerMarks marks)
     {
-        string voiceKey = VoiceKey(speaker.Voice);
+        marks = default;
+        var voice = VoiceRegistry.Get(speaker.Voice);
+        string voiceKey = voice.Key;
         string cultureKey = CultureKey(speaker.Culture);
 
         void Collect(string poolKey) => DialogueLibrary.AppendMatching(
@@ -347,8 +535,8 @@ public static class DialogueEngine
         {
             bool coldFaction = ctx.FactionRelation <= -25;
             bool alliedFaction = ctx.FactionRelation >= 50;
-            bool holdBack = ((speaker.Voice is VoiceArchetype.Guarded or VoiceArchetype.Prickly) && !alliedFaction && (coldFaction || !isReply))
-                || (coldFaction && speaker.Voice != VoiceArchetype.Warmhearted);
+            bool holdBack = (voice.HoldsBackWithStrangers && !alliedFaction && (coldFaction || !isReply))
+                || (coldFaction && !voice.StaysOpenWithColdFactions);
 
             if (holdBack)
             {
@@ -374,7 +562,7 @@ public static class DialogueEngine
             }
             if (ctx.SpeakerIsSlave && !ctx.ListenerIsSlave)
             {
-                bool defiant = speaker.Voice is VoiceArchetype.Brash or VoiceArchetype.Prickly
+                bool defiant = voice.DefiantAsSlave
                     || speaker.HasTrait(TraitCatalog.GrudgeHolder);
                 Collect(defiant ? "rank.from_slave.defiant" : "rank.from_slave.deferential");
                 if (dest.Count > 0) return ("rank:FromSlave", false);
@@ -420,6 +608,7 @@ public static class DialogueEngine
             if (dest.Count == 0) Collect("crime.bystander.any");
             int beforeCrimeTraits = dest.Count;
             AppendTraitOverlays(speaker, Collect);
+            marks = new LayerMarks(true, beforeCrimeTraits, beforeCrimeTraits, dest.Count, dest.Count);
             string tag = dest.Count > beforeCrimeTraits ? "topic:CrimeReaction:bystander+traits" : "topic:CrimeReaction:bystander";
             return (tag, false);
         }
@@ -432,6 +621,9 @@ public static class DialogueEngine
         }
 
         // 4. Stance reactivity on replies (culprit answering CrimeReaction, or conversational follow-ups).
+        // A culprit answers being caught, so a neutral-sounding witness line still reads as an accusation.
+        if (topic == DialogueTopic.CrimeReaction && isReply && !ctx.IsBystanderReply && previousStance == TurnStance.Neutral)
+            previousStance = TurnStance.Accusing;
         if (isReply && previousStance != TurnStance.Neutral)
         {
             bool useStanceReply = topic == DialogueTopic.CrimeReaction
@@ -444,7 +636,11 @@ public static class DialogueEngine
                 if (dest.Count > 0)
                 {
                     if (previousStance is TurnStance.Accusing or TurnStance.Grumbling)
+                    {
+                        int beforeStanceTraits = dest.Count;
                         AppendTraitOverlays(speaker, Collect);
+                        marks = new LayerMarks(true, beforeStanceTraits, beforeStanceTraits, dest.Count, dest.Count);
+                    }
                     return ($"react:{previousStance}", false);
                 }
             }
@@ -492,6 +688,7 @@ public static class DialogueEngine
         }
 
         string sourceTag = $"topic:{topic}";
+        int baseEnd = dest.Count;
 
         int beforeCulture = dest.Count;
         Collect($"culture.{cultureKey}");
@@ -500,12 +697,14 @@ public static class DialogueEngine
         int beforeTraits = dest.Count;
         AppendTraitOverlays(speaker, Collect);
         if (dest.Count > beforeTraits) sourceTag += "+traits";
+        int traitEnd = dest.Count;
 
         // Situational overlays (weather, active work/base life, physical survival, rank, faction).
         if (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle or DialogueTopic.PatchingUp)
         {
             int beforeSit = dest.Count;
-            if (ctx.Weather != WeatherKind.None && !ctx.Indoors && topic != DialogueTopic.PatchingUp)
+            // Weather is small talk: it never replaces the subject of a fight's aftermath or a patching-up.
+            if (ctx.Weather != WeatherKind.None && !ctx.Indoors && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
                 Collect($"situation.weather.{WeatherKey(ctx.Weather)}");
 
             if (ctx.Activity != ActivityKind.None && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
@@ -515,11 +714,25 @@ public static class DialogueEngine
             if (ctx.IsBleeding && !ctx.IsRobot) Collect("situation.body.bleeding");
             if (ctx.HasMissingLimb) Collect("situation.body.missing_limb");
             if (ctx.HasProsthetic) Collect("situation.body.prosthetic");
-            if (ctx.IsCarrying) Collect("situation.body.carrying");
+            if (ctx.IsCarrying)
+            {
+                // Who is carried picks the lines (an ally, a captive, a bounty); a body, or a kind no pack voices, keeps the
+                // generic carrying lines.
+                int beforeCarry = dest.Count;
+                if (ctx.Carry != CarryKind.None) Collect($"situation.carrying.{CarryKey(ctx.Carry)}");
+                if (dest.Count == beforeCarry) Collect("situation.body.carrying");
+            }
             if (ctx.IsSwimming) Collect("situation.body.swimming");
             if (ctx.IsSneaking) Collect("situation.body.sneaking");
             if (ctx.IsWanted && topic != DialogueTopic.PatchingUp) Collect("situation.status.wanted");
             if (ctx.IsExSlave && topic != DialogueTopic.PatchingUp) Collect("situation.status.ex_slave");
+
+            // The region the speaker is crossing (outdoors, away from towns) and how much money the player's faction holds.
+            if (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
+            {
+                if (ctx.Region.Length > 0 && !ctx.InSettlementOrIndoors) Collect($"situation.biome.{ctx.Region}");
+                if (ctx.WealthTier.Length > 0) Collect($"situation.wealth.{ctx.WealthTier}");
+            }
 
             // Optional The Wasteland Remembers (WastelandApi) situational overlays: town heat, active hunts, and known rivals.
             if (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
@@ -557,7 +770,40 @@ public static class DialogueEngine
             if (dest.Count > beforeSit) sourceTag += "+sit";
         }
 
+        marks = new LayerMarks(true, baseEnd, beforeTraits, traitEnd, dest.Count);
         return (sourceTag, false);
+    }
+
+    /// <summary>Where each layer's lines sit in the candidate list: [0, BaseEnd) topic, then culture, traits, situation.</summary>
+    internal readonly record struct LayerMarks(bool Layered, int BaseEnd, int CultureEnd, int TraitEnd, int SituationEnd);
+
+    /// <summary>Share of turns (out of 100) each layer gets when it has lines; empty layers' shares go to the others.</summary>
+    public const int TopicShare = 60, SituationShare = 20, TraitShare = 12, CultureShare = 8;
+
+    static string NarrowToLayer(List<DialogueLineDef> candidates, LayerMarks m, string sourceTag, ulong roll)
+    {
+        int nBase = m.BaseEnd;
+        int nCulture = m.CultureEnd - m.BaseEnd;
+        int nTrait = m.TraitEnd - m.CultureEnd;
+        int nSit = m.SituationEnd - m.TraitEnd;
+        int wBase = nBase > 0 ? TopicShare : 0;
+        int wSit = nSit > 0 ? SituationShare : 0;
+        int wTrait = nTrait > 0 ? TraitShare : 0;
+        int wCulture = nCulture > 0 ? CultureShare : 0;
+        int total = wBase + wSit + wTrait + wCulture;
+        if (total == 0) return sourceTag;
+
+        int r = (int)(roll % (ulong)total);
+        int start, end;
+        string layer;
+        if (r < wBase) { start = 0; end = m.BaseEnd; layer = "topic"; }
+        else if ((r -= wBase) < wSit) { start = m.TraitEnd; end = m.SituationEnd; layer = "situation"; }
+        else if ((r -= wSit) < wTrait) { start = m.CultureEnd; end = m.TraitEnd; layer = "trait"; }
+        else { start = m.BaseEnd; end = m.CultureEnd; layer = "culture"; }
+
+        if (end < candidates.Count) candidates.RemoveRange(end, candidates.Count - end);
+        if (start > 0) candidates.RemoveRange(0, start);
+        return $"{sourceTag} layer={layer}";
     }
 
     static void AppendTraitOverlays(PersonalityProfile speaker, Action<string> collect)
@@ -645,7 +891,7 @@ public static class DialogueEngine
     };
 
     static string PickAddressTerm(
-        VoiceArchetype voice,
+        VoiceDef voice,
         RegardBand warmth,
         RegardBand trust,
         RegardBand respect,
@@ -658,11 +904,9 @@ public static class DialogueEngine
     {
         if (intent == BeatIntent.WarnOrPushback)
         {
-            if (!deferToSuperior && respect == RegardBand.Low && !roomGuarded && voice is VoiceArchetype.Prickly or VoiceArchetype.Brash or VoiceArchetype.Blunt)
-            {
-                string sharp = voice == VoiceArchetype.Brash ? "fool" : "you";
-                if (sharp != "you" && budget.TryTakeAddressTerm(sharp, isPetName: true)) return sharp;
-            }
+            if (!deferToSuperior && respect == RegardBand.Low && !roomGuarded && voice.SharpTerm.Length > 0
+                && budget.TryTakeAddressTerm(voice.SharpTerm, isPetName: true))
+                return voice.SharpTerm;
             if (!string.IsNullOrEmpty(listenerName) && budget.TryTakeAddressTerm(listenerName, isPetName: false))
                 return listenerName;
             budget.NoteTurnWithoutAddressTerm();
@@ -680,13 +924,11 @@ public static class DialogueEngine
 
         if (allowPetNames && warmth == RegardBand.High && trust == RegardBand.High)
         {
-            string pet = respect == RegardBand.High && voice is not (VoiceArchetype.Prickly or VoiceArchetype.Guarded)
-                ? (voice == VoiceArchetype.Stoic ? "chief" : "old friend")
-                : (voice == VoiceArchetype.Warmhearted ? "friend" : "pal");
-            if (budget.TryTakeAddressTerm(pet, isPetName: true)) return pet;
+            string pet = respect == RegardBand.High && voice.PetNameRespected.Length > 0 ? voice.PetNameRespected : voice.PetName;
+            if (pet.Length > 0 && budget.TryTakeAddressTerm(pet, isPetName: true)) return pet;
         }
 
-        if (!string.IsNullOrEmpty(listenerName) && voice is VoiceArchetype.Warmhearted or VoiceArchetype.Stoic or VoiceArchetype.DryWit
+        if (!string.IsNullOrEmpty(listenerName) && voice.UsesNames
             && budget.TryTakeAddressTerm(listenerName, isPetName: false))
             return listenerName;
 
@@ -694,14 +936,14 @@ public static class DialogueEngine
         return "";
     }
 
-    static string AttachAddress(string line, string address, BeatIntent intent)
+    static string AttachAddress(string line, string address, BeatIntent intent, bool keepFirstCapital = false)
     {
         if (string.IsNullOrEmpty(address)) return line;
         if (line.Contains(address, StringComparison.OrdinalIgnoreCase)) return line;
         if (line.Length < 6 || line == "...") return line;
 
         if (intent == BeatIntent.WarnOrPushback)
-            return $"{CapitalizeFirst(address)}, {LowercaseIfCommon(line)}";
+            return $"{CapitalizeFirst(address)}, {(keepFirstCapital ? line : LowercaseIfCommon(line))}";
 
         char last = line[^1];
         if (last is '.' or '!')
@@ -767,19 +1009,6 @@ public static class DialogueEngine
         return char.ToLowerInvariant(s[0]) + s[1..];
     }
 
-    static string VoiceKey(VoiceArchetype v) => v switch
-    {
-        VoiceArchetype.Stoic => "stoic",
-        VoiceArchetype.DryWit => "drywit",
-        VoiceArchetype.Prickly => "prickly",
-        VoiceArchetype.Warmhearted => "warmhearted",
-        VoiceArchetype.Guarded => "guarded",
-        VoiceArchetype.Rattled => "rattled",
-        VoiceArchetype.Blunt => "blunt",
-        VoiceArchetype.Brash => "brash",
-        _ => "stoic",
-    };
-
     static string CultureKey(CultureTag c) => c switch
     {
         CultureTag.Shek => "shek",
@@ -817,7 +1046,19 @@ public static class DialogueEngine
         MemoryKind.SharedRoads => "shared_roads",
         MemoryKind.LostMutualFriend => "lost_mutual_friend",
         MemoryKind.UnresolvedExchange => "unresolved_exchange",
+        MemoryKind.GrewBolder => "grew_bolder",
+        MemoryKind.Hardened => "hardened",
+        MemoryKind.WarmedUp => "warmed_up",
+        MemoryKind.Humbled => "humbled",
         _ => "none",
+    };
+
+    public static string CarryKey(CarryKind k) => k switch
+    {
+        CarryKind.Ally => "ally",
+        CarryKind.Captive => "captive",
+        CarryKind.Bounty => "bounty",
+        _ => "",
     };
 
     static string WeatherKey(WeatherKind w) => w switch

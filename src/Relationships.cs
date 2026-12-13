@@ -42,6 +42,11 @@ public enum MemoryKind : byte
     SharedRoads = 11,
     LostMutualFriend = 12,
     UnresolvedExchange = 13,
+    // Growth milestones: the target's own personality moved across a band (PersonalityGrowth), seen by a squadmate.
+    GrewBolder = 14,
+    Hardened = 15,
+    WarmedUp = 16,
+    Humbled = 17,
 }
 
 /// <summary>
@@ -79,6 +84,10 @@ public sealed record SharedMemory(MemoryKind Kind, double GameHours, string Deta
         MemoryKind.SharedRoads => "Walked the same roads",
         MemoryKind.LostMutualFriend => "Shared a hard loss",
         MemoryKind.UnresolvedExchange => "Unfinished argument",
+        MemoryKind.GrewBolder => "Grew bolder",
+        MemoryKind.Hardened => "Grew harder",
+        MemoryKind.WarmedUp => "Warmed up",
+        MemoryKind.Humbled => "Was humbled",
         _ => "None",
     };
 
@@ -88,9 +97,9 @@ public sealed record SharedMemory(MemoryKind Kind, double GameHours, string Deta
     public static bool FitsTopic(MemoryKind kind, DialogueTopic topic) => topic switch
     {
         DialogueTopic.PatchingUp => kind is MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.PutMeToBed or MemoryKind.FriendlyFire or MemoryKind.SawMeFall,
-        DialogueTopic.AfterBattle => kind is MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.UnresolvedExchange,
-        DialogueTopic.RoadArrival => kind is MemoryKind.SharedRoads or MemoryKind.RecruitedTogether or MemoryKind.FoughtTogether or MemoryKind.TradedTogether,
-        DialogueTopic.TavernChatter => kind is MemoryKind.UnresolvedExchange or MemoryKind.SharedRoads or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.RecruitedTogether or MemoryKind.FreedFromCage or MemoryKind.SavedMyLife,
+        DialogueTopic.AfterBattle => kind is MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.UnresolvedExchange or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled,
+        DialogueTopic.RoadArrival => kind is MemoryKind.SharedRoads or MemoryKind.RecruitedTogether or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled,
+        DialogueTopic.TavernChatter => kind is MemoryKind.UnresolvedExchange or MemoryKind.SharedRoads or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.RecruitedTogether or MemoryKind.FreedFromCage or MemoryKind.SavedMyLife or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled,
         DialogueTopic.Grief => kind is MemoryKind.LostMutualFriend or MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.SharedRoads,
         DialogueTopic.CrimeReaction => kind is MemoryKind.WitnessedCrime or MemoryKind.UnresolvedExchange or MemoryKind.FreedFromCage or MemoryKind.FriendlyFire,
         DialogueTopic.CombatTaunt => kind is MemoryKind.FoughtTogether or MemoryKind.FriendlyFire or MemoryKind.WitnessedCrime,

@@ -28,8 +28,7 @@ public sealed partial class LivingVoicesSystem
         if (table.Cold(aSlot) is not { } attacker || table.Cold(vSlot) is not { } victim) return;
         if (SquadRegistry.IsAnimal(attacker) || SquadRegistry.IsAnimal(victim)) return;
 
-        int playerFaction = world.Player.Faction;
-        if (attacker.Faction == playerFaction && victim.Faction == playerFaction)
+        if (attacker.Faction == victim.Faction && IsPlayed(world, attacker.Faction))
         {
             // Friendly fire (stray bolt or splash sweep).
             ulong aLid = world.LastingIds.GetOrGive(hit.Attacker).Value;
@@ -56,20 +55,24 @@ public sealed partial class LivingVoicesSystem
         if (totalDamage >= 25f && attacker.Faction != victim.Faction && _data.Relations.IsHostile(attacker.Faction, victim.Faction)
             && (attacker.IsPlayer || victim.IsPlayer))
         {
-            TryCombatBark(world, hit.Attacker, aSlot, attacker, DialogueTopic.CombatTaunt);
+            TryCombatBark(world, hit.Attacker, aSlot, attacker, DialogueTopic.CombatTaunt,
+                enemyName: SquadRegistry.IsAnimal(victim) ? "" : FactionName(victim.Faction));
         }
 
         // Player-faction character striking an enemy: credit shared battle with nearby player-faction allies who also fought this enemy faction.
-        if (attacker.Faction == playerFaction && victim.Faction != playerFaction)
+        if (victim.Faction != attacker.Faction && IsPlayed(world, attacker.Faction))
         {
             ulong aLid = world.LastingIds.GetOrGive(hit.Attacker).Value;
             EnsureProfile(world, aLid, attacker);
             _recentFight[aLid] = (victim.Faction, world.Tick);
+            if (!SquadRegistry.IsAnimal(victim)) _lastPersonEnemy[aLid] = victim.Faction;
+            else _lastPersonEnemy.Remove(aLid);
 
             var pos = table.Next[aSlot].Position;
             for (int i = 0; i < table.Next.Length; i++)
             {
                 if (i == aSlot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } ally || SquadRegistry.IsAnimal(ally)) continue;
+                if (ally.Faction != attacker.Faction) continue;
                 if (Vector3.DistanceSquared(pos, table.Next[i].Position) > 200f * 200f) continue;
                 ulong allyLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
                 if (!_recentFight.TryGetValue(allyLid, out var rf) || rf.EnemyFaction != victim.Faction || world.Tick - rf.Tick > 300)
@@ -139,6 +142,8 @@ public sealed partial class LivingVoicesSystem
                     $"{DialogueName(medic, mLid)} patched up {DialogueName(patient, pLid)}.",
                     $"heal:{world.Tick}:{mLid}:{pLid}");
         }
+        // Kindness from a warm squadmate thaws the patient a little.
+        if (medic.IsPlayer && mProf.Warmth >= 25) Grow(world, pLid, pSlot, PersonalityGrowth.Axis.Warmth, 25);
         if (mProf.HasTrait(TraitCatalog.SoftHearted)) NoteTraitActed(mLid, TraitCatalog.SoftHearted, steps: 1);
         if (pProf.HasTrait(TraitCatalog.SoftHearted)) NoteTraitActed(pLid, TraitCatalog.SoftHearted, steps: 1);
         if (pProf.HasTrait(TraitCatalog.Deferential)) NoteTraitActed(pLid, TraitCatalog.Deferential, steps: 1);
@@ -159,14 +164,15 @@ public sealed partial class LivingVoicesSystem
         if (!table.TryResolveNext(change.Carrier, out int cSlot) || !table.TryResolveNext(change.Carried, out int vSlot)) return;
         if (table.Cold(cSlot) is not { } carrier || table.Cold(vSlot) is not { } carried) return;
         if (SquadRegistry.IsAnimal(carrier) || SquadRegistry.IsAnimal(carried)) return;
-        if (carrier.Faction != world.Player.Faction || carried.Faction != world.Player.Faction) return;
+        if (carrier.Faction != carried.Faction || !IsPlayed(world, carrier.Faction)) return;
         if (carried.Medical is not { Dead: false }) return;
 
         ulong cLid = world.LastingIds.GetOrGive(change.Carrier).Value;
         ulong vLid = world.LastingIds.GetOrGive(change.Carried).Value;
-        EnsureProfile(world, cLid, carrier);
+        var cProf = EnsureProfile(world, cLid, carrier);
         EnsureProfile(world, vLid, carried);
         _recentCarrier[vLid] = (cLid, world.Tick);
+        if (carried.IsPlayer && cProf.Warmth >= 25) Grow(world, vLid, vSlot, PersonalityGrowth.Axis.Warmth, 25);
 
         var bond = GetOrCreateBond(vLid, cLid);
         bond.ApplySignal(SignalClass.Costly, dWarmth: 8, dTrust: 10, dRespect: 6, world.GameHours,
@@ -193,6 +199,7 @@ public sealed partial class LivingVoicesSystem
 
         ulong vLid = world.LastingIds.GetOrGive(change.Character).Value;
         var vProf = EnsureProfile(world, vLid, victim);
+        if (victim.InCombat) Grow(world, vLid, slot, PersonalityGrowth.Axis.Pride, -40);
         if (!vProf.HasTrait(TraitCatalog.Stalwart))
         {
             long dur = vProf.HasTrait(TraitCatalog.Cautious) ? MoodDurationTicks * 2 : MoodDurationTicks;
@@ -209,6 +216,7 @@ public sealed partial class LivingVoicesSystem
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } ally || SquadRegistry.IsAnimal(ally)) continue;
+            if (ally.Faction != victim.Faction) continue;
             float d2 = Vector3.DistanceSquared(pos, table.Next[i].Position);
             if (d2 > 220f * 220f) continue;
             ulong aLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
@@ -234,7 +242,8 @@ public sealed partial class LivingVoicesSystem
                 subjectName: DialogueName(victim, vLid),
                 lostLimb: false,
                 subjectRank: EffectiveRank(victim, vProf),
-                subjectLid: vLid);
+                subjectLid: vLid,
+                subjectIsRobot: victim.Race?.IsRobot ?? false);
         }
     }
 
@@ -251,6 +260,7 @@ public sealed partial class LivingVoicesSystem
         ulong vLid = world.LastingIds.GetOrGive(change.Character).Value;
         var vProf = EnsureProfile(world, vLid, victim);
         SetTransientMood(vLid, MoodKind.Grim, world.Tick + MoodDurationTicks * 2);
+        if (victim.InCombat) Grow(world, vLid, slot, PersonalityGrowth.Axis.Pride, -40);
 
         var pos = table.Next[slot].Position;
         if (ChronicleBridge.IsActive)
@@ -267,6 +277,7 @@ public sealed partial class LivingVoicesSystem
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } ally || SquadRegistry.IsAnimal(ally)) continue;
+            if (ally.Faction != victim.Faction) continue;
             float d2 = Vector3.DistanceSquared(pos, table.Next[i].Position);
             if (d2 > 220f * 220f) continue;
             ulong aLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
@@ -297,7 +308,8 @@ public sealed partial class LivingVoicesSystem
                 subjectName: DialogueName(victim, vLid),
                 lostLimb: true,
                 subjectRank: EffectiveRank(victim, vProf),
-                subjectLid: vLid);
+                subjectLid: vLid,
+                subjectIsRobot: victim.Race?.IsRobot ?? false);
         }
     }
 
@@ -323,6 +335,10 @@ public sealed partial class LivingVoicesSystem
             mourners.Add((obs, oc, os, ocold));
         }
 
+        // The player's mourners harden (after the walk over the bonds: growth can add bonds of its own).
+        foreach (var m in mourners)
+            if (m.Cold.IsPlayer) Grow(world, m.Lid, m.Slot, PersonalityGrowth.Axis.Warmth, -50);
+
         for (int i = 0; i < mourners.Count; i++)
             for (int j = i + 1; j < mourners.Count; j++)
             {
@@ -341,7 +357,7 @@ public sealed partial class LivingVoicesSystem
                     $"{deadName} died, mourned by {mourners.Count} {allyWord}.",
                     $"death:{world.Tick}:{deadLid}");
             }
-            StartGroupExchange(world, mourners[0].Id, mourners[0].Slot, mourners[0].Cold, DialogueTopic.Grief, force: false);
+            StartGroupExchange(world, mourners[0].Id, mourners[0].Slot, mourners[0].Cold, DialogueTopic.Grief, force: false, deadName: deadName);
         }
         _dirty = true;
     }
@@ -378,6 +394,7 @@ public sealed partial class LivingVoicesSystem
             for (int i = 0; i < table.Next.Length; i++)
             {
                 if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } helper || SquadRegistry.IsAnimal(helper)) continue;
+                if (helper.Faction != target.Faction) continue;
                 if (Vector3.DistanceSquared(pos, table.Next[i].Position) > 70f * 70f) continue;
                 ulong hLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
                 EnsureProfile(world, tLid, target);
@@ -455,7 +472,8 @@ public sealed partial class LivingVoicesSystem
         }
         _dirty = true;
 
-        StartGroupExchange(world, crime.Witness, wSlot, witness, DialogueTopic.CrimeReaction, force: false, primaryListener: crime.Culprit);
+        StartGroupExchange(world, crime.Witness, wSlot, witness, DialogueTopic.CrimeReaction, force: false, primaryListener: crime.Culprit,
+            crime: DialogueTokens.KindOf(crime.Code));
     }
 
     /// <summary>
@@ -500,6 +518,7 @@ public sealed partial class LivingVoicesSystem
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } mate || SquadRegistry.IsAnimal(mate)) continue;
+            if (mate.Faction != recruit.Faction) continue;
             if (Vector3.DistanceSquared(pos, table.Next[i].Position) > 150f * 150f) continue;
             ulong mLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
             var mProf = EnsureProfile(world, mLid, mate);

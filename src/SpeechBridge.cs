@@ -36,7 +36,8 @@ public sealed record ChatterLogEntry(
     string ListenerName,
     DialogueTopic Topic,
     string Text,
-    string Trace = "");
+    string Trace = "",
+    int Faction = -1);
 
 /// <summary>
 /// Bridge between Living Voices' deterministic dialogue engine and MeitouClient's speech chain, dialogue token, and
@@ -49,9 +50,10 @@ internal sealed class SpeechBridge
     const float TurnPauseSeconds = 0.7f;
     const float DropoutWaitSeconds = 1.5f;
 
-    sealed class ActiveChain(int chainId, IReadOnlyList<ScheduledTurn> turns)
+    sealed class ActiveChain(int chainId, IReadOnlyList<ScheduledTurn> turns, int faction)
     {
         public int ChainId { get; } = chainId;
+        public int Faction { get; } = faction;
         public IReadOnlyList<ScheduledTurn> Turns { get; } = turns;
         public int ProcessedTurns;
     }
@@ -62,6 +64,18 @@ internal sealed class SpeechBridge
 
     public IReadOnlyList<ChatterLogEntry> LogEntries => _log;
     public bool HasActiveChain => _activeChains.Count > 0 || _fallbackPending.Count > 0;
+
+    /// <summary>
+    /// Whether an exchange of <paramref name="faction"/>'s people is still being spoken (one of no known faction, or a fallback
+    /// line, counts for everyone). One faction in a game of one's own; each clan its own on a server.
+    /// </summary>
+    public bool HasActiveChainFor(int faction)
+    {
+        if (_fallbackPending.Count > 0) return true;
+        for (int i = 0; i < _activeChains.Count; i++)
+            if (_activeChains[i].Faction == faction || _activeChains[i].Faction < 0) return true;
+        return false;
+    }
 
     public bool HasPendingFor(CharacterId speaker)
     {
@@ -87,7 +101,7 @@ internal sealed class SpeechBridge
     /// Starts a single or multi-speaker timed exchange through <see cref="DialogueSystem.StartChain"/> so bubbles carry
     /// Facing, Large, Interrupting, Logged, and non-blocking Holds=false options and yield cleanly to game conversations.
     /// </summary>
-    public void QueueExchange(World world, IReadOnlyList<ScheduledTurn> turns, DialogueSystem? dialogue)
+    public void QueueExchange(World world, IReadOnlyList<ScheduledTurn> turns, DialogueSystem? dialogue, int faction = -1)
     {
         if (turns.Count == 0) return;
 
@@ -118,7 +132,7 @@ internal sealed class SpeechBridge
             });
             if (chainId > 0)
             {
-                _activeChains.Add(new ActiveChain(chainId, [.. turns]));
+                _activeChains.Add(new ActiveChain(chainId, [.. turns], faction));
                 return;
             }
         }
@@ -209,14 +223,18 @@ internal sealed class SpeechBridge
 
     void RecordLog(World world, ScheduledTurn turn)
     {
+        // A played speaker's faction, so a joined player's Chatter Log keeps to their own people (multiplayer clans); anyone
+        // else's line (-1) stays in every player's log.
+        int faction = world.Characters.TryResolveNext(turn.Speaker, out int slot) && world.Characters.Cold(slot) is { } speaker
+            && LivingVoicesNet.SideOf(world, speaker) is { } side ? side.Index : -1;
         _log.Add(new ChatterLogEntry(world.GameHours, turn.SpeakerName, turn.SpeakerVoice, turn.SpeakerMood,
-            turn.ListenerName, turn.Topic, turn.Text, turn.Trace));
+            turn.ListenerName, turn.Topic, turn.Text, turn.Trace, faction));
         if (_log.Count > MaxLogEntries) _log.RemoveAt(0);
 
         string toPart = string.IsNullOrEmpty(turn.ListenerName) ? "" : $" to {turn.ListenerName}";
         string tracePart = string.IsNullOrEmpty(turn.Trace) ? "" : $" [{turn.Trace}]";
         world.DialogueLines.Line(world, "lvoices",
-            $"{turn.SpeakerName}{toPart} ({turn.SpeakerVoice}/{turn.Topic}): \"{turn.Text}\"{tracePart}");
+            $"{turn.SpeakerName}{toPart} ({VoiceRegistry.IdOf(turn.SpeakerVoice)}/{turn.Topic}): \"{turn.Text}\"{tracePart}");
     }
 
     /// <summary>
@@ -288,34 +306,7 @@ internal sealed class SpeechBridge
         var view = LivingVoicesSystem.View;
         if (!view.ByLastingId.TryGetValue(talk.Speaker.Character, out var profile)) return null;
 
-        // Only lightly flavor short generic vanilla interjections so quest and lore dialogue stay untouched.
-        return context.Text.Trim() switch
-        {
-            "Hey!" or "Hey." => profile.Voice switch
-            {
-                VoiceArchetype.Blunt or VoiceArchetype.Brash => "Oi.",
-                VoiceArchetype.Stoic => "Hold.",
-                VoiceArchetype.DryWit => "Well, look here.",
-                VoiceArchetype.Guarded => "Easy now.",
-                _ => null,
-            },
-            "Watch it!" or "Watch out!" => profile.Voice switch
-            {
-                VoiceArchetype.Blunt or VoiceArchetype.Brash => "Eyes open!",
-                VoiceArchetype.Stoic => "Mind your footing.",
-                VoiceArchetype.DryWit => "Try not to trip over yourself.",
-                VoiceArchetype.Prickly => "Watch where you're going!",
-                _ => null,
-            },
-            "Thanks." or "Thank you." => profile.Voice switch
-            {
-                VoiceArchetype.Blunt => "Appreciated.",
-                VoiceArchetype.Stoic => "My thanks.",
-                VoiceArchetype.Warmhearted => "Much obliged, truly.",
-                VoiceArchetype.DryWit => "Look at you, being helpful.",
-                _ => null,
-            },
-            _ => null,
-        };
+        // Only lightly flavor short generic vanilla interjections (each voice lists its own) so quest and lore dialogue stay untouched.
+        return VoiceRegistry.Get(profile.Voice).Interjections.TryGetValue(context.Text.Trim(), out string? line) ? line : null;
     }
 }

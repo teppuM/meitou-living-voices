@@ -32,6 +32,19 @@ public static class StockPersonality
         Maniacal => "Maniacal",
         _ => "Plain",
     };
+
+    static readonly int[] Named = [Honorable, Traitorous, Smart, Dumb, Brave, Fearful, Kind, Cruel, Normal, Maniacal];
+
+    /// <summary>True for the ten personalities the game names (others read as "Plain").</summary>
+    public static bool IsNamed(int personality) => Array.IndexOf(Named, personality) >= 0;
+
+    /// <summary>The personality named <paramref name="name"/> (case-insensitive), or 0.</summary>
+    public static int Parse(string? name)
+    {
+        foreach (int p in Named)
+            if (string.Equals(NameOf(p), name?.Trim(), StringComparison.OrdinalIgnoreCase)) return p;
+        return 0;
+    }
 }
 
 /// <summary>

@@ -1,3 +1,4 @@
+using Meitou.Data.Fcs;
 using Meitou.Data.Characters;
 using Meitou.Modding;
 using Meitou.Simulation;
@@ -13,6 +14,11 @@ namespace LivingVoices;
 internal static class CharacterEditorHooks
 {
     public const string KeyVoice = "voice";
+    /// <summary>
+    /// The picked voice's id and its list place when picked ("Smooth|11"), in the look record's strings: the Voice row stores a
+    /// list place, and the list follows the loaded voice packs, so the id keeps the pick when packs are added or removed.
+    /// </summary>
+    public const string KeyVoiceId = "voice_id";
     public const string KeyCulture = "culture";
     public const string KeyAxesMode = "axes";
     public const string KeyWarmth = "warmth";
@@ -22,23 +28,71 @@ internal static class CharacterEditorHooks
     public const string KeyTraitsMode = "traits_mode";
     public const string KeyTrait1 = "trait_1";
     public const string KeyTrait2 = "trait_2";
+    public const string KeyTrait3 = "trait_3";
     public const string KeyRank = "rank";
 
     static readonly string[] RankChoices = ["Auto", "Slave", "Recruit", "Member", "Officer", "Commander"];
 
-    static readonly string[] VoiceChoices =
-    [
-        "Auto",
-        "Stoic",
-        "Dry Wit",
-        "Prickly",
-        "Warmhearted",
-        "Guarded",
-        "Rattled",
-        "Blunt",
-        "Brash",
-        "Literally Silent",
-    ];
+    static string[] s_voiceChoices = [];
+    static int s_voiceChoicesVersion = -1;
+
+    /// <summary>"Auto", then every active voice in registry order; choice <c>i</c> is <c>VoiceRegistry.Active[i - 1]</c>.</summary>
+    static string[] VoiceChoices()
+    {
+        if (s_voiceChoicesVersion != VoiceRegistry.Version)
+        {
+            var active = VoiceRegistry.Active;
+            var names = new string[active.Count + 1];
+            names[0] = "Auto";
+            for (int i = 0; i < active.Count; i++) names[i + 1] = active[i].Label;
+            s_voiceChoices = names;
+            s_voiceChoicesVersion = VoiceRegistry.Version;
+        }
+        return s_voiceChoices;
+    }
+
+    static int ActivePlace(VoiceDef voice)
+    {
+        var active = VoiceRegistry.Active;
+        for (int i = 0; i < active.Count; i++)
+            if (ReferenceEquals(active[i], voice)) return i + 1;
+        return 0;
+    }
+
+    /// <summary>
+    /// The voice a look record picks, or null for Auto. The pinned id wins while the stored place is the one it was pinned at
+    /// (the packs may have moved that voice since); a different place means a new pick.
+    /// </summary>
+    internal static VoiceDef? PickedVoice(FcsRecord look, out int place)
+    {
+        place = ModLooks.Int(look, LivingVoicesSystem.ModId, KeyVoice, 0);
+        if (place <= 0) return null;
+        if (look.Strings.TryGetValue(ModLooks.KeyOf(LivingVoicesSystem.ModId, KeyVoiceId), out string? pin)
+            && pin.LastIndexOf('|') is int bar and > 0
+            && int.TryParse(pin.AsSpan(bar + 1), out int pinnedPlace) && pinnedPlace == place
+            && VoiceRegistry.TryFind(pin[..bar], out var pinned))
+            return pinned;
+        var active = VoiceRegistry.Active;
+        return place <= active.Count ? active[place - 1] : null;
+    }
+
+    /// <summary>Keeps the Voice row's stored place and the pinned id in step with the current voice list.</summary>
+    internal static void PinVoice(FcsRecord look)
+    {
+        string key = ModLooks.KeyOf(LivingVoicesSystem.ModId, KeyVoiceId);
+        // Auto (RESET, or picked) drops the pin: a pin left behind would claim its old place in a later session whose
+        // packs moved the list, snapping a fresh pick of that place back to the old voice.
+        if (PickedVoice(look, out int place) is not { } voice)
+        {
+            look.Strings.Remove(key);
+            return;
+        }
+        int now = ActivePlace(voice);
+        if (now == 0) return;
+        if (now != place) look.Ints[ModLooks.KeyOf(LivingVoicesSystem.ModId, KeyVoice)] = now;
+        string pin = $"{voice.Id}|{now}";
+        if (!look.Strings.TryGetValue(key, out string? old) || old != pin) look.Strings[key] = pin;
+    }
 
     static readonly string[] CultureChoices =
     [
@@ -73,7 +127,6 @@ internal static class CharacterEditorHooks
         return [.. names];
     }
 
-    static readonly LookRow RowVoice = LookRow.Choice(EditorTab.Face, KeyVoice, "Voice", VoiceChoices, 0);
     static readonly LookRow RowCulture = LookRow.Choice(EditorTab.Face, KeyCulture, "Speech Culture", CultureChoices, 0);
     static readonly LookRow RowAxesMode = LookRow.Choice(EditorTab.Face, KeyAxesMode, "Personality Axes", ModeChoices, 0);
     static readonly LookRow RowWarmth = LookRow.Slider(EditorTab.Face, KeyWarmth, "Warmth", -100, 100, 0);
@@ -81,8 +134,7 @@ internal static class CharacterEditorHooks
     static readonly LookRow RowPride = LookRow.Slider(EditorTab.Face, KeyPride, "Pride", -100, 100, 0);
     static readonly LookRow RowCadence = LookRow.Slider(EditorTab.Face, KeyCadence, "Cadence", -100, 100, 0);
     static readonly LookRow RowTraitsMode = LookRow.Choice(EditorTab.Face, KeyTraitsMode, "Traits", ModeChoices, 0);
-    static readonly LookRow RowTrait1 = LookRow.Choice(EditorTab.Face, KeyTrait1, "Trait 1", EditorTraitChoices, 0);
-    static readonly LookRow RowTrait2 = LookRow.Choice(EditorTab.Face, KeyTrait2, "Trait 2", EditorTraitChoices, 0);
+    static readonly string[] TraitKeys = [KeyTrait1, KeyTrait2, KeyTrait3];
     static readonly LookRow RowRank = LookRow.Choice(EditorTab.Face, KeyRank, "Rank", RankChoices, 0);
 
     public static void Register(ModContext context)
@@ -96,7 +148,9 @@ internal static class CharacterEditorHooks
         bool customAxes = ModLooks.Int(context.Look, LivingVoicesSystem.ModId, KeyAxesMode, 0) == 1;
         bool customTraits = ModLooks.Int(context.Look, LivingVoicesSystem.ModId, KeyTraitsMode, 0) == 1;
 
-        var rows = new List<LookRow>(11) { RowVoice, RowCulture, RowRank, RowAxesMode };
+        PinVoice(context.Look);
+        var rowVoice = LookRow.Choice(EditorTab.Face, KeyVoice, "Voice", VoiceChoices(), 0);
+        var rows = new List<LookRow>(12) { rowVoice, RowCulture, RowRank, RowAxesMode };
         if (customAxes)
         {
             rows.Add(RowWarmth);
@@ -106,11 +160,55 @@ internal static class CharacterEditorHooks
         }
         rows.Add(RowTraitsMode);
         if (customTraits)
-        {
-            rows.Add(RowTrait1);
-            rows.Add(RowTrait2);
-        }
+            rows.AddRange(TraitRows(context));
         return rows;
+    }
+
+    /// <summary>
+    /// The three trait pickers. Every picker keeps the full list in the same order (a pick is stored as its index), but a choice
+    /// that clashes with another picker's trait, or that a Skeleton cannot have, says so in the list; a picker whose own trait
+    /// will not be applied (it clashes with an earlier picker's, or the character is a Skeleton) says so in its caption.
+    /// </summary>
+    internal static IEnumerable<LookRow> TraitRows(LookRowContext context)
+    {
+        bool robot = context.Race.GetBool("is robot");
+        var picked = new LivingTrait?[TraitKeys.Length];
+        for (int r = 0; r < TraitKeys.Length; r++)
+        {
+            int idx = ModLooks.Int(context.Look, LivingVoicesSystem.ModId, TraitKeys[r], 0);
+            picked[r] = idx > 0 && idx < EditorTraitIds.Length ? TraitCatalog.Find(EditorTraitIds[idx]) : null;
+        }
+
+        for (int r = 0; r < TraitKeys.Length; r++)
+        {
+            var choices = new string[EditorTraitChoices.Length];
+            choices[0] = "None";
+            for (int c = 1; c < EditorTraitIds.Length; c++)
+            {
+                var def = TraitCatalog.Find(EditorTraitIds[c]);
+                string note = "";
+                if (def is not null && robot && def.SkipRobots) note = " (not for Skeletons)";
+                else if (def is not null)
+                    for (int o = 0; o < picked.Length && note.Length == 0; o++)
+                        if (o != r && picked[o] is { } other && (other.Id == def.Id || TraitCatalog.Conflicts(other, def)))
+                            note = other.Id == def.Id ? " (already picked)" : $" (clashes with {other.Name})";
+                choices[c] = EditorTraitChoices[c] + note;
+            }
+
+            string caption = $"Trait {r + 1}";
+            if (picked[r] is { } mine)
+            {
+                if (robot && mine.SkipRobots) caption += " (not applied)";
+                else
+                    for (int o = 0; o < r; o++)
+                        if (picked[o] is { } earlier && !(robot && earlier.SkipRobots) && (earlier.Id == mine.Id || TraitCatalog.Conflicts(earlier, mine)))
+                        {
+                            caption += " (not applied)";
+                            break;
+                        }
+            }
+            yield return LookRow.Choice(EditorTab.Face, TraitKeys[r], caption, choices, 0);
+        }
     }
 
     static void RollEditorLook(LookRollContext context)
@@ -118,10 +216,23 @@ internal static class CharacterEditorHooks
         if (!context.InEditor) return;
         if (context.Tab is not null && context.Tab != EditorTab.Face) return;
 
-        // Keep Literally Silent rare (~3%) when randomizing in the character editor.
-        int rolledVoice = (context.Random.Next() % 35) == 0
-            ? 9
-            : 1 + (context.Random.Next() % 8);
+        // Rare voices keep their odds (Literally Silent, one in 35); otherwise any other voice, evenly.
+        var active = VoiceRegistry.Active;
+        int rolledVoice = 0;
+        foreach (var v in active)
+            if (v.RareOneIn > 0 && context.Random.Next() % v.RareOneIn == 0)
+            {
+                rolledVoice = ActivePlace(v);
+                break;
+            }
+        if (rolledVoice == 0)
+        {
+            int common = 0;
+            foreach (var v in active) if (v.RareOneIn <= 0) common++;
+            int pick = common > 0 ? context.Random.Next() % common : -1;
+            for (int i = 0; i < active.Count && rolledVoice == 0; i++)
+                if (active[i].RareOneIn <= 0 && pick-- == 0) rolledVoice = i + 1;
+        }
         context.Set(KeyVoice, rolledVoice);
         context.Set(KeyCulture, 0);
 
@@ -135,13 +246,23 @@ internal static class CharacterEditorHooks
 
         if (ModLooks.Int(context.Look, LivingVoicesSystem.ModId, KeyTraitsMode, 0) == 1 && EditorTraitIds.Length > 2)
         {
-            int t1 = 1 + (context.Random.Next() % (EditorTraitIds.Length - 1));
-            int t2 = 1 + (context.Random.Next() % (EditorTraitIds.Length - 1));
-            var d1 = TraitCatalog.Find(EditorTraitIds[t1]);
-            var d2 = TraitCatalog.Find(EditorTraitIds[t2]);
-            if (d1 is not null && d2 is not null && TraitCatalog.Conflicts(d1, d2)) t2 = 0;
-            context.Set(KeyTrait1, t1);
-            context.Set(KeyTrait2, t2);
+            // One to three traits as the game rolls them (a quarter one, half two, a quarter three), none clashing.
+            int bucket = context.Random.Next() % 4;
+            int want = bucket == 0 ? 1 : bucket == 3 ? 3 : 2;
+            var chosen = new List<LivingTrait>(3);
+            for (int r = 0; r < TraitKeys.Length; r++)
+            {
+                int pick = 0;
+                for (int attempt = 0; r < want && attempt < 16 && pick == 0; attempt++)
+                {
+                    int c = 1 + (context.Random.Next() % (EditorTraitIds.Length - 1));
+                    var def = TraitCatalog.Find(EditorTraitIds[c]);
+                    if (def is null || chosen.Exists(d => d.Id == def.Id || TraitCatalog.Conflicts(d, def))) continue;
+                    chosen.Add(def);
+                    pick = c;
+                }
+                context.Set(TraitKeys[r], pick);
+            }
         }
     }
 
@@ -156,10 +277,9 @@ internal static class CharacterEditorHooks
 
         bool changed = false;
 
-        int voiceIdx = ModLooks.Int(look, LivingVoicesSystem.ModId, KeyVoice, 0);
-        if (voiceIdx is >= 1 and <= 9)
+        if (PickedVoice(look, out _) is { } picked)
         {
-            var desired = (VoiceArchetype)(voiceIdx - 1);
+            var desired = (VoiceArchetype)picked.Index;
             if (profile.Voice != desired)
             {
                 profile.Voice = desired;
@@ -190,15 +310,15 @@ internal static class CharacterEditorHooks
                 profile.Boldness = b;
                 profile.Pride = p;
                 profile.Cadence = c;
+                // Growth reads its bands again from the axes the player set, so the edit itself never counts as growth.
+                profile.Growth.Bands = 0;
                 changed = true;
             }
         }
 
         if (ModLooks.Int(look, LivingVoicesSystem.ModId, KeyTraitsMode, 0) == 1)
         {
-            int idx1 = ModLooks.Int(look, LivingVoicesSystem.ModId, KeyTrait1, 0);
-            int idx2 = ModLooks.Int(look, LivingVoicesSystem.ModId, KeyTrait2, 0);
-            var desiredIds = new List<string>(2);
+            var desiredIds = new List<string>(TraitKeys.Length);
             bool isRobot = cold.Race?.IsRobot ?? false;
 
             void TryAdd(int idx)
@@ -210,13 +330,13 @@ internal static class CharacterEditorHooks
                 for (int i = 0; i < desiredIds.Count; i++)
                 {
                     var prev = TraitCatalog.Find(desiredIds[i]);
-                    if (prev is not null && TraitCatalog.Conflicts(prev, def)) return;
+                    if (desiredIds[i] == id || (prev is not null && TraitCatalog.Conflicts(prev, def))) return;
                 }
                 desiredIds.Add(id);
             }
 
-            TryAdd(idx1);
-            TryAdd(idx2);
+            foreach (string key in TraitKeys)
+                TryAdd(ModLooks.Int(look, LivingVoicesSystem.ModId, key, 0));
 
             if (desiredIds.Count > 0)
             {
@@ -295,6 +415,7 @@ internal static class CharacterEditorHooks
         hc.Add(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyTraitsMode, 0));
         hc.Add(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyTrait1, 0));
         hc.Add(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyTrait2, 0));
+        hc.Add(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyTrait3, 0));
         hc.Add(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyRank, 0));
         return hc.ToHashCode();
     }
