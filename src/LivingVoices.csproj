@@ -9,12 +9,14 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <NoWarn>$(NoWarn);CS8524</NoWarn>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
-    <MeitouBin Condition="'$(MeitouBin)' == ''">$(MSBuildThisFileDirectory)../../../official/Meitou-0.27.1-nightly.20261213-win-x64/Meitou-0.27.1-nightly.20261213-win-x64/</MeitouBin>
+    <MeitouBin Condition="'$(MeitouBin)' == ''">$(MSBuildThisFileDirectory)../../../official/Meitou-0.27.0-win-x64/Meitou-0.27.0-win-x64/</MeitouBin>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- The dialogue audit tests the editor rows and the chatter gaps directly. -->
     <InternalsVisibleTo Include="DialogueAudit" />
+    <!-- The multiplayer side, compiled against MeitouClient 0.27.1 (net/), loaded only where the game has it (NetPlay.cs). -->
+    <InternalsVisibleTo Include="LivingVoices.Net" />
   </ItemGroup>
 
   <Target Name="RequireReleaseGame" BeforeTargets="ResolveAssemblyReferences">

@@ -41,7 +41,7 @@ public sealed class LivingVoicesMod : IMod
         CharacterPresets.LoadFolder(Path.Combine(context.Folder, "presets"), context.Log);
         context.AddSystem(LivingVoicesSystem.ModId, LivingVoicesSystem.Create, SystemAnchor.End);
         context.AddUi(new LivingVoicesUi());
-        LivingVoicesNet.Register(context);
+        NetPlay.Load(context);
         context.AddFrame(frame =>
         {
             LivingVoicesUi.UiScale = frame.UiScale;
@@ -51,7 +51,7 @@ public sealed class LivingVoicesMod : IMod
             {
                 WorldSnapshot? snapshot = null;
                 try { snapshot = frame.Snapshot; } catch (NullReferenceException) { } // no game yet (title screen)
-                LivingVoicesNet.PickUp(snapshot);
+                NetPlay.PickUp(snapshot);
             }
             catch (Exception e) when (e is not OutOfMemoryException)
             {

@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Living Voices' multiplayer side: compiled against MeitouClient 0.27.1 (its players and networked commands), while the rest of
+       the mod (src/) is compiled against 0.27.0. The mod loads this DLL itself, only on a game that has them (src/NetPlay.cs). -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>LivingVoices.Net</AssemblyName>
+    <RootNamespace>LivingVoices</RootNamespace>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <NetMeitouBin Condition="'$(NetMeitouBin)' == ''">$(MSBuildThisFileDirectory)../../../official/Meitou-0.27.1-nightly.20261213-win-x64/Meitou-0.27.1-nightly.20261213-win-x64/</NetMeitouBin>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The dialogue audit round-trips every codec. -->
+    <InternalsVisibleTo Include="DialogueAudit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The core builds with its own engine folder; this project's never reaches it. -->
+    <ProjectReference Include="../src/LivingVoices.csproj" Private="false" GlobalPropertiesToRemove="NetMeitouBin" />
+    <Reference Include="MeitouClient" HintPath="$(NetMeitouBin)MeitouClient.dll" Private="false" />
+    <Reference Include="Meitou.Simulation" HintPath="$(NetMeitouBin)Meitou.Simulation.dll" Private="false" />
+    <Reference Include="Meitou.Core" HintPath="$(NetMeitouBin)Meitou.Core.dll" Private="false" />
+    <Reference Include="Meitou.Data" HintPath="$(NetMeitouBin)Meitou.Data.dll" Private="false" />
+  </ItemGroup>
+
+</Project>

@@ -11,12 +11,14 @@ A standalone MeitouClient code mod that gives every living humanoid character in
 - **Hierarchy and faction standing:** Supports `RankTier` deference and command (`Auto`, `Slave`, `Recruit`, `Member`, `Officer`, `Commander`), stranger introductions, nameless-NPC bond gating, and live faction-standing tone bias.
 - **Overridable JSON dialogue packs:** Ships with 7,638 templates across 459 pools in 15 JSON packs (`dialogue/*.json`) supporting `merge`, `replacePools`, and `replaceAll` for mods and total conversions. Voices, regions, money tiers and hour limits are pack data too (`MODDER_API.md`).
 - **Character editor and in-game inspector:** Customize Voice, Speech Culture, Personality Axes, and up to three Traits on the Face tab; right-click any character for `Personality & bonds` to inspect their profile, revealed traits, bonds, and chatter log.
-- **Multiplayer:** Runs on the server; joined players see the same talk, the inspector and their own clan's chatter log, and can only change characters in squads their clan commands.
+- **Multiplayer (MeitouClient 0.27.1 or newer):** Runs on the server; joined players see the same talk, the inspector and their own clan's chatter log, and can only change characters in squads their clan commands.
 - **Modder interop:** Exposes a zero-dependency reflection API (`LivingVoices.LivingVoicesApi`, `ApiVersion = 1`, documented in `MODDER_API.md`), an optional write-only `PZAMeitouChronicle` bridge (`src/ChronicleBridge.cs`), and an optional read-only `The Wasteland Remembers` (`WastelandApi`) bridge (`src/WastelandBridge.cs`) for town heat, active hunts, and named rivals in road and tavern banter.
 
 ## Building
-Requires .NET 11 SDK and an official MeitouClient release (`0.27.1` or newer; until it is out, the `0.27.1-nightly.20261213` nightlies):
+Requires .NET 11 SDK and two official MeitouClient releases. The mod is two DLLs so one build runs on MeitouClient 0.27.0 and on 0.27.1 or newer: `LivingVoices.dll` (`src/`) is compiled against `0.27.0`, and `LivingVoices.Net.dll` (`net/`, the multiplayer commands and the view sent to joined players) against `0.27.1-nightly.20261213` or newer. The mod loads the second DLL itself, only on a game that has the multiplayer pieces it needs (`src/NetPlay.cs`); on 0.27.0 it logs that multiplayer support is off and everything else runs.
 
 ```bash
-dotnet build src/LivingVoices.csproj -c Release -p:MeitouBin=/path/to/MeitouClient/
+dotnet build net/LivingVoices.Net.csproj -c Release -p:MeitouBin=/path/to/MeitouClient-0.27.0/ -p:NetMeitouBin=/path/to/MeitouClient-0.27.1/
 ```
+
+Building `net/` builds `src/` first. Put both DLLs, `meitou.json`, `dialogue/` and `presets/` in the mod folder.

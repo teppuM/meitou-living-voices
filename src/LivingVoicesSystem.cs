@@ -369,7 +369,7 @@ public sealed partial class LivingVoicesSystem :
                     ApplyAddMemory(world, m);
                     break;
                 case RevealAllTraitsCommand ra:
-                    ApplyRevealAllTraits(world, LivingVoicesNet.SenderFaction(world, ra));
+                    ApplyRevealAllTraits(world, NetPlay.SenderFaction(world, ra));
                     break;
                 case RevealCharacterTraitsCommand rc:
                     ApplyRevealCharacterTraits(rc.LastingId);
@@ -503,10 +503,10 @@ public sealed partial class LivingVoicesSystem :
 
         // Asked-for talk skips the usual pacing. From a joined player, at most once every few seconds per seat, so one player
         // cannot fill the server's speech with forced exchanges.
-        if (world.Players.SeatOf(cmd) is { Id: > 0 } seat)
+        if (NetPlay.SeatIdOf(world, cmd) is var seatId and > 0)
         {
-            if (world.Tick - LastOf(_lastJoinedBanter, seat.Id) < JoinedBanterGapTicks) return;
-            _lastJoinedBanter[seat.Id] = world.Tick;
+            if (world.Tick - LastOf(_lastJoinedBanter, seatId) < JoinedBanterGapTicks) return;
+            _lastJoinedBanter[seatId] = world.Tick;
         }
         StartGroupExchange(world, speaker, slot, cold, cmd.Topic, force: true);
     }
@@ -699,34 +699,33 @@ public sealed partial class LivingVoicesSystem :
     }
 
     /// <summary>Whether <paramref name="faction"/> is played: the player's own, or any clan's on a server.</summary>
-    internal static bool IsPlayed(World world, int faction) => faction == world.Player.Faction || world.Players.Of(faction) is not null;
+    internal static bool IsPlayed(World world, int faction) => NetPlay.IsPlayed(world, faction);
 
     /// <summary>The money of the played faction <paramref name="faction"/>; -1 for a faction nobody plays.</summary>
-    internal static long MoneyOf(World world, int faction) =>
-        world.Players.Of(faction)?.Money ?? (faction == world.Player.Faction ? world.Player.Money : -1);
+    internal static long MoneyOf(World world, int faction) => NetPlay.MoneyOf(world, faction);
 
     /// <summary>
     /// Whether the character <paramref name="lastingId"/> is in the world and on the played faction <paramref name="faction"/> (the
-    /// engine's rule, <see cref="LivingVoicesNet.SideOf"/>).
+    /// engine's rule, <see cref="NetPlay.SideOf"/>).
     /// </summary>
     static bool IsOfFaction(World world, ulong lastingId, int faction)
     {
         var cid = world.LastingIds.Find(new LastingId(lastingId));
         return !cid.IsNone && world.Characters.TryResolveNext(cid, out int slot) && world.Characters.Cold(slot) is { } c
-            && LivingVoicesNet.SideOf(world, c)?.Index == faction;
+            && NetPlay.SideOf(world, c) == faction;
     }
 
     /// <summary>
     /// The view for a snapshot (multiplayer: what joined players' inspectors show). The newest view, but a new one at most every
-    /// <see cref="LivingVoicesNet.PublishEveryTicks"/> ticks, so chatter does not resend the whole view each tick. This machine's own
+    /// <see cref="NetPlay.PublishEveryTicks"/> ticks, so chatter does not resend the whole view each tick. This machine's own
     /// interface reads <see cref="View"/> directly and is not held back.
     /// </summary>
     public object? Publish(World world)
     {
         // Nobody joined (a game of one's own, or a server before its first player): nothing to send.
-        if (world.Players.Seats.Count <= 1) return null;
+        if (NetPlay.SeatCount(world) <= 1) return null;
         var view = View;
-        if (_netView is null || (!ReferenceEquals(view, _netView) && world.Tick - _netViewTick >= LivingVoicesNet.PublishEveryTicks))
+        if (_netView is null || (!ReferenceEquals(view, _netView) && world.Tick - _netViewTick >= NetPlay.PublishEveryTicks))
         {
             _netView = view;
             _netViewTick = world.Tick;

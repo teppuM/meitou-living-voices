@@ -6,18 +6,12 @@ using Meitou.Simulation.Network;
 namespace LivingVoices;
 
 /// <summary>
-/// Multiplayer: the mod's commands cross from a player's machine to the server through registered codecs, each checked so a
+/// Multiplayer (MeitouClient 0.27.1 and newer; this assembly is loaded only there, through <see cref="NetPlay"/>): the mod's commands cross from a player's machine to the server through registered codecs, each checked so a
 /// player can only touch characters of their own faction, and the inspector's view crosses from the server to every player
 /// as a snapshot extra (a replica runs no mod systems, so without it a joined player's inspector would stay empty).
 /// </summary>
 internal static class LivingVoicesNet
 {
-    /// <summary>The fewest ticks between two views sent to players (the server's own interface reads the newest at once).</summary>
-    internal const int PublishEveryTicks = 30;
-
-    /// <summary>The longest memory note a joined player may send.</summary>
-    internal const int MaxMemoryDetail = 200;
-
     public static void Register(ModContext context)
     {
         // Each check also refuses values no interface of the mod sends (an unknown topic, memory kind, rank or trait, an
@@ -27,7 +21,7 @@ internal static class LivingVoicesNet
         context.RegisterCommand("adjust-regard", new AdjustRegardCodec(),
             (w, c) => c.TargetId != 0 && MayTouch(w, c, c.ObserverId));
         context.RegisterCommand("add-memory", new AddMemoryCodec(),
-            (w, c) => c.TargetId != 0 && Enum.IsDefined(c.Kind) && (c.Detail?.Length ?? 0) <= MaxMemoryDetail && MayTouch(w, c, c.ObserverId));
+            (w, c) => c.TargetId != 0 && Enum.IsDefined(c.Kind) && (c.Detail?.Length ?? 0) <= NetPlay.MaxMemoryDetail && MayTouch(w, c, c.ObserverId));
         context.RegisterCommand("reveal-all", new RevealAllCodec(), (w, c) => SeatOf(w, c) is not null);
         context.RegisterCommand("reveal-character", new RevealCharacterCodec(), (w, c) => MayTouch(w, c, c.LastingId));
         context.RegisterCommand("set-trait", new SetTraitCodec(),
@@ -99,7 +93,7 @@ internal static class LivingVoicesNet
         if (ReferenceEquals(source, s_lastPicked) && faction == s_lastFaction) return;
         s_lastPicked = source;
         s_lastFaction = faction;
-        LivingVoicesSystem.View = OwnChatter(view, faction);
+        LivingVoicesSystem.View = NetPlay.OwnChatter(view, faction);
         s_tookOnce = true;
         // Logged when the source changes (the first frames may come before the engine decodes the extras), so the log says which one a game uses.
         if (from != s_lastFrom)
@@ -107,23 +101,6 @@ internal static class LivingVoicesNet
             s_lastFrom = from;
             LivingVoicesSystem.Context?.Log($"[LivingVoices] Took the server's view from {from}: {view.ProfileCount} profiles, {view.ChatterLog.Count} chatter lines.");
         }
-    }
-
-    /// <summary>
-    /// <paramref name="view"/> with its Chatter Log kept to what <paramref name="faction"/>'s own people said (the server sends one
-    /// view to every player; another clan's talk is theirs). Lines of no known faction stay; a viewer of no faction sees them all.
-    /// </summary>
-    internal static LivingVoicesView OwnChatter(LivingVoicesView view, int faction)
-    {
-        if (faction < 0) return view;
-        bool foreign = false;
-        foreach (var e in view.ChatterLog)
-            if (e.Faction >= 0 && e.Faction != faction) { foreign = true; break; }
-        if (!foreign) return view;
-        var own = new List<ChatterLogEntry>(view.ChatterLog.Count);
-        foreach (var e in view.ChatterLog)
-            if (e.Faction < 0 || e.Faction == faction) own.Add(e);
-        return view with { ChatterLog = own };
     }
 
     static Meitou.Simulation.Player.PlayerSeat? SeatOf(World world, SimCommand command) => world.Players.SeatOf(command);
@@ -408,4 +385,25 @@ internal static class LivingVoicesNet
             return new LivingVoicesView(byChar, byLid, log, profileCount, bondCount) { Remote = true };
         }
     }
+}
+
+/// <summary>The multiplayer answers <see cref="NetPlay"/> asks for, from MeitouClient 0.27.1's players.</summary>
+internal sealed class NetSide : INetSide
+{
+    public void Register(ModContext context) => LivingVoicesNet.Register(context);
+
+    public void PickUp(WorldSnapshot? snapshot) => LivingVoicesNet.PickUp(snapshot);
+
+    public int SeatIdOf(World world, SimCommand command) => world.Players.SeatOf(command) is { } seat ? seat.Id : -1;
+
+    public int SenderFaction(World world, SimCommand command) => LivingVoicesNet.SenderFaction(world, command);
+
+    public bool IsPlayed(World world, int faction) => world.Players.Of(faction) is not null;
+
+    public long MoneyOf(World world, int faction) =>
+        world.Players.Of(faction)?.Money ?? (faction == world.Player.Faction ? world.Player.Money : -1);
+
+    public int SideOf(World world, CharacterCold cold) => LivingVoicesNet.SideOf(world, cold)?.Index ?? -1;
+
+    public int SeatCount(World world) => world.Players.Seats.Count;
 }

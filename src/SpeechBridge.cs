@@ -226,7 +226,7 @@ internal sealed class SpeechBridge
         // A played speaker's faction, so a joined player's Chatter Log keeps to their own people (multiplayer clans); anyone
         // else's line (-1) stays in every player's log.
         int faction = world.Characters.TryResolveNext(turn.Speaker, out int slot) && world.Characters.Cold(slot) is { } speaker
-            && LivingVoicesNet.SideOf(world, speaker) is { } side ? side.Index : -1;
+            ? NetPlay.SideOf(world, speaker) : -1;
         _log.Add(new ChatterLogEntry(world.GameHours, turn.SpeakerName, turn.SpeakerVoice, turn.SpeakerMood,
             turn.ListenerName, turn.Topic, turn.Text, turn.Trace, faction));
         if (_log.Count > MaxLogEntries) _log.RemoveAt(0);
