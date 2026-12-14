@@ -81,6 +81,122 @@ public sealed class PersonalityProfile
     /// <summary>How lived events have moved this character's axes (<see cref="PersonalityGrowth"/>; saved since format 6).</summary>
     public PersonalityGrowth Growth { get; } = new();
 
+    /// <summary>Permanent 32-bit idiolect seed driving consistent personal lexical and phrasing affinity (saved since format 8).</summary>
+    public uint VoiceSeed { get; set; }
+    /// <summary>Orthogonal stress-coping style: Aggressive, Withdrawn, Appeasing, or Deflective (saved since format 8).</summary>
+    public StressArchetype StressStyle { get; set; }
+    /// <summary>Vocabulary register shaping lexicon word choices independently of culture (saved since format 8).</summary>
+    public VocabularyRegister Register { get; set; }
+    /// <summary>Six-domain attention priors (Survival, Honor, Gain, Loyalty, Truth, Autonomy; saved since format 8).</summary>
+    public ValueWeights Values { get; set; }
+    /// <summary>Up to 5 earned formative scars that weather rather than vanish on counter-experience (saved since format 8).</summary>
+    public List<FormativeScar> Scars { get; } = [];
+    /// <summary>Lazy-decaying acute anger (0..100) tagged with the character who provoked it (saved since format 8).</summary>
+    public byte AcuteAnger { get; set; }
+    public double AngerHour { get; set; }
+    public ulong ProvocationTargetId { get; set; }
+    /// <summary>Which hidden aspects of this character's personality have been uncovered through dialogue (saved since format 8).</summary>
+    public ProfileKnowledge Known { get; set; }
+    /// <summary>Count of dialogue turns heard from this character (0..255; unlocks progressive discovery; saved since format 8).</summary>
+    public byte ExchangesHeard { get; set; }
+
+    public bool NoteExchangeHeard(bool spokeScarLine = false)
+    {
+        var before = Known;
+        if (ExchangesHeard < 255) ExchangesHeard++;
+        if (ExchangesHeard >= 1) Known |= ProfileKnowledge.VoiceAndVocabulary;
+        if (ExchangesHeard >= 3) Known |= ProfileKnowledge.BasePersonality | ProfileKnowledge.StressStyle;
+        if (ExchangesHeard >= 5) Known |= ProfileKnowledge.AxesAndValues;
+        if (ExchangesHeard >= 6 || spokeScarLine) Known |= ProfileKnowledge.Scars;
+        return Known != before;
+    }
+
+    public int RevealAllDetails()
+    {
+        int changed = Known != ProfileKnowledge.All ? 1 : 0;
+        Known = ProfileKnowledge.All;
+        for (int i = 0; i < Traits.Count; i++)
+            if (!Traits[i].Known) { Traits[i].Known = true; changed++; }
+        return changed;
+    }
+
+    public const int MaxScars = 5;
+
+    /// <summary>Lazy closed-form anger decay (~15 points per game hour; zero per-tick sweep).</summary>
+    public int GetCurrentAnger(double nowHours)
+    {
+        if (AcuteAnger == 0) return 0;
+        double elapsed = nowHours - AngerHour;
+        if (elapsed <= 0) return AcuteAnger;
+        int cooled = AcuteAnger - (int)(elapsed * 15.0);
+        return cooled > 0 ? cooled : 0;
+    }
+
+    public void NoteProvocation(ulong targetId, int amount, double nowHours)
+    {
+        if (amount <= 0) return;
+        int current = GetCurrentAnger(nowHours);
+        int next = Math.Clamp(current + amount, 0, 100);
+        AcuteAnger = (byte)next;
+        AngerHour = nowHours;
+        if (targetId != 0) ProvocationTargetId = targetId;
+    }
+
+    public ScarState GetScarState(FormativeScarKind kind)
+    {
+        for (int i = 0; i < Scars.Count; i++)
+            if (Scars[i].Kind == kind) return Scars[i].State;
+        return ScarState.None;
+    }
+
+    public bool AcquireScar(FormativeScarKind kind, string originDetail, double nowHours)
+    {
+        for (int i = 0; i < Scars.Count; i++)
+        {
+            if (Scars[i].Kind == kind)
+            {
+                if (Scars[i].State == ScarState.Active) return false;
+                Scars[i] = new FormativeScar(kind, ScarState.Active, string.IsNullOrEmpty(originDetail) ? Scars[i].OriginDetail : originDetail, nowHours);
+                return true;
+            }
+        }
+        if (Scars.Count >= MaxScars)
+        {
+            // Replace oldest weathered scar if full; otherwise keep existing active scars.
+            int replaceIdx = -1;
+            for (int i = 0; i < Scars.Count; i++)
+                if (Scars[i].State == ScarState.Weathered && (replaceIdx < 0 || Scars[i].AcquiredHour < Scars[replaceIdx].AcquiredHour))
+                    replaceIdx = i;
+            if (replaceIdx < 0) return false;
+            Scars[replaceIdx] = new FormativeScar(kind, ScarState.Active, originDetail, nowHours);
+            return true;
+        }
+        Scars.Add(new FormativeScar(kind, ScarState.Active, originDetail, nowHours));
+        return true;
+    }
+
+    public bool WeatherScar(FormativeScarKind kind)
+    {
+        for (int i = 0; i < Scars.Count; i++)
+        {
+            if (Scars[i].Kind == kind && Scars[i].State == ScarState.Active)
+            {
+                Scars[i] = Scars[i] with { State = ScarState.Weathered };
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void EnsureIndividuality(ulong worldSeed, ulong stableKey)
+    {
+        if (VoiceSeed != 0) return;
+        VoiceSeed = IndividualityRoll.ComputeVoiceSeed(worldSeed, stableKey);
+        StressStyle = IndividualityRoll.RollStressArchetype(this, VoiceSeed);
+        Register = IndividualityRoll.RollRegister(this, VoiceSeed);
+        Values = IndividualityRoll.RollValueWeights(this, VoiceSeed);
+    }
+
     public bool HasTrait(string id)
     {
         for (int i = 0; i < Traits.Count; i++)
@@ -149,6 +265,7 @@ public sealed class PersonalityProfile
         };
         profile.Traits.AddRange(TraitCatalog.RollTraits(worldSeed, lastingId, purpose, basePersonality, isRobot));
         profile.ApplyTraitAxisBiases();
+        profile.EnsureIndividuality(worldSeed, lastingId);
         return profile;
     }
 
@@ -212,6 +329,9 @@ public sealed class PersonalityProfile
                         profile.Traits.Add(new TraitEntry { Id = def.Id, Known = false, Progress = 0 });
                 }
             }
+            // Re-derive stress style and value priors from the authored preset axes/traits.
+            profile.VoiceSeed = 0;
+            profile.EnsureIndividuality(seed, key);
         }
 
         return profile;
@@ -292,6 +412,23 @@ public sealed class PersonalityProfile
         }
         w.Write((byte)Rank);
         Growth.Write(w);
+        w.Write(VoiceSeed);
+        w.Write((byte)StressStyle);
+        w.Write((byte)Register);
+        Values.Write(w);
+        w.Write(Scars.Count);
+        for (int i = 0; i < Scars.Count; i++)
+        {
+            w.Write((byte)Scars[i].Kind);
+            w.Write((byte)Scars[i].State);
+            w.Write(Scars[i].OriginDetail);
+            w.Write(Scars[i].AcquiredHour);
+        }
+        w.Write(AcuteAnger);
+        w.Write(AngerHour);
+        w.Write(ProvocationTargetId);
+        w.Write((byte)Known);
+        w.Write(ExchangesHeard);
     }
 
     public static PersonalityProfile Read(BinaryReader r, int saveVersion = 5)
@@ -323,6 +460,20 @@ public sealed class PersonalityProfile
             p.Rank = (RankTier)r.ReadByte();
         if (saveVersion >= 6)
             p.Growth.Read(r);
+        if (saveVersion >= 8)
+        {
+            p.VoiceSeed = r.ReadUInt32();
+            p.StressStyle = (StressArchetype)r.ReadByte();
+            p.Register = (VocabularyRegister)r.ReadByte();
+            p.Values = ValueWeights.Read(r);
+            for (int n = r.ReadInt32(); n > 0; n--)
+                p.Scars.Add(new FormativeScar((FormativeScarKind)r.ReadByte(), (ScarState)r.ReadByte(), r.ReadString(), r.ReadDouble()));
+            p.AcuteAnger = r.ReadByte();
+            p.AngerHour = r.ReadDouble();
+            p.ProvocationTargetId = r.ReadUInt64();
+            p.Known = (ProfileKnowledge)r.ReadByte();
+            p.ExchangesHeard = r.ReadByte();
+        }
         // A voice no loaded pack declares any more becomes the one nearest the character's own axes.
         p.Voice = VoiceRegistry.Resolve(voiceId, p.Warmth, p.Boldness, p.Pride, p.Cadence);
         return p;
@@ -346,6 +497,21 @@ public sealed class PersonalityProfile
             hasher.Add(Traits[i].Progress);
         }
         Growth.Hash(ref hasher);
+        hasher.Add(VoiceSeed);
+        hasher.Add((int)StressStyle);
+        hasher.Add((int)Register);
+        Values.Hash(ref hasher);
+        hasher.Add(Scars.Count);
+        for (int i = 0; i < Scars.Count; i++)
+        {
+            hasher.Add((int)Scars[i].Kind);
+            hasher.Add((int)Scars[i].State);
+            hasher.Add(Rng.StableHash(Scars[i].OriginDetail));
+        }
+        hasher.Add((int)AcuteAnger);
+        hasher.Add(ProvocationTargetId);
+        hasher.Add((int)Known);
+        hasher.Add((int)ExchangesHeard);
     }
 }
 

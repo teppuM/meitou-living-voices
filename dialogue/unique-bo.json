@@ -1,19 +1,103 @@
 {
   "packId": "lv_unique_bo",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Amateur",
+    "Another",
+    "Anti-Slaver",
     "Anti-Slavers",
+    "Back",
+    "Barkeep's",
     "Big",
     "Black",
     "Bo",
+    "Break",
+    "Call",
+    "Causing",
+    "Checking",
+    "Choke",
+    "Clamping",
+    "Covering",
+    "Cut",
+    "Damn",
+    "Dark",
+    "Decent",
+    "Don't",
+    "Done",
+    "Down",
+    "Dropping",
+    "Dust",
+    "Easy",
     "Empire",
+    "Fast",
+    "Follow",
+    "For",
+    "Garrisons",
+    "Get",
+    "Ghosting",
+    "Give",
+    "Grab",
     "Grey",
+    "Grit",
+    "Guards",
+    "Hands",
+    "Haul",
+    "Hood",
+    "Hurts",
     "I",
+    "Joint",
+    "Let's",
+    "Long",
+    "Looking",
+    "Lost",
+    "Lower",
+    "Lucky",
+    "Make",
+    "Medics",
+    "Name's",
+    "Neat",
+    "Nothing",
+    "Now",
+    "On",
+    "Open",
+    "Patch",
+    "Patched",
+    "Patching",
+    "Point",
+    "Ready",
+    "Robbing",
+    "Safe",
     "Samurai",
+    "Save",
+    "Say",
+    "Scouted",
+    "Servos",
+    "Shadows",
+    "Slaver",
+    "Slip",
+    "Slipped",
+    "Sloppy",
+    "Small",
+    "Solid",
     "Spring",
+    "Step",
+    "Stick",
+    "Take",
     "Tengu",
+    "Thanks",
+    "Thirty-thousand-cat",
     "Tinfist",
-    "Traders"
+    "Too",
+    "Touch",
+    "Traders",
+    "Travel",
+    "Try",
+    "Twirls",
+    "Vanish",
+    "Walls",
+    "Watching",
+    "What's",
+    "Wonder"
   ],
   "characterSets": [
     {
@@ -33,12 +117,16 @@
       {
         "id": "uniq_bo_tav_o_01",
         "text": "Thirty thousand cats on 'Big Bo' and half the bounty hunters look straight over my head.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_tav_o_02",
         "text": "Tinfist and Grey don't hand out backup to amateurs. Keep proving they judged you right.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_o_03",
@@ -46,7 +134,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_tav_o_04",
@@ -54,12 +144,16 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_o_05",
         "text": "Nothing funnier than watching a perfumed noble wake up stripped in a desert ditch.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_o_06",
@@ -67,12 +161,16 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_o_07",
         "text": "Don't call me 'little' unless you want your purse and boots missing before dawn.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_o_08",
@@ -80,7 +178,9 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_tav_o_09",
@@ -89,7 +189,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_tav_o_10",
@@ -97,7 +199,9 @@
         "stance": "Reassuring",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_o_11",
@@ -105,12 +209,16 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_o_12",
         "text": "Causing Empire mischief beats honest day labour by every measure invented.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_o_13",
@@ -118,24 +226,32 @@
         "stance": "Grumbling",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_o_14",
         "text": "Long as slave masters keep losing sleep over us, we're doing proper work.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.bo.tavern.reply": [
       {
         "id": "uniq_bo_tav_r_01",
         "text": "Hmph. Not a terrible angle, {listener}. Grey would approve.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_r_02",
         "text": "Long as nobles bleed coin or pride at the end of it, count me in.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_tav_r_03",
@@ -143,12 +259,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_tav_r_04",
         "text": "Save the frontal heroics for Tinfist's fists; smart ninjas cut the lock first.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_r_05",
@@ -156,17 +276,23 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_r_06",
         "text": "You proved yourself to Spring already, {listener}. Don't go soft now.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_r_07",
         "text": "Slip in quiet, cause maximum chaos, vanish clean. Simple craft.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_r_08",
@@ -174,7 +300,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_r_09",
@@ -182,12 +310,16 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_r_10",
         "text": "Say when, {listener}. Lockpicks and blade stay ready.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_r_11",
@@ -195,39 +327,53 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_tav_r_12",
         "text": "Let's go ruin a slaver's week.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.bo.road.open": [
       {
         "id": "uniq_bo_rd_o_01",
         "text": "Walls of {town}. Let's see how alert their gate samurai actually feel.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_rd_o_02",
         "text": "Hood up entering {town}, {listener}. My 'Big Bo' poster hangs in half these stations.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_rd_o_03",
         "text": "Check {town}'s slave pens or noble quarters first. Always weak links worth scouting.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_rd_o_04",
         "text": "Slipped right up to {town} without tripping a single road patrol. Clean.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_rd_o_05",
         "text": "Good pace, though half this squad stomps loud enough to wake Spring.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_rd_o_06",
@@ -235,44 +381,60 @@
         "stance": "Reassuring",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_rd_o_07",
         "text": "Scouted the low gully already. Clear of manhunters for now.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_rd_o_08",
         "text": "Check pack straps so nothing clinks when we move again.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_rd_o_09",
         "text": "Open desert sun exposes lazy footwork. Use every shadow line.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_rd_o_10",
         "text": "Anti-Slaver couriers run tougher trails than that before breakfast.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_rd_o_11",
         "text": "Good blind ridge here for resting off main caravan sightlines.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_rd_o_12",
         "text": "Stay sharp at halt. Bounty hounds track campfire smoke.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       }
     ],
     "character.bo.road.reply": [
       {
         "id": "uniq_bo_rd_r_01",
         "text": "Ghosting right off your flank, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_rd_r_02",
@@ -280,96 +442,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_rd_r_03",
         "text": "Keep heavy junk out of my pack; stealth runs on zero encumbrance.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_rd_r_04",
         "text": "Decent cover along these rocks for a breather.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_rd_r_05",
         "text": "Point me at any lock or sentry needing quiet work, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_rd_r_06",
         "text": "Moving silent on your mark.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.bo.afterbattle.open": [
       {
         "id": "uniq_bo_ab_o_01",
         "text": "Hah! {enemy} swung at empty air while Big Bo carved 'em low!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_o_02",
         "text": "Tinfist loves noisy brawls; personally I prefer how fast {enemy} folded.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_ab_o_03",
         "text": "If {enemy} worked for the Traders Guild, strip every cat and smash their shackles!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_ab_o_04",
         "text": "Not bad for a loud stand-up scrap, {listener}. Still prefer neck taps.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_o_05",
         "text": "Check our people quick, then vanish before {enemy} draws garrison reinforcements!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_o_06",
         "text": "{enemy} learned thirty-thousand-cat bounties aren't handed out for nothing.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_ab_o_07",
         "text": "Grab cage keys, medkits, and coin off {enemy}. Leave zero trail.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_ab_o_08",
         "text": "You held your own out there, {listener}. Earned your place with Spring.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_o_09",
         "text": "Keep watch sharp while wrapping cuts. Second patrols follow noise.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_o_10",
         "text": "Small target, sharp blade, dead bullies. Works every time against {enemy}.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_bo_ab_o_11",
         "text": "Make sure none of {enemy} play possum near our packs.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_o_12",
         "text": "Clean work. Let's fade before dust settles.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.bo.afterbattle.reply": [
       {
         "id": "uniq_bo_ab_r_01",
         "text": "Another batch of bastards taught respect, {listener}.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_r_02",
@@ -377,7 +575,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_r_03",
@@ -385,84 +585,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_ab_r_04",
         "text": "Solid striking out there, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_r_05",
         "text": "{enemy} never stood a chance once their formation split.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_r_06",
         "text": "Patch bleeds fast so we stay mobile.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_r_07",
         "text": "Good mischief, clean finish.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_ab_r_08",
         "text": "Ready to slip clear.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.bo.patching.open": [
       {
         "id": "uniq_bo_pat_o_01",
         "text": "Tch! Quit fussing and tie it tight, {listener}. Ninjas hate limping.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_o_02",
         "text": "Don't you dare tell Grey I caught a blade square.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_o_03",
         "text": "Fast hands, {listener}. Decent field wrap.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_o_04",
         "text": "Hurts less than annoyed pride. Pull the knot snug.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_o_05",
         "text": "Keep eyes on the ridge while tying this, {listener}. Hate sitting stationary.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_o_06",
         "text": "Save spare gauze once the red stops leaking. I move light.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_o_07",
         "text": "Lucky blind swing caught me. Next round I take their tendons first.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_o_08",
         "text": "Thanks, {listener}. Good knowing someone watches the infiltrator's back.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_o_09",
         "text": "Joint flexes clean enough to sprint. That'll hold.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_o_10",
         "text": "Done? Good. Back to the shadows.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.bo.patching.reply": [
@@ -472,7 +704,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_r_02",
@@ -480,7 +714,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_r_03",
@@ -488,7 +724,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_r_04",
@@ -496,7 +734,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_r_05",
@@ -504,7 +744,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_pat_r_06",
@@ -512,12 +754,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_r_07",
         "text": "Grit through it, {listener}. Knot's locked firm.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_r_08",
@@ -525,81 +771,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_r_09",
         "text": "Take two breaths, then test your footing.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_pat_r_10",
         "text": "Patched solid, {listener}. Stay sharper.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.bo.grief.open": [
       {
         "id": "uniq_bo_grf_o_01",
         "text": "Damn this rotten Empire and everything in it... {dead} deserved better.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_grf_o_02",
         "text": "Lost good Anti-Slaver kin before, and losing {dead} cuts right as deep.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_grf_o_03",
         "text": "Quiet feet, quiet chest... camp feels hollow without {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_grf_o_04",
         "text": "{dead} fought against chains right down to the dirt. Real hero.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_grf_o_05",
         "text": "Every slaver camp we burn next goes up in {dead}'s name.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_grf_o_06",
         "text": "Travel free in the dark, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.bo.grief.reply": [
       {
         "id": "uniq_bo_grf_r_01",
         "text": "Save tears for later, {listener}; turn that ache for {dead} into cold steel.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_grf_r_02",
         "text": "{dead} never knelt once. Spring remembers fighters like that.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_grf_r_03",
         "text": "Watch your blind side closer, {listener}. Not losing another after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_grf_r_04",
         "text": "We finish the fight {dead} marched with us to win, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_grf_r_05",
         "text": "Get {dead} hidden clean where bounty vultures never find 'em.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_grf_r_06",
         "text": "For {dead}, {listener}. Always.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.bo.crime.open": [
@@ -609,7 +885,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_crm_o_02",
@@ -617,7 +895,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_crm_o_03",
@@ -625,7 +905,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "Jailbreak"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_crm_o_04",
@@ -633,7 +915,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "AttackingNoble"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_crm_o_05",
@@ -642,7 +926,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_crm_o_06",
@@ -650,7 +936,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_crm_o_07",
@@ -658,7 +946,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_crm_o_08",
@@ -666,7 +956,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.bo.crime.reply": [
@@ -676,7 +968,9 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_crm_r_02",
@@ -684,7 +978,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_crm_r_03",
@@ -692,7 +988,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_crm_r_04",
@@ -700,7 +998,9 @@
         "stance": "Bragging",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_crm_r_05",
@@ -708,7 +1008,9 @@
         "stance": "Wary",
         "when": {
           "sneaking": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_crm_r_06",
@@ -716,81 +1018,111 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.bo.combat.taunt": [
       {
         "id": "uniq_bo_taunt_01",
         "text": "Looking for 'Big Bo', idiots?! Down here carving your knees!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_taunt_02",
         "text": "Anti-Slaver steel sends regards from Spring!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_taunt_03",
         "text": "{enemy} swung clumsy enough to telegraph three breaths ahead!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_taunt_04",
         "text": "Thirty-thousand-cat bounty and you thought you'd collect?!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_taunt_05",
         "text": "Choke on free iron, Empire dogs!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_taunt_06",
         "text": "Too slow, too loud, too dead!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_taunt_07",
         "text": "{enemy} couldn't guard an empty cage!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_taunt_08",
         "text": "Break every chain and every slaver jaw!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_taunt_09",
         "text": "Try hitting shadows while you bleed!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_taunt_10",
         "text": "Tinfist breaks ribs; Bo opens arteries!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_taunt_11",
         "text": "Hands off free fighters!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_taunt_12",
         "text": "Down in the dust!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.bo.combat.ally_down": [
       {
         "id": "uniq_bo_ad_01",
         "text": "{subject} dropped! Nobody shackles {subject}! Get over there!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_ad_02",
         "text": "Touch {subject} and lose both hands!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_ad_03",
@@ -799,7 +1131,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_ad_04",
@@ -807,17 +1141,23 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_ad_05",
         "text": "Anti-Slavers leave zero comrades behind! Rally on {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_ad_06",
         "text": "Hold fast, {subject}! Bo's cutting straight through to you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_ad_07",
@@ -825,118 +1165,266 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_ad_08",
         "text": "Haul {subject} into cover quick!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_ad_09",
         "text": "Step near {subject} again and bleed dry!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_bo_ad_10",
         "text": "Stay awake, {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.bo.intro.give": [
       {
         "id": "uniq_bo_int_g_01",
         "text": "Name's Bo. 'Big Bo' on Empire posters, if you enjoy official comedy.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_int_g_02",
         "text": "Bo. Anti-Slaver scout, lockbreaker, and professional headache to nobles.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_int_g_03",
         "text": "I'm Bo. Long as you stand against slavers, we've got zero quarrel.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_int_g_04",
         "text": "Call me Bo. Keep your purse shut and your slaver sympathies nonexistent.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_int_g_05",
         "text": "Bo out of Spring and Black Scratch. Quiet feet, sharp steel.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_int_g_06",
         "text": "I'm Bo. Cause enough noble mischief and Tinfist hears about it.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.bo.intro.reply": [
       {
         "id": "uniq_bo_int_r_01",
         "text": "Bo. Watch out for Guild manhunters along these roads, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_int_r_02",
         "text": "Hmph. You carry yourself decent enough, {listener}. Walk free.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_int_r_03",
         "text": "Give any slaver you pass extra grief for me, {listener}.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_int_r_04",
         "text": "Stay light on your feet out there, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_int_r_05",
         "text": "Bo remembers faces worth trusting, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_int_r_06",
         "text": "Safe shadows on your trail, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.bo.any": [
       {
         "id": "uniq_bo_any_01",
         "text": "Thirty thousand cats on my poster and Tengu still sleeps uneasy.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_bo_any_02",
         "text": "Every padlock in this Empire is merely a polite suggestion.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_any_03",
         "text": "Checking sightlines and blind escape routes out of sheer muscle memory.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_any_04",
         "text": "Small frame, silent stride, big problems for slave masters.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_bo_any_05",
         "text": "Wonder how Grey and Tinfist are scoring our mischief back in Spring.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_bo_any_06",
         "text": "Quiet steps keep blades sharp for targets that deserve 'em.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.bo.mask_strain.compliance": [
+      {
+        "id": "uniq_bo_msc_01",
+        "text": "Taking your cue, {listener}, though barking orders sounds mighty noble-ish.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_bo_msc_02",
+        "text": "On it, {listener}. Anti-Slaver operatives prefer teamwork over bossy shouting.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.bo.mask_strain.defiance": [
+      {
+        "id": "uniq_bo_msd_01",
+        "text": "Hold up! Big Bo answers to liberation, {listener}, never petty tyrants! No!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_bo_msd_02",
+        "text": "Tinfist doesn't boss Jonin into traps that dumb, {listener}! Do it yourself!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.bo.silence.reply": [
+      {
+        "id": "uniq_bo_sil_01",
+        "text": "[Bo melts half-step into shadow, eyeing {listener} in prickly silence.]",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
+      },
+      {
+        "id": "uniq_bo_sil_02",
+        "text": "[Twirls a lockpick quietly between nimble fingers without saying a word.]",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.bo.memory.snapped_at_ally": [
+      {
+        "id": "uniq_bo_snp_01",
+        "text": "Hmph. Snapped hot at you earlier, {listener}. Samurai patrols put me on edge.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_bo_snp_02",
+        "text": "My bad biting your ear off back there, {listener}. Still solid comrades.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.bo.stress": [
+      {
+        "id": "uniq_bo_str_01",
+        "text": "Thirty-thousand-cat terrorists thrive in tight spots! Stay low and strike mean!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_bo_str_02",
+        "text": "Check shadows and lockpicks, {listener}; smart ninjas turn ugly odds sideways!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

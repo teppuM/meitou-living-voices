@@ -1,13 +1,83 @@
 {
   "packId": "lv_unique_ells",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Are",
+    "Back",
+    "Bandaged",
+    "Bar",
+    "Barkeep",
+    "Begging",
     "Cactus",
+    "Can",
+    "Careful",
+    "City",
+    "Dark",
+    "Did",
+    "Does",
+    "Don't",
+    "Down",
+    "Dry",
+    "Duck",
     "Ells",
+    "Ells's",
     "Empire",
+    "Follow",
+    "Funny",
+    "Gates",
+    "Get",
+    "Glad",
+    "Go",
+    "Hands",
+    "Heart's",
+    "Heh",
+    "Hello",
+    "Hooray",
     "I",
+    "Kindness",
+    "Lead",
+    "Leave",
+    "Let's",
+    "Losing",
+    "May",
+    "Name's",
+    "Nice",
+    "Nobody",
+    "Ooh",
+    "Opening",
+    "Ow",
+    "Oww",
+    "Peeking",
+    "Phew",
+    "Please",
+    "Protect",
+    "Ready",
+    "Rest",
+    "Safe",
+    "Samurai",
+    "Scary",
     "Shek",
-    "Sho-Battai"
+    "Shh",
+    "Sho-Battai",
+    "Slaver",
+    "Sleep",
+    "Sneaky",
+    "Soft",
+    "Somebody",
+    "Starving",
+    "Tell",
+    "Thank",
+    "Thanks",
+    "There",
+    "Tightening",
+    "Tiptoe",
+    "Tiptoeing",
+    "Too",
+    "Town",
+    "Uh-oh",
+    "Walk",
+    "Wanted",
+    "Whew"
   ],
   "characterSets": [
     {
@@ -30,7 +100,9 @@
         "when": {
           "indoors": true,
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_o_02",
@@ -38,7 +110,9 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_o_03",
@@ -46,7 +120,9 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_o_04",
@@ -54,7 +130,9 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_o_05",
@@ -62,7 +140,9 @@
         "stance": "Grumbling",
         "when": {
           "hungry": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_o_06",
@@ -70,7 +150,9 @@
         "stance": "Grumbling",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_o_07",
@@ -78,7 +160,9 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_o_08",
@@ -86,17 +170,23 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_o_09",
         "text": "Ells walks quiet when sneaking snacks! Very sneaky feet for a big Shek!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_o_10",
         "text": "No outhouse begging anymore! Ells marches with proper generous comrades!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_tav_o_11",
@@ -105,7 +195,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_o_12",
@@ -113,7 +205,9 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ells_tav_o_13",
@@ -121,7 +215,9 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ells_tav_o_14",
@@ -129,24 +225,32 @@
         "stance": "Grumbling",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.ells.tavern.reply": [
       {
         "id": "uniq_ells_tav_r_01",
         "text": "Ells likes how {listener} talks! Very kind to Ells!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_r_02",
         "text": "If {listener} shares another chewstick, Ells agrees twice as hard!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_r_03",
         "text": "Heh... big words confuse Ells sometimes, yet Ells trusts {listener}!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_r_04",
@@ -154,7 +258,9 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_r_05",
@@ -162,12 +268,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ells_tav_r_06",
         "text": "Ells can carry heavy packs if {listener} saves extra dinner!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_r_07",
@@ -175,7 +285,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_r_08",
@@ -183,7 +295,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_tav_r_09",
@@ -191,64 +305,88 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_r_10",
         "text": "Wait... does that mean supper comes soon, {listener}?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_r_11",
         "text": "Ells backs {listener} up! Right after one tiny sip!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_tav_r_12",
         "text": "Lead Ells wherever food and safe camps wait!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ells.road.open": [
       {
         "id": "uniq_ells_rd_o_01",
         "text": "Ooh, {town}! Does {town} sell fresh bread and sweet cactus brew?!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_o_02",
         "text": "Wait, {listener}... check if {town} still hangs Ells's old wanted poster!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_o_03",
         "text": "Gates of {town}! Much friendlier faces than Sho-Battai's mean guards!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_rd_o_04",
         "text": "Ells waddled all the way to {town} without dropping behind once!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_o_05",
         "text": "Phew... long dusty road! Ells needs snacks and shade quick!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_o_06",
         "text": "Ells's sandals held together the whole march! Miracle!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_rd_o_07",
         "text": "Can we light campfires and pass rations around now, {listener}?!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_o_08",
         "text": "Ells gets winded uphill, yet Ells never quits on generous comrades!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_rd_o_09",
@@ -256,29 +394,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_o_10",
         "text": "Keep water flasks out, {listener}. Dry trails parch poor Ells fierce.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_o_11",
         "text": "Ells knows sneaky dark corners if bandits sniff around camp!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_o_12",
         "text": "We made it safe! Time for rest and maybe one celebratory sip!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ells.road.reply": [
       {
         "id": "uniq_ells_rd_r_01",
         "text": "Ells is puffing right behind {listener}! Don't sprint off!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_r_02",
@@ -286,96 +434,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_r_03",
         "text": "Ells will guard the food packs extra close! Only tasting crumbs!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_r_04",
         "text": "Good halt spot, {listener}! Soft dirt for sitting!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_r_05",
         "text": "Tell Ells what needs hauling before supper!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_rd_r_06",
         "text": "Ready when {listener} says march!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ells.afterbattle.open": [
       {
         "id": "uniq_ells_ab_o_01",
         "text": "Whew! {enemy} stopped swinging! Ells didn't even faint this time!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_o_02",
         "text": "{enemy} tried hurting people who share food with Ells! Bad mistake!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_o_03",
         "text": "Did {enemy} drop any full flasks or rations in their packs?!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_o_04",
         "text": "Ells isn't built for brawling, yet Ells swung hard for his squad!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ab_o_05",
         "text": "Careful, {listener}! Make sure {enemy} won't jump up and club Ells!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_o_06",
         "text": "Shek horns look tough, yet Ells bruises awful quick! Glad {enemy} fell!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_o_07",
         "text": "Nobody beats up Ells's generous comrades while Ells stands nearby!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ab_o_08",
         "text": "Heart's thumping loud... Ells needs a calming swig after {enemy}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_o_09",
         "text": "Are you hurt, {listener}?! Please don't bleed on Ells's lucky rags!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_o_10",
         "text": "{enemy} hit much meaner than Sho-Battai tavern bouncers!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_o_11",
         "text": "We won! Does victory mean double supper shares?!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_o_12",
         "text": "Watch the rocks in case {enemy} left sneaky stragglers behind!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ells.afterbattle.reply": [
       {
         "id": "uniq_ells_ab_r_01",
         "text": "Hooray! Ells loves staying alive beside strong fighters like {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_r_02",
@@ -383,7 +567,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_r_03",
@@ -391,84 +577,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_r_04",
         "text": "You clobbered {enemy} amazing out there, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_r_05",
         "text": "Ells can tote the extra loot bags if food goes on top!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ells_ab_r_06",
         "text": "Let's patch cuts quick before Ells gets woozy looking at blood!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_r_07",
         "text": "Glad {enemy} ran into {listener} instead of poor Ells alone!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_ab_r_08",
         "text": "Safe and victorious! Good teamwork!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ells.patching.open": [
       {
         "id": "uniq_ells_pat_o_01",
         "text": "Oww! Gentle, {listener}! Ells feels dizzy when Ells loses blood!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_o_02",
         "text": "Thank you, {listener}... nobody back in Sho-Battai ever bandaged Ells.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_o_03",
         "text": "Please wrap Ells tight! Big belly doesn't mean extra blood inside!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_o_04",
         "text": "Bar guards left Ells hurting in alleys. {listener} actually patches Ells up!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_pat_o_05",
         "text": "One little splash on the tongue helps Ells stop whimpering... ow!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_o_06",
         "text": "Ells thought Ells was finished! You saved Ells, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_o_07",
         "text": "Careful around the ribs, {listener}... tender spots everywhere!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_o_08",
         "text": "Ells promises not to faint if {listener} keeps talking nice!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_o_09",
         "text": "Bandaged clean! Ells feels much less wobbly already!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_o_10",
         "text": "Ells owes {listener} his very best hidden bottle!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ells.patching.reply": [
@@ -478,7 +696,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_r_02",
@@ -486,7 +706,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_r_03",
@@ -494,7 +716,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_r_04",
@@ -502,7 +726,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_r_05",
@@ -510,7 +736,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_r_06",
@@ -518,12 +746,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_r_07",
         "text": "Stay awake, {listener}! Ells gets scared when squadmates fall quiet!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_pat_r_08",
@@ -531,81 +763,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_r_09",
         "text": "Rest easy now, {listener}. Ells watches over you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_pat_r_10",
         "text": "All patched up! Ells did good medic work!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ells.grief.open": [
       {
         "id": "uniq_ells_grf_o_01",
         "text": "{dead} always shared food kind with Ells... why did {dead} leave us?",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_grf_o_02",
         "text": "Even sweet cactus brew tastes bitter thinking about {dead} gone.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_grf_o_03",
         "text": "Ells isn't smart with big speeches... Ells just misses {dead} awful bad.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_grf_o_04",
         "text": "No fair taking good people like {dead} while mean guards live.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_grf_o_05",
         "text": "Ells poured one quiet drop on the dust for {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_grf_o_06",
         "text": "Sleep warm and never hungry, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ells.grief.reply": [
       {
         "id": "uniq_ells_grf_r_01",
         "text": "Ells's chest feels heavy too, {listener}... poor {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_grf_r_02",
         "text": "{dead} never laughed mean at Ells once. Ells won't ever forget.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_grf_r_03",
         "text": "Stay right beside Ells, {listener}. Can't lose {listener} after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_grf_r_04",
         "text": "Ells will save {dead}'s share of respect every camp halt, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_grf_r_05",
         "text": "Let's keep {dead} safe from desert beasts first, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_grf_r_06",
         "text": "Quiet steps for {dead}...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ells.crime.open": [
@@ -616,7 +878,9 @@
         "when": {
           "crime": "Stealing",
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ells_crm_o_02",
@@ -625,7 +889,9 @@
         "when": {
           "crime": "Stealing",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_crm_o_03",
@@ -633,7 +899,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ells_crm_o_04",
@@ -642,7 +910,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_crm_o_05",
@@ -650,7 +920,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_crm_o_06",
@@ -658,7 +930,9 @@
         "stance": "Reassuring",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ells_crm_o_07",
@@ -666,7 +940,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_crm_o_08",
@@ -674,7 +950,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       }
     ],
     "character.ells.crime.reply": [
@@ -685,7 +963,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_crm_r_02",
@@ -693,12 +973,16 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_crm_r_03",
         "text": "Ells didn't take anything this time! Honest! Keep walking normal!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_crm_r_04",
@@ -706,7 +990,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_crm_r_05",
@@ -714,7 +1000,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ells_crm_r_06",
@@ -722,59 +1010,81 @@
         "stance": "Wary",
         "when": {
           "sneaking": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.ells.combat.taunt": [
       {
         "id": "uniq_ells_taunt_01",
         "text": "Leave Ells's generous comrades alone, you big bullies!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_taunt_02",
         "text": "Nobody steals rations from Ells's squad!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_taunt_03",
         "text": "Stay back! Ells swings way heavier than Ells looks!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_taunt_04",
         "text": "{enemy} hit meaner than bar bouncers, yet Ells won't run!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_taunt_05",
         "text": "Don't poke Ells's belly! Take that!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_taunt_06",
         "text": "Hands off our flasks and packs!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_taunt_07",
         "text": "{enemy} picked on the wrong thirsty Shek!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_taunt_08",
         "text": "Go bother Sho-Battai guards instead of us!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_taunt_09",
         "text": "Ells fights fierce for folks who share supper!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_taunt_10",
         "text": "Back off! Ells still has tough Shek horns!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_taunt_11",
@@ -782,24 +1092,32 @@
         "stance": "Wary",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_taunt_12",
         "text": "Down in the dirt, meanies!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ells.combat.ally_down": [
       {
         "id": "uniq_ells_ad_01",
         "text": "No!! {subject} fell down! Don't hit {subject} anymore!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ad_02",
         "text": "Leave {subject} alone! {subject} shares food with Ells!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ad_03",
@@ -808,7 +1126,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ad_04",
@@ -816,12 +1136,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ad_05",
         "text": "Somebody strong block 'em while Ells drags {subject} safe!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ad_06",
@@ -829,12 +1153,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ad_07",
         "text": "Get away from {subject}, mean bastards!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ad_08",
@@ -842,113 +1170,470 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ad_09",
         "text": "Protect {subject}! Nobody drags Ells's comrade away!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_ad_10",
         "text": "Stay awake for Ells, {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ells.intro.give": [
       {
         "id": "uniq_ells_int_g_01",
         "text": "Hello! Ells is Ells! Do you maybe have spare food or cactus drink?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_int_g_02",
         "text": "Ells isn't a thief! Ells just gets thirsty sometimes! Nice meeting you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_int_g_03",
         "text": "Name's Ells! Friendliest thirsty Shek out of Sho-Battai!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_int_g_04",
         "text": "Ells greets you peaceful! Please don't call guards about old bar rumours!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_ells_int_g_05",
         "text": "Hello there! Ells travels with real comrades who actually share supper now!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_int_g_06",
         "text": "Ells says welcome, stranger! Got any chewsticks?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ells.intro.reply": [
       {
         "id": "uniq_ells_int_r_01",
         "text": "Nice meeting {listener}! You seem much kinder than Sho-Battai guards!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_int_r_02",
         "text": "Ells likes {listener} already! Safe roads and full flasks!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_int_r_03",
         "text": "Thanks for talking polite to Ells, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_int_r_04",
         "text": "Ells remembers every friendly face, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_int_r_05",
         "text": "May {listener}'s packs always stay full of snacks and sweet brew!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_int_r_06",
         "text": "Walk safe out there, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ells.any": [
       {
         "id": "uniq_ells_any_01",
         "text": "Nobody else ever shared rations kind with Ells like this squad does.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ells_any_02",
         "text": "Ells's stomach is rumbling a gentle tune again...",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_any_03",
         "text": "Sneaky quiet steps keep Ells clear of mean guards and beasts alike.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_any_04",
         "text": "One tiny drop from the cactus flask keeps dust out of Ells's throat!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_any_05",
         "text": "Ells isn't a thief, just an extra-thirsty Shek trying his best!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ells_any_06",
         "text": "Glad Ells left Sho-Battai's alleys behind for real friends.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.ells.mask_strain.compliance": [
+      {
+        "id": "uniq_ells_msc_01",
+        "text": "Ells is hauling it, alright? Quit barking louder than Sho-Battai gate guards.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_ells_msc_02",
+        "text": "Fine, Ells obeys {listener}... though nobody shares cactus flasks with poor Ells.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_ells_msc_03",
+        "text": "Ells walks where {listener} points. Ells hates bossy shouting.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.ells.mask_strain.defiance": [
+      {
+        "id": "uniq_ells_msd_01",
+        "text": "No! Ells may look round, yet Ells isn't anybody's kicking mule, {listener}!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_ells_msd_02",
+        "text": "Ells refuses! Not even three full cactus jugs buys suicide marches!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_ells_msd_03",
+        "text": "Quit pushing Ells around, {listener}, or Ells sits flat in the dirt!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.ells.silence.reply": [
+      {
+        "id": "uniq_ells_sil_01",
+        "text": "[Ells hugs his pack quietly and stares glumly at the dry ground.]",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_ells_sil_02",
+        "text": "[Ells says nothing, patting an empty flask with a heavy sigh.]",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_ells_sil_03",
+        "text": "[Ells averts his eyes in stubborn, tight-lipped silence.]",
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Autonomy"
+      }
+    ],
+    "character.ells.memory.snapped_at_ally": [
+      {
+        "id": "uniq_ells_snp_01",
+        "text": "Ells feels bad for grumbling mean at {listener} earlier. Dry throat made Ells cranky.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_ells_snp_02",
+        "text": "Sorry Ells barked back there, {listener}! Nobody shares nicer with Ells than you!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_ells_snp_03",
+        "text": "Ells offers {listener} first sip next tavern stop to make up for snapping!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.ells.stress": [
+      {
+        "id": "uniq_ells_str_01",
+        "text": "Too dry, too hot, too many blades chasing poor Ells!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_ells_str_02",
+        "text": "Ells's belly rumbles loud enough to give away our hiding spot, {listener}!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_ells_str_03",
+        "text": "Don't leave Ells behind if raiders charge! Ells swings hard when cornered!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_ells_str_04",
+        "text": "One sweet cactus swig would steady Ells's knees right up...",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      }
+    ],
+    "character.ells.scar.active.starvation_scarred": [
+      {
+        "id": "uniq_ells_sas_01",
+        "text": "Begging hungry by Sho-Battai walls taught Ells terror of empty food sacks!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_ells_sas_02",
+        "text": "Don't drop bread crusts in dust! Ells remembers starving for scraps!",
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.ells.scar.weathered.starvation_scarred": [
+      {
+        "id": "uniq_ells_sws_01",
+        "text": "Ells still loves big meals, yet Ells makes sure {listener} eats fair share first!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_ells_sws_02",
+        "text": "Starving back in Sho-Battai taught Ells to pack smart rations for everybody.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.ells.scar.active.betrayal_hardened": [
+      {
+        "id": "uniq_ells_sab_01",
+        "text": "Town drunks smiled at Ells then called Samurai guards... Ells watches strangers sideways.",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_ells_sab_02",
+        "text": "Ells hides extra flasks deep because fake pals rob sleeping vagrants.",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.ells.scar.weathered.betrayal_hardened": [
+      {
+        "id": "uniq_ells_swb_01",
+        "text": "City folk cheated Ells plenty, yet {listener} never lied about sharing supper!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_ells_swb_02",
+        "text": "Ells knows real companions from greedy city users now.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.ells.scar.active.battle_tested": [
+      {
+        "id": "uniq_ells_sat_01",
+        "text": "Real war hits way harder than street brawls! Ells's horns still buzz!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_ells_sat_02",
+        "text": "Nobody calls Ells a soft Sho-Battai vagrant after surviving fights like that!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.ells.scar.weathered.battle_tested": [
+      {
+        "id": "uniq_ells_swt_01",
+        "text": "Funny thing: Ells stopped fearing bandits once Ells learned heavy swings land solid!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_ells_swt_02",
+        "text": "Ells holds shield line calm beside {listener} like proper Shek blood now!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.ells.scar.active.mercy_touched": [
+      {
+        "id": "uniq_ells_sam_01",
+        "text": "Most folk spat on broke Ells; getting bandaged alive still surprises Ells deep.",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_ells_sam_02",
+        "text": "Ells won't forget gentle hands pulling Ells out of bleeding dirt.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.ells.scar.weathered.mercy_touched": [
+      {
+        "id": "uniq_ells_swm_01",
+        "text": "Kindness saved Ells from dying in gutters, so Ells guards hurt squadmates fierce!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_ells_swm_02",
+        "text": "Ells carries spare bandages always; nobody gets left behind around Ells.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.ells.scar.active.limb_lost": [
+      {
+        "id": "uniq_ells_sal_01",
+        "text": "Ow... Ells misses having all four limbs for carrying heavy jugs balanced!",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_ells_sal_02",
+        "text": "Losing a limb hurts terrible, yet Ells refused to bleed out!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.ells.scar.weathered.limb_lost": [
+      {
+        "id": "uniq_ells_swl_01",
+        "text": "One missing limb never stopped Ells swinging heavy or lifting mugs indoors!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_ells_swl_02",
+        "text": "Ells adapted fine! Tougher knocking sturdy Ells off balance now!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ]
   }

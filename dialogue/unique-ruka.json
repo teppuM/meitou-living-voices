@@ -1,14 +1,108 @@
 {
   "packId": "lv_unique_ruka",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
     "Admag",
+    "Agreed",
+    "Appreciate",
+    "As",
+    "Barely",
+    "Bind",
+    "Binding",
+    "Blood's",
+    "Break",
+    "Call",
+    "Checking",
+    "Clamping",
+    "Clearing",
+    "Close",
+    "Count",
+    "Covering",
+    "Crowded",
+    "Dawn",
+    "Deep",
+    "Did",
+    "Disarm",
+    "Disgraced",
+    "Don't",
+    "Drop",
+    "Dust",
+    "Earned",
+    "End",
     "Esata",
+    "Eyes",
+    "Fair",
+    "Fierce",
+    "Fought",
+    "Gates",
+    "Get",
+    "Glad",
+    "Grieve",
+    "Halt",
+    "Heavy",
+    "Holding",
+    "Honour",
+    "Honoured",
+    "Hundred",
     "I",
     "Kral",
+    "Left",
+    "Let",
+    "Made",
+    "Mended",
+    "Name's",
+    "Night",
+    "Nobody",
+    "Open",
+    "Perimeter's",
+    "Planting",
+    "Proud",
+    "Pull",
+    "Pulling",
+    "Put",
+    "Reached",
+    "Ready",
+    "Repair",
+    "Respect",
+    "Rest",
+    "Rests",
+    "Right",
     "Ruka",
+    "Sat",
+    "Scan",
+    "Scars",
+    "Sealing",
+    "Sentries",
+    "Settle",
+    "Share",
+    "Sheathing",
     "Shek",
-    "Squin"
+    "Shorn",
+    "Side",
+    "Solid",
+    "Sound",
+    "Spoke",
+    "Squin",
+    "Stand",
+    "Standing",
+    "Steady",
+    "Step",
+    "Stood",
+    "Strike",
+    "Strip",
+    "Survived",
+    "Take",
+    "Tend",
+    "Torque",
+    "Understood",
+    "Waking",
+    "Walk",
+    "Walked",
+    "Watching",
+    "Weak",
+    "Wiping",
+    "Wish",
+    "Wrap"
   ],
   "characterSets": [
     {
@@ -27,17 +121,23 @@
       {
         "id": "uniq_ruka_tav_o_01",
         "text": "Shorn horns draw stares in Shek halls, yet my blade answers plain enough.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_02",
         "text": "Sat idle in Squin long enough as a servant. Glad carrying real steel again.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_03",
         "text": "True honour isn't dying loud for pride. It's keeping your warband standing.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_tav_o_04",
@@ -45,7 +145,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_05",
@@ -53,12 +155,16 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_06",
         "text": "Checking my edge twice. Never giving anyone cause to strip my blade again.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_07",
@@ -66,7 +172,9 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_08",
@@ -74,7 +182,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_tav_o_09",
@@ -82,7 +192,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_10",
@@ -90,7 +202,9 @@
         "stance": "Reassuring",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_11",
@@ -98,7 +212,9 @@
         "stance": "Neutral",
         "when": {
           "morning": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_12",
@@ -106,7 +222,9 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_13",
@@ -115,7 +233,9 @@
         "when": {
           "weather": "Dust",
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_o_14",
@@ -123,29 +243,39 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.ruka.tavern.reply": [
       {
         "id": "uniq_ruka_tav_r_01",
         "text": "Agreed. Clean deeds speak louder than boasts.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_r_02",
         "text": "My blade's ready whenever you give the order, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ruka_tav_r_03",
         "text": "Sound tactics. Reckless pride buried my old warband; won't bury this one.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_r_04",
         "text": "Count on my flank holding firm.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_tav_r_05",
@@ -153,7 +283,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_r_06",
@@ -161,7 +293,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_r_07",
@@ -169,17 +303,23 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_tav_r_08",
         "text": "No complaints from me. Hard work restores real standing.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_r_09",
         "text": "Fair call. Checking straps and rations now.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_r_10",
@@ -187,34 +327,46 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_r_11",
         "text": "Steady pace wins long campaigns.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_tav_r_12",
         "text": "Understood. Standing ready.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.road.open": [
       {
         "id": "uniq_ruka_rd_o_01",
         "text": "Gates of {town} ahead. Walk tall, horns or no horns.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_o_02",
         "text": "Reached {town}. Resupply our medkits and whetstones first.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_o_03",
         "text": "Watch {town}'s sentries. Steady hands keep checkpoint peace.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_o_04",
@@ -222,22 +374,30 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_o_05",
         "text": "Made the halt with every warrior accounted for. That's real honour.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_rd_o_06",
         "text": "End of the march. Post lookouts before anyone drops heavy gear.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_o_07",
         "text": "Solid pace whole trail. Nobody lagged behind.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_o_08",
@@ -245,7 +405,9 @@
         "stance": "Reassuring",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_o_09",
@@ -253,7 +415,9 @@
         "stance": "Neutral",
         "when": {
           "hungry": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_o_10",
@@ -261,7 +425,9 @@
         "stance": "Wary",
         "when": {
           "wanted": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ruka_rd_o_11",
@@ -269,12 +435,16 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_o_12",
         "text": "Halt secured. Checking perimeter sightlines.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.road.reply": [
@@ -284,7 +454,9 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Neutral,Reassuring"
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_ruka_rd_r_02",
@@ -292,12 +464,16 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_r_03",
         "text": "Good march. Whole warband arrived standing.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_r_04",
@@ -305,54 +481,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_rd_r_05",
         "text": "Glad walking beside steady fighters, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_rd_r_06",
         "text": "Taking first watch while packs come down.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.afterbattle.open": [
       {
         "id": "uniq_ruka_ab_o_01",
         "text": "Stood our ground and broke {enemy} clean. Nobody left in the dirt.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_o_02",
         "text": "Shorn horns didn't slow this blade against {enemy}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_o_03",
         "text": "Survived AND won. Better lesson than dying stubbornly for pride.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_o_04",
         "text": "Check every comrade right now! Nobody gets abandoned unconscious like I was!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ab_o_05",
         "text": "Disarm downed fighters from {enemy} before turning backs.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_o_06",
         "text": "{enemy} mistook restraint for weakness and paid in blood.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_o_07",
         "text": "Scan the high ground in case {enemy} had second-rank runners.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_o_08",
@@ -360,27 +556,37 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_ab_o_09",
         "text": "Blood's warm and the line held unbroken. Good scrap.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_o_10",
         "text": "Strip usable steel and kits off {enemy}, leave trash weight behind.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_o_11",
         "text": "{enemy} hit hard, and our shield wall hit harder.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_o_12",
         "text": "Bind cuts fast so we march off ready for another test.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.afterbattle.reply": [
@@ -390,7 +596,9 @@
         "stance": "Reassuring",
         "when": {
           "prevStance": "Neutral,Reassuring"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_r_02",
@@ -398,12 +606,16 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_r_03",
         "text": "Earned every inch of that ground against {enemy}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_r_04",
@@ -411,7 +623,9 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_r_05",
@@ -419,84 +633,116 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ab_r_06",
         "text": "No reckless chasing broke our ranks. Solid discipline.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_r_07",
         "text": "Wiping my blade clean and checking straps.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_r_08",
         "text": "Perimeter's quiet. Finish patching.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_ab_r_09",
         "text": "Every victory here builds honour nobody can saw off.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_ab_r_10",
         "text": "Ready to march once wounds are bound.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.patching.open": [
       {
         "id": "uniq_ruka_pat_o_01",
         "text": "Wrap it firm, {listener}. Shek hide takes stitches without complaint.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_o_02",
         "text": "Waking up patched beats waking up shorn and disgraced. Thank you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_o_03",
         "text": "Deep cut, clean parry trade. Tie it tight and hand back my hilt.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ruka_pat_o_04",
         "text": "No fuss needed. Bind the bleeding so I hold my post.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_o_05",
         "text": "Glad fighting with comrades who mend their fallen instead of shaming 'em.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_pat_o_06",
         "text": "Pull the knot snug, {listener}. Won't flinch.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_o_07",
         "text": "Scars earned keeping our line intact are scars worn proud.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_o_08",
         "text": "Appreciate steady care, {listener}. Ready to stand.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_o_09",
         "text": "Barely slowed my reach. Good wrapping.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_o_10",
         "text": "Standing back in formation now.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.patching.reply": [
@@ -506,7 +752,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_r_02",
@@ -514,7 +762,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_pat_r_03",
@@ -522,7 +772,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_r_04",
@@ -530,12 +782,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_r_05",
         "text": "Fought fiercely out there, {listener}. Rest while I tie this off.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_r_06",
@@ -543,7 +799,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_r_07",
@@ -551,12 +809,16 @@
         "stance": "Neutral",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_r_08",
         "text": "As long as I stand, injured squadmates come home whole, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_pat_r_09",
@@ -564,76 +826,104 @@
         "stance": "Neutral",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_pat_r_10",
         "text": "Mended. Rise when steady, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.grief.open": [
       {
         "id": "uniq_ruka_grf_o_01",
         "text": "Walked away once when comrades died, and losing {dead} wakes that whole weight.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_grf_o_02",
         "text": "{dead} fell fighting beside us with unbroken honour.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_grf_o_03",
         "text": "No elder's song matches what {dead} proved on bloodied ground.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_grf_o_04",
         "text": "Wish my blade had reached {dead}'s flank one heartbeat sooner.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_grf_o_05",
         "text": "We don't throw our lives away grieving {dead}; we live and conquer for them.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_grf_o_06",
         "text": "{dead}'s name stays carved into this warband's spine.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ruka.grief.reply": [
       {
         "id": "uniq_ruka_grf_r_01",
         "text": "Stand firm beside me, {listener}. {dead} earned warriors who endure.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_grf_r_02",
         "text": "Every strike we land ahead carries {dead}'s honour forward.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_grf_r_03",
         "text": "Heavy loss losing {dead}, {listener}. Close ranks tight.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_grf_r_04",
         "text": "{dead} never yielded an inch for this crew. Neither will we.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_grf_r_05",
         "text": "Grieve for {dead} honest, then check your steel, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_grf_r_06",
         "text": "Carrying {dead}'s memory cleanly down every road.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ruka.crime.open": [
@@ -643,7 +933,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_crm_o_02",
@@ -651,7 +943,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Violence"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_crm_o_03",
@@ -659,7 +953,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Trespassing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_crm_o_04",
@@ -667,12 +963,16 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ruka_crm_o_05",
         "text": "Enough! That's {crime} in plain sight!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_crm_o_06",
@@ -680,7 +980,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_crm_o_07",
@@ -688,7 +990,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_crm_o_08",
@@ -696,7 +1000,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.ruka.crime.reply": [
@@ -706,7 +1012,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_crm_r_02",
@@ -715,7 +1023,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_crm_r_03",
@@ -723,7 +1033,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_crm_r_04",
@@ -731,7 +1043,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_crm_r_05",
@@ -739,86 +1053,118 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_crm_r_06",
         "text": "Walk straight and hold discipline.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.combat.taunt": [
       {
         "id": "uniq_ruka_taunt_01",
         "text": "Shorn horns, unbroken steel! Come test me!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_taunt_02",
         "text": "My honour lives in this edge, not bone crowns!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_taunt_03",
         "text": "{enemy} brought soft spines against Shek iron!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_taunt_04",
         "text": "Not yielding this ground while breath remains!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_taunt_05",
         "text": "Stand and face a real warrior!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_taunt_06",
         "text": "{enemy} misjudged a hornless fighter badly!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_taunt_07",
         "text": "Clean cut! Next swing cleaves deeper!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_taunt_08",
         "text": "You won't touch a single comrade behind my guard!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_taunt_09",
         "text": "Did {enemy} think shorn horns meant a dull blade?!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_taunt_10",
         "text": "Break against this line!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_taunt_11",
         "text": "Every strike reclaims my standing!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_taunt_12",
         "text": "Weak guard! Down you go!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.combat.ally_down": [
       {
         "id": "uniq_ruka_ad_01",
         "text": "{subject} fell! Never leaving a comrade unconscious on the field!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ad_02",
         "text": "Get back from {subject} or taste Shek steel!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ad_03",
@@ -827,7 +1173,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ad_04",
@@ -836,7 +1184,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": true
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ad_05",
@@ -844,7 +1194,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ad_06",
@@ -852,123 +1204,270 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ad_07",
         "text": "Nobody dies abandoned while Ruka stands! Cover {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ad_08",
         "text": "Close shield wall round {subject} immediately!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ad_09",
         "text": "Strike me before laying another blade on {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_ad_10",
         "text": "Hold firm over {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ruka.intro.give": [
       {
         "id": "uniq_ruka_int_g_01",
         "text": "I'm Ruka. Shorn of horns in Squin, never shorn of steel.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_int_g_02",
         "text": "Name's Ruka. Judge me by my blade, not Shek custom.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_int_g_03",
         "text": "Call me Ruka. Peaceful road if you walk straight.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_int_g_04",
         "text": "Ruka. Warrior of an outsider crew that fights with honour.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_int_g_05",
         "text": "I'm Ruka. Keep weapons rested and pass safe.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_int_g_06",
         "text": "Ruka here. Fair meeting on rough ground.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.intro.reply": [
       {
         "id": "uniq_ruka_int_r_01",
         "text": "Ruka. Well met, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_int_r_02",
         "text": "I'm Ruka, {listener}. Respect to anyone surviving these roads clean.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_int_r_03",
         "text": "Call me Ruka, {listener}. Watch the low passes ahead for raiders.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_int_r_04",
         "text": "Name's Ruka. Walk with honour, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ruka_int_r_05",
         "text": "Fair travels to your warband, {listener}. I'm Ruka.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_int_r_06",
         "text": "Ruka here, {listener}. Safe miles.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ruka.any": [
       {
         "id": "uniq_ruka_any_01",
         "text": "Honour earned beside loyal comrades outweighs empty titles.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_any_02",
         "text": "Heavy steel stays light when discipline holds.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_any_03",
         "text": "Watching flanks steady. Survival and victory walk together.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ruka_any_04",
         "text": "Left Squin's shame behind; only forward road counts now.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_any_05",
         "text": "Clean footing, balanced guard, clear eyes.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ruka_any_06",
         "text": "This warband fights smarter than old elders ever taught.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.ruka.mask_strain.compliance": [
+      {
+        "id": "uniq_ruka_msc_01",
+        "text": "Obeying your lead, {listener}. Shorn horns taught restraint, not blind servility.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_ruka_msc_02",
+        "text": "Holding formation as ordered, {listener}, though warrior instinct questions this path.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.ruka.mask_strain.defiance": [
+      {
+        "id": "uniq_ruka_msd_01",
+        "text": "Enough, {listener}! Lost my horns surviving one doomed rout; won't obey reckless ruin!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_ruka_msd_02",
+        "text": "Disgraced or not, Ruka kneels to zero tyrants! Find wiser tactics, {listener}!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.ruka.silence.reply": [
+      {
+        "id": "uniq_ruka_sil_01",
+        "text": "[Ruka touches her shorn horn stumps briefly, standing in proud stone silence.]",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_ruka_sil_02",
+        "text": "[Rests heavy steel across her shoulder without offering {listener} one word.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.ruka.memory.snapped_at_ally": [
+      {
+        "id": "uniq_ruka_snp_01",
+        "text": "Spoke out of turn earlier, {listener}. Old dishonour stings; you didn't earn anger.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_ruka_snp_02",
+        "text": "My temper slipped back there, {listener}. Shield-kin deserve steadier discipline.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.ruka.stress": [
+      {
+        "id": "uniq_ruka_str_01",
+        "text": "Hold steady! Reclaiming warrior honour means standing calm when odds turn fierce!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_ruka_str_02",
+        "text": "Keep tight guard beside me, {listener}; another wiped warband never happens here!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

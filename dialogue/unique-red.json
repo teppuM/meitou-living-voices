@@ -1,13 +1,96 @@
 {
   "packId": "lv_unique_red",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Back",
     "Bark",
+    "Bolts",
+    "Breathe",
+    "Call",
+    "Careful",
+    "Clamping",
+    "Cornered",
+    "Count",
+    "Crouched",
+    "Cut",
+    "Dark",
+    "Decent",
+    "Didn't",
+    "Do",
+    "Don't",
+    "Drop",
+    "Duck",
     "Empire",
+    "Everyone",
+    "Fair",
+    "Fast",
+    "Fierce",
+    "Fixing",
+    "Forget",
+    "Full",
+    "Gates",
+    "Get",
+    "Glad",
+    "Going",
+    "Grab",
+    "Grit",
+    "Guards",
+    "Halt",
+    "Hands",
+    "Hang",
+    "Holler",
+    "Hurts",
     "I",
+    "Keeping",
+    "Knot",
+    "Let",
+    "Let's",
+    "Light",
+    "Long",
+    "Name's",
+    "Neat",
+    "Night",
+    "Nobody",
+    "Out",
+    "Ow",
+    "Pack",
+    "Patched",
+    "Peeking",
+    "Pull",
     "Red",
+    "Relax",
+    "Rest",
+    "Rich",
+    "Right",
     "Samurai",
-    "United"
+    "Sandstorms",
+    "Save",
+    "Shoves",
+    "Sit",
+    "Slaver",
+    "Small",
+    "Steady",
+    "Stick",
+    "Straw",
+    "Street-quick",
+    "Stuck",
+    "Survived",
+    "Take",
+    "Thanks",
+    "Thought",
+    "Tie",
+    "Touch",
+    "Travel",
+    "Try",
+    "Underdogs",
+    "United",
+    "Unlocking",
+    "Us",
+    "Watching",
+    "Way",
+    "Wide",
+    "World's",
+    "Wrap"
   ],
   "characterSets": [
     {
@@ -26,7 +109,9 @@
       {
         "id": "uniq_red_tav_o_01",
         "text": "Do I look rich yet? No, though eating real meals beats picking pockets in Bark.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_o_02",
@@ -34,7 +119,9 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_o_03",
@@ -42,7 +129,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_tav_o_04",
@@ -50,12 +139,16 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_tav_o_05",
         "text": "Nobody went hungry in Bark without risking slave irons for begging. Ugly town.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_red_tav_o_06",
@@ -63,12 +156,16 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_o_07",
         "text": "Relax, {listener}, your hundred-fifty cats are safe. I don't lift from squadmates.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_tav_o_08",
@@ -76,7 +173,9 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_o_09",
@@ -85,7 +184,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_o_10",
@@ -93,7 +194,9 @@
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_o_11",
@@ -101,12 +204,16 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_tav_o_12",
         "text": "Count rations fair and square, and nobody ever needs sticky fingers here.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_o_13",
@@ -114,19 +221,25 @@
         "stance": "Neutral",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_o_14",
         "text": "Glad I took your offer getting out of Bark, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.red.tavern.reply": [
       {
         "id": "uniq_red_tav_r_01",
         "text": "Yeah, us underdogs stick together, {listener}. I remember the deal.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_tav_r_02",
@@ -134,17 +247,23 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_r_03",
         "text": "Long as food gets split even, zero complaints from me, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_r_04",
         "text": "Don't look at me first whenever somebody misplaces coin! I quit lifting off allies!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_tav_r_05",
@@ -152,7 +271,9 @@
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_r_06",
@@ -160,17 +281,23 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_r_07",
         "text": "Fast feet got me through Bark's streets alive; they'll carry my weight here.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_r_08",
         "text": "Rich nobles talk big behind bodyguards. Underdogs actually scrap.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_tav_r_09",
@@ -178,12 +305,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_r_10",
         "text": "Fair call, {listener}. Ready when you say move.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_r_11",
@@ -191,54 +322,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_tav_r_12",
         "text": "Right behind you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.red.road.open": [
       {
         "id": "uniq_red_rd_o_01",
         "text": "Gates of {town}. Hide empty bellies; Empire guards arrest starving folk on sight.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_red_rd_o_02",
         "text": "Don't worry, {listener}, hands stay inside my own pockets walking through {town}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_o_03",
         "text": "Better walking into {town} with an armed crew than begging solo like Bark.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_o_04",
         "text": "Watch purse-cutters near {town}'s market stalls. Know every trick they run.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_o_05",
         "text": "Fast legs held the pace fine. Twenty-grade street sprinting pays off!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_rd_o_06",
         "text": "Hold onto my straw hat in this gust! Best shade piece I own!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_o_07",
         "text": "Check the dune crest before sitting. Skimmers bury right below sand ridges.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_o_08",
         "text": "Full rations in my pack still feels strange after Bark's hungry streets.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_o_09",
@@ -246,29 +397,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_o_10",
         "text": "Every mile away from Bark's coast feels freer than the last.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_red_rd_o_11",
         "text": "Check pack ties so nothing shakes loose on the next sprint.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_o_12",
         "text": "Halt looks clean enough. Catch your wind.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       }
     ],
     "character.red.road.reply": [
       {
         "id": "uniq_red_rd_r_01",
         "text": "Keeping light pace right beside you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_r_02",
@@ -276,96 +437,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_rd_r_03",
         "text": "Pack me light so I keep sprinting and flanking speed.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_rd_r_04",
         "text": "Decent quiet spot off the main track.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_r_05",
         "text": "Holler if any lock or scout run needs doing, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_rd_r_06",
         "text": "Moving out on your word.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.red.afterbattle.open": [
       {
         "id": "uniq_red_ab_o_01",
         "text": "Underdogs bite nasty when cornered! {enemy} learned that hard!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_o_02",
         "text": "Still got all our pouches and all our people! {enemy} walked away empty!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_o_03",
         "text": "Way riskier than lifting hundred-fifty cats in Bark, yet way prouder!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_ab_o_04",
         "text": "Let me frisk {enemy} quick! Nobody spots hidden coin seams faster than Red!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_ab_o_05",
         "text": "Everyone upright?! Underdogs don't abandon underdogs in the dirt!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_o_06",
         "text": "{enemy} expected starving street prey and caught sharp iron instead!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_o_07",
         "text": "Wrap cuts quick and clear out before noise draws worse than {enemy}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_o_08",
         "text": "You backed me up solid against {enemy}, {listener}. Thanks.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_o_09",
         "text": "My straw hat barely even got dented! Clean scrap!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_o_10",
         "text": "Watch the downed ones from {enemy}; street brawlers stab ankles late.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_o_11",
         "text": "Real fighting beats running scared down Bark's alleys every single time.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_o_12",
         "text": "Grab rations and medkits off {enemy}, then move.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.red.afterbattle.reply": [
       {
         "id": "uniq_red_ab_r_01",
         "text": "Stuck together and walked away standing, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_ab_r_02",
@@ -373,7 +570,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_r_03",
@@ -381,84 +580,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_ab_r_04",
         "text": "Fierce work up front, {listener}. Kept us alive.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_r_05",
         "text": "{enemy} folded once nobody ran scared.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_r_06",
         "text": "Check their boot linings for spare cats too, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_ab_r_07",
         "text": "Patched and accounted for. Good crew.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_ab_r_08",
         "text": "Let's slip off this bloody patch.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.red.patching.open": [
       {
         "id": "uniq_red_pat_o_01",
         "text": "Ow, easy, {listener}! Not used to folks patching me without charging cats!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_pat_o_02",
         "text": "Thanks... back in Bark, bleeding in an alley meant nobody stopped.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_o_03",
         "text": "Tie it snug so I can still sprint fast if trouble returns.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_o_04",
         "text": "Grit through worse scrapes dodging samurai boots. Keep wrapping.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_o_05",
         "text": "Steady hands, {listener}. Really appreciate you sticking around.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_pat_o_06",
         "text": "Save half that roll once bleeding slows; gauze costs real coin.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_pat_o_07",
         "text": "Watch behind you while kneeling here, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_red_pat_o_08",
         "text": "Didn't flinch much, right? Getting tougher.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_o_09",
         "text": "Knot holds tight. Thanks for watching an underdog's back, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_o_10",
         "text": "Back on my feet quick.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.red.patching.reply": [
@@ -468,7 +699,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_r_02",
@@ -476,7 +709,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_r_03",
@@ -484,7 +719,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_r_04",
@@ -492,7 +729,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_r_05",
@@ -500,7 +739,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_r_06",
@@ -508,12 +749,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_r_07",
         "text": "Hang tight, {listener}. Nearly wrapped clean.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_r_08",
@@ -521,81 +766,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_r_09",
         "text": "Sit steady five seconds before standing up, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_pat_r_10",
         "text": "All patched up, {listener}. Watch your flank.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.red.grief.open": [
       {
         "id": "uniq_red_grf_o_01",
         "text": "{dead} treated a Bark street thief like real family... hurts awful losing 'em.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_grf_o_02",
         "text": "Thought I turned numb surviving hungry streets, until {dead} went down.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_grf_o_03",
         "text": "{dead} never looked down on anybody in this crew. Not once.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_grf_o_04",
         "text": "World's rigged mean against decent people like {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_grf_o_05",
         "text": "I'll watch the survivors twice as fierce for {dead}'s sake.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_grf_o_06",
         "text": "Rest safe where nobody starves or bleeds, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.red.grief.reply": [
       {
         "id": "uniq_red_grf_r_01",
         "text": "Hurts raw in my chest too, {listener}... {dead} stood up for us.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_grf_r_02",
         "text": "Us underdogs stick even tighter together after losing {dead}, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_grf_r_03",
         "text": "Don't take reckless hits out front, {listener}. Can't lose you after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_grf_r_04",
         "text": "We survive and push through for {dead}, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_grf_r_05",
         "text": "Let's bury {dead} clean away from scavengers first.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_grf_r_06",
         "text": "Never forgetting {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.red.crime.open": [
@@ -607,7 +882,9 @@
           "crime": "Stealing",
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 3,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_crm_o_02",
@@ -615,7 +892,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_red_crm_o_03",
@@ -623,7 +902,9 @@
         "stance": "Reassuring",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_red_crm_o_04",
@@ -631,7 +912,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_crm_o_05",
@@ -640,7 +923,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_red_crm_o_06",
@@ -648,7 +933,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_crm_o_07",
@@ -656,7 +943,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_crm_o_08",
@@ -664,7 +953,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.red.crime.reply": [
@@ -674,7 +965,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_crm_r_02",
@@ -682,7 +975,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_crm_r_03",
@@ -690,7 +985,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_crm_r_04",
@@ -698,7 +995,9 @@
         "stance": "Wary",
         "when": {
           "sneaking": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_crm_r_05",
@@ -706,7 +1005,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_red_crm_r_06",
@@ -714,81 +1015,111 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.red.combat.taunt": [
       {
         "id": "uniq_red_taunt_01",
         "text": "Do we look like easy marks to you?! Bite steel!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_taunt_02",
         "text": "Underdogs fight dirtier and harder! Come find out!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_taunt_03",
         "text": "{enemy} messed with the wrong scrappy crew!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_taunt_04",
         "text": "Hands off our people and our rations!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_taunt_05",
         "text": "Street-quick feet, sharp iron in your ribs!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_taunt_06",
         "text": "{enemy} swung slower than drunk Bark samurai!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_taunt_07",
         "text": "Nobody kicks us back into the gutter!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_taunt_08",
         "text": "Try catching Red before you bleed out!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_taunt_09",
         "text": "Back off! We stick together to the end!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_taunt_10",
         "text": "{enemy} picked a fight with hungry wolves!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_taunt_11",
         "text": "Drop your weapon and hit sand!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_taunt_12",
         "text": "Take that, bully!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.red.combat.ally_down": [
       {
         "id": "uniq_red_ad_01",
         "text": "{subject} went down! Underdogs stick together! Cover {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_ad_02",
         "text": "Get away from {subject} right now!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_ad_03",
@@ -797,7 +1128,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_ad_04",
@@ -805,12 +1138,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_ad_05",
         "text": "Nobody drags {subject} into chains! Block 'em!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_red_ad_06",
@@ -818,17 +1155,23 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_ad_07",
         "text": "Touch {subject} again and get hamstringed!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_ad_08",
         "text": "Pull {subject} behind our feet quick!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_ad_09",
@@ -836,108 +1179,256 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_ad_10",
         "text": "Stay awake with us, {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.red.intro.give": [
       {
         "id": "uniq_red_int_g_01",
         "text": "Name's Red. Former Bark street survivor, current scout for folks who share fair.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_int_g_02",
         "text": "Red. Don't clutch your coin pouch like that; I quit pickpocketing friendly faces.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_red_int_g_03",
         "text": "I'm Red. Underdogs sticking together on hard roads.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_int_g_04",
         "text": "Call me Red. Quick feet, sharp eyes, lucky straw hat.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_int_g_05",
         "text": "Red here. Long as you aren't Empire police or slavers, we're fine.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_red_int_g_06",
         "text": "I'm Red. Glad walking wide roads instead of Bark's hungry alleys.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.red.intro.reply": [
       {
         "id": "uniq_red_int_r_01",
         "text": "Red. Watch your pockets around coastal Empire markets, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_int_r_02",
         "text": "Decent meeting straight-dealing drifters out here, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_int_r_03",
         "text": "Underdogs do best watching out for each other, {listener}. Safe roads.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_int_r_04",
         "text": "Keep out of samurai sight if rations run thin, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_int_r_05",
         "text": "Red won't forget a straight talker, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_int_r_06",
         "text": "Travel safe out there, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.red.any": [
       {
         "id": "uniq_red_any_01",
         "text": "Straw hat shading my eyes, rations in my pack, real crew beside me. Good deal.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_any_02",
         "text": "Bark taught fast hands; open roads teach real trust.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_any_03",
         "text": "Still automatically clocking every loose purse string within twenty paces.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_any_04",
         "text": "Underdogs sticking together beats lone scavenging every single mile.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_red_any_05",
         "text": "Watching low dunes for skimmers and patrols alike.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_red_any_06",
         "text": "Light feet, quiet steps, eyes up.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.red.mask_strain.compliance": [
+      {
+        "id": "uniq_red_msc_01",
+        "text": "Going, alright?! Sound just like Bark samurai shoving broke street kids around.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_red_msc_02",
+        "text": "Doing what you said, {listener}. Just keep hands off my straw hat.",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true,
+          "robot": false
+        }
+      }
+    ],
+    "character.red.mask_strain.defiance": [
+      {
+        "id": "uniq_red_msd_01",
+        "text": "Forget it! Underdogs stick together, {listener}, they don't boss pals into graves!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_red_msd_02",
+        "text": "Do I LOOK dumb enough to march into that trap, {listener}?! Hard no!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.red.silence.reply": [
+      {
+        "id": "uniq_red_sil_01",
+        "text": "[Red pulls her straw hat low over her eyes, glaring in street-kid silence.]",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_red_sil_02",
+        "text": "[Shoves hands deep into empty pockets and turns away mute.]",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.red.memory.snapped_at_ally": [
+      {
+        "id": "uniq_red_snp_01",
+        "text": "Hey... sorry I snapped mean earlier, {listener}. Hungry street reflex.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_red_snp_02",
+        "text": "Didn't mean that bark back there, {listener}. You've treated me square.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.red.stress": [
+      {
+        "id": "uniq_red_str_01",
+        "text": "Cornered rats bite sharp, {listener}! Watch alleys and guard our rations!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_red_str_02",
+        "text": "Survived Bark gutters broke and hunted; won't fold out here now!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

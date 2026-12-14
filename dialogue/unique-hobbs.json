@@ -1,14 +1,115 @@
 {
   "packId": "lv_unique_hobbs",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Adjusted",
+    "Another",
+    "Appreciate",
+    "Aye",
+    "Back",
+    "Backstabbers",
+    "Bandages",
+    "Banshee",
+    "Bark",
+    "Belay",
+    "Best",
+    "Blast",
+    "Bled",
+    "Blistering",
+    "Boiled",
+    "Bounties",
+    "Break",
+    "Call",
+    "Can't",
+    "Careful",
+    "Carving",
+    "Clamping",
+    "Come",
+    "Count",
+    "Crew",
+    "Cursed",
+    "Dawn",
     "Deadcat",
+    "Did",
+    "Didn't",
+    "Disarming",
+    "Don't",
+    "Drop",
+    "Dry",
+    "Easy",
+    "Empty",
+    "Eyes",
+    "Fair",
+    "Gates",
+    "Get",
+    "Glad",
+    "Grand",
+    "Gurglers",
+    "Halt",
+    "Hear",
+    "Heart's",
     "Hobbs",
     "Hub",
     "I",
+    "Kick",
+    "Land",
+    "Lean",
+    "Lost",
+    "Lucky",
+    "Mark",
+    "Missing",
+    "Name's",
+    "Night",
+    "Now",
     "Okran",
+    "Partner",
+    "Patch",
+    "Patched",
+    "Pleasure's",
+    "Pour",
+    "Pure",
+    "Put",
+    "Rain",
+    "Reached",
+    "Repair",
+    "Right",
+    "Run",
+    "Scanning",
+    "Search",
+    "Seen",
+    "Shakes",
     "Shark",
-    "Squin"
+    "Sharp",
+    "Slip",
+    "Sloppy",
+    "Smell",
+    "Smells",
+    "Snug",
+    "Solid",
+    "Somewhere",
+    "Squin",
+    "Step",
+    "Stick",
+    "Stings",
+    "Survived",
+    "Swear",
+    "Taps",
+    "Tie",
+    "Toast",
+    "Trying",
+    "Turn",
+    "Underneath",
+    "Up",
+    "Usually",
+    "Wailing",
+    "We'll",
+    "Whew",
+    "Whistle",
+    "Wind",
+    "Wrenching",
+    "Wrestled",
+    "Wrong",
+    "You'll"
   ],
   "characterSets": [
     {
@@ -27,7 +128,9 @@
       {
         "id": "uniq_hobbs_tav_o_01",
         "text": "Did old Hobbs ever tell you how the Wailing Banshee sank three sloops?!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_o_02",
@@ -35,7 +138,9 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_o_03",
@@ -43,7 +148,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_o_04",
@@ -51,7 +158,9 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_o_05",
@@ -59,7 +168,9 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_hobbs_tav_o_06",
@@ -68,12 +179,16 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_o_07",
         "text": "Back on the Deadcat coast, forty men marched out and only old Hobbs walked back!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hobbs_tav_o_08",
@@ -81,7 +196,9 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_o_09",
@@ -89,7 +206,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hobbs_tav_o_10",
@@ -97,7 +216,9 @@
         "stance": "Reassuring",
         "when": {
           "morning": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_o_11",
@@ -105,7 +226,9 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_o_12",
@@ -113,7 +236,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_hobbs_tav_o_13",
@@ -121,7 +246,9 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_o_14",
@@ -129,34 +256,46 @@
         "stance": "Reassuring",
         "when": {
           "weather": "Rain"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       }
     ],
     "character.hobbs.tavern.reply": [
       {
         "id": "uniq_hobbs_tav_r_01",
         "text": "Hah! Reminds me of my third voyage past the cannibal coast!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_02",
         "text": "Now you're talking like a proper treasure hunter, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_03",
         "text": "True as salt! Old Hobbs survived worse on half a canteen!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_04",
         "text": "Careful saying that aloud or the Wailing Banshee marks your shadow!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_05",
         "text": "Toast that notion next halt we hit!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_06",
@@ -164,12 +303,16 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_07",
         "text": "Seen ten bold crews test that theory. Only ours'll pull it off!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_08",
@@ -177,12 +320,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_09",
         "text": "Right on the compass mark, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_10",
@@ -190,29 +337,39 @@
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_11",
         "text": "Mark that spot on my map parchment later!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_tav_r_12",
         "text": "Aye, fair wind to that plan!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.road.open": [
       {
         "id": "uniq_hobbs_rd_o_01",
         "text": "{town} dead ahead! Last time Hobbs rolled in here, three barmaids fainted!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_o_02",
         "text": "Gates of {town}! First mug of grog inside has old Hobbs's name carved on it!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_o_03",
@@ -220,7 +377,9 @@
         "stance": "Reassuring",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_o_04",
@@ -228,27 +387,37 @@
         "stance": "Wary",
         "when": {
           "wanted": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_o_05",
         "text": "Land ho! Made our halt without feeding a single fishman or beak!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_o_06",
         "text": "Reached the marker! Drop packs and check if ancient vaults sit underfoot!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_o_07",
         "text": "Old Hobbs's boots held together one more glorious expedition!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_rd_o_08",
         "text": "Hold a tight lookout first! Treasure halts always hide jealous eyes!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_o_09",
@@ -256,7 +425,9 @@
         "stance": "Neutral",
         "when": {
           "hungry": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hobbs_rd_o_10",
@@ -264,7 +435,9 @@
         "stance": "Wary",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_o_11",
@@ -272,12 +445,16 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_hobbs_rd_o_12",
         "text": "Halt secured! Smells like fortune round these rocks!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.road.reply": [
@@ -287,7 +464,9 @@
         "stance": "Reassuring",
         "when": {
           "prevStance": "Neutral,Reassuring"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hobbs_rd_r_02",
@@ -295,12 +474,16 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_r_03",
         "text": "Another leg logged clean in the grand expedition!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_r_04",
@@ -308,59 +491,81 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_r_05",
         "text": "Good arriving whole beside you, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_rd_r_06",
         "text": "Count the medkits and spare grog first thing!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.afterbattle.open": [
       {
         "id": "uniq_hobbs_ab_o_01",
         "text": "Hah! Fiercer than Gurglers on a moonless tide, yet we smashed 'em!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_o_02",
         "text": "{enemy} fought mean, still nothing beside the Wailing Banshee's brood!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_o_03",
         "text": "Search every pouch on {enemy}! Bandits carry stolen treasure maps sometimes!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_o_04",
         "text": "Old Hobbs still swings true when young scallywags from {enemy} press close!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ab_o_05",
         "text": "Check all hands! Not losing good shipmates after dropping {enemy}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_o_06",
         "text": "Kick weapons away from {enemy}! Played-dead pirates stabbed my old bosun once!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_o_07",
         "text": "{enemy} thought grey whiskers meant soft pickings! Learned bloody quick!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_o_08",
         "text": "Watch the high rocks! {enemy} howl reinforcements in like coastal squalls!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_o_09",
@@ -368,22 +573,30 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_o_10",
         "text": "Heart's thumping like a war drum! Good clean scrap!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_o_11",
         "text": "Turn {enemy} inside out for cats and medkits before buzzards land!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hobbs_ab_o_12",
         "text": "Another grand battle tale for the next tavern bench!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.afterbattle.reply": [
@@ -393,7 +606,9 @@
         "stance": "Bragging",
         "when": {
           "prevStance": "Neutral,Reassuring"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_r_02",
@@ -401,17 +616,23 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_r_03",
         "text": "Still breathing and bleeding minimally! Prime victory!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ab_r_04",
         "text": "{enemy} left decent plunder in the dust!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_r_05",
@@ -419,7 +640,9 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_r_06",
@@ -427,79 +650,109 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_r_07",
         "text": "Wait till barkeeps hear how fast we flattened 'em!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_r_08",
         "text": "Patch up brisk and sail clear of the blood scent!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_r_09",
         "text": "Old Hobbs hasn't lost a step!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_ab_r_10",
         "text": "All hands accounted for! Move out!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.patching.open": [
       {
         "id": "uniq_hobbs_pat_o_01",
         "text": "Bah, barely a flesh scratch! Banshee claws carved deeper back north!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_o_02",
         "text": "Tie that gauze snug, {listener}. Still need this arm for lifting grog mugs!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_o_03",
         "text": "Stings like salt brine on split knuckles! Good steady hands, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_o_04",
         "text": "Every great explorer collects scars worth pointing at in bars!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_o_05",
         "text": "Don't fuss over old Hobbs! Wrap it rough and hand me my blade!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_o_06",
         "text": "Lucky swing clipped my ribs instead of my lucky flask!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_o_07",
         "text": "Careful with the needle, {listener}, save some hide for the next voyage!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_o_08",
         "text": "Bled worse wrestling a King Gurgler off Deadcat! ...Mostly true!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hobbs_pat_o_09",
         "text": "Appreciate the patching, {listener}. Keeps the legend breathing!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_o_10",
         "text": "Snug knot! Ready to march ten more leagues!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.patching.reply": [
@@ -509,7 +762,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_pat_r_02",
@@ -517,7 +772,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_r_03",
@@ -525,7 +782,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_r_04",
@@ -533,7 +792,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_r_05",
@@ -541,7 +802,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_r_06",
@@ -549,7 +812,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_r_07",
@@ -557,86 +822,118 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_r_08",
         "text": "Can't lose good crew before we find the big treasure, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_r_09",
         "text": "Patched tight as a waterproof keg!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_pat_r_10",
         "text": "Up easy now, {listener}. Plenty of road left!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.grief.open": [
       {
         "id": "uniq_hobbs_grf_o_01",
         "text": "Lost whole crews in my youth, yet losing {dead} cuts deepest of all.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_o_02",
         "text": "No tall tale fixes an empty spot where {dead} marched.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_o_03",
         "text": "Pour the first splash on the sand for {dead} next halt we reach.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_o_04",
         "text": "{dead} had truer grit than any legend I ever spun in bars.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_o_05",
         "text": "Cursed wastes took {dead} too soon. Old Hobbs should've taken that blow.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_o_06",
         "text": "We'll sing {dead}'s real deeds loud so no dust ever buries their name.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.hobbs.grief.reply": [
       {
         "id": "uniq_hobbs_grf_r_01",
         "text": "Aye, {listener}. {dead} sailed clear of pain now, while we carry the anchor.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_r_02",
         "text": "Lean on old Hobbs's shoulder if the weight hits hard over {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_r_03",
         "text": "Every true story I tell henceforth keeps {dead}'s courage alive.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_r_04",
         "text": "Hard world steals good shipmates like {dead}. Hold tight together.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_r_05",
         "text": "{dead} stood tall right to the end, {listener}. Never forget it.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_grf_r_06",
         "text": "Quiet watch ahead in {dead}'s honour.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.hobbs.crime.open": [
@@ -646,7 +943,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_o_02",
@@ -654,7 +953,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Violence"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_o_03",
@@ -662,7 +963,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Trespassing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_o_04",
@@ -670,12 +973,16 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hobbs_crm_o_05",
         "text": "Blistering barnacles! That's {crime} in broad view!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_o_06",
@@ -684,7 +991,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_o_07",
@@ -692,7 +1001,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_o_08",
@@ -700,7 +1011,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.crime.reply": [
@@ -710,12 +1023,16 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_r_02",
         "text": "Pure misunderstanding! Old Hobbs saw zero unlawful doings here!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_r_03",
@@ -724,7 +1041,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_r_04",
@@ -732,7 +1051,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_crm_r_05",
@@ -740,7 +1061,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hobbs_crm_r_06",
@@ -748,81 +1071,111 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.combat.taunt": [
       {
         "id": "uniq_hobbs_taunt_01",
         "text": "Hah! Old Hobbs fought nastier monsters than you before breakfast!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_taunt_02",
         "text": "Hear that steel sing?! Wailing Banshee taught me worse!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_taunt_03",
         "text": "{enemy} stepped right across a veteran's deck!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_taunt_04",
         "text": "Come taste iron, scallywags!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_taunt_05",
         "text": "Did {enemy} think grey hair meant slow hands?!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_taunt_06",
         "text": "Carving through {enemy} like buttered fish!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_taunt_07",
         "text": "Run home and tell {enemy} old Hobbs still bites!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_taunt_08",
         "text": "Sloppy guard! Wide open!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_taunt_09",
         "text": "Wrestled gurglers meaner than the whole lot of {enemy}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_taunt_10",
         "text": "Drop your loot and run while legs still carry you!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hobbs_taunt_11",
         "text": "{enemy} picked the wrong treasure crew to ambush!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_taunt_12",
         "text": "Still got thunder in these shoulders!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.combat.ally_down": [
       {
         "id": "uniq_hobbs_ad_01",
         "text": "{subject}'s down! All hands close ranks round {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ad_02",
         "text": "Get your filthy claws off {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ad_03",
@@ -831,7 +1184,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ad_04",
@@ -840,12 +1195,16 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": true
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ad_05",
         "text": "Hold the line over {subject}! Nobody gets dragged to the poles!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ad_06",
@@ -853,7 +1212,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ad_07",
@@ -861,118 +1222,492 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ad_08",
         "text": "Not losing {subject} on my watch! Drive 'em back!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ad_09",
         "text": "{subject} hit the deck! Form a shield wall!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hobbs_ad_10",
         "text": "Step near {subject} again and meet old Hobbs's steel!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.hobbs.intro.give": [
       {
         "id": "uniq_hobbs_int_g_01",
         "text": "Name's Hobbs! Survivor of the Wailing Banshee and seeker of lost vaults!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_g_02",
         "text": "Call me Hobbs! Buy a round sometime and hear how I escaped King Gurgler!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_g_03",
         "text": "Old Hobbs at your service! Peaceful road if blades stay tucked!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_g_04",
         "text": "I'm Hobbs! Travelled every coast and half the ruins between 'em!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_g_05",
         "text": "Hobbs is the name! Always glad crossing polite drifters!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_g_06",
         "text": "They call me Hobbs! Fair winds and fat salvage to you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.intro.reply": [
       {
         "id": "uniq_hobbs_int_r_01",
         "text": "Grand meeting you, {listener}! Old Hobbs remembers good names!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_r_02",
         "text": "Hobbs here, {listener}! May fortune and dry boots follow your trail!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_r_03",
         "text": "Call me Hobbs, {listener}! Mind the coastal fog if heading north!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_r_04",
         "text": "Pleasure's mine, {listener}! Name's Hobbs!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_r_05",
         "text": "I'm Hobbs! Good sharing peaceful dust with you, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_int_r_06",
         "text": "Fair travels, {listener}! Old Hobbs salutes you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hobbs.any": [
       {
         "id": "uniq_hobbs_any_01",
         "text": "Somewhere past that horizon sits an unopened vault with our names on it!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_any_02",
         "text": "Wind smells exactly like the night we spotted the Wailing Phantom...",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_any_03",
         "text": "Old knees pop right before good treasure turns up!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_any_04",
         "text": "Keep compass true and canteens topped.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_any_05",
         "text": "Every scar on old Hobbs hides a story worth three mugs!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hobbs_any_06",
         "text": "Eyes sharp! Fortune favours observant drifters!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.hobbs.mask_strain.compliance": [
+      {
+        "id": "uniq_hobbs_msc_01",
+        "text": "Aye, aye, captain sour-face! Reminds me of my worst mutiny skipper!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_msc_02",
+        "text": "Doing it your way, {listener}, though the Wailing Banshee punished orders half that stiff!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_msc_03",
+        "text": "Old Hobbs hauls the rigging without applause, just mark my warning!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.hobbs.mask_strain.defiance": [
+      {
+        "id": "uniq_hobbs_msd_01",
+        "text": "Belay that madness, {listener}! Walked off three doomed crews before they sank!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_msd_02",
+        "text": "No cursed treasure on earth buys old Hobbs marching straight into Gurgler jaws!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_msd_03",
+        "text": "Bark at deckhands, {listener}, not the grizzled salt keeping you alive! Refused!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.hobbs.silence.reply": [
+      {
+        "id": "uniq_hobbs_sil_01",
+        "text": "[Hobbs squints sideways at the horizon, chewing his lip without a yarn.]",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_hobbs_sil_02",
+        "text": "[Taps his temple darkly and says nothing, letting an ominous silence sit.]",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_hobbs_sil_03",
+        "text": "[Shakes his weathered head once and turns quiet toward the trail.]",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.hobbs.memory.snapped_at_ally": [
+      {
+        "id": "uniq_hobbs_snp_01",
+        "text": "Blast me, {listener}, sorry I barked like a bilge-rat earlier! Phantom nerves!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_hobbs_snp_02",
+        "text": "Didn't mean that growl for a true shipmate, {listener}! Share a swig later!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_hobbs_snp_03",
+        "text": "Old bones misfired at you earlier, {listener}; you're finer crew than I deserve!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.hobbs.stress": [
+      {
+        "id": "uniq_hobbs_str_01",
+        "text": "Smells dead-on like Banshee fog before my fourth crew vanished, {listener}!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_str_02",
+        "text": "Keep blades loose! When wind drops eerie like this, monsters aren't tall tales!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_str_03",
+        "text": "Hah! Cursed maps, empty flasks, howling odds: right where old Hobbs thrives!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_str_04",
+        "text": "Stick tight by the old mariner, {listener}; I always walk home somehow!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "underStress": true
+        }
+      }
+    ],
+    "character.hobbs.scar.active.starvation_scarred": [
+      {
+        "id": "uniq_hobbs_sas_01",
+        "text": "Boiled boot-leather once adrift off Deadcat... guard every ration crumb fierce!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_sas_02",
+        "text": "Empty stores turn crews cannibal-eyed quick! Count the grub sack twice!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.hobbs.scar.weathered.starvation_scarred": [
+      {
+        "id": "uniq_hobbs_sws_01",
+        "text": "Survived famine coasts before, {listener}; old Hobbs stashes emergency jerky smart now!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_hobbs_sws_02",
+        "text": "Lean belly doesn't spook me anymore long as honest shipmates split rations square.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.hobbs.scar.active.betrayal_hardened": [
+      {
+        "id": "uniq_hobbs_sab_01",
+        "text": "Partner stabbed me over a fake treasure chart once... sleep with one eye cracked!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_sab_02",
+        "text": "Watch sweet-talking strangers; mutineers always pour friendly grog right before striking!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "indoors": true
+        }
+      }
+    ],
+    "character.hobbs.scar.weathered.betrayal_hardened": [
+      {
+        "id": "uniq_hobbs_swb_01",
+        "text": "Backstabbers taught Hobbs who's fool's gold and who's true anchor steel like {listener}!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_hobbs_swb_02",
+        "text": "Keep watch sharp on outsiders, trust proven crew whole. Mariner's wisdom!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.hobbs.scar.active.battle_tested": [
+      {
+        "id": "uniq_hobbs_sat_01",
+        "text": "Whew! That scrap rivalled the Blood-Shoal massacre, minus the singing fishmen!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_hobbs_sat_02",
+        "text": "Check straps and bandages prompt; lucky dodges run dry if neglected!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.hobbs.scar.weathered.battle_tested": [
+      {
+        "id": "uniq_hobbs_swt_01",
+        "text": "Underneath twenty tall tales sits real veteran iron, {listener}. Steady as ballast!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_hobbs_swt_02",
+        "text": "Survived enough ambushes that cold steel feels familiar as tavern dice!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "indoors": true
+        }
+      }
+    ],
+    "character.hobbs.scar.active.mercy_touched": [
+      {
+        "id": "uniq_hobbs_sam_01",
+        "text": "Usually I'm the lone survivor walking out... getting dragged safe myself hits deep.",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_hobbs_sam_02",
+        "text": "You patched old Hobbs when vultures circled! That earns lifelong treasure-shares!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.hobbs.scar.weathered.mercy_touched": [
+      {
+        "id": "uniq_hobbs_swm_01",
+        "text": "Crew saved this old yarn-spinner once, so nobody drops abandoned on Hobbs's watch!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_hobbs_swm_02",
+        "text": "Best treasure map ever led wasn't gold: it was landing loyal shipmates!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.hobbs.scar.active.limb_lost": [
+      {
+        "id": "uniq_hobbs_sal_01",
+        "text": "Hah! Wailing Banshee finally claimed a piece of Hobbs! Balance feels listing!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_hobbs_sal_02",
+        "text": "Every proper sea-dog legend loses one limb to monsters eventually! Ow, though!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.hobbs.scar.weathered.limb_lost": [
+      {
+        "id": "uniq_hobbs_swl_01",
+        "text": "Missing limb makes tavern stories three times more believable, and my swing stayed deadly!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_swl_02",
+        "text": "Adjusted my sea-legs clean! Monsters took a piece and still couldn't sink Hobbs!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ]
   }

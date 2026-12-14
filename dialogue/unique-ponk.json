@@ -1,21 +1,123 @@
 {
   "packId": "lv_unique_ponk",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
     "Abuse",
+    "Acid",
+    "Acquiring",
+    "Actuator",
+    "Adequate",
     "Agnu",
+    "Allow",
+    "Ancient",
+    "Another",
+    "Apothecaries",
+    "Apply",
+    "Archive",
+    "Arrest",
+    "Arrived",
+    "Back",
+    "Break",
+    "Call",
+    "Cease",
+    "Clinical",
+    "Collect",
+    "Competent",
+    "Controlled",
     "Cross",
+    "Cross-forged",
+    "Dark",
+    "Data",
+    "Deploy",
+    "Designation",
+    "Dissected",
+    "Do",
+    "Dressings",
+    "Elevated",
+    "Establish",
+    "Exit",
+    "Extract",
     "Eye",
+    "Field",
+    "Gates",
+    "Gather",
+    "Give",
     "Grey",
+    "Halt",
+    "Headless",
+    "Holed",
+    "Hydraulic",
+    "Hypothesis",
     "I",
+    "Illogical",
+    "Indoor",
+    "Inspect",
+    "Interrupting",
+    "Irreversible",
+    "Irritating",
+    "Keeping",
+    "Legal",
+    "Let",
+    "Logically",
+    "Long",
+    "Losing",
+    "Magistrates",
+    "Maintain",
+    "Maintaining",
+    "Memory",
+    "Messy",
+    "Methodical",
+    "Minimal",
+    "Monitor",
+    "Monitoring",
+    "Mortals",
+    "Neat",
+    "Night",
+    "Observe",
+    "Optics",
+    "Out",
     "Ponk",
+    "Popping",
+    "Predictable",
+    "Proceed",
+    "Proper",
+    "Protect",
+    "Ready",
+    "Realigning",
+    "Rebuilding",
+    "Remove",
+    "Reprogrammed",
+    "Reserve",
+    "Restored",
+    "Resume",
+    "Satisfactory",
+    "Save",
+    "Scanning",
     "Screamer",
+    "Seal",
+    "See",
+    "Sensors",
+    "Sharp",
     "Skeleton",
+    "Speak",
+    "Step",
+    "Strike",
+    "Subtle",
+    "Surprisingly",
+    "Taps",
     "Thrall",
     "Thralls",
     "Tower",
+    "Triage",
+    "Twenty-thousand-cat",
+    "Unhand",
+    "Unit",
     "Venge",
-    "Voodoo"
+    "Venge's",
+    "Verify",
+    "Voodoo",
+    "Witness",
+    "Years"
   ],
   "characterSets": [
     {
@@ -34,12 +136,16 @@
       {
         "id": "uniq_ponk_tav_o_01",
         "text": "Screamer complains I never leave my schematics; somebody must engineer proper Thralls.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ponk_tav_o_02",
         "text": "Twenty thousand cats for 'voodoo' malfeasance! Mortals begged us for placebo grease!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_tav_o_03",
@@ -47,7 +153,9 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_o_04",
@@ -55,7 +163,9 @@
         "stance": "Accusing",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_o_05",
@@ -63,17 +173,23 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_tav_o_06",
         "text": "Cross forged this Holed Sabre with exquisite weight reduction along the fuller.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_o_07",
         "text": "Headless Thrall cognitive loops run vastly cleaner once ego subroutines get pared out.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ponk_tav_o_08",
@@ -81,7 +197,9 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_tav_o_09",
@@ -89,7 +207,9 @@
         "stance": "Bragging",
         "when": {
           "weather": "Burning"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_o_10",
@@ -97,7 +217,9 @@
         "stance": "Neutral",
         "when": {
           "weather": "Acid"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_o_11",
@@ -105,7 +227,9 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_o_12",
@@ -114,12 +238,16 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_o_13",
         "text": "Screamer loves dramatic speeches; I prefer quiet mechanical efficiency.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_o_14",
@@ -127,19 +255,25 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.ponk.tavern.reply": [
       {
         "id": "uniq_ponk_tav_r_01",
         "text": "Logically sound, {listener}. Worth pausing lab calculations to endorse.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_tav_r_02",
         "text": "Mortals call anything beyond their grasp 'ancient voodoo' until billed for it.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_r_03",
@@ -147,12 +281,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_tav_r_04",
         "text": "Proper automation solves most tactical errors, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_r_05",
@@ -160,12 +298,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_r_06",
         "text": "Screamer exaggerates my lab hours; perfection simply demands uninterrupted focus.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_r_07",
@@ -173,7 +315,9 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_r_08",
@@ -181,17 +325,23 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_r_09",
         "text": "Keep spare repair paste stocked; replacing ancient components grows tedious.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_r_10",
         "text": "Hypothesis accepted, {listener}. Proceed.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_r_11",
@@ -199,54 +349,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_tav_r_12",
         "text": "Let us conclude this leg efficiently.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ponk.road.open": [
       {
         "id": "uniq_ponk_rd_o_01",
         "text": "Gates of {town}. Check technical stalls for rare components and dodge medical boards.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_o_02",
         "text": "Twenty-thousand-cat Voodoo warrants sit active in {town} if gate clerks look close.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_rd_o_03",
         "text": "Observe {town}'s crude machinery; mortals barely comprehend basic torque anymore.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_o_04",
         "text": "Arrived at {town} with zero mechanical failures across the column.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_o_05",
         "text": "Long marches consume hours better spent at a Tier-Four research bench.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_o_06",
         "text": "Grey Desert and The Eye offer quieter salvage trails than busy roads.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_o_07",
         "text": "Establish overlapping sentry arcs at halt; variables stay manageable when measured early.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_o_08",
         "text": "Skeleton endurance renders distance trivial, merely repetitive.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_o_09",
@@ -254,29 +424,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_o_10",
         "text": "Inspect sabre bevels and repair kits methodically before idling.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_rd_o_11",
         "text": "Another stretch logged without catastrophic organic failure.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_rd_o_12",
         "text": "Halt parameters acceptable. Stand watch.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ponk.road.reply": [
       {
         "id": "uniq_ponk_rd_r_01",
         "text": "Maintaining measured interval beside you, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_r_02",
@@ -284,96 +464,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_r_03",
         "text": "Save my carry capacity for tools, cores, and delicate salvage.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_rd_r_04",
         "text": "Clean dry footing for brief maintenance.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_r_05",
         "text": "Resume travel whenever calculations finish, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_rd_r_06",
         "text": "Proceeding smoothly.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ponk.afterbattle.open": [
       {
         "id": "uniq_ponk_ab_o_01",
         "text": "Cross-forged Holed Sabre geometry severed {enemy} with textbook mechanical leverage.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_o_02",
         "text": "{enemy} exhibited chaotic motor control; Thrall programming fights cleaner.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ponk_ab_o_03",
         "text": "Triage mortal squadmates promptly! Biological vessels fail alarmingly fast!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ab_o_04",
         "text": "Twenty thousand cats per head, and {enemy} lacked skill to scratch High-grade plate.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_ab_o_05",
         "text": "Screamer gloats over corpses; personally I prefer stripping {enemy} for components.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ab_o_06",
         "text": "Clean, methodical combat execution against {enemy}, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_o_07",
         "text": "Keep sentries posted while repairing! Secondary waves from {enemy} skew survival odds!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_o_08",
         "text": "Our old 'voodoo' patients survived longer than {enemy} just managed!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_o_09",
         "text": "Collect medical supplies and iron salvage off {enemy} systematically.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ab_o_10",
         "text": "Verify zero downed units from {enemy} retain ambush capability.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_o_11",
         "text": "Minimal chassis wear incurred. Acceptable field test.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_o_12",
         "text": "Clean the Holed Sabre slots before corrosion forms.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ponk.afterbattle.reply": [
       {
         "id": "uniq_ponk_ab_r_01",
         "text": "Predictable outcome when precision meets rabble, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_r_02",
@@ -381,7 +597,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_r_03",
@@ -389,84 +607,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_r_04",
         "text": "Controlled, efficient blade work out there, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_r_05",
         "text": "{enemy} failed every basic defensive metric.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_r_06",
         "text": "Gather usable materials and depart promptly.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_r_07",
         "text": "Unit integrity preserved.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_ab_r_08",
         "text": "Ready to resume route, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ponk.patching.open": [
       {
         "id": "uniq_ponk_pat_o_01",
         "text": "Hold that spanner level, {listener}! Stripping ancient thread pitch offends me deeply!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_o_02",
         "text": "Tch. Field damage always happens miles away from a proper workbench.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_o_03",
         "text": "Surprisingly steady tool technique, {listener}. Adequate torque.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_o_04",
         "text": "Seal the elbow conduit cleanly so grit cannot abrade the servo.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_o_05",
         "text": "Keep perimeter optics active while my casing sits unbolted, {listener}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_o_06",
         "text": "Reserve mortal medkits strictly for organics; apply sealant paste here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_o_07",
         "text": "Voodoo Brothers engineered tougher frames than cheap raiders can dismantle.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_o_08",
         "text": "Actuator response back within two percent of nominal.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_o_09",
         "text": "Satisfactory field repair, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_o_10",
         "text": "Holed Sabre online. Step back.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ponk.patching.reply": [
@@ -476,7 +726,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_r_02",
@@ -484,7 +736,9 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_r_03",
@@ -492,7 +746,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_r_04",
@@ -500,7 +756,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_r_05",
@@ -508,7 +766,9 @@
         "stance": "Neutral",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_r_06",
@@ -516,12 +776,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_r_07",
         "text": "Losing trained associates mid-expedition wastes effort. Hold firm, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_r_08",
@@ -529,81 +793,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_r_09",
         "text": "Allow five seconds for equilibrium before standing, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_pat_r_10",
         "text": "Restored to working specification, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       }
     ],
     "character.ponk.grief.open": [
       {
         "id": "uniq_ponk_grf_o_01",
         "text": "Irreversible biological cessation... no bench schematic restores {dead} once offline.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_o_02",
         "text": "Mortals extinguish abruptly; losing {dead} leaves a stark operational deficit.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_o_03",
         "text": "Even detached researchers register stark silence when {dead} leaves the roster.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_o_04",
         "text": "{dead} executed hazardous fieldwork with rare competence.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_o_05",
         "text": "Those responsible for terminating {dead} require permanent dismantling.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_o_06",
         "text": "Archive {dead}'s record with quiet respect.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ponk.grief.reply": [
       {
         "id": "uniq_ponk_grf_r_01",
         "text": "Data confirms capable allies like {dead} cannot be easily replaced, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_r_02",
         "text": "Maintain rational focus, {listener}; emotional error compounds {dead}'s loss.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_r_03",
         "text": "Keep tighter defensive margins hereafter, {listener}. Cannot lose you after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_r_04",
         "text": "Methodical retaliation pays {dead}'s account cleanest.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_grf_r_05",
         "text": "See {dead} interred securely away from scavengers, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_grf_r_06",
         "text": "Memory retained for {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ponk.crime.open": [
@@ -615,7 +909,9 @@
           "crime": "Stealing",
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 3,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_o_02",
@@ -624,7 +920,9 @@
         "when": {
           "crime": "Stealing",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_o_03",
@@ -632,7 +930,9 @@
         "stance": "Wary",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_crm_o_04",
@@ -641,7 +941,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_o_05",
@@ -649,7 +951,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_o_06",
@@ -657,7 +961,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_o_07",
@@ -665,7 +971,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_o_08",
@@ -673,7 +981,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.ponk.crime.reply": [
@@ -683,7 +993,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_r_02",
@@ -691,7 +1003,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_crm_r_03",
@@ -699,12 +1013,16 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_r_04",
         "text": "Deploy Cross steel only if patrols physically seal our exit over {crime}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_crm_r_05",
@@ -712,7 +1030,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_crm_r_06",
@@ -720,81 +1040,111 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       }
     ],
     "character.ponk.combat.taunt": [
       {
         "id": "uniq_ponk_taunt_01",
         "text": "Interrupting Ponk's research carries terminal consequences!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_taunt_02",
         "text": "Witness Cross-forged Holed Sabre precision!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_taunt_03",
         "text": "{enemy} volunteered as spare Thrall chassis material!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ponk_taunt_04",
         "text": "Voodoo Brothers charge twenty thousand cats for lessons this sharp!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ponk_taunt_05",
         "text": "Predictable motor patterns! Countering cleanly!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_taunt_06",
         "text": "{enemy} swung with zero understanding of leverage!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_taunt_07",
         "text": "Tower of Abuse engineering dismantles rabble!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_taunt_08",
         "text": "Step into sabre arc and get pared apart!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_taunt_09",
         "text": "{enemy} failed every survival calculation!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_taunt_10",
         "text": "Clinical incision! Next subject!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_taunt_11",
         "text": "Back to scrap and dust!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_taunt_12",
         "text": "Dissected clean!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ponk.combat.ally_down": [
       {
         "id": "uniq_ponk_ad_01",
         "text": "{subject} collapsed! Establish defensive screen over {subject} immediately!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ad_02",
         "text": "Step away from {subject} or meet Cross sabre steel!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ad_03",
@@ -803,7 +1153,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ad_04",
@@ -811,12 +1163,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ad_05",
         "text": "Protect unit assets! Form guard round {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ad_06",
@@ -824,17 +1180,23 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ad_07",
         "text": "Strike {subject} again and get severed!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ad_08",
         "text": "Extract {subject} behind our guard line!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ad_09",
@@ -842,108 +1204,246 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_ad_10",
         "text": "Maintain consciousness, {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ponk.intro.give": [
       {
         "id": "uniq_ponk_int_g_01",
         "text": "Ponk. Engineer of Venge's Tower and quieter half of the so-called Voodoo Brothers.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_int_g_02",
         "text": "I am Ponk. Normally occupied at my research bench, currently conducting field work.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ponk_int_g_03",
         "text": "Call me Ponk. Ignore malpractice posters; mortals misunderstand experimental science.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_int_g_04",
         "text": "Ponk. Cross-forged Holed Sabre and zero patience for uninvited interruptions.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_int_g_05",
         "text": "You address Ponk of the Thrall Masters. Speak concisely.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ponk_int_g_06",
         "text": "Ponk here. Precision mechanics and applied robotics.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       }
     ],
     "character.ponk.intro.reply": [
       {
         "id": "uniq_ponk_int_r_01",
         "text": "Ponk. Avoid Venge's daylight laser grid unless heavily armoured, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_int_r_02",
         "text": "Adequate intellect noted, {listener}. Rare enough outside workshops.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_int_r_03",
         "text": "Do not disturb wandering Thrall squads around The Eye, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ponk_int_r_04",
         "text": "Never trust city apothecaries either, {listener}; I ought to know.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_int_r_05",
         "text": "Designation logged, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_int_r_06",
         "text": "Proceed efficiently, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ponk.any": [
       {
         "id": "uniq_ponk_any_01",
         "text": "Three Thrall control-loop optimizations occurred to me mid-march. Need my workshop.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ponk_any_02",
         "text": "Screamer enjoys roaring at trespassers; quiet sabre work wastes less energy.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_any_03",
         "text": "Cross-forged Holed Sabre slots whistle cleanly when swung true.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_any_04",
         "text": "Scanning perimeter vectors with clinical patience.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_any_05",
         "text": "'Ancient voodoo' paid for half our early workshop equipment. Gullible era.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ponk_any_06",
         "text": "Keeping actuator seals clean across dusty miles.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.ponk.mask_strain.compliance": [
+      {
+        "id": "uniq_ponk_msc_01",
+        "text": "Executing inefficient directive, {listener}. Workshop automation avoids bossy friction.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_ponk_msc_02",
+        "text": "Complying, {listener}, though your tactical variables calculate perilously low.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.ponk.mask_strain.defiance": [
+      {
+        "id": "uniq_ponk_msd_01",
+        "text": "Illogical suicide vector, {listener}. Ponk declines participation flatly.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_ponk_msd_02",
+        "text": "Reprogrammed Thralls obey blind orders, {listener}; Thrall engineers do not.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.ponk.silence.reply": [
+      {
+        "id": "uniq_ponk_sil_01",
+        "text": "[Ponk runs silent diagnostic loops, ignoring {listener} completely.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
+      },
+      {
+        "id": "uniq_ponk_sil_02",
+        "text": "[Taps his Holed Sabre fuller once in clinical, unbothered machine silence.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.ponk.memory.snapped_at_ally": [
+      {
+        "id": "uniq_ponk_snp_01",
+        "text": "Sharp vocal output earlier was misdirected, {listener}. Interrupted calculations.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_ponk_snp_02",
+        "text": "Apologies for earlier curtness, {listener}. Your field efficiency merits courtesy.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.ponk.stress": [
+      {
+        "id": "uniq_ponk_str_01",
+        "text": "Elevated hazard density merely demands cleaner Holed Sabre geometry, {listener}.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_ponk_str_02",
+        "text": "Monitor actuator seals and medical stock; panic skews survival math fatally.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

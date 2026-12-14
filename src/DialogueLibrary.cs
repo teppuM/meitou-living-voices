@@ -89,6 +89,10 @@ public sealed class DialogueCondition
     public bool? SubjectLostLimb { get; init; }
     public bool? RoomFormal { get; init; }
     public bool? RoomGuarded { get; init; }
+    public bool? MaskStrain { get; init; }
+    public bool? HighAuthority { get; init; }
+    public bool? DefianceReady { get; init; }
+    public bool? UnderStress { get; init; }
     // Game hours, from HoursFrom up to (not including) HoursTo, wrapping past midnight when From > To; -1 = any.
     public sbyte HoursFrom { get; init; } = -1;
     public sbyte HoursTo { get; init; } = -1;
@@ -112,8 +116,87 @@ public sealed class DialogueCondition
     // Lists, any one matching, like every other list condition ("neutral,hostile"); 0 = any.
     public byte RankDeltaMask { get; init; } // RankSuperior (listener outranks), RankSubordinate, RankPeer
     public byte FactionRelMask { get; init; } // RelAllied (>= 50), RelHostile (<= -25), RelNeutral (between)
+    public byte StressMask { get; init; } // 0 = any; bit (1 << (int)StressArchetype)
+    public byte ScarActiveMask { get; init; } // 0 = any; bit (1 << (int)FormativeScarKind)
+    public byte ScarWeatheredMask { get; init; } // 0 = any; bit (1 << (int)FormativeScarKind)
+    public byte ValueMask { get; init; } // 0 = any; bit (1 << (int)ValueDomain), requires speaker weight >= 25
+    public byte RegisterMask { get; init; } // 0 = any; bit (1 << (int)VocabularyRegister)
     public const byte RankSuperior = 1, RankSubordinate = 2, RankPeer = 4;
     public const byte RelAllied = 1, RelHostile = 2, RelNeutral = 4;
+
+    /// <summary>
+    /// Precomputes the 64-bit <see cref="StateMaskBits"/> required and forbidden masks at load time so runtime matching
+    /// rejects most non-matching lines in two bitwise instructions.
+    /// </summary>
+    public void CompileStateMasks(out ulong req, out ulong forb)
+    {
+        req = 0;
+        forb = 0;
+        static void PackBool(bool? flag, ulong bit, ref ulong r, ref ulong f)
+        {
+            if (!flag.HasValue) return;
+            if (flag.Value) r |= bit;
+            else f |= bit;
+        }
+        PackBool(Robot, StateMaskBits.Robot, ref req, ref forb);
+        PackBool(ListenerRobot, StateMaskBits.ListenerRobot, ref req, ref forb);
+        PackBool(Indoors, StateMaskBits.Indoors, ref req, ref forb);
+        PackBool(InTown, StateMaskBits.InTown, ref req, ref forb);
+        PackBool(InSettlement, StateMaskBits.InSettlement, ref req, ref forb);
+        PackBool(Night, StateMaskBits.Night, ref req, ref forb);
+        PackBool(Morning, StateMaskBits.Morning, ref req, ref forb);
+        PackBool(Reply, StateMaskBits.Reply, ref req, ref forb);
+        PackBool(Hungry, StateMaskBits.Hungry, ref req, ref forb);
+        PackBool(Wounded, StateMaskBits.Wounded, ref req, ref forb);
+        PackBool(Bleeding, StateMaskBits.Bleeding, ref req, ref forb);
+        PackBool(MissingLimb, StateMaskBits.MissingLimb, ref req, ref forb);
+        PackBool(Prosthetic, StateMaskBits.Prosthetic, ref req, ref forb);
+        PackBool(Carrying, StateMaskBits.Carrying, ref req, ref forb);
+        PackBool(Swimming, StateMaskBits.Swimming, ref req, ref forb);
+        PackBool(Sneaking, StateMaskBits.Sneaking, ref req, ref forb);
+        PackBool(Wanted, StateMaskBits.Wanted, ref req, ref forb);
+        PackBool(ExSlave, StateMaskBits.ExSlave, ref req, ref forb);
+        PackBool(SpeakerSlave, StateMaskBits.SpeakerSlave, ref req, ref forb);
+        PackBool(ListenerSlave, StateMaskBits.ListenerSlave, ref req, ref forb);
+        PackBool(SubjectLostLimb, StateMaskBits.SubjectLostLimb, ref req, ref forb);
+        PackBool(RoomFormal, StateMaskBits.RoomFormal, ref req, ref forb);
+        PackBool(RoomGuarded, StateMaskBits.RoomGuarded, ref req, ref forb);
+        PackBool(MaskStrain, StateMaskBits.MaskStrainHigh, ref req, ref forb);
+        PackBool(HighAuthority, StateMaskBits.HighAuthority, ref req, ref forb);
+        PackBool(DefianceReady, StateMaskBits.DefianceReady, ref req, ref forb);
+        PackBool(UnderStress, StateMaskBits.UnderStress, ref req, ref forb);
+
+        // Single-bit band requirements pack directly into required/forbidden masks.
+        if (WarmthMask == (1 << (int)RegardBand.Low)) req |= StateMaskBits.WarmthLow;
+        else if (WarmthMask == (1 << (int)RegardBand.High)) req |= StateMaskBits.WarmthHigh;
+        else if (WarmthMask == (1 << (int)RegardBand.Neutral)) forb |= StateMaskBits.WarmthLow | StateMaskBits.WarmthHigh;
+
+        if (TrustMask == (1 << (int)RegardBand.Low)) req |= StateMaskBits.TrustLow;
+        else if (TrustMask == (1 << (int)RegardBand.High)) req |= StateMaskBits.TrustHigh;
+        else if (TrustMask == (1 << (int)RegardBand.Neutral)) forb |= StateMaskBits.TrustLow | StateMaskBits.TrustHigh;
+
+        if (RespectMask == (1 << (int)RegardBand.Low)) req |= StateMaskBits.RespectLow;
+        else if (RespectMask == (1 << (int)RegardBand.High)) req |= StateMaskBits.RespectHigh;
+        else if (RespectMask == (1 << (int)RegardBand.Neutral)) forb |= StateMaskBits.RespectLow | StateMaskBits.RespectHigh;
+
+        // Single stress archetype packs into required mask.
+        if (StressMask != 0 && (StressMask & (StressMask - 1)) == 0)
+        {
+            for (int i = 0; i < 4; i++)
+                if (StressMask == (1 << i)) req |= StateMaskBits.StressBit((StressArchetype)i);
+        }
+        // Single active or weathered scar packs directly into required mask.
+        if (ScarActiveMask != 0 && (ScarActiveMask & (ScarActiveMask - 1)) == 0)
+        {
+            for (int i = 0; i < 5; i++)
+                if (ScarActiveMask == (1 << i)) req |= StateMaskBits.ActiveScarBit((FormativeScarKind)i);
+        }
+        if (ScarWeatheredMask != 0 && (ScarWeatheredMask & (ScarWeatheredMask - 1)) == 0)
+        {
+            for (int i = 0; i < 5; i++)
+                if (ScarWeatheredMask == (1 << i)) req |= StateMaskBits.WeatheredScarBit((FormativeScarKind)i);
+        }
+    }
 
     public bool Matches(
         PersonalityProfile speaker,
@@ -179,6 +262,29 @@ public sealed class DialogueCondition
             byte rel = ctx.FactionRelation >= 50 ? RelAllied : ctx.FactionRelation <= -25 ? RelHostile : RelNeutral;
             if ((FactionRelMask & rel) == 0) return false;
         }
+        if (StressMask != 0 && (StressMask & (1 << (int)speaker.StressStyle)) == 0) return false;
+        if (ScarActiveMask != 0)
+        {
+            bool any = false;
+            for (int i = 0; i < speaker.Scars.Count; i++)
+                if (speaker.Scars[i].State == ScarState.Active && (ScarActiveMask & (1 << (int)speaker.Scars[i].Kind)) != 0) { any = true; break; }
+            if (!any) return false;
+        }
+        if (ScarWeatheredMask != 0)
+        {
+            bool any = false;
+            for (int i = 0; i < speaker.Scars.Count; i++)
+                if (speaker.Scars[i].State == ScarState.Weathered && (ScarWeatheredMask & (1 << (int)speaker.Scars[i].Kind)) != 0) { any = true; break; }
+            if (!any) return false;
+        }
+        if (ValueMask != 0)
+        {
+            bool any = false;
+            for (int i = 0; i < 6; i++)
+                if ((ValueMask & (1 << i)) != 0 && speaker.Values[(ValueDomain)i] >= 25) { any = true; break; }
+            if (!any) return false;
+        }
+        if (RegisterMask != 0 && (RegisterMask & (1 << (int)speaker.Register)) == 0) return false;
         return true;
     }
 
@@ -197,7 +303,10 @@ public readonly record struct DialogueLineDef(
     int Specificity,
     string? TraitId,
     DialogueCondition? When,
-    byte Needs = 0);
+    byte Needs = 0,
+    ulong RequiredMask = 0,
+    ulong ForbiddenMask = 0,
+    sbyte Domain = -1);
 
 /// <summary>
 /// Overridable, multi-pack JSON dialogue library.
@@ -265,6 +374,7 @@ public static class DialogueLibrary
         s_characterSets.Clear();
         s_charSetByRecordId.Clear();
         s_charSetByName.Clear();
+        LexiconLibrary.Clear();
         s_properStarts.Clear();
         s_properStarts.Add("I");
         s_properStarts.Add("I'm");
@@ -379,7 +489,12 @@ public static class DialogueLibrary
             if (dto.RemoveCharacterSets is { Count: > 0 })
             {
                 foreach (string id in dto.RemoveCharacterSets)
-                    if (!string.IsNullOrWhiteSpace(id)) s_characterSets.Remove(id.Trim());
+                    if (!string.IsNullOrWhiteSpace(id))
+                    {
+                        string key = id.Trim();
+                        s_characterSets.Remove(key);
+                        LexiconLibrary.RemoveCharacterLexicon(key);
+                    }
             }
             if (dto.CharacterSets is { Count: > 0 })
             {
@@ -390,6 +505,19 @@ public static class DialogueLibrary
                     var rids = cs.RecordIds?.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).ToArray() ?? [];
                     var names = cs.Names?.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).ToArray() ?? [];
                     s_characterSets[id] = new CharacterDialogueSet(id, rids, names, cs.Exclusive);
+                    if (cs.Lexicon is not null)
+                    {
+                        foreach (var (conceptKey, entries) in cs.Lexicon)
+                        {
+                            if (string.IsNullOrWhiteSpace(conceptKey) || entries is null) continue;
+                            string ckey = conceptKey.Trim().ToLowerInvariant();
+                            for (int i = 0; i < entries.Count; i++)
+                            {
+                                var compiled = CompileLexiconEntry(entries[i]);
+                                if (compiled is { } entry) LexiconLibrary.AddCharacterEntry(id, ckey, entry);
+                            }
+                        }
+                    }
                 }
             }
             RebuildCharacterSetIndex();
@@ -424,6 +552,50 @@ public static class DialogueLibrary
                         s_properStarts.Add(word.Trim());
             }
 
+            if (dto.ReplaceLexicon)
+                LexiconLibrary.ClearLexicon();
+            else if (dto.ReplaceLexiconKeys is { Count: > 0 })
+                foreach (string k in dto.ReplaceLexiconKeys)
+                    if (!string.IsNullOrWhiteSpace(k)) LexiconLibrary.RemoveConcept(k.Trim());
+
+            if (dto.Lexicon is not null)
+            {
+                foreach (var (conceptKey, entries) in dto.Lexicon)
+                {
+                    if (string.IsNullOrWhiteSpace(conceptKey) || entries is null) continue;
+                    string key = conceptKey.Trim().ToLowerInvariant();
+                    for (int i = 0; i < entries.Count; i++)
+                    {
+                        var compiled = CompileLexiconEntry(entries[i]);
+                        if (compiled is { } entry) LexiconLibrary.AddEntry(key, entry);
+                    }
+                }
+            }
+
+            if (dto.ReplaceMonikers)
+                LexiconLibrary.ClearMonikers();
+            if (dto.Monikers is { Count: > 0 })
+            {
+                foreach (var m in dto.Monikers)
+                {
+                    if (m is null || string.IsNullOrWhiteSpace(m.Id) || string.IsNullOrWhiteSpace(m.Text)) continue;
+                    var trig = MemoryKind.None;
+                    if (!string.IsNullOrWhiteSpace(m.Trigger))
+                        Enum.TryParse(m.Trigger.Trim(), ignoreCase: true, out trig);
+                    byte cultMask = ParseEnumMaskByte<CultureTag>(m.Culture);
+                    LexiconLibrary.AddMoniker(new MonikerDef(
+                        m.Id.Trim(),
+                        m.Text.Trim(),
+                        trig,
+                        m.MinWarmth ?? -100,
+                        m.MaxWarmth ?? 100,
+                        m.MinRespect ?? -100,
+                        m.MaxRespect ?? 100,
+                        cultMask,
+                        m.TargetRobot));
+                }
+            }
+
             int added = 0;
             if (dto.Pools is not null)
             {
@@ -452,8 +624,13 @@ public static class DialogueLibrary
                         var stance = ParseStance(e.Stance);
                         int spec = e.Specificity ?? 1;
                         var cond = e.When is not null ? CompileCondition(e.When) : null;
+                        ulong req = 0, forb = 0;
+                        cond?.CompileStateMasks(out req, out forb);
+                        sbyte dom = -1;
+                        if (!string.IsNullOrWhiteSpace(e.Domain) && IndividualityRoll.TryParseValueDomain(e.Domain, out var vd))
+                            dom = (sbyte)vd;
                         string text = e.Text.Trim();
-                        var def = new DialogueLineDef(e.Id.Trim(), text, stance, spec, e.Trait, cond, DialogueTokens.Needed(text));
+                        var def = new DialogueLineDef(e.Id.Trim(), text, stance, spec, e.Trait, cond, DialogueTokens.Needed(text), req, forb, dom);
 
                         if (byId is not null && byId.TryGetValue(def.RuleId, out int idx))
                         {
@@ -508,15 +685,18 @@ public static class DialogueLibrary
         DialogueTopic topic,
         bool isReply,
         TurnStance prevStance,
-        in DialogueContext ctx)
+        in DialogueContext ctx,
+        ulong stateMask = 0)
     {
         byte available = ctx.AvailableTokens;
         PoolAsked?.Invoke(poolKey, available);
         if (!s_pools.TryGetValue(poolKey, out var list) || list.Count == 0) return;
+        bool useMask = stateMask != 0;
         for (int i = 0; i < list.Count; i++)
         {
             var def = list[i];
             if ((def.Needs & ~available) != 0) continue; // names an event value this turn does not know
+            if (useMask && !StateMaskBits.Passes(stateMask, def.RequiredMask, def.ForbiddenMask)) continue;
             if (def.When is null || def.When.Matches(speaker, mood, warmth, trust, respect, roomFormal, roomGuarded, topic, isReply, prevStance, ctx))
             {
                 dest.Add(def);
@@ -558,6 +738,10 @@ public static class DialogueLibrary
             SubjectLostLimb = d.SubjectLostLimb,
             RoomFormal = d.RoomFormal,
             RoomGuarded = d.RoomGuarded,
+            MaskStrain = d.MaskStrain,
+            HighAuthority = d.HighAuthority,
+            DefianceReady = d.DefianceReady,
+            UnderStress = d.UnderStress,
             HoursFrom = ParseHours(d.Hours).From,
             HoursTo = ParseHours(d.Hours).To,
             WeatherMask = ParseWeatherMask(d.Weather),
@@ -577,7 +761,65 @@ public static class DialogueLibrary
             PrevStanceMask = ParseEnumMaskByte<TurnStance>(d.PrevStance),
             RankDeltaMask = ParseListMask(d.RankDelta, ParseRankDelta),
             FactionRelMask = ParseListMask(d.FactionRel, ParseFactionRel),
+            StressMask = ParseStressMask(d.Stress),
+            ScarActiveMask = ParseScarMask(d.Scar),
+            ScarWeatheredMask = ParseScarMask(d.ScarWeathered),
+            ValueMask = ParseValueMask(d.Value),
+            RegisterMask = ParseRegisterMask(d.Register),
         };
+    }
+
+    static LexiconEntry? CompileLexiconEntry(LexiconEntryDto le)
+    {
+        if (le is null || string.IsNullOrWhiteSpace(le.Id) || string.IsNullOrWhiteSpace(le.Text)) return null;
+        string surf = le.Text.Trim();
+        var cond = le.When is not null ? CompileCondition(le.When) : null;
+        ulong req = 0, forb = 0;
+        cond?.CompileStateMasks(out req, out forb);
+        var bits = PackedGrammarBits.None;
+        bool vowel = le.Vowel ?? LexiconLibrary.InferStartsWithVowelSound(surf);
+        if (vowel) bits |= PackedGrammarBits.StartsWithVowelSound;
+        if (le.Plural) bits |= PackedGrammarBits.Plural;
+        if (le.Proper) bits |= PackedGrammarBits.ProperNoun;
+        if (le.Mass) bits |= PackedGrammarBits.MassNoun;
+        int spec = le.Specificity ?? (cond is null ? 0 : 1);
+        return new LexiconEntry(le.Id.Trim(), surf, bits, spec, req, forb, cond);
+    }
+
+    static byte ParseRegisterMask(string? spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec)) return 0;
+        byte mask = 0;
+        foreach (string tok in spec.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            if (IndividualityRoll.TryParseRegister(tok, out var r)) mask |= (byte)(1 << (int)r);
+        return mask;
+    }
+
+    static byte ParseStressMask(string? spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec)) return 0;
+        byte mask = 0;
+        foreach (string tok in spec.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            if (IndividualityRoll.TryParseStressArchetype(tok, out var a)) mask |= (byte)(1 << (int)a);
+        return mask;
+    }
+
+    static byte ParseScarMask(string? spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec)) return 0;
+        byte mask = 0;
+        foreach (string tok in spec.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            if (FormativeScar.TryParseKind(tok, out var k)) mask |= (byte)(1 << (int)k);
+        return mask;
+    }
+
+    static byte ParseValueMask(string? spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec)) return 0;
+        byte mask = 0;
+        foreach (string tok in spec.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            if (IndividualityRoll.TryParseValueDomain(tok, out var v)) mask |= (byte)(1 << (int)v);
+        return mask;
     }
 
     /// <summary>"5-23": from 5:00 up to 23:00; "23-5" wraps past midnight. Anything else matches any hour.</summary>
@@ -736,7 +978,37 @@ public static class DialogueLibrary
         public Dictionary<string, long>? Wealth { get; set; }
         public List<string>? ReplacePools { get; set; }
         public List<string>? ProperStarts { get; set; }
+        public bool ReplaceLexicon { get; set; }
+        public List<string>? ReplaceLexiconKeys { get; set; }
+        public Dictionary<string, List<LexiconEntryDto>>? Lexicon { get; set; }
+        public bool ReplaceMonikers { get; set; }
+        public List<MonikerDto>? Monikers { get; set; }
         public Dictionary<string, List<LineEntryDto>>? Pools { get; set; }
+    }
+
+    sealed class LexiconEntryDto
+    {
+        public string? Id { get; set; }
+        public string? Text { get; set; }
+        public bool? Vowel { get; set; }
+        public bool Plural { get; set; }
+        public bool Proper { get; set; }
+        public bool Mass { get; set; }
+        public int? Specificity { get; set; }
+        public ConditionDto? When { get; set; }
+    }
+
+    sealed class MonikerDto
+    {
+        public string? Id { get; set; }
+        public string? Text { get; set; }
+        public string? Trigger { get; set; }
+        public int? MinWarmth { get; set; }
+        public int? MaxWarmth { get; set; }
+        public int? MinRespect { get; set; }
+        public int? MaxRespect { get; set; }
+        public string? Culture { get; set; }
+        public bool? TargetRobot { get; set; }
     }
 
     sealed class CharacterSetDto
@@ -745,6 +1017,7 @@ public static class DialogueLibrary
         public List<string>? RecordIds { get; set; }
         public List<string>? Names { get; set; }
         public bool Exclusive { get; set; }
+        public Dictionary<string, List<LexiconEntryDto>>? Lexicon { get; set; }
     }
 
     sealed class LineEntryDto
@@ -754,6 +1027,7 @@ public static class DialogueLibrary
         public string? Stance { get; set; }
         public int? Specificity { get; set; }
         public string? Trait { get; set; }
+        public string? Domain { get; set; }
         public ConditionDto? When { get; set; }
     }
 
@@ -782,6 +1056,10 @@ public static class DialogueLibrary
         public bool? SubjectLostLimb { get; set; }
         public bool? RoomFormal { get; set; }
         public bool? RoomGuarded { get; set; }
+        public bool? MaskStrain { get; set; }
+        public bool? HighAuthority { get; set; }
+        public bool? DefianceReady { get; set; }
+        public bool? UnderStress { get; set; }
         public string? Hours { get; set; }
         public string? Weather { get; set; }
         public string? Activity { get; set; }
@@ -800,5 +1078,10 @@ public static class DialogueLibrary
         public string? PrevStance { get; set; }
         public string? RankDelta { get; set; }
         public string? FactionRel { get; set; }
+        public string? Stress { get; set; }
+        public string? Scar { get; set; }
+        public string? ScarWeathered { get; set; }
+        public string? Value { get; set; }
+        public string? Register { get; set; }
     }
 }

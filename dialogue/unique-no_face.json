@@ -1,18 +1,116 @@
 {
   "packId": "lv_unique_no_face",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Alright",
+    "Appreciated",
+    "Argh",
+    "Back",
     "Beak",
+    "Best",
+    "Blessed",
+    "Blue",
+    "Bolts",
+    "Bow",
+    "Bury",
+    "Busting",
+    "Buy",
+    "Call",
+    "Carry",
+    "Clamping",
+    "Close",
+    "Coming",
+    "Covering",
+    "Crossbow",
+    "Dark",
+    "Decent",
+    "Ditch",
+    "Don't",
+    "Done",
+    "Dust",
     "Empire",
+    "Fed",
+    "Fifteen-thousand-cat",
+    "Foul",
+    "Further",
+    "GET",
+    "GO",
+    "Grab",
+    "Guard",
     "Gut",
     "Gutters",
+    "Had",
+    "Halt",
+    "Hang",
+    "Heft",
+    "Hermit",
+    "Hermits",
+    "Honest",
     "I",
+    "Idiots",
+    "Iron",
+    "Island",
+    "Leave",
+    "Left",
+    "Let's",
+    "Living",
+    "Look",
+    "Lost",
+    "Make",
+    "Miss",
+    "Moved",
+    "Movement",
+    "Name's",
+    "Need",
+    "Night",
     "No-Face",
+    "Nobody",
     "Oldworld",
+    "Only",
+    "Open",
+    "Out",
+    "Ow",
+    "Patch",
+    "Peace",
+    "Pinning",
+    "Politicians",
+    "Pull",
+    "Punching",
+    "Push",
+    "Putting",
+    "Quiver's",
+    "Reloading",
+    "Rest",
+    "Screamed",
+    "See",
+    "Set",
+    "Shut",
+    "Sit",
     "Skeleton",
+    "Slaver",
+    "Snug",
+    "Sprint",
+    "Squints",
+    "Standard",
+    "Steady",
+    "Straight",
     "Strange",
+    "Surviving",
+    "Taxmen",
     "Tengu",
-    "United"
+    "Thanks",
+    "Tightening",
+    "Too",
+    "Touch",
+    "Trigger",
+    "Trust",
+    "Turns",
+    "United",
+    "Used",
+    "Watching",
+    "Wave",
+    "Wish",
+    "Wrapped"
   ],
   "characterSets": [
     {
@@ -31,7 +129,9 @@
       {
         "id": "uniq_no_face_tav_o_01",
         "text": "Fed up with politics! Had enough, see?! Just idiots lying to each other!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_tav_o_02",
@@ -39,12 +139,16 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_o_03",
         "text": "Beak Things never tax you, never preach sermons, and never lie! Honest neighbours!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_tav_o_04",
@@ -52,7 +156,9 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_tav_o_05",
@@ -60,12 +166,16 @@
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_tav_o_06",
         "text": "Strange Camp had one scrap tent, one sitting box, zero politicians! Perfection!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_o_07",
@@ -73,12 +183,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_tav_o_08",
         "text": "Oldworld Bow MkI keeps lying smooth-talkers two hundred paces off my shoreline!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_o_09",
@@ -86,7 +200,9 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_o_10",
@@ -95,7 +211,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_tav_o_11",
@@ -103,7 +221,9 @@
         "stance": "Reassuring",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_o_12",
@@ -111,29 +231,39 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_o_13",
         "text": "Foul raw meat or dried strips, food's food when taxmen aren't stealing half!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_tav_o_14",
         "text": "Keep strangers ten yards back before I yell 'GO AWAY!' out of pure reflex!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.tavern.reply": [
       {
         "id": "uniq_no_face_tav_r_01",
         "text": "See?! You get it, {listener}! Bunch of lying idiots running every city!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_r_02",
         "text": "GO AWAY with fancy speeches! Say things plain or zip your lip!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_r_03",
@@ -141,12 +271,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_tav_r_04",
         "text": "Gutters eat you straight to your face; politicians smile while bleeding you dry!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_r_05",
@@ -154,12 +288,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_r_06",
         "text": "No more politics for me, {listener}! Just bolts, sharp iron, and straight deals!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_tav_r_07",
@@ -167,12 +305,16 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_tav_r_08",
         "text": "Stay upwind of crowds; crowds breed laws and laws breed liars!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_tav_r_09",
@@ -180,12 +322,16 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_r_10",
         "text": "Fine, fine, less talking, more walking!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_r_11",
@@ -193,54 +339,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_tav_r_12",
         "text": "Move before somebody starts a speech!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.road.open": [
       {
         "id": "uniq_no_face_rd_o_01",
         "text": "Ugh, {town}! Smells like laws, tax clerks, and two-faced politicians already!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_rd_o_02",
         "text": "Watch {town}'s guards, {listener}! Fifteen-thousand-cat Empire posters carry my scowl!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_rd_o_03",
         "text": "Buy regular bolts in {town} and walk straight back out! Hate town chatter!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_o_04",
         "text": "If any diplomat in {town} approaches us smiling, I'm shouting 'GO AWAY!'",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_o_05",
         "text": "Open wilds! Zero mayors, zero priests, zero guild speeches! Breathe deep!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_o_06",
         "text": "Miss hearing tall Beak Things stomping peaceful circles round my Gut island.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_o_07",
         "text": "Set camp far off caravan trails so chatty drifters don't wander near!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_o_08",
         "text": "I'll perch high with my Oldworld Bow. Trespassers get one warning bolt!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_o_09",
@@ -248,29 +414,39 @@
         "stance": "Reassuring",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_rd_o_10",
         "text": "Check Standard medkits and bolt stacks before sitting.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_o_11",
         "text": "Further from Heft's palace, saner the air tastes!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_o_12",
         "text": "Halt here and keep noise down!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.road.reply": [
       {
         "id": "uniq_no_face_rd_r_01",
         "text": "Walking flank, {listener}, long as nobody starts lecturing!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_rd_r_02",
@@ -278,96 +454,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_r_03",
         "text": "Carry my own kit fine; lived solo on an island without servants!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_r_04",
         "text": "Quiet spot, zero towns in sight. Good!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_r_05",
         "text": "Wave your hand when moving; no speech needed, {listener}!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_rd_r_06",
         "text": "Moving quiet.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.afterbattle.open": [
       {
         "id": "uniq_no_face_ab_o_01",
         "text": "GO AWAY!! Told {enemy} to stay off our ground and they wouldn't listen!!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_o_02",
         "text": "Oldworld Bow MkI at range, Skeleton Smith longsword up close! {enemy} dropped flat!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_o_03",
         "text": "Zero politics in cold iron! {enemy} got a hundred percent honest answer!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_ab_o_04",
         "text": "Check our people quick! Standard medkits work cleaner than lying town doctors!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_o_05",
         "text": "Fifteen thousand cats Heft offered, and {enemy} bought dirt instead!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_ab_o_06",
         "text": "No fake speeches from you mid-fight against {enemy}, {listener}! Just solid steel!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_ab_o_07",
         "text": "Keep bow sights up! More nosy trespassers behind {enemy} always show up!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_o_08",
         "text": "Back in Gut, Beak Things would clean {enemy} off the beach in two minutes!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_o_09",
         "text": "Pull unbroken bolts and rations off {enemy}, then leave this noisy spot!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_o_10",
         "text": "Make sure none of {enemy} crawl up whining excuses!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_o_11",
         "text": "Peace and quiet earned the hard way!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_o_12",
         "text": "Reloading my bow. Everybody upright?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.afterbattle.reply": [
       {
         "id": "uniq_no_face_ab_r_01",
         "text": "Shut 'em right up, {listener}! Clean and honest!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_r_02",
@@ -375,7 +587,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_r_03",
@@ -383,84 +597,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_r_04",
         "text": "Straight fierce fighting, {listener}! Zero pretension!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_r_05",
         "text": "{enemy} should've turned round the second I yelled!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_r_06",
         "text": "Grab bolts and medkits fast so we clear out.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_r_07",
         "text": "Quiet restored!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_ab_r_08",
         "text": "Let's get moving.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.patching.open": [
       {
         "id": "uniq_no_face_pat_o_01",
         "text": "Ow! Wrap it quick without fussing, {listener}! Hate bedside small talk!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_o_02",
         "text": "Used to patching my own scrapes alone on Strange Camp's sitting box!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_o_03",
         "text": "Thanks, {listener}... honest help beats ten polite speeches.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_o_04",
         "text": "Standard medkit gauze holds clean. Pull the knot tight!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_o_05",
         "text": "Watch the perimeter while wrapping! Trespassers sneak up constantly!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_o_06",
         "text": "Patch anyone hurt worse next; I'm stubborn enough to walk.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_o_07",
         "text": "Still beats listening to Empire magistrates lecture from velvet chairs!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_o_08",
         "text": "Trigger finger bends fine. Good wrap.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_o_09",
         "text": "Appreciated, {listener}. Now give me elbow room!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_o_10",
         "text": "Back behind my Oldworld sights!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.patching.reply": [
@@ -470,7 +716,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_r_02",
@@ -478,7 +726,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_pat_r_03",
@@ -486,7 +736,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_pat_r_04",
@@ -494,7 +746,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_r_05",
@@ -502,7 +756,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_r_06",
@@ -510,12 +766,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_r_07",
         "text": "Stay breathing, {listener}; squad's quieter and uglier without you.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_pat_r_08",
@@ -523,81 +783,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_r_09",
         "text": "Sit still five breaths before standing.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_pat_r_10",
         "text": "Wrapped solid, {listener}. Quit crowding me.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.grief.open": [
       {
         "id": "uniq_no_face_grf_o_01",
         "text": "Left society 'cause people lie... {dead} never lied to us once. Damn shame.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_grf_o_02",
         "text": "Even alone on my Gut island, silence never felt heavy like losing {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_grf_o_03",
         "text": "{dead} fought straight and honest in a crooked, rotten world.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_grf_o_04",
         "text": "Politicians live fat behind walls while real ones like {dead} die in dirt!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_grf_o_05",
         "text": "Putting an Oldworld shaft through whoever cost us {dead}!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_grf_o_06",
         "text": "Rest in real peace and quiet, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.no_face.grief.reply": [
       {
         "id": "uniq_no_face_grf_r_01",
         "text": "No lying comfort speeches, {listener}; losing {dead} plain hurts.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_grf_r_02",
         "text": "{dead} had zero fake masks on. Respected 'em deep.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_grf_r_03",
         "text": "Keep inside my crossbow cover, {listener}. Not losing another straight soul after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_grf_r_04",
         "text": "Best respect for {dead} is surviving clear of every tyrant's reach.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_no_face_grf_r_05",
         "text": "Bury {dead} somewhere wild where taxmen never tread, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_grf_r_06",
         "text": "Quiet nod for {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.no_face.crime.open": [
@@ -607,7 +897,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_no_face_crm_o_02",
@@ -615,7 +907,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_no_face_crm_o_03",
@@ -623,7 +917,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "AttackingNoble"
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_crm_o_04",
@@ -632,7 +928,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_crm_o_05",
@@ -640,7 +938,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_crm_o_06",
@@ -648,7 +948,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_crm_o_07",
@@ -656,7 +958,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_crm_o_08",
@@ -664,7 +968,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       }
     ],
     "character.no_face.crime.reply": [
@@ -674,7 +980,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_no_face_crm_r_02",
@@ -682,7 +990,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_crm_r_03",
@@ -690,12 +1000,16 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_crm_r_04",
         "text": "Covering our rear with loaded bolts if patrols chase over {crime}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_crm_r_05",
@@ -703,54 +1017,74 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_crm_r_06",
         "text": "Never going back into Empire jurisdiction!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.combat.taunt": [
       {
         "id": "uniq_no_face_taunt_01",
         "text": "GO AWAY!! Stay off my ground, lying idiots!!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_taunt_02",
         "text": "Had enough of your faces! Eat Oldworld bolts!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_taunt_03",
         "text": "{enemy} trespassed within crossbow range! Fatal mistake!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_taunt_04",
         "text": "Done with politics! Cold iron doesn't lie!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_taunt_05",
         "text": "Skeleton Smith steel up close if you survive my bow!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_taunt_06",
         "text": "{enemy} yapped louder than Heft's magistrates!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_taunt_07",
         "text": "Wish my Gutter neighbours were here chewing on you!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_taunt_08",
         "text": "Fifteen thousand cats?! Come pry it off my island!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_taunt_09",
@@ -758,34 +1092,46 @@
         "stance": "Accusing",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_taunt_10",
         "text": "{enemy} dropped one bolt at a time!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_taunt_11",
         "text": "No speeches! Just steel!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_taunt_12",
         "text": "GET LOST!!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.combat.ally_down": [
       {
         "id": "uniq_no_face_ad_01",
         "text": "{subject} dropped! Get away from {subject}, trespassing bastards!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_ad_02",
         "text": "Pinning anyone stepping near {subject} with heavy bolts!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_ad_03",
@@ -794,7 +1140,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_ad_04",
@@ -802,12 +1150,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_ad_05",
         "text": "Nobody drags honest company off! Shield {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_ad_06",
@@ -815,17 +1167,23 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_ad_07",
         "text": "Touch {subject} and take a bolt through the throat!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_ad_08",
         "text": "Pull {subject} behind cover right now!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_ad_09",
@@ -833,108 +1191,479 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_no_face_ad_10",
         "text": "Hang on, {subject}! No-Face covers you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.no_face.intro.give": [
       {
         "id": "uniq_no_face_int_g_01",
         "text": "GO AWAY! ...Oh, non-politician? Call me No-Face, and keep it brief!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_int_g_02",
         "text": "No-Face. Fed up with politics, lying cities, and two-faced smooth talkers!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_int_g_03",
         "text": "Name's No-Face. Lived peaceful among Gut's Beak Things where nobody lies!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_int_g_04",
         "text": "I'm No-Face. Trespass on Strange Camp and catch bolts; talk straight and we're fine.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_int_g_05",
         "text": "No-Face here. Oldworld Bow, sharp longsword, zero tolerance for politics.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_int_g_06",
         "text": "Call me No-Face. Keep speeches short.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.intro.reply": [
       {
         "id": "uniq_no_face_int_r_01",
         "text": "Hmph. At least you didn't talk like a magistrate, {listener}. No-Face.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_int_r_02",
         "text": "Stay off my Gut island unless invited, {listener}, and watch out for liars!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_int_r_03",
         "text": "Trust wild beasts quicker than politicians out there, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_int_r_04",
         "text": "Decent plain talk, {listener}. Rare enough.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_int_r_05",
         "text": "Keep plenty of regular bolts and personal space, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_int_r_06",
         "text": "Alright, safe roads, now stop crowding me, {listener}!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.no_face.any": [
       {
         "id": "uniq_no_face_any_01",
         "text": "Politicians lie through smiling teeth; Beak Things at least stay honest.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_no_face_any_02",
         "text": "Blue trees of Gut beat noisy town streets ten-to-one.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_any_03",
         "text": "Oldworld Bow MkI sighted clean for anyone crowding too close.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_no_face_any_04",
         "text": "Fifteen thousand cats just for wanting zero part of Empire lies.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_any_05",
         "text": "Blessed quiet when nobody's preaching or taxing.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_no_face_any_06",
         "text": "Watching the horizon for trespassers.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.no_face.mask_strain.compliance": [
+      {
+        "id": "uniq_no_face_msc_01",
+        "text": "Quit barking orders like Heft magistrates! Walking there, just shut UP about it!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_no_face_msc_02",
+        "text": "Left society to escape bossy politicians, {listener}, and here I am obeying you!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_no_face_msc_03",
+        "text": "Doing it! Zero speeches needed, {listener}!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.no_face.mask_strain.defiance": [
+      {
+        "id": "uniq_no_face_msd_01",
+        "text": "GO AWAY!! Fed up with bossy idiots! Do your own suicidal errand, {listener}!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_no_face_msd_02",
+        "text": "Moved onto a Beak Thing island rather than take stupid orders! Flat NO!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_no_face_msd_03",
+        "text": "Push me one more inch, {listener}, and meet Oldworld bolts! I'm nobody's lackey!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.no_face.silence.reply": [
+      {
+        "id": "uniq_no_face_sil_01",
+        "text": "[No-Face glares furiously, taps his crossbow stock, and refuses to speak.]",
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Autonomy"
+      },
+      {
+        "id": "uniq_no_face_sil_02",
+        "text": "[Turns his back ten paces away, preferring dead silence over politics.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
+      },
+      {
+        "id": "uniq_no_face_sil_03",
+        "text": "[Squints across the brush with jaw locked shut against idle chatter.]",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.no_face.memory.snapped_at_ally": [
+      {
+        "id": "uniq_no_face_snp_01",
+        "text": "Ugh... sorry I yelled 'GO AWAY' at you earlier, {listener}. Reflex when crowded.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_no_face_snp_02",
+        "text": "You don't lie like politicians, {listener}, so you didn't deserve my bark earlier.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_no_face_snp_03",
+        "text": "Hermit nerves snapped sideways back there, {listener}. Still glad you're straight.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.no_face.stress": [
+      {
+        "id": "uniq_no_face_str_01",
+        "text": "Too many people, too much racket, ambushers closing! Give me quiet sightlines!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_no_face_str_02",
+        "text": "Fed up with chaos! First liar or raider stepping close eats an Oldworld bolt!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_no_face_str_03",
+        "text": "Beak Things never stressed me half as bad as two-legged schemers out here!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_no_face_str_04",
+        "text": "Keep fifty paces spacing and bows spanned, {listener}! Straight iron beats panic!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      }
+    ],
+    "character.no_face.scar.active.starvation_scarred": [
+      {
+        "id": "uniq_no_face_sas_01",
+        "text": "Taxmen starved outer camps dry before I fled to Gut... guard our food bag tight!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_no_face_sas_02",
+        "text": "Foul meat or dry rations, waste zero scraps when crooked towns lock food away!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.no_face.scar.weathered.starvation_scarred": [
+      {
+        "id": "uniq_no_face_sws_01",
+        "text": "Island hermit living taught clean rationing without fear. Take fair share, {listener}.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_no_face_sws_02",
+        "text": "Need zero fancy banquets when honest travel provisions keep bow-hands steady.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.no_face.scar.active.betrayal_hardened": [
+      {
+        "id": "uniq_no_face_sab_01",
+        "text": "Idiots lying to each other ruined everything! Watch smiling strangers like vipers!",
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_no_face_sab_02",
+        "text": "Fifteen-thousand-cat bounty taught me town friends sell neighbours fast!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.no_face.scar.weathered.betrayal_hardened": [
+      {
+        "id": "uniq_no_face_swb_01",
+        "text": "Still despise lying cities, yet {listener} talks plain and keeps honest watch.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_no_face_swb_02",
+        "text": "Living among Gutters taught clean instinct for rare humans who don't fake smiles.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.no_face.scar.active.battle_tested": [
+      {
+        "id": "uniq_no_face_sat_01",
+        "text": "Close blades got way inside bow range! Check bandages and unbroken bolts fast!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_no_face_sat_02",
+        "text": "Skeleton Smith longsword paid rent back there when rushers closed!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.no_face.scar.weathered.battle_tested": [
+      {
+        "id": "uniq_no_face_swt_01",
+        "text": "Surviving Strange Camp surrounded by Gutters makes ordinary raiders look slow.",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_no_face_swt_02",
+        "text": "Steady breath, clean trigger release, zero wasted shouting.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.no_face.scar.active.mercy_touched": [
+      {
+        "id": "uniq_no_face_sam_01",
+        "text": "Screamed 'GO AWAY' for years, yet you patched me bleeding without wanting an angle...",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_no_face_sam_02",
+        "text": "Honest first aid with zero political strings attached... throws a hermit off.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.no_face.scar.weathered.mercy_touched": [
+      {
+        "id": "uniq_no_face_swm_01",
+        "text": "Turns out two or three straight comrades beat sitting completely solo on Strange Camp.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_no_face_swm_02",
+        "text": "You kept me breathing honest, {listener}; my Oldworld sights guard your back whole.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.no_face.scar.active.limb_lost": [
+      {
+        "id": "uniq_no_face_sal_01",
+        "text": "Argh!! Spanning heavy crossbows missing a limb throws everything crooked!",
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_no_face_sal_02",
+        "text": "Quit fussing round me! Hermits adapt without pity speeches!",
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
+      }
+    ],
+    "character.no_face.scar.weathered.limb_lost": [
+      {
+        "id": "uniq_no_face_swl_01",
+        "text": "Iron replacement braces my Oldworld Bow rock-steady without muscle tremor!",
+        "stance": "Bragging",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "prosthetic": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_no_face_swl_02",
+        "text": "Lost flesh, kept my freedom and dead-center aim. Fair enough trade.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "robot": false
+        }
       }
     ]
   }

@@ -1,14 +1,107 @@
 {
   "packId": "lv_unique_infinite_wingwang",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Act",
+    "Admire",
+    "Admit",
+    "Aha",
+    "Ahem",
+    "Another",
+    "Balance",
+    "Bandage",
+    "Bandages",
+    "Barkeep",
+    "Behold",
+    "Boasts",
+    "Bolts",
+    "Boundless",
+    "Bow",
+    "Careful",
     "Catan",
     "Catun",
+    "Cease",
+    "Chains",
+    "Charmed",
+    "Citizens",
+    "Compassion",
+    "Count",
     "Crumblejon",
+    "DARE",
+    "Dare",
+    "Darkness",
+    "Did",
+    "Do",
+    "Does",
+    "Drop",
+    "Empty",
+    "Famine",
+    "Fear",
+    "Finite",
+    "Flattery",
+    "Gate",
+    "Grateful",
+    "Greetings",
+    "Grim",
+    "Guards",
+    "Halt",
     "I",
     "Infinite",
+    "Kneel",
+    "Lead",
+    "Legend",
+    "Let",
+    "Losing",
+    "Make",
+    "Mechanical",
+    "Mercy",
+    "Merely",
     "Mongrel",
-    "Wingwang"
+    "NO",
+    "Naturally",
+    "Night",
+    "Nobody",
+    "Observe",
+    "Onward",
+    "Ordering",
+    "Ow",
+    "Past",
+    "Pity",
+    "Please",
+    "Point",
+    "Precisely",
+    "Presses",
+    "Pull",
+    "Quietly",
+    "Raise",
+    "Rally",
+    "Rejoice",
+    "Remember",
+    "Rest",
+    "Safe",
+    "Say",
+    "Scanning",
+    "Scars",
+    "Scoundrels",
+    "Seal",
+    "Sniffle",
+    "Stand",
+    "Steady",
+    "Step",
+    "Strategic",
+    "Strikes",
+    "Tell",
+    "Thank",
+    "Touch",
+    "Tremble",
+    "Truly",
+    "Unacceptable",
+    "Unhand",
+    "Well",
+    "Wingwang",
+    "Wingwang's",
+    "Witness",
+    "Wrap"
   ],
   "characterSets": [
     {
@@ -30,22 +123,30 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_02",
         "text": "You hired 100,000 Catan credits of pure sabre majesty at a criminal bargain!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_03",
         "text": "Wait... nobody said Infinite Wingwang smells funny again, did they?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_04",
         "text": "Even Mongrel's fog parted before the boundless aura of Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_05",
@@ -53,7 +154,9 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_06",
@@ -61,7 +164,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_07",
@@ -69,7 +174,9 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_08",
@@ -77,12 +184,16 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_09",
         "text": "Do not mention the 95,000-credit discount! That was a tactical charity!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_10",
@@ -90,12 +201,16 @@
         "stance": "Bragging",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_11",
         "text": "Nobody here intends to rename Infinite Wingwang something silly, right?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_12",
@@ -103,7 +218,9 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_13",
@@ -112,34 +229,46 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_o_14",
         "text": "Truly, your squad's prestige skyrocketed the instant Infinite Wingwang signed on!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.infinite_wingwang.tavern.reply": [
       {
         "id": "uniq_infinite_wingwang_tav_r_01",
         "text": "Aha! Spoken almost as eloquently as Infinite Wingwang, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_02",
         "text": "Fear nothing, my feathered friend! Infinite Wingwang stands contracted to you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_03",
         "text": "Wait... was that praise for Infinite Wingwang, or a veiled insult?! *Sniffle*",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_04",
         "text": "Naturally! 100,000 Catan credits of tactical genius concurs with {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_05",
@@ -147,17 +276,23 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_06",
         "text": "Hmph! Finite minds rarely grasp Infinite Wingwang's grander strategy.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_07",
         "text": "Stand close, {listener}! Glory radiates outward from Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_08",
@@ -165,74 +300,102 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_09",
         "text": "Say that louder so everyone appreciates Infinite Wingwang's value!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_10",
         "text": "Please tell Infinite Wingwang his posture still looks heroic, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_11",
         "text": "Precisely what Infinite Wingwang was poised to declare next!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_tav_r_12",
         "text": "Onward, {listener}! Infinite Wingwang's legend writes another chapter!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.infinite_wingwang.road.open": [
       {
         "id": "uniq_infinite_wingwang_rd_o_01",
         "text": "Rejoice, {town}! Infinite Wingwang has arrived within your walls!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_02",
         "text": "Gate guards of {town} look stunned before Infinite Wingwang's splendour!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_03",
         "text": "Does {town} still honour antique Catan credits, or modern coin?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_04",
         "text": "Make way through {town}! Infinite Wingwang requires heroic elbow room!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_05",
         "text": "Another gruelling march conquered effortlessly by Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_06",
         "text": "Do my boots look dusty? A 100,000-credit swordsman requires immaculate polish!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_07",
         "text": "Even Mongrel's steepest ridges couldn't wind Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_08",
         "text": "Halt secured! Infinite Wingwang shall strike a commanding lookout pose!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_09",
         "text": "Admit it, {listener}: Infinite Wingwang's stride inspired the entire column!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_10",
@@ -240,29 +403,39 @@
         "stance": "Bragging",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_11",
         "text": "Five thousand Catan credits for this stamina? You practically robbed me!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_rd_o_12",
         "text": "Rest your finite legs, comrades! Infinite Wingwang watches the horizon!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.infinite_wingwang.road.reply": [
       {
         "id": "uniq_infinite_wingwang_rd_r_01",
         "text": "Infinite Wingwang maintains supreme formation beside {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_r_02",
         "text": "No ambush dares spring while Infinite Wingwang eyes the ridge!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_r_03",
@@ -270,96 +443,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_r_04",
         "text": "Point Infinite Wingwang toward the grandest duty at camp, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_rd_r_05",
         "text": "Every mile proves Infinite Wingwang is worth 200,000 Catan credits!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_rd_r_06",
         "text": "Lead on, my feathered friend! Infinite Wingwang flanks you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.infinite_wingwang.afterbattle.open": [
       {
         "id": "uniq_infinite_wingwang_ab_o_01",
         "text": "Did you witness that?! None dare engage the might of Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_02",
         "text": "{enemy} shattered against 100,000 Catan credits of pure sabre mastery!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_03",
         "text": "Dare anyone question Infinite Wingwang's price tag after watching {enemy} fold?!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_04",
         "text": "Infinite Wingwang emerges triumphant! ...Nobody saw me flinch, right?",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_05",
         "text": "Pity poor {enemy}, crushed beneath Infinite Wingwang's boundless technique!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_06",
         "text": "Five thousand Catan credits bought you a walking hurricane, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_07",
         "text": "Check Infinite Wingwang's coat! Did {enemy} ruin the heroic silhouette?!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_08",
         "text": "Even Fogmen trembled less violently than {enemy} just did!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_09",
         "text": "Stay alert, {listener}! Jealous stragglers from {enemy} may still lurk!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_10",
         "text": "Another flawless demonstration of Infinite Wingwang's infinite prowess!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_11",
         "text": "Count the spoils in Catan credits! Infinite Wingwang earned triple!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_ab_o_12",
         "text": "My feathered friend, are you unharmed beside Infinite Wingwang's glory?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.infinite_wingwang.afterbattle.reply": [
       {
         "id": "uniq_infinite_wingwang_ab_r_01",
         "text": "Naturally! Victory follows Infinite Wingwang everywhere!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_ab_r_02",
         "text": "You fought admirably too, {listener}, inspired by Infinite Wingwang!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_r_03",
@@ -367,7 +576,9 @@
         "stance": "Bragging",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_r_04",
@@ -375,79 +586,109 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_ab_r_05",
         "text": "{enemy} will whisper the name Infinite Wingwang in terror!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_r_06",
         "text": "Let us collect every Catan credit {enemy} dropped, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_ab_r_07",
         "text": "Tell the bards Infinite Wingwang defeated at least forty single-handed!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_ab_r_08",
         "text": "Boundless triumph, my feathered friend!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.infinite_wingwang.patching.open": [
       {
         "id": "uniq_infinite_wingwang_pat_o_01",
         "text": "Ow! Careful, {listener}! That limb is insured for 100,000 Catan credits!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_02",
         "text": "*Sniffle* ...Infinite Wingwang isn't crying! Dust flew into my eyes!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_03",
         "text": "Bandage with artistry, {listener}! Infinite Wingwang must look dashing!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_04",
         "text": "A cowardly lucky grazing! Nobody truly bests Infinite Wingwang!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_05",
         "text": "Thank you, my feathered friend! Even legends require occasional stitching!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_06",
         "text": "Do not tell Crumblejon I took a hit! Please, {listener}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_07",
         "text": "Wrap it heroic and snug! Infinite Wingwang returns to battle shortly!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_08",
         "text": "Ow, ow! Gentle on the priceless sword arm, {listener}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_09",
         "text": "Scars merely raise Infinite Wingwang's market value by ten thousand credits!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_pat_o_10",
         "text": "Grateful, {listener}. Infinite Wingwang repays every kindness tenfold!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       }
     ],
     "character.infinite_wingwang.patching.reply": [
@@ -457,7 +698,9 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_02",
@@ -465,7 +708,9 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_03",
@@ -473,7 +718,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_04",
@@ -481,7 +728,9 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_05",
@@ -489,7 +738,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_06",
@@ -497,12 +748,16 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_07",
         "text": "No comrade expires on Infinite Wingwang's watch!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_08",
@@ -510,81 +765,111 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_09",
         "text": "Stand tall, {listener}! Infinite Wingwang has restored you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_pat_r_10",
         "text": "All mended! Return to basking in Infinite Wingwang's vanguard!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.infinite_wingwang.grief.open": [
       {
         "id": "uniq_infinite_wingwang_grf_o_01",
         "text": "Even Infinite Wingwang has zero grand words left... farewell, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_o_02",
         "text": "A hundred thousand Catan credits couldn't buy back one warrior like {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_grf_o_03",
         "text": "*Sniffle* ...No boasting right now. Infinite Wingwang truly misses {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_o_04",
         "text": "The world feels painfully finite without {dead} marching beside us.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_o_05",
         "text": "Infinite Wingwang swears {dead}'s name shall outshine every legend.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_o_06",
         "text": "Rest well, {dead}. Infinite Wingwang carries the banner forward for you.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.infinite_wingwang.grief.reply": [
       {
         "id": "uniq_infinite_wingwang_grf_r_01",
         "text": "Drop the bravado with me, {listener}. Losing {dead} hurts deep.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_r_02",
         "text": "{dead} never mocked Infinite Wingwang once. I won't forget {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_r_03",
         "text": "Stay near my sabre, {listener}. Nobody else falls after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_r_04",
         "text": "Every victory ahead belongs to {dead}'s memory, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_r_05",
         "text": "Let us honour {dead} properly before marching on.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_grf_r_06",
         "text": "Infinite Wingwang stands quiet watch for {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.infinite_wingwang.crime.open": [
@@ -594,7 +879,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_crm_o_02",
@@ -603,7 +890,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_crm_o_03",
@@ -611,7 +900,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_crm_o_04",
@@ -619,7 +910,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_infinite_wingwang_crm_o_05",
@@ -627,7 +920,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_crm_o_06",
@@ -635,7 +930,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Violence"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_crm_o_07",
@@ -643,7 +940,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_infinite_wingwang_crm_o_08",
@@ -651,7 +950,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.infinite_wingwang.crime.reply": [
@@ -661,7 +962,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_crm_r_02",
@@ -669,7 +972,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_crm_r_03",
@@ -677,7 +982,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_crm_r_04",
@@ -685,7 +992,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_crm_r_05",
@@ -693,59 +1002,81 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_crm_r_06",
         "text": "*Sniffle* ...Please don't get Infinite Wingwang locked up!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.infinite_wingwang.combat.taunt": [
       {
         "id": "uniq_infinite_wingwang_taunt_01",
         "text": "Dare you engage the might of Infinite Wingwang?! Dare you?!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_02",
         "text": "Tremble before 100,000 Catan credits of unstoppable fury!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_03",
         "text": "Finite fools cannot parry Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_04",
         "text": "{enemy} faced the legendary Infinite Wingwang! Despair!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_05",
         "text": "Behold a sabre stroke worth a small kingdom!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_06",
         "text": "Did {enemy} truly think mere mortals could touch Infinite Wingwang?!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_07",
         "text": "Kneel before the pride of Mongrel, Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_08",
         "text": "Every swing of Infinite Wingwang belongs in history books!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_09",
         "text": "{enemy} will rue challenging Infinite Wingwang's magnificence!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_10",
@@ -753,29 +1084,39 @@
         "stance": "Wary",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_11",
         "text": "Witness boundless speed! Witness Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_taunt_12",
         "text": "Bow before supreme swordsmanship!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.infinite_wingwang.combat.ally_down": [
       {
         "id": "uniq_infinite_wingwang_ad_01",
         "text": "Unacceptable! {subject} fell! Infinite Wingwang comes to rescue {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_ad_02",
         "text": "Step away from {subject} and face Infinite Wingwang's wrath!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_ad_03",
@@ -784,7 +1125,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_ad_04",
@@ -792,12 +1135,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_ad_05",
         "text": "Nobody harms Infinite Wingwang's comrade {subject} unpunished!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_ad_06",
@@ -805,123 +1152,505 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_ad_07",
         "text": "Rally around {subject}! Show some 100,000-credit discipline!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_ad_08",
         "text": "Hold on, my feathered friend {subject}! Help arrives!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_ad_09",
         "text": "Touch {subject} again and taste Infinite Wingwang's steel!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_ad_10",
         "text": "Pull {subject} clear! Infinite Wingwang covers the retreat!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.infinite_wingwang.intro.give": [
       {
         "id": "uniq_infinite_wingwang_int_g_01",
         "text": "Behold! You stand before Infinite Wingwang, peerless swordsman!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_int_g_02",
         "text": "Greetings, my feathered friend! Infinite Wingwang graces your path!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_int_g_03",
         "text": "Dare you address the legendary Infinite Wingwang, pride of Mongrel?!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_int_g_04",
         "text": "Infinite Wingwang! Worth 100,000 Catan credits, no less!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_int_g_05",
         "text": "Rejoice, traveler, for Infinite Wingwang remembers polite admirers!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_int_g_06",
         "text": "I am Infinite Wingwang! Do not dare mock the name!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.infinite_wingwang.intro.reply": [
       {
         "id": "uniq_infinite_wingwang_int_r_01",
         "text": "Charmed, {listener}! Few earn an audience with Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_int_r_02",
         "text": "Well met, my feathered friend {listener}! Treasure this historic moment!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_int_r_03",
         "text": "Infinite Wingwang grants you his esteemed greeting, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_int_r_04",
         "text": "Thank you for not insulting Infinite Wingwang's name, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_int_r_05",
         "text": "Remember always that {listener} once spoke with Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_int_r_06",
         "text": "Safe travels beneath Infinite Wingwang's glorious shadow, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.infinite_wingwang.any": [
       {
         "id": "uniq_infinite_wingwang_any_01",
         "text": "Infinite Wingwang remains worth every single Catan credit!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_any_02",
         "text": "Finite obstacles crumble before Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_any_03",
         "text": "Wait... does this armour flatter Infinite Wingwang's shoulders?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_infinite_wingwang_any_04",
         "text": "No warrior since ancient Catan rivals Infinite Wingwang's poise!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_infinite_wingwang_any_05",
         "text": "Keep marching proudly beside Infinite Wingwang, my feathered friends!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_infinite_wingwang_any_06",
         "text": "Legend walks the wasteland, and his name is Infinite Wingwang!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.infinite_wingwang.mask_strain.compliance": [
+      {
+        "id": "uniq_infinite_wingwang_msc_01",
+        "text": "Ordering Infinite Wingwang like a five-thousand-credit lackey... deeply insulting!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_msc_02",
+        "text": "Infinite Wingwang complies solely out of magnanimous restraint, {listener}!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_msc_03",
+        "text": "One hundred thousand Catan credits of talent hauling mundane chores. Tragic!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.infinite_wingwang.mask_strain.defiance": [
+      {
+        "id": "uniq_infinite_wingwang_msd_01",
+        "text": "DARE you boss Infinite Wingwang into suicidal idiocy?! DARE YOU?! Refused!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_msd_02",
+        "text": "Not for ten million Catan credits will Infinite Wingwang obey that blunder!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_msd_03",
+        "text": "Infinite Wingwang answers to glory, {listener}, never petty barking! Step off!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.infinite_wingwang.silence.reply": [
+      {
+        "id": "uniq_infinite_wingwang_sil_01",
+        "text": "[Infinite Wingwang folds his arms grandly, sniffles once, and looks away mute.]",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_sil_02",
+        "text": "[Strikes a silent heroic pose to hide his bruised feelings.]",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_sil_03",
+        "text": "[Presses lips tight in offended, theatrical silence.]",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.infinite_wingwang.memory.snapped_at_ally": [
+      {
+        "id": "uniq_infinite_wingwang_snp_01",
+        "text": "Ahem... Infinite Wingwang's mighty passion spilled hot at {listener} earlier. Apologies!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_infinite_wingwang_snp_02",
+        "text": "Even legends get prickly nerves, {listener}! Forgive Infinite Wingwang! *sniffle*",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_infinite_wingwang_snp_03",
+        "text": "Infinite Wingwang values {listener} higher than Catan gold; pardon earlier shouting!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.infinite_wingwang.stress": [
+      {
+        "id": "uniq_infinite_wingwang_str_01",
+        "text": "Infinite Wingwang fears NOTHING! That trembling is pure coiled sabre velocity!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_str_02",
+        "text": "Grim odds?! Merely dramatic backdrop worthy of Infinite Wingwang's legend!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_str_03",
+        "text": "Stay close behind my magnificent guard, {listener}... and watch my back too!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_str_04",
+        "text": "Five thousand credits was criminally underpriced for hazards THIS terrifying!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "underStress": true
+        }
+      }
+    ],
+    "character.infinite_wingwang.scar.active.starvation_scarred": [
+      {
+        "id": "uniq_infinite_wingwang_sas_01",
+        "text": "A warrior worth a hundred thousand credits nearly starved hollow! Guard every ration!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_sas_02",
+        "text": "Empty stomachs humiliate greatness! Count provisions twice before marching!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.infinite_wingwang.scar.weathered.starvation_scarred": [
+      {
+        "id": "uniq_infinite_wingwang_sws_01",
+        "text": "Famine humbled Infinite Wingwang's boasts; take half these rations first, {listener}.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_infinite_wingwang_sws_02",
+        "text": "True greatness keeps comrades fed before bragging. Stores stay measured now.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.infinite_wingwang.scar.active.betrayal_hardened": [
+      {
+        "id": "uniq_infinite_wingwang_sab_01",
+        "text": "Scoundrels mocked and betrayed Infinite Wingwang's trust! Everyone gets vetted twice!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_infinite_wingwang_sab_02",
+        "text": "Flattery hides daggers; Infinite Wingwang watches smiling strangers keenly now!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.infinite_wingwang.scar.weathered.betrayal_hardened": [
+      {
+        "id": "uniq_infinite_wingwang_swb_01",
+        "text": "Past traitors taught discernment; {listener} proved worth ten million Catan credits!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_infinite_wingwang_swb_02",
+        "text": "Infinite Wingwang no longer begs cheap praise when real allies stand proven.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.infinite_wingwang.scar.active.battle_tested": [
+      {
+        "id": "uniq_infinite_wingwang_sat_01",
+        "text": "Real carnage tested Infinite Wingwang beyond Mongrel bar boasts... steel held true!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_sat_02",
+        "text": "Check armour straps tight! Legends bleed red like mortals when strikes connect!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.infinite_wingwang.scar.weathered.battle_tested": [
+      {
+        "id": "uniq_infinite_wingwang_swt_01",
+        "text": "Boasts became actual truth: Infinite Wingwang earned real veteran steel beside {listener}!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_infinite_wingwang_swt_02",
+        "text": "Less loud posturing needed once real victories speak for Infinite Wingwang!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.infinite_wingwang.scar.active.mercy_touched": [
+      {
+        "id": "uniq_infinite_wingwang_sam_01",
+        "text": "*Sniffle*... You rescued downed Infinite Wingwang instead of laughing! Eternal gratitude!",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_infinite_wingwang_sam_02",
+        "text": "Mercy shown to Infinite Wingwang forged an unbreakable hundred-thousand-credit debt!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.infinite_wingwang.scar.weathered.mercy_touched": [
+      {
+        "id": "uniq_infinite_wingwang_swm_01",
+        "text": "Because comrades lifted fallen Wingwang once, Infinite Wingwang shields every downed ally!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_infinite_wingwang_swm_02",
+        "text": "Compassion turned boastful iron into genuine chivalry, {listener}!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.infinite_wingwang.scar.active.limb_lost": [
+      {
+        "id": "uniq_infinite_wingwang_sal_01",
+        "text": "NO! A priceless piece of Infinite Wingwang severed! How dare clumsy steel maim perfection!",
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_infinite_wingwang_sal_02",
+        "text": "Balance Listing wildly... even Infinite Wingwang needs time recalibrating footwork!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.infinite_wingwang.scar.weathered.limb_lost": [
+      {
+        "id": "uniq_infinite_wingwang_swl_01",
+        "text": "Mechanical upgrade raises Infinite Wingwang's price to TWO hundred thousand credits!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_infinite_wingwang_swl_02",
+        "text": "Losing one limb merely focused Infinite Wingwang's brilliance into the other three!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ]
   }

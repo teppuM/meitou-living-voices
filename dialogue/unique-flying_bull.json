@@ -1,21 +1,105 @@
 {
   "packId": "lv_unique_flying_bull",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
     "Admag",
+    "Anyone",
+    "Back",
     "Bayan",
+    "Begone",
+    "Bind",
+    "Bleed",
+    "Blood",
+    "Bolts",
     "Bull",
+    "Call",
+    "Camp",
+    "Charging",
     "Chosen",
+    "Come",
+    "Coward's",
+    "Cowards",
+    "Dark",
+    "Die",
+    "Do",
+    "Dust",
+    "Ears",
+    "Envy",
     "Esata",
+    "Face",
+    "Feast",
+    "Fierce",
+    "Fight",
     "Flying",
+    "For",
+    "Garrison",
+    "Glory",
+    "Grinding",
+    "Grit",
+    "Guards",
+    "HAH",
+    "Hail",
+    "Hammering",
+    "Haul",
+    "Heavy",
+    "High",
+    "Horns",
     "I",
     "Ida",
+    "King",
     "Kral",
+    "Kral's",
     "Kralia",
+    "Lead",
+    "Leave",
+    "Let",
+    "Look",
+    "Name's",
     "New",
+    "Night",
+    "Nobody",
     "Okranites",
+    "Only",
+    "Onward",
+    "Open",
+    "Out",
+    "Pain",
+    "Peace",
+    "Pickpocketing",
+    "Plating",
+    "Point",
+    "Pour",
+    "ROAR",
+    "Raise",
+    "Rise",
+    "Roar",
+    "Roared",
+    "Save",
+    "Scanning",
     "Shager",
-    "Shek"
+    "Shager's",
+    "Shek",
+    "Sitting",
+    "Slaver",
+    "Smash",
+    "Smashing",
+    "Sneaking",
+    "Snorts",
+    "Stand",
+    "Staunch",
+    "Steel",
+    "Step",
+    "Strong",
+    "Take",
+    "Test",
+    "Tight",
+    "Too",
+    "Walk",
+    "Walls",
+    "Weaklings",
+    "Win",
+    "Wind",
+    "Wrap"
   ],
   "characterSets": [
     {
@@ -35,17 +119,23 @@
       {
         "id": "uniq_flying_bull_tav_o_01",
         "text": "King Shager gifted me this Bull Horn Axe! For him, I fight a thousand men!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_o_02",
         "text": "Peace is dull and rots Shek bone hollow! Bring me blood and worthy foes!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_tav_o_03",
         "text": "Esata traded Kral's hundred-cut glory for Bayan's cowardly merchant peace!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_flying_bull_tav_o_04",
@@ -53,7 +143,9 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_flying_bull_tav_o_05",
@@ -61,7 +153,9 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_tav_o_06",
@@ -69,17 +163,23 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_flying_bull_tav_o_07",
         "text": "Kral took a hundred cuts standing against ambush! We honour him only in blood!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_tav_o_08",
         "text": "New Kralia answers zero foreign treaties and begs zero flatskin favours!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_tav_o_09",
@@ -87,7 +187,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_o_10",
@@ -95,7 +197,9 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_o_11",
@@ -103,7 +207,9 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_o_12",
@@ -112,7 +218,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_o_13",
@@ -120,7 +228,9 @@
         "stance": "Bragging",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_o_14",
@@ -128,19 +238,25 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       }
     ],
     "character.flying_bull.tavern.reply": [
       {
         "id": "uniq_flying_bull_tav_r_01",
         "text": "Hah! Spoken with real fire in your gut, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_r_02",
         "text": "Save Bayan's cautious arithmetic for cowards! Charge and conquer!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_tav_r_03",
@@ -148,12 +264,16 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_r_04",
         "text": "For Shager and Kral, a thousand deaths beat one season kneeling!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_flying_bull_tav_r_05",
@@ -161,12 +281,16 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_r_06",
         "text": "Only steel proves truth; everything else is flatskin wind, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_flying_bull_tav_r_07",
@@ -174,7 +298,9 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_tav_r_08",
@@ -182,7 +308,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_r_09",
@@ -190,64 +318,88 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_tav_r_10",
         "text": "Point toward the thickest garrison and turn me loose!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_r_11",
         "text": "Blood calls to blood, {listener}.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_tav_r_12",
         "text": "Lead straight into the storm!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.flying_bull.road.open": [
       {
         "id": "uniq_flying_bull_rd_o_01",
         "text": "Walls of {town}! Let every guard inside see Kral's Chosen walk unbowed!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_rd_o_02",
         "text": "One day banners like New Kralia's fly over every soft town like {town}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_rd_o_03",
         "text": "Watch {town}'s garrison closely, {listener}. Treaty dogs fear Shager's loyalists.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_o_04",
         "text": "Too quiet marching into {town}. Hoped a patrol would dare block the gate!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_o_05",
         "text": "Strong fast march! Weak lungs drop behind where vultures belong!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_o_06",
         "text": "Bull Horn Axe hungers on peaceful roads. Find us real battle soon!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_o_07",
         "text": "High open ridge! Stand visible and dare any warband within miles to charge!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_o_08",
         "text": "I take front watch. Let raiders crash straight onto my horns!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_o_09",
@@ -255,29 +407,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_rd_o_10",
         "text": "Check blade edges first; bandages come second to sharp iron!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_o_11",
         "text": "New Kralia's trails breed harder bone than Admag's tame streets.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_rd_o_12",
         "text": "Camp set! Rest light and wake ready for slaughter!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.flying_bull.road.reply": [
       {
         "id": "uniq_flying_bull_rd_r_01",
         "text": "Charging point right beside you, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_r_02",
@@ -285,96 +447,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_r_03",
         "text": "Heavy iron weighs nothing to Shager's Invincible!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_r_04",
         "text": "Open ground with room to swing wide. Good halt.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_r_05",
         "text": "Call the charge whenever breath returns, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_rd_r_06",
         "text": "Onward to blood and glory!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.flying_bull.afterbattle.open": [
       {
         "id": "uniq_flying_bull_ab_o_01",
         "text": "ROAR! {enemy} broke beneath the Bull Horn Axe!! Glorious carnage!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_o_02",
         "text": "For King Shager, I fight a thousand men, and {enemy} barely counted as ten!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_o_03",
         "text": "Look how {enemy} bled! Tell Esata THAT is how Shek reclaim honour!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_ab_o_04",
         "text": "Kral took a hundred cuts standing; {enemy} folded after three!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_ab_o_05",
         "text": "Anyone still standing wants another round?! Hope {enemy} brings reinforcements!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_o_06",
         "text": "Fierce bloody work beside me against {enemy}, {listener}! True warrior spirit!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_ab_o_07",
         "text": "Bind deep arterial spurts fast so nobody misses the next clash!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_o_08",
         "text": "Take weapons and supplies by right of conquest off {enemy}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_flying_bull_ab_o_09",
         "text": "Watch the dirt! Gutless survivors from {enemy} stab backs when scared!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_o_10",
         "text": "My horns and axe drip victory! Peace never tasted half this sweet!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_o_11",
         "text": "{enemy} learned what happens when you cross Shager's loyal Invincible!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_o_12",
         "text": "Raise blades high for Kral!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.flying_bull.afterbattle.reply": [
       {
         "id": "uniq_flying_bull_ab_r_01",
         "text": "Blood hot and enemies crushed, {listener}! Purest joy alive!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_r_02",
@@ -382,7 +580,9 @@
         "stance": "Bragging",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_ab_r_03",
@@ -390,84 +590,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_r_04",
         "text": "You carved through {enemy} like a true Chosen champion, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_r_05",
         "text": "{enemy} lacked the stomach for real death-match iron!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_r_06",
         "text": "Wrap wounds briskly and hunt the next pack!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_r_07",
         "text": "Shager's spirit roars approval!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_ab_r_08",
         "text": "Onward before our blades cool!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.flying_bull.patching.open": [
       {
         "id": "uniq_flying_bull_pat_o_01",
         "text": "Wrap it fast and rough, {listener}! Kral fought through a hundred deeper cuts!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_pat_o_02",
         "text": "Do not coddle me like a tame Admag merchant! Tie the bleed and stand back!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_o_03",
         "text": "Good tight pull, {listener}! Leaves full swing reach in my shoulders!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_o_04",
         "text": "Every red scar honours King Shager's memory!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_pat_o_05",
         "text": "Keep eyes on the field while tying this; cowards rush wounded bulls!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_pat_o_06",
         "text": "Save soft fuss for flatskins; just stop the blood slicking my grip!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_o_07",
         "text": "Pain proves you stood where the iron flew thickest!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_o_08",
         "text": "Strong hands, {listener}. Worthy battlefield comrade.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_pat_o_09",
         "text": "Enough linen! Bull Horn Axe lifts clean!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_o_10",
         "text": "Back into the fray!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.flying_bull.patching.reply": [
@@ -477,7 +709,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_r_02",
@@ -485,7 +719,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_r_03",
@@ -493,7 +729,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_pat_r_04",
@@ -501,7 +739,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_r_05",
@@ -509,7 +749,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_pat_r_06",
@@ -517,12 +759,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_r_07",
         "text": "Roar through the sting and stand tall, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_r_08",
@@ -530,81 +776,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_pat_r_09",
         "text": "Test your weapon grip and rise, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_pat_r_10",
         "text": "Back on your feet for blood and glory!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.flying_bull.grief.open": [
       {
         "id": "uniq_flying_bull_grf_o_01",
         "text": "Hail {dead}! Fallen in combat as Kral intended, never rotting old in shame!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_o_02",
         "text": "King Shager went ahead into blood and fire; now {dead} marches beside him!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_o_03",
         "text": "No weeping like flatskins! Roar {dead}'s name so the heavens hear!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_o_04",
         "text": "Fierce hole left in our vanguard where {dead} swung steel.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_o_05",
         "text": "A hundred enemy skulls will pay blood tribute for {dead}!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_flying_bull_grf_o_06",
         "text": "Feast in Kral's eternal warband, {dead}!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.flying_bull.grief.reply": [
       {
         "id": "uniq_flying_bull_grf_r_01",
         "text": "Envy a warrior's clean end, {listener}, and avenge {dead} in red iron!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_r_02",
         "text": "{dead} earned full glory across the other side!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_r_03",
         "text": "Fight twice as savage beside me now, {listener}, for {dead}'s honour!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_r_04",
         "text": "Cowards die forgotten; {dead} lives in battle cries!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_r_05",
         "text": "Leave {dead}'s blade resting proud upon their chest, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_grf_r_06",
         "text": "Glory to {dead}!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.flying_bull.crime.open": [
@@ -614,7 +890,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_crm_o_02",
@@ -622,7 +900,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_flying_bull_crm_o_03",
@@ -631,7 +911,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_crm_o_04",
@@ -639,7 +921,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_crm_o_05",
@@ -647,7 +931,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_crm_o_06",
@@ -655,7 +941,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_flying_bull_crm_o_07",
@@ -663,7 +951,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_crm_o_08",
@@ -671,7 +961,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.flying_bull.crime.reply": [
@@ -681,7 +973,9 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_flying_bull_crm_r_02",
@@ -689,7 +983,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_crm_r_03",
@@ -697,12 +993,16 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_crm_r_04",
         "text": "Bull Horn Axe stays ready if patrols dare block our road over {crime}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_crm_r_05",
@@ -710,86 +1010,118 @@
         "stance": "Bragging",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_crm_r_06",
         "text": "Steel out if guards press closer!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.flying_bull.combat.taunt": [
       {
         "id": "uniq_flying_bull_taunt_01",
         "text": "I am Ida the Flying Bull! For Shager and Kral, taste death!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_taunt_02",
         "text": "Peace is dull! Bring me your blood!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_taunt_03",
         "text": "{enemy} faced Kral's Chosen! Die standing!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_taunt_04",
         "text": "A thousand men cannot halt the Bull Horn Axe!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_taunt_05",
         "text": "Come deal me Kral's hundred cuts if you have the spine!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_taunt_06",
         "text": "{enemy} squealed like gutless treaty-makers!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_taunt_07",
         "text": "Horns lowered, heavy iron swinging! Scatter or break!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_flying_bull_taunt_08",
         "text": "No truce! No mercy! Only steel!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_taunt_09",
         "text": "{enemy} crumbled before real Invincible fury!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_taunt_10",
         "text": "Bleed glory onto the sand!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_taunt_11",
         "text": "Weaklings! Witness New Kralia's wrath!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_taunt_12",
         "text": "For Kral!!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.flying_bull.combat.ally_down": [
       {
         "id": "uniq_flying_bull_ad_01",
         "text": "{subject} fell fighting! Rally over {subject} and slaughter them!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_02",
         "text": "Face the Flying Bull before touching {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_03",
@@ -798,7 +1130,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_04",
@@ -806,12 +1140,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_05",
         "text": "Nobody strips honour or life from {subject} while I roar!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_06",
@@ -819,17 +1157,23 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_07",
         "text": "Step near {subject} and meet Shager's steel!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_08",
         "text": "Haul {subject} clear so they live for another war!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_09",
@@ -837,108 +1181,257 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_flying_bull_ad_10",
         "text": "Rise again in fury, {subject}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.flying_bull.intro.give": [
       {
         "id": "uniq_flying_bull_int_g_01",
         "text": "Ida the Flying Bull! Leader of Kral's Chosen and Shager's true Invincible!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_int_g_02",
         "text": "I am Flying Bull of New Kralia! Peace disgusts me; strength earns my nod!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_int_g_03",
         "text": "Flying Bull! Bearer of the Bull Horn Axe! Test your nerve carefully!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_int_g_04",
         "text": "You stand before Ida the Flying Bull! Do you live by steel or cowardly treaties?!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_int_g_05",
         "text": "Flying Bull! Keeping Kral's true fire burning across the plains!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_int_g_06",
         "text": "Name's Flying Bull! Show warrior spine or clear my path!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.flying_bull.intro.reply": [
       {
         "id": "uniq_flying_bull_int_r_01",
         "text": "Hmph! Bold eyes on you, {listener}! May battle find you worthy!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_int_r_02",
         "text": "Flying Bull! Never kneel to soft rulers or flatskin laws, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_flying_bull_int_r_03",
         "text": "Keep your blade wet and your honour fierce out there, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_int_r_04",
         "text": "If you ever crave real war without truces, {listener}, remember New Kralia!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_int_r_05",
         "text": "Die standing when your hour comes, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_int_r_06",
         "text": "Walk fierce, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.flying_bull.any": [
       {
         "id": "uniq_flying_bull_any_01",
         "text": "For Shager I fight a thousand men; for Kral I die a thousand deaths!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_any_02",
         "text": "Peace dulls every horn in Admag; blood keeps Kral's Chosen sharp!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_any_03",
         "text": "Bull Horn Axe feels restless strapped quiet on my back.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_flying_bull_any_04",
         "text": "Scanning the plains for worthy steel to smash.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_flying_bull_any_05",
         "text": "One glorious last stand outweighs centuries of tame tax-collecting.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_flying_bull_any_06",
         "text": "Wind smells like iron and coming war.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.flying_bull.mask_strain.compliance": [
+      {
+        "id": "uniq_flying_bull_msc_01",
+        "text": "Grinding my teeth obeying slow tactics, {listener}! Kral's blood hates leashes!",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_msc_02",
+        "text": "Marching where pointed, {listener}, solely until real battle blood answers!",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "domain": "Honor",
+        "when": {
+          "maskStrain": true,
+          "robot": false
+        }
+      }
+    ],
+    "character.flying_bull.mask_strain.defiance": [
+      {
+        "id": "uniq_flying_bull_msd_01",
+        "text": "Coward's order, {listener}! Ida the Flying Bull bows to Shager's memory alone!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_msd_02",
+        "text": "Save diplomacy for dehorned clerks, {listener}! Kral's Chosen refuse!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.flying_bull.silence.reply": [
+      {
+        "id": "uniq_flying_bull_sil_01",
+        "text": "[Flying Bull grips his Bull Horn Axe white-knuckled in seething silence.]",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_sil_02",
+        "text": "[Snorts once and glares toward the enemy horizon without replying.]",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.flying_bull.memory.snapped_at_ally": [
+      {
+        "id": "uniq_flying_bull_snp_01",
+        "text": "Roared hot at you earlier, {listener}! Dull peace makes my blood itch!",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_snp_02",
+        "text": "You swing fierce enough, {listener}; drop my earlier bark and hunt glory!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.flying_bull.stress": [
+      {
+        "id": "uniq_flying_bull_str_01",
+        "text": "HAH! Outnumbered and surrounded, just like Kral's hundred-cut stand! Charge!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_str_02",
+        "text": "Peace rots warriors; lethal pressure like this wakes real Shek thunder!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

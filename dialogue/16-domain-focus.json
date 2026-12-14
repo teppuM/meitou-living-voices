@@ -1,0 +1,1202 @@
+{
+  "packId": "lv_domain_focus",
+  "version": "0.9.0",
+  "properStarts": [
+    "Bloodrum",
+    "Cactus",
+    "Cats",
+    "Gohan",
+    "Grog",
+    "Guild",
+    "Hive",
+    "Holy",
+    "Kral",
+    "Narko",
+    "Okran",
+    "Paladin's",
+    "Rebirth",
+    "Sake",
+    "Samurai",
+    "Shek",
+    "Skeleton"
+  ],
+  "pools": {
+    "battle.stoic.open": [
+      {
+        "id": "dom_bat_sto_01",
+        "text": "Count every {lex:wound} before moving. Alive beats proud.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival"
+        }
+      },
+      {
+        "id": "dom_bat_sto_02",
+        "text": "Stood firm and met steel clean. Nobody broke {lex:a:oath} here.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      },
+      {
+        "id": "dom_bat_sto_03",
+        "text": "Every {lex:comrade} still upright. That's the whole measure.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      }
+    ],
+    "road.stoic.open": [
+      {
+        "id": "dom_rd_sto_01",
+        "text": "Check {lex:water} and {lex:rations} at {town}'s gate first.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival",
+          "robot": false
+        }
+      },
+      {
+        "id": "dom_rd_sto_02",
+        "text": "Watch how {town}'s {lex:guard} treats strangers. Tells the real truth.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_rd_sto_03",
+        "text": "Resupply quick in {town} and keep off any {lex:boss}'s leash.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "tavern.stoic.open": [
+      {
+        "id": "dom_tav_sto_01",
+        "text": "Mend {lex:armor} and sell spare {lex:scrap}. Keep the ledger clean.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_tav_sto_02",
+        "text": "Found {lex:a:shelter} and dry kit. Use the quiet while it holds.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival",
+          "indoors": true
+        }
+      },
+      {
+        "id": "dom_tav_sto_03",
+        "text": "A warrior's {lex:oath} weighs the same in {town} or open dust.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor",
+          "inTown": true
+        }
+      }
+    ],
+    "battle.drywit.open": [
+      {
+        "id": "dom_bat_dry_01",
+        "text": "Check their pockets for {lex:coin}; rude leaving tips in the dirt.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_bat_dry_02",
+        "text": "Ugly form, questionable plan, yet every {lex:comrade} stands upright.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      },
+      {
+        "id": "dom_bat_dry_03",
+        "text": "Strip away heroics and {enemy} just wanted easy {lex:scrap}.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      }
+    ],
+    "road.drywit.open": [
+      {
+        "id": "dom_rd_dry_01",
+        "text": "Every {lex:noble} in {town} smiles right before taxing your {lex:pack}.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_rd_dry_02",
+        "text": "Let's trade {lex:scrap} for {lex:coin} in {town} before tariffs double.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_rd_dry_03",
+        "text": "Nice visiting {town}, nicer knowing we walk right back out free.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "tavern.drywit.open": [
+      {
+        "id": "dom_tav_dry_01",
+        "text": "Order {lex:a:drink}, {listener}; surviving idiots deserves a toast.",
+        "stance": "Reassuring",
+        "specificity": 3,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival",
+          "indoors": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "dom_tav_dry_02",
+        "text": "Funny how {lex:a:oath} gets cheaper the closer you stand to palaces.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      },
+      {
+        "id": "dom_tav_dry_03",
+        "text": "No {lex:boss} shouting orders over our shoulders. Almost unsettling.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "battle.prickly.open": [
+      {
+        "id": "dom_bat_prk_01",
+        "text": "Strip every bit of {lex:armor} and {lex:coin} off {enemy}. Earned it.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_bat_prk_02",
+        "text": "Nobody chains this crew while my {lex:blade} still swings.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      },
+      {
+        "id": "dom_bat_prk_03",
+        "text": "Don't flatter yourself; I covered your flank over {lex:a:oath}, {listener}.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      }
+    ],
+    "road.prickly.open": [
+      {
+        "id": "dom_rd_prk_01",
+        "text": "First {lex:guard} in {town} demanding bribes meets a cold stare.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      },
+      {
+        "id": "dom_rd_prk_02",
+        "text": "Look past {town}'s banners; count cages and {lex:slaver} patrols instead.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_rd_prk_03",
+        "text": "Buy {lex:rations} in {town} and move; walls trap fools fast.",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival",
+          "robot": false
+        }
+      }
+    ],
+    "tavern.prickly.open": [
+      {
+        "id": "dom_tav_prk_01",
+        "text": "Annoying as you lot are, nobody touches my {lex:comrade} unpunished.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      },
+      {
+        "id": "dom_tav_prk_02",
+        "text": "Half the rumours in {town} are bait laid for gullible marks.",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth",
+          "inTown": true
+        }
+      },
+      {
+        "id": "dom_tav_prk_03",
+        "text": "Check prices twice; merchants smell dusty {lex:pack} desperation.",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain",
+          "inTown": true
+        }
+      }
+    ],
+    "battle.warmhearted.open": [
+      {
+        "id": "dom_bat_wrm_01",
+        "text": "Speak up if you're hiding {lex:a:wound}, {listener}. We watch each other.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      },
+      {
+        "id": "dom_bat_wrm_02",
+        "text": "Patch every {lex:injury} first; salvage waits till everybody's safe.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival"
+        }
+      },
+      {
+        "id": "dom_bat_wrm_03",
+        "text": "Fought clean to protect our own, never to play {lex:slaver}.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      }
+    ],
+    "road.warmhearted.open": [
+      {
+        "id": "dom_rd_wrm_01",
+        "text": "Made {town} together! Let's get everyone {lex:a:bed} and {lex:rations}.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty",
+          "robot": false
+        }
+      },
+      {
+        "id": "dom_rd_wrm_02",
+        "text": "Sell spare {lex:scrap} in {town} so nobody's kit runs threadbare.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_rd_wrm_03",
+        "text": "Open gates ahead at {town}, and we choose our own {lex:road} after.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "tavern.warmhearted.open": [
+      {
+        "id": "dom_tav_wrm_01",
+        "text": "Share {lex:rations} even round the circle so nobody marches weak.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty",
+          "robot": false
+        }
+      },
+      {
+        "id": "dom_tav_wrm_02",
+        "text": "Plain honest talk beats every polished {lex:noble} speech in {town}.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth",
+          "inTown": true
+        }
+      },
+      {
+        "id": "dom_tav_wrm_03",
+        "text": "Keeping {lex:a:oath} when times turn lean is what makes folk real.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      }
+    ],
+    "battle.guarded.open": [
+      {
+        "id": "dom_bat_grd_01",
+        "text": "Scan the ridge before looting; {enemy} rarely travels without watchers.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival"
+        }
+      },
+      {
+        "id": "dom_bat_grd_02",
+        "text": "Check their gear markings; tells who really funded {enemy}.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_bat_grd_03",
+        "text": "Grab light {lex:coin} and {lex:scrap} fast, then clear the trail.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      }
+    ],
+    "road.guarded.open": [
+      {
+        "id": "dom_rd_grd_01",
+        "text": "Note every side gate in {town} before trusting {lex:a:shelter} inside.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival"
+        }
+      },
+      {
+        "id": "dom_rd_grd_02",
+        "text": "Keep our {lex:pack} out of {town}'s registry. Less leverage over us.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      },
+      {
+        "id": "dom_rd_grd_03",
+        "text": "Stick tight by your {lex:comrade} moving through {town}'s alleys.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      }
+    ],
+    "tavern.guarded.open": [
+      {
+        "id": "dom_tav_grd_01",
+        "text": "Watch hands, not smiles; hands tell the truth before mouths finish.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_tav_grd_02",
+        "text": "Once I give {lex:a:oath}, I keep it. Why I rarely give one.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      },
+      {
+        "id": "dom_tav_grd_03",
+        "text": "Quiet {lex:coin} in the lining beats loud boasts at {town}'s stalls.",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain",
+          "inTown": true
+        }
+      }
+    ],
+    "battle.rattled.open": [
+      {
+        "id": "dom_bat_rat_01",
+        "text": "Still got every {lex:limb}?! Bind {lex:a:wound} quick before shock hits!",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival",
+          "robot": false
+        }
+      },
+      {
+        "id": "dom_bat_rat_02",
+        "text": "Didn't run! Held right beside my {lex:comrade} till {enemy} dropped!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      },
+      {
+        "id": "dom_bat_rat_03",
+        "text": "Better shaky and free on this {lex:road} than collared by {lex:a:slaver}!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "road.rattled.open": [
+      {
+        "id": "dom_rd_rat_01",
+        "text": "Walls at {town}! Thank goodness, stock {lex:water} and medkits first!",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival",
+          "robot": false
+        }
+      },
+      {
+        "id": "dom_rd_rat_02",
+        "text": "Don't trust {town}'s safe posters; {lex:a:bandit} pack works close by!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_rd_rat_03",
+        "text": "Sell heavy {lex:scrap} in {town} quick so every {lex:pack} rides lighter!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      }
+    ],
+    "tavern.rattled.open": [
+      {
+        "id": "dom_tav_rat_01",
+        "text": "Scared or not, breaking {lex:a:oath} turns you into road carrion.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      },
+      {
+        "id": "dom_tav_rat_02",
+        "text": "Stay near {lex:a:comrade} you trust when {lex:a:storm} rolls low.",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty",
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "dom_tav_rat_03",
+        "text": "Nobody owns our steps out here, even when {lex:trouble} dogs us.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "battle.blunt.open": [
+      {
+        "id": "dom_bat_blt_01",
+        "text": "Good haul off {enemy}. Strip every {lex:blade} and {lex:coin} worth carry.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_bat_blt_02",
+        "text": "Clean fight, straight steel, zero cowardice. Solid work.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      },
+      {
+        "id": "dom_bat_blt_03",
+        "text": "Patch every {lex:injury} first; dead fighters spend zero {lex:coin}.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival"
+        }
+      }
+    ],
+    "road.blunt.open": [
+      {
+        "id": "dom_rd_blt_01",
+        "text": "Sell heavy {lex:scrap} in {town} first. Hauling dead weight's stupid.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_rd_blt_02",
+        "text": "Plain fact: {town}'s {lex:guard} protects rich walls, never drifters.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_rd_blt_03",
+        "text": "Nobody leaves {lex:a:comrade} behind in {town}'s lockup. Understood?",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      }
+    ],
+    "tavern.blunt.open": [
+      {
+        "id": "dom_tav_blt_01",
+        "text": "Give me {lex:a:road} in dust over bowing to some fat {lex:boss}.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      },
+      {
+        "id": "dom_tav_blt_02",
+        "text": "Check {lex:armor} straps and {lex:rations}. Gear keeps you breathing.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival",
+          "robot": false
+        }
+      },
+      {
+        "id": "dom_tav_blt_03",
+        "text": "Say what's real or shut up. Pretty lies get crews killed.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      }
+    ],
+    "battle.brash.open": [
+      {
+        "id": "dom_bat_brs_01",
+        "text": "Ha! {enemy} broke face-to-face against real {lex:blade} work!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      },
+      {
+        "id": "dom_bat_brs_02",
+        "text": "Pockets out! Winner takes every bit of {lex:coin} and {lex:armor}!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_bat_brs_03",
+        "text": "Let {lex:a:noble} or {lex:a:slaver} try leashing us after seeing THAT!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "road.brash.open": [
+      {
+        "id": "dom_rd_brs_01",
+        "text": "March into {town} heads high! Earned our {lex:oath} in real combat!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      },
+      {
+        "id": "dom_rd_brs_02",
+        "text": "Any {lex:guard} in {town} messing with my {lex:comrade} answers to me!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      },
+      {
+        "id": "dom_rd_brs_03",
+        "text": "Time to turn {lex:pack} loot into fat stacks of {lex:coin} in {town}!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      }
+    ],
+    "tavern.brash.open": [
+      {
+        "id": "dom_tav_brs_01",
+        "text": "No king, no {lex:boss}, no collar! Just open {lex:road} and steel!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      },
+      {
+        "id": "dom_tav_brs_02",
+        "text": "Cowards hide behind laws in {town}; strength tells the plain truth!",
+        "stance": "Bragging",
+        "specificity": 2,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth",
+          "inTown": true
+        }
+      },
+      {
+        "id": "dom_tav_brs_03",
+        "text": "Tough {lex:armor} and {lex:a:drink} indoors keeps warriors kicking!",
+        "stance": "Bragging",
+        "specificity": 3,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival",
+          "indoors": true,
+          "robot": false
+        }
+      }
+    ],
+    "battle.earnest.open": [
+      {
+        "id": "dom_bat_ern_01",
+        "text": "Held the line for every {lex:comrade} here! Nobody got dragged off!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      },
+      {
+        "id": "dom_bat_ern_02",
+        "text": "Kept our {lex:oath} and fought fair even when {enemy} pressed hard!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      },
+      {
+        "id": "dom_bat_ern_03",
+        "text": "Let's bind every {lex:wound} carefully so nobody drops on the march!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival"
+        }
+      }
+    ],
+    "road.earnest.open": [
+      {
+        "id": "dom_rd_ern_01",
+        "text": "Look hard at {town}, {listener}; see how ordinary folk really live here.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_rd_ern_02",
+        "text": "Stick close entering {town}; a true {lex:comrade} watches your flank!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      },
+      {
+        "id": "dom_rd_ern_03",
+        "text": "Walking {town}'s gate on our own terms beats serving any cruel {lex:boss}!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "tavern.earnest.open": [
+      {
+        "id": "dom_tav_ern_01",
+        "text": "Fair {lex:coin} earned hauling honest {lex:scrap} spends cleaner than theft.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      },
+      {
+        "id": "dom_tav_ern_02",
+        "text": "Saving {lex:coin} for better {lex:armor} keeps the whole crew safer!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_tav_ern_03",
+        "text": "Always ask locals the truth about the next {lex:road} before leaving.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      }
+    ],
+    "battle.fatalist.open": [
+      {
+        "id": "dom_bat_fat_01",
+        "text": "Cheated the dirt one more scrap. Bind each {lex:wound} before luck sours.",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival"
+        }
+      },
+      {
+        "id": "dom_bat_fat_02",
+        "text": "Strip {enemy} down; {lex:bandit} or hero, every fall leaves {lex:scrap}.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_bat_fat_03",
+        "text": "World's ash either way, yet dying free beats dying under {lex:a:slaver}.",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "road.fatalist.open": [
+      {
+        "id": "dom_rd_fat_01",
+        "text": "Walls of {town} rot slower than iron, at least. Buy {lex:rations}.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival",
+          "robot": false
+        }
+      },
+      {
+        "id": "dom_rd_fat_02",
+        "text": "Empires crumble, yet {lex:coin} still opens {town}'s granary gates.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_rd_fat_03",
+        "text": "Only thing less hollow than {town}'s slogans is {lex:a:comrade} beside you.",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      }
+    ],
+    "tavern.fatalist.open": [
+      {
+        "id": "dom_tav_fat_01",
+        "text": "Strip away banners and every {lex:noble} is just dressed-up appetite.",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_tav_fat_02",
+        "text": "Keeping {lex:a:oath} changes nothing grand, yet breaks something if dropped.",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      },
+      {
+        "id": "dom_tav_fat_03",
+        "text": "At least {lex:a:storm} out here takes orders from nobody, same as us.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy",
+          "inSettlement": false
+        }
+      }
+    ],
+    "battle.smooth.open": [
+      {
+        "id": "dom_bat_smo_01",
+        "text": "Messy overhead, tidy profit! Sort clean {lex:armor} and {lex:coin} first.",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_bat_smo_02",
+        "text": "Look at the kit {enemy} carried: amateurs dressed up as real {lex:trouble}.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_bat_smo_03",
+        "text": "Independent operators still standing, zero {lex:boss} taking fifty percent!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "road.smooth.open": [
+      {
+        "id": "dom_rd_smo_01",
+        "text": "Markets in {town} pay premium {lex:coin} if you pitch {lex:scrap} smart.",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_rd_smo_02",
+        "text": "Read {town}'s gate tariffs and you read who actually runs the district.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_rd_smo_03",
+        "text": "Solid partnerships pay longest; watch my flank inside {town}, {listener}.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      }
+    ],
+    "tavern.smooth.open": [
+      {
+        "id": "dom_tav_smo_01",
+        "text": "A professional's {lex:oath} is credit; default once and doors slam shut.",
+        "stance": "Neutral",
+        "specificity": 2,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor",
+          "indoors": true
+        }
+      },
+      {
+        "id": "dom_tav_smo_02",
+        "text": "Smart survivors stock medical kits before buying {lex:a:drink} indoors.",
+        "stance": "Reassuring",
+        "specificity": 3,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival",
+          "indoors": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "dom_tav_smo_03",
+        "text": "Contracts beat collars; always keep walking rights on every {lex:road}.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      }
+    ],
+    "battle.eccentric.open": [
+      {
+        "id": "dom_bat_ecc_01",
+        "text": "Fascinating! {enemy} carried peculiar {lex:scrap} and shiny {lex:coin}!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_bat_ecc_02",
+        "text": "Every {lex:wound} tells geometry! Look how {enemy} telegraphed weak nerve!",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth"
+        }
+      },
+      {
+        "id": "dom_bat_ecc_03",
+        "text": "Odd misfits holding together beats ten regiments! Fine work, {listener}!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "value": "Loyalty"
+        }
+      }
+    ],
+    "road.eccentric.open": [
+      {
+        "id": "dom_rd_ecc_01",
+        "text": "Ah, {town}! Let's trade weird {lex:scrap} without signing any {lex:boss}'s book!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "value": "Autonomy"
+        }
+      },
+      {
+        "id": "dom_rd_ecc_02",
+        "text": "Secure {lex:a:shelter} and fresh supplies in {town} so curiosity continues!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "value": "Survival"
+        }
+      },
+      {
+        "id": "dom_rd_ecc_03",
+        "text": "Even wandering oddballs keep {lex:a:oath} walking through {town}'s gates!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      }
+    ],
+    "tavern.eccentric.open": [
+      {
+        "id": "dom_tav_ecc_01",
+        "text": "Count rivets and silence in {town}; cities confess secrets through stone!",
+        "stance": "Neutral",
+        "specificity": 2,
+        "domain": "Truth",
+        "when": {
+          "value": "Truth",
+          "inTown": true
+        }
+      },
+      {
+        "id": "dom_tav_ecc_02",
+        "text": "Strange {lex:pack} treasures turn tidy {lex:coin} when buyers squint right!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "value": "Gain"
+        }
+      },
+      {
+        "id": "dom_tav_ecc_03",
+        "text": "Peculiar code of mine: share {lex:a:shelter} fairly and stand by sworn word.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "value": "Honor"
+        }
+      }
+    ]
+  }
+}

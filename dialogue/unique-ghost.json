@@ -1,19 +1,108 @@
 {
   "packId": "lv_unique_ghost",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "AHAHA",
     "Admag",
+    "Back",
+    "Bare",
+    "Basic",
+    "Benches",
     "Berserker",
     "Berserkers",
+    "Blood",
     "Bugmaster",
+    "Call",
+    "Cities",
+    "Closer",
+    "Come",
+    "Crouch",
+    "Crouched",
+    "Darkness",
+    "Deep",
+    "Drag",
+    "Drop",
+    "Dust",
+    "Empty",
     "Esata",
+    "Eyes",
+    "Fast",
+    "Feral",
+    "Fierce",
+    "Fight",
+    "Finish",
+    "Get",
     "Ghost",
+    "Guard",
+    "Guards",
+    "Harder",
+    "Hate",
+    "High",
+    "Horns",
+    "Howl",
+    "Hunger",
     "I",
+    "Jamming",
+    "Joint",
+    "Knot",
     "Kral",
     "Last",
+    "Leave",
+    "Let",
+    "Listening",
+    "Loose",
+    "May",
+    "Name's",
+    "Night",
     "Okranites",
+    "Open",
+    "Out",
+    "People",
+    "Plating",
+    "Point",
+    "Prowling",
+    "Rags",
+    "Raw",
+    "Rise",
+    "Roofs",
+    "Run",
+    "Runs",
+    "Savage",
+    "Save",
+    "Scenting",
+    "Searching",
+    "Send",
+    "Shake",
     "Shek",
-    "Suchon"
+    "Shoddy",
+    "Slaver",
+    "Slip",
+    "Smash",
+    "Snarl",
+    "Snarled",
+    "Sneaking",
+    "Something",
+    "Starving",
+    "Stone",
+    "Strip",
+    "Suchon",
+    "Take",
+    "Tame",
+    "Tear",
+    "Tie",
+    "Tied",
+    "To",
+    "Too",
+    "Touch",
+    "Town",
+    "Travel",
+    "Unleash",
+    "Until",
+    "Walk",
+    "Walls",
+    "Whoever",
+    "Whole",
+    "Wild"
   ],
   "characterSets": [
     {
@@ -32,7 +121,9 @@
       {
         "id": "uniq_ghost_tav_o_01",
         "text": "Suchon died long ago! Only Ghost walks here, hunting the other side!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_o_02",
@@ -40,7 +131,9 @@
         "stance": "Accusing",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ghost_tav_o_03",
@@ -48,7 +141,9 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_o_04",
@@ -56,12 +151,16 @@
         "stance": "Bragging",
         "when": {
           "hungry": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_o_05",
         "text": "Ten thousand cats Admag offers for Ghost! Come pay it in blood!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ghost_tav_o_06",
@@ -69,12 +168,16 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_o_07",
         "text": "Berserkers neither forge nor barter; every strap we wear was won in combat!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_o_08",
@@ -82,12 +185,16 @@
         "stance": "Accusing",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ghost_tav_o_09",
         "text": "Horns shorn, old name buried, zero masters above me! Purest freedom!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_tav_o_10",
@@ -96,7 +203,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_tav_o_11",
@@ -104,7 +213,9 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_o_12",
@@ -112,7 +223,9 @@
         "stance": "Bragging",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_o_13",
@@ -120,7 +233,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_o_14",
@@ -128,19 +243,25 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.ghost.tavern.reply": [
       {
         "id": "uniq_ghost_tav_r_01",
         "text": "Hah! Wild truth in your teeth, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_ghost_tav_r_02",
         "text": "Tear up the rulebooks and let naked iron decide who eats!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_r_03",
@@ -148,12 +269,16 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_r_04",
         "text": "Suchon cared about Kingdom rolls; Ghost cares only how fierce you swing!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_r_05",
@@ -161,17 +286,23 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_r_06",
         "text": "Even Kral's cities grew tame once laws replaced raw combat, {listener}.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_tav_r_07",
         "text": "Keep ragged gear light and blades hungry!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_r_08",
@@ -179,7 +310,9 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_ghost_tav_r_09",
@@ -187,49 +320,67 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_r_10",
         "text": "Every breath out here is a fine hour to test death!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_r_11",
         "text": "Point me at the strongest champion breathing!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_tav_r_12",
         "text": "Unleash us, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.ghost.road.open": [
       {
         "id": "uniq_ghost_rd_o_01",
         "text": "Stone cages of {town}... hate smelling tame streets, yet forward we prowl!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_rd_o_02",
         "text": "Watch {town}'s gate watch, {listener}. Ten-thousand-cat posters carry Ghost's scar.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ghost_rd_o_03",
         "text": "Take only basic medkits from {town} and return straight to wild ground!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_o_04",
         "text": "Guards in {town} clutch halberds tight seeing Berserker rags march in!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_o_05",
         "text": "Bare wild country! Finally clean air unspoiled by merchants and laws!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_rd_o_06",
@@ -237,17 +388,23 @@
         "stance": "Bragging",
         "when": {
           "hungry": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_o_07",
         "text": "High crag ahead smells like worthy predators. Eyes wide!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_rd_o_08",
         "text": "Ghost needs zero soft bedding; cold stone keeps a dead man's name awake.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_o_09",
@@ -255,29 +412,39 @@
         "stance": "Bragging",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_o_10",
         "text": "Check stolen blades for nicks before the next pack charges.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_o_11",
         "text": "Every league farther from civilization strips away another lie.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_ghost_rd_o_12",
         "text": "Crouch low on the rocks and listen to the waste.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ghost.road.reply": [
       {
         "id": "uniq_ghost_rd_r_01",
         "text": "Prowling right off your shoulder, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_r_02",
@@ -285,96 +452,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_r_03",
         "text": "Travel lean! Heavy merchant packs turn warriors into beasts of burden!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_rd_r_04",
         "text": "Raw open stone makes the finest camp.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_r_05",
         "text": "Loose the pack whenever you give the howl, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_rd_r_06",
         "text": "Running wild ahead!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ghost.afterbattle.open": [
       {
         "id": "uniq_ghost_ab_o_01",
         "text": "AHAHA! Still standing! {enemy} lacked the strength to send Ghost across!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_o_02",
         "text": "Not the other side yet! {enemy} died too weak to claim my ghost!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_o_03",
         "text": "Strip weapons and rations off {enemy}! Berserkers take everything by steel!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_o_04",
         "text": "Blood roaring hot! {enemy} gave us half a real dance before breaking!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_o_05",
         "text": "Check who's bleeding deep! Strong packmates deserve another hundred battles!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_o_06",
         "text": "Feral glorious savagery out there against {enemy}, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_o_07",
         "text": "Keep blades bare! Scavengers and second waves follow fresh slaughter!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_o_08",
         "text": "Shoddy rags soaked red beat polished town armour that hides behind walls!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_o_09",
         "text": "{enemy} learned civilization's rules mean nothing when Berserkers hit!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_o_10",
         "text": "Finish any crawling cowards from {enemy} who reach for dropped iron!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_ab_o_11",
         "text": "Suchon fought for kings; Ghost fights pure and wild!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_o_12",
         "text": "Howl victory into the wind!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ghost.afterbattle.reply": [
       {
         "id": "uniq_ghost_ab_r_01",
         "text": "Wild blood outlasts tame steel every clash, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_r_02",
@@ -382,7 +585,9 @@
         "stance": "Bragging",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_r_03",
@@ -390,84 +595,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_r_04",
         "text": "Savage fearless strikes, {listener}! Worthy of the undefeated!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_ab_r_05",
         "text": "{enemy} shattered like dry bone under wild fury!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_r_06",
         "text": "Tie basic wraps quick and keep hunting!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_ab_r_07",
         "text": "Still searching for the warrior who can drop us!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_ab_r_08",
         "text": "Move out wild and free!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.ghost.patching.open": [
       {
         "id": "uniq_ghost_pat_o_01",
         "text": "Basic medkit rag suffices, {listener}! Do not pamper a ghost!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_02",
         "text": "Hah! Almost brushed the other side on that stroke! Pull it tight!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_03",
         "text": "Fast rough knot, {listener}! Skin Spider fangs bit deeper back home!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_04",
         "text": "Leave the scar ugly and plain. Tame aesthetics mean nothing.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_05",
         "text": "Eyes on the scrub while tying this, {listener}. Predators circle blood.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_06",
         "text": "Stop the red fountain so my sword arm keeps full swing!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_07",
         "text": "Good fierce grip on that wrap, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_08",
         "text": "Save fancy doctoring; wild bone knits stubborn.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_09",
         "text": "Tied tight! Ghost walks on!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_o_10",
         "text": "Back to the hunt, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ghost.patching.reply": [
@@ -477,7 +714,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_pat_r_02",
@@ -485,7 +724,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_r_03",
@@ -493,7 +734,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_r_04",
@@ -501,7 +744,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_r_05",
@@ -509,7 +754,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_r_06",
@@ -517,12 +764,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_r_07",
         "text": "The other side refuses weak exits! Stand and bleed later, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_r_08",
@@ -530,81 +781,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_r_09",
         "text": "Shake the blood mist off and rise, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_pat_r_10",
         "text": "Whole enough to kill again!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ghost.grief.open": [
       {
         "id": "uniq_ghost_grf_o_01",
         "text": "{dead} finally crossed to the other side! Crossed swinging, never caged!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_grf_o_02",
         "text": "Ghost envies a clean fierce passage, yet misses {dead}'s howl beside us.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_grf_o_03",
         "text": "No stone walls or tame priests touch {dead} out here. Pure sky.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_grf_o_04",
         "text": "Suchon mourned with rituals; Ghost honours {dead} in silent blood-oath.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_grf_o_05",
         "text": "Whoever felled {dead} owes our blades an answer to the death!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_grf_o_06",
         "text": "Wait on the other side with bare steel, {dead}!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ghost.grief.reply": [
       {
         "id": "uniq_ghost_grf_r_01",
         "text": "{dead} found the other side unchained and unbroken, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_grf_r_02",
         "text": "Let grief sharpen your teeth like winter hunger, {listener}. For {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_grf_r_03",
         "text": "Run close beside my shoulder, {listener}. Your hour hasn't come after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_grf_r_04",
         "text": "Tame folk rot forgotten; {dead} died wild and real.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_grf_r_05",
         "text": "Leave {dead} facing open sky, never buried under town dirt.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_grf_r_06",
         "text": "Howl once for {dead}, then hunt.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ghost.crime.open": [
@@ -614,7 +895,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_crm_o_02",
@@ -622,7 +905,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_crm_o_03",
@@ -630,7 +915,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "Jailbreak"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_crm_o_04",
@@ -638,7 +925,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ghost_crm_o_05",
@@ -647,7 +936,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_crm_o_06",
@@ -655,7 +946,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_crm_o_07",
@@ -663,7 +956,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_crm_o_08",
@@ -671,7 +966,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.ghost.crime.reply": [
@@ -681,7 +978,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_crm_r_02",
@@ -689,7 +988,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_crm_r_03",
@@ -697,17 +998,23 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_crm_r_04",
         "text": "If lawmen block the gate over {crime}, cleave straight through 'em!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_crm_r_05",
         "text": "Run wild into the rocks, {listener}! No chains!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_crm_r_06",
@@ -715,49 +1022,67 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.ghost.combat.taunt": [
       {
         "id": "uniq_ghost_taunt_01",
         "text": "A fine hour to die, warrior! Show Ghost what you carry!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_taunt_02",
         "text": "Send me to the other side if your blade is strong enough!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_taunt_03",
         "text": "{enemy} fought tame and soft! Bleed wild!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_taunt_04",
         "text": "Suchon is dead! You fight a ghost with zero fear!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_taunt_05",
         "text": "No armour, hungry belly, unstoppable iron!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_taunt_06",
         "text": "{enemy} trembled like penned town sheep!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_taunt_07",
         "text": "Tear down their walls and take their steel!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_taunt_08",
         "text": "Come claim Admag's ten thousand cats off my corpse!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ghost_taunt_09",
@@ -765,34 +1090,46 @@
         "stance": "Bragging",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_taunt_10",
         "text": "{enemy} cannot cage the storm!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_taunt_11",
         "text": "Blood on stone! Purest truth!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_ghost_taunt_12",
         "text": "To the other side!!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ghost.combat.ally_down": [
       {
         "id": "uniq_ghost_ad_01",
         "text": "{subject} dropped! Never let tame dogs cage {subject}! Attack!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_ad_02",
         "text": "Fight Ghost before you touch {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_ad_03",
@@ -801,7 +1138,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_ad_04",
@@ -809,12 +1148,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_ad_05",
         "text": "Zero chains on {subject}! Form feral circle around 'em!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_ad_06",
@@ -822,17 +1165,23 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_ad_07",
         "text": "Touch {subject} and cross to the other side first!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_ad_08",
         "text": "Drag {subject} clear of their clubs!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_ad_09",
@@ -840,108 +1189,253 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_ghost_ad_10",
         "text": "Rise wild again, {subject}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.ghost.intro.give": [
       {
         "id": "uniq_ghost_int_g_01",
         "text": "Call me Ghost. My old name died when I walked away from tame walls.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_int_g_02",
         "text": "Ghost of the Berserkers. No kings, no coins, only steel and open sky.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ghost_int_g_03",
         "text": "I am Ghost. Searching this world for battles worthy of the other side.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_int_g_04",
         "text": "Ghost! If you worship laws or slavers, keep your hand near your hilt!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_int_g_05",
         "text": "Name's Ghost. Everything I wear was pried from defeated fighters.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_int_g_06",
         "text": "Ghost greets you, wanderer. Stay untamed.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ghost.intro.reply": [
       {
         "id": "uniq_ghost_int_r_01",
         "text": "Ghost. Keep out of stone cages and merchant chains, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_int_r_02",
         "text": "Fierce spark in your eyes, {listener}. Don't let towns dull it.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_int_r_03",
         "text": "May worthy challengers test your blade cleanly, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_int_r_04",
         "text": "If you ever beat the Bugmaster, {listener}, expect Berserkers coming to test you!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_int_r_05",
         "text": "Walk wild and unchained, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_int_r_06",
         "text": "Until blades or trails cross again, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.ghost.any": [
       {
         "id": "uniq_ghost_any_01",
         "text": "Suchon died long ago; Ghost walks free until worthy steel ends the search.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_ghost_any_02",
         "text": "Empty stomach, ragged skirt, sharp ancient iron. Nothing cleaner.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_any_03",
         "text": "Town walls rot warriors from the inside out.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_ghost_any_04",
         "text": "Listening to wind across bare rock for approaching warbands.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_ghost_any_05",
         "text": "No slavers, no taxmen, no truces.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_ghost_any_06",
         "text": "Every horizon could hold the fight worth dying for.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.ghost.mask_strain.compliance": [
+      {
+        "id": "uniq_ghost_msc_01",
+        "text": "Cities use bosses, {listener}; Ghost follows your trail briefly, never kneeling!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_ghost_msc_02",
+        "text": "Obeying one last stretch, {listener}, though tame commands bore wandering dead!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.ghost.mask_strain.defiance": [
+      {
+        "id": "uniq_ghost_msd_01",
+        "text": "Suchon died casting off laws, {listener}! Ghost refuses tame orders flat!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_ghost_msd_02",
+        "text": "No walls, no masters, no collars! Bark again and cross blades, {listener}!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.ghost.silence.reply": [
+      {
+        "id": "uniq_ghost_sil_01",
+        "text": "[Ghost stares through {listener} with wild, hollow eyes in dead silence.]",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_ghost_sil_02",
+        "text": "[Runs a thumb along jagged steel quietly, answering only with wind.]",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.ghost.memory.snapped_at_ally": [
+      {
+        "id": "uniq_ghost_snp_01",
+        "text": "Snarled wild at you earlier, {listener}. Old ghosts rattle loud between fights.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_ghost_snp_02",
+        "text": "You fight unchained, {listener}; forget my earlier bark.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.ghost.stress": [
+      {
+        "id": "uniq_ghost_str_01",
+        "text": "Closer death leans, clearer the other side sings! Swing wild and free!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_ghost_str_02",
+        "text": "Rags, hunger, howling odds: pure Berserker paradise out here!",
+        "stance": "Bragging",
+        "specificity": 2,
+        "domain": "Autonomy",
+        "when": {
+          "underStress": true,
+          "robot": false
+        }
       }
     ]
   }

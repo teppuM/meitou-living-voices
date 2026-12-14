@@ -1,25 +1,112 @@
 {
   "packId": "lv_unique_grey",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Account",
+    "Acid",
+    "Actuator",
+    "Another",
+    "Anti-Slaver",
     "Anti-Slavers",
+    "Applying",
+    "Appreciated",
+    "Bind",
+    "Blend",
     "Bo",
+    "Break",
+    "Breathe",
     "Bugmaster",
+    "Bury",
+    "Call",
+    "Carry",
+    "Cell",
+    "Clamping",
+    "Conserve",
+    "Cross",
+    "Cut",
+    "Dark",
+    "Deception",
+    "Defensible",
+    "Disciplined",
+    "Don't",
+    "Draw",
+    "Dressing",
     "Empire",
+    "Endure",
+    "Ex-slaves",
     "Eyegore",
+    "Eyes",
     "Falling",
+    "Garrisons",
+    "Gates",
+    "Getting",
     "Grey",
+    "Grown",
+    "Halt",
+    "Heavy",
     "Hive",
     "Hiver",
     "I",
+    "Industry",
     "Jaegar",
+    "Keeping",
     "Longen",
+    "Manageable",
+    "Measured",
+    "Medkits",
+    "Name's",
+    "Negative",
+    "Night",
+    "Observe",
     "Old",
+    "Open",
+    "Operational",
+    "Out",
+    "Perimeter",
+    "Post",
+    "Poster",
+    "Procure",
+    "Protect",
+    "Pull",
+    "Reached",
+    "Ready",
+    "Remove",
+    "Rest",
+    "Resting",
+    "Safe",
+    "Scanning",
+    "Screening",
+    "Signal",
+    "Site",
+    "Slaver",
+    "Sloppy",
+    "Solid",
+    "Spoke",
     "Spring",
+    "Spring's",
+    "Steady",
+    "Step",
     "Stobe",
+    "Striking",
+    "Strip",
+    "Survived",
+    "Talk",
     "Tengu",
+    "Thirty-thousand-cat",
+    "Tie",
+    "Tighter",
     "Tinfist",
-    "Traders"
+    "Toppling",
+    "Traders",
+    "Travel",
+    "Understood",
+    "Unlocking",
+    "Unplanned",
+    "Verify",
+    "Walk",
+    "Watches",
+    "Watching",
+    "Wipe"
   ],
   "characterSets": [
     {
@@ -39,17 +126,23 @@
       {
         "id": "uniq_grey_tav_o_01",
         "text": "Tinfist welcomes every hopeful speech; my job in Spring is vetting who actually means it.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_tav_o_02",
         "text": "Empire posters warn hunters not to be fooled by Old Grey's age. Wise warning.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_o_03",
         "text": "Toppling slave camps frees captives; planning what feeds them afterward keeps me awake.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_tav_o_04",
@@ -57,7 +150,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_o_05",
@@ -65,12 +160,16 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_o_06",
         "text": "Ex-slaves need zero speeches to earn my trust; scar tissue speaks plainer than oaths.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_tav_o_07",
@@ -78,12 +177,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_o_08",
         "text": "Thirty thousand cats on an old Worker Drone carrying a Falling Sun. Longen flatters me.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_tav_o_09",
@@ -91,7 +194,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_o_10",
@@ -99,7 +204,9 @@
         "stance": "Neutral",
         "when": {
           "weather": "Acid"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_o_11",
@@ -107,7 +214,9 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_tav_o_12",
@@ -116,12 +225,16 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_o_13",
         "text": "Deception and heavy steel both serve liberation when deployed sparingly.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_o_14",
@@ -129,19 +242,25 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.grey.tavern.reply": [
       {
         "id": "uniq_grey_tav_r_01",
         "text": "Measured and realistic, {listener}. Tinfist needs voices like yours nearby.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_r_02",
         "text": "Talk costs nothing; show me disrupted industry and freed captives.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_tav_r_03",
@@ -149,12 +268,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_r_04",
         "text": "Never let age fool you, nor let idealism blind you to logistics, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_r_05",
@@ -162,12 +285,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_tav_r_06",
         "text": "Break one slave master cleanly and ten camps tighten guard; plan step two early.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_tav_r_07",
@@ -175,7 +302,9 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_r_08",
@@ -183,17 +312,23 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_r_09",
         "text": "Bo and Jaegar trust your flank, and so does Old Grey.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_tav_r_10",
         "text": "Understood, {listener}. Keep things tight.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_r_11",
@@ -201,54 +336,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_tav_r_12",
         "text": "Move out quietly.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.grey.road.open": [
       {
         "id": "uniq_grey_rd_o_01",
         "text": "Gates of {town}. Check disguises; Spring's allies draw instant arrest in Empire hubs.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_grey_rd_o_02",
         "text": "Observe {town}'s food stalls and guard morale; supply cracks reveal weak lords early.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_o_03",
         "text": "Procure medical kits quietly in {town} and avoid drawing samurai captains.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_o_04",
         "text": "Reached {town} undetected and intact. Clean operational movement.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_o_05",
         "text": "Old Hiver legs still outlast careless youngsters across volcanic rock.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_o_06",
         "text": "Heavy Falling Sun rides balanced once decades teach proper shoulder leverage.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_o_07",
         "text": "Site our halt where two blind gullies allow clean withdrawal if spotted.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_grey_rd_o_08",
         "text": "I take first sentry shift. Old habits from screening Spring's hill approaches.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_o_09",
@@ -256,29 +411,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_o_10",
         "text": "Verify rations and bandage counts; starving liberators rescue nobody.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_o_11",
         "text": "Another stretch crossed without leaking our route.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_o_12",
         "text": "Perimeter quiet. Rest in shifts.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.grey.road.reply": [
       {
         "id": "uniq_grey_rd_r_01",
         "text": "Keeping steady pace beside you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_r_02",
@@ -286,96 +451,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_r_03",
         "text": "Travel unencumbered by useless loot; mobility saves cells.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_rd_r_04",
         "text": "Defensible low ground out of wind and sightlines.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_r_05",
         "text": "Signal quietly when the column resumes, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_rd_r_06",
         "text": "Advancing clean.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.grey.afterbattle.open": [
       {
         "id": "uniq_grey_ab_o_01",
         "text": "Poster warned them: never be fooled by Old Grey's age. {enemy} ignored the memo.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_o_02",
         "text": "Falling Sun steel ends fights faster than subtle deception when {enemy} presses close.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_o_03",
         "text": "Account for wounded immediately! Hiver blood and veteran fighters both run scarce!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_o_04",
         "text": "If {enemy} held captives, unshackle them and point them toward safe cover first.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ab_o_05",
         "text": "Clean, composed execution against {enemy}, {listener}. Vetted you accurately.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_o_06",
         "text": "Post flank sentries now! Clashes with {enemy} bring Guild pursuit squads!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ab_o_07",
         "text": "Strip medical supplies and rations off {enemy}, then vacate the site promptly.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_ab_o_08",
         "text": "Tinfist celebrates the punch; I celebrate zero fatalities on our side against {enemy}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_o_09",
         "text": "Check every downed body from {enemy}; feigned unconsciousness fools rookies, never me.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_o_10",
         "text": "Another blow against the workforce machine delivered cleanly.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_o_11",
         "text": "Wipe the Falling Sun dry and check straps.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_o_12",
         "text": "Move before garrison trackers triangulate the dust.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.grey.afterbattle.reply": [
       {
         "id": "uniq_grey_ab_r_01",
         "text": "Disciplined finish, {listener}. Minimal noise, maximum effect.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_r_02",
@@ -383,7 +584,9 @@
         "stance": "Neutral",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_grey_ab_r_03",
@@ -391,84 +594,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_r_04",
         "text": "Steady reliable steel out there, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_r_05",
         "text": "{enemy} misjudged both our age and our reach.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_r_06",
         "text": "Bind bleeds swiftly so mobility stays high.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_r_07",
         "text": "Cell intact and operational.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_ab_r_08",
         "text": "Ready to slip clear, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.grey.patching.open": [
       {
         "id": "uniq_grey_pat_o_01",
         "text": "Bind it tight and quick, {listener}. Hiver blood pools afford zero slow leaks.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_02",
         "text": "Getting careless in my old years letting that stroke slip past.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_03",
         "text": "Steady hands, {listener}. Good dependable field craft.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_04",
         "text": "Tie the dressing snug enough to swing heavy steel without slipping.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_05",
         "text": "Keep eyes on the ridge while patching; wounded veterans draw opportunists.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_06",
         "text": "Check frontline fighters next once my bleeding stops.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_07",
         "text": "Survived decades on thirty-thousand-cat warrants thanks to prompt bandages.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_pat_o_08",
         "text": "Conserve spare linen carefully for remaining stages.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_09",
         "text": "Dressing holds firm. Hand me the Falling Sun.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_o_10",
         "text": "Appreciated, {listener}. Back on watch.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.grey.patching.reply": [
@@ -478,7 +713,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_r_02",
@@ -486,7 +723,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_pat_r_03",
@@ -494,7 +733,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_r_04",
@@ -502,7 +743,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_r_05",
@@ -510,7 +753,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_pat_r_06",
@@ -518,12 +763,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_r_07",
         "text": "Endure the knot pressure, {listener}. Nearly sealed.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_r_08",
@@ -531,81 +780,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_r_09",
         "text": "Wait five heartbeats before lifting steel again.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_pat_r_10",
         "text": "Operational again, {listener}. Stay sharp.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.grey.grief.open": [
       {
         "id": "uniq_grey_grf_o_01",
         "text": "Grown old burying brave comrades across this war... losing {dead} still cuts cold.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_grf_o_02",
         "text": "{dead} knew the odds against three empires and marched beside us regardless.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_grf_o_03",
         "text": "Quiet weight in the chest where {dead} anchored our cell.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_grf_o_04",
         "text": "Tinfist sees glorious martyrs; I see irreplaceable comrades like {dead} gone silent.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_grf_o_05",
         "text": "We honour {dead} by making sure their sacrifice actually leaves people free and fed.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_grf_o_06",
         "text": "Rest unchained beyond every border, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.grey.grief.reply": [
       {
         "id": "uniq_grey_grf_r_01",
         "text": "Carry {dead}'s memory with cold focus, {listener}. Reckless grief feeds slavers.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_grf_r_02",
         "text": "{dead} passed every test real war throws at a fighter.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_grf_r_03",
         "text": "Keep tighter guard spacing, {listener}. Cannot afford losing you after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_grf_r_04",
         "text": "Every chain broken cleanly ahead belongs to {dead}'s ledger.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_grf_r_05",
         "text": "Bury {dead} quietly where bounty hunters never disturb them, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_grf_r_06",
         "text": "Old Grey remembers {dead} always.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.grey.crime.open": [
@@ -615,7 +894,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_crm_o_02",
@@ -623,7 +904,9 @@
         "stance": "Reassuring",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_crm_o_03",
@@ -631,7 +914,9 @@
         "stance": "Wary",
         "when": {
           "crime": "Jailbreak"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_o_04",
@@ -639,7 +924,9 @@
         "stance": "Reassuring",
         "when": {
           "crime": "AttackingNoble"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_crm_o_05",
@@ -648,7 +935,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_crm_o_06",
@@ -656,7 +945,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_o_07",
@@ -664,7 +955,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_o_08",
@@ -672,7 +965,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.grey.crime.reply": [
@@ -682,7 +977,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_r_02",
@@ -690,7 +987,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_crm_r_03",
@@ -698,12 +997,16 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_r_04",
         "text": "Draw heavy steel only if patrols block the last bottleneck over {crime}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_r_05",
@@ -711,7 +1014,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_crm_r_06",
@@ -719,81 +1024,111 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.grey.combat.taunt": [
       {
         "id": "uniq_grey_taunt_01",
         "text": "Never be fooled by Old Grey's age! Taste Falling Sun steel!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_02",
         "text": "Thirty thousand cats on this old Hiver, and none of you collect!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_taunt_03",
         "text": "{enemy} mistook quiet patience for frailty!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_04",
         "text": "Anti-Slaver iron cleaves straight through tyrant guards!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_taunt_05",
         "text": "Industry interference in person! Fall back or break!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_06",
         "text": "{enemy} left every guard angle wide open!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_07",
         "text": "Step into Falling Sun reach and split in two!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_08",
         "text": "Spring's veterans don't miss vital strikes!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_09",
         "text": "{enemy} crumbled once real resistance answered!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_10",
         "text": "No chains touch anyone behind my blade!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_taunt_11",
         "text": "Old claws, heavy steel, clean finish!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_grey_taunt_12",
         "text": "Cut down clean!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.grey.combat.ally_down": [
       {
         "id": "uniq_grey_ad_01",
         "text": "{subject} dropped! Close defensive ring around {subject} immediately!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_02",
         "text": "Step away from {subject} or meet Falling Sun iron!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_03",
@@ -802,7 +1137,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_04",
@@ -810,12 +1147,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_05",
         "text": "Zero captives surrendered! Rally on {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_06",
@@ -823,17 +1164,23 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_07",
         "text": "Cross my reach toward {subject} and perish!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_08",
         "text": "Pull {subject} into cover behind me!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_09",
@@ -841,108 +1188,252 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_grey_ad_10",
         "text": "Stay conscious, {subject}! Grey has your flank!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.grey.intro.give": [
       {
         "id": "uniq_grey_int_g_01",
         "text": "Grey of Spring. Tinfist inspires the war against slavery; I vet who joins it.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_g_02",
         "text": "I'm Grey. 'Old Grey' on Guild warrants, if you read slaver paperwork.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_g_03",
         "text": "Call me Grey. Ex-slaves find instant shelter in Spring; talkers prove themselves first.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_g_04",
         "text": "Grey. Old Hiver, heavy Falling Sun, zero tolerance for flesh-traders.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_int_g_05",
         "text": "Name's Grey. Keeping Anti-Slaver operations sharp and alive.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_g_06",
         "text": "I'm Grey. Speak plainly and show what side of the chains you stand on.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.grey.intro.reply": [
       {
         "id": "uniq_grey_int_r_01",
         "text": "Grey. Deeds against slavers speak louder than introductions, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_r_02",
         "text": "Solid bearing, {listener}. Spring remembers travellers who break chains.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_r_03",
         "text": "Watch out for Manhunters and Guild spies along trade routes, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_int_r_04",
         "text": "If you ever bring down a slave master or Eyegore, {listener}, come see me in Spring.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_r_05",
         "text": "Walk quiet and unchained out there, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_int_r_06",
         "text": "Safe passage, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.grey.any": [
       {
         "id": "uniq_grey_any_01",
         "text": "Tinfist sees broken chains; somebody still has to plan the grain supply.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_any_02",
         "text": "Old Hiver joints, heavy Falling Sun, thirty-thousand-cat warrant.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_any_03",
         "text": "Deception opens gates; cold iron finishes slave camps.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_any_04",
         "text": "Scanning approaches with decades of tradecraft.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_grey_any_05",
         "text": "Ex-slaves fighting free need zero pedigree in Spring.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_grey_any_06",
         "text": "Quiet steps outlast loud empires.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.grey.mask_strain.compliance": [
+      {
+        "id": "uniq_grey_msc_01",
+        "text": "Complying, {listener}, though thirty years vetting operatives flags bad risk here.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_grey_msc_02",
+        "text": "Carrying it out quietly, {listener}. Even Tinfist listens when logistics warn.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.grey.mask_strain.defiance": [
+      {
+        "id": "uniq_grey_msd_01",
+        "text": "Negative, {listener}. Old Grey didn't survive Guild hunters obeying blind traps.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_grey_msd_02",
+        "text": "Spring's network runs on voluntary grit, {listener}, never barked suicide. Refused.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.grey.silence.reply": [
+      {
+        "id": "uniq_grey_sil_01",
+        "text": "[Grey rests one lean Hiver hand on his Falling Sun in weathered silence.]",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_grey_sil_02",
+        "text": "[Watches {listener} with old, unreadable spymaster eyes and says nothing.]",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.grey.memory.snapped_at_ally": [
+      {
+        "id": "uniq_grey_snp_01",
+        "text": "Spoke too dry earlier, {listener}. Vetting informants leaves suspicious habits.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_grey_snp_02",
+        "text": "Apologies for snapping back there, {listener}. Supply strain got to Old Grey.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.grey.stress": [
+      {
+        "id": "uniq_grey_str_01",
+        "text": "Don't be fooled by age or bad odds, {listener}; discipline cuts clean exits.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_grey_str_02",
+        "text": "Protect supply carriers and watch blind corners; Guild hounds hunt messy retreats.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

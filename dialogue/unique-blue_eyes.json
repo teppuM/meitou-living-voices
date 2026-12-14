@@ -1,17 +1,109 @@
 {
   "packId": "lv_unique_blue_eyes",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Ah",
+    "Barked",
     "Blue",
+    "Bolts",
     "Bonefields",
+    "Brisk",
+    "Call",
+    "Careful",
+    "Catch",
+    "Charm",
+    "Charmed",
+    "Chassis",
+    "Come",
+    "Cool",
+    "Dark",
+    "Darlin",
+    "Dazzling",
+    "Delightful",
+    "Don't",
+    "Drop",
+    "Dust",
+    "Ears",
+    "Easy",
     "Empire",
+    "Everybody",
+    "Examines",
     "Eyes",
+    "Finesse",
+    "Flask's",
+    "Flawless",
+    "Gates",
+    "Ha",
+    "Hands",
+    "Haul",
+    "Hello",
     "I",
+    "Impersonating",
+    "Keeping",
+    "Lead",
+    "Let",
+    "Let's",
+    "Life",
+    "Life's",
+    "Lifesaver",
+    "Look",
+    "Lovely",
+    "Make",
     "Mourn",
+    "Mourn's",
+    "Neat",
+    "Night",
+    "Nobody",
+    "Onward",
+    "Ooh",
+    "Out",
+    "Ow",
+    "Pass",
+    "Patch",
+    "Patching",
+    "Pleasure's",
+    "Pocket",
+    "Popping",
+    "Pour",
+    "Practicing",
+    "Pure",
+    "Ready",
+    "Rest",
     "Rot",
+    "Save",
+    "Say",
+    "Scammed",
+    "Search",
+    "Shh",
+    "Slaver",
+    "Sleep",
+    "Smile",
+    "Smooth",
+    "Smuggling",
+    "Splash",
+    "Staunch",
+    "Step",
+    "Stick",
     "Stone",
+    "Strolling",
     "Swamp",
-    "United"
+    "Swap",
+    "Sweet",
+    "Take",
+    "Tell",
+    "Ten-thousand-cat",
+    "Thanks",
+    "To",
+    "Told",
+    "Too",
+    "Travel",
+    "United",
+    "Usually",
+    "Walk",
+    "Wanted",
+    "Watching",
+    "Way",
+    "Wonder"
   ],
   "characterSets": [
     {
@@ -33,17 +125,23 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_o_02",
         "text": "Wanted posters warn bounty hounds to hunt Blue Eyes with ears peeled. Flattering, really.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_tav_o_03",
         "text": "Impersonating an Imperial tax inspector takes posture, nerve, and one stolen seal.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_tav_o_04",
@@ -51,7 +149,9 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_o_05",
@@ -59,7 +159,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_tav_o_06",
@@ -67,12 +169,16 @@
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_o_07",
         "text": "A master of disguise changes faces faster than samurai change shift rosters.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_o_08",
@@ -80,7 +186,9 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_o_09",
@@ -88,12 +196,16 @@
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_o_10",
         "text": "Ten-thousand-cat bounty?! Insultingly low considering how many guild clerks I fleeced!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_tav_o_11",
@@ -101,7 +213,9 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_tav_o_12",
@@ -110,7 +224,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_o_13",
@@ -118,7 +234,9 @@
         "stance": "Reassuring",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_tav_o_14",
@@ -126,14 +244,18 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       }
     ],
     "character.blue_eyes.tavern.reply": [
       {
         "id": "uniq_blue_eyes_tav_r_01",
         "text": "Smooth thinking, {listener}! Almost sly enough for my old playbook!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_r_02",
@@ -141,17 +263,23 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_r_03",
         "text": "Let bounty hunters listen! Half of 'em bought fake treasure maps from me already!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_tav_r_04",
         "text": "Charm opens locked gates ten times cleaner than battering rams, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_r_05",
@@ -159,17 +287,23 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_r_06",
         "text": "Say the word if anyone needs a forged pedigree or fast distraction, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_r_07",
         "text": "Way livelier travelling with your crew than hiding out in Mourn or Rot.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_blue_eyes_tav_r_08",
@@ -177,12 +311,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_r_09",
         "text": "Pure profit and sweet freedom, {listener}. My two favourite hobbies.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_tav_r_10",
@@ -190,59 +328,81 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_tav_r_11",
         "text": "Flask's corked and boots are laced. Show me the next score, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_tav_r_12",
         "text": "Lead smoothly onward!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.road.open": [
       {
         "id": "uniq_blue_eyes_rd_o_01",
         "text": "Gates of {town}! Shall I walk in as a pious widow or a guild auditor?",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_o_02",
         "text": "Keep casual passing {town}'s watch, {listener}. Ten-thousand-cat posters hang near gates.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_rd_o_03",
         "text": "Ah, {town}! Smells like fresh coin, cold rum, and gullible merchants!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_rd_o_04",
         "text": "Let me do the talking if {town}'s guards ask awkward questions, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_o_05",
         "text": "Brisk march! Beats dodging Beak Things outside Mourn's broken walls!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_o_06",
         "text": "Zero bounty hounds trailing our dust plume. Almost disappointed!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_rd_o_07",
         "text": "Good sheltered ridge for camping where road patrols can't peek.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_o_08",
         "text": "Pass a flask round camp? Honest marching earns civilized refreshment!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_o_09",
@@ -250,29 +410,39 @@
         "stance": "Reassuring",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_o_10",
         "text": "Check our packs and coin pouches. Takes a con artist to spot road thieves early.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_rd_o_11",
         "text": "Every horizon beats sitting trapped behind Empire tax ledgers.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_rd_o_12",
         "text": "Rest your feet, darlings; Blue Eyes will watch the road approach.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.road.reply": [
       {
         "id": "uniq_blue_eyes_rd_r_01",
         "text": "Strolling right beside you, {listener}, cool as silk.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_r_02",
@@ -280,96 +450,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_r_03",
         "text": "Save my pack space for high-value loot, {listener}, not raw ore!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_rd_r_04",
         "text": "Lovely hidden spot to catch our breath.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_rd_r_05",
         "text": "Ready whenever the con or the march resumes, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_rd_r_06",
         "text": "Smooth steps ahead.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.afterbattle.open": [
       {
         "id": "uniq_blue_eyes_ab_o_01",
         "text": "Ha! Couldn't talk {enemy} out of their boots, so we took 'em the loud way!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_o_02",
         "text": "{enemy} tried collecting ten thousand cats and paid with their teeth instead!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_ab_o_03",
         "text": "Usually prefer swindling fools painless, yet flattening {enemy} felt exhilarating!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_ab_o_04",
         "text": "Check {enemy} for coin pouches, signet rings, and usable disguises!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_ab_o_05",
         "text": "Nobody ruined my face, right, {listener}?! Disguises need symmetrical cheekbones!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_o_06",
         "text": "Keep watch sharp! Loud brawls with {enemy} carry further than my tavern laughs!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_o_07",
         "text": "You swing wicked steel, {listener}! Better protection than the Stone Rats ever gave!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_o_08",
         "text": "{enemy} learned Blue Eyes travels with serious muscle these days!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_o_09",
         "text": "Patch any bleeding quick before blood ruins good stolen coats!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_o_10",
         "text": "Zero bounty collected, full loot pocketed. Classic Blue Eyes arithmetic!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_ab_o_11",
         "text": "Make sure none of {enemy} crawl off to snitch our direction!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_o_12",
         "text": "Life stays sweet when your crew wins ugly scraps clean!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.afterbattle.reply": [
       {
         "id": "uniq_blue_eyes_ab_r_01",
         "text": "Flawless payout, {listener}! Worth celebrating next tavern we hit!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_ab_r_02",
@@ -377,7 +583,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_r_03",
@@ -385,84 +593,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_r_04",
         "text": "Dazzling blade work out there, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_r_05",
         "text": "{enemy} bought the worst bargain of their short lives.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_r_06",
         "text": "Pocket anything shiny and light before moving out, {listener}.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_r_07",
         "text": "Everybody upright and richer for the trouble!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_ab_r_08",
         "text": "Onward before marshals investigate the racket!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.patching.open": [
       {
         "id": "uniq_blue_eyes_pat_o_01",
         "text": "Ow, gentle, {listener}! Scars make swapping disguises ten times trickier!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_o_02",
         "text": "Careful with the stitching! This smile scammed millions out of United Citizens!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_o_03",
         "text": "Thanks, darling. Con artists aren't built for trading heavy iron.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_o_04",
         "text": "Splash a drop of rum on the gauze and two drops in my mouth, {listener}?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_o_05",
         "text": "Neat bandage work, {listener}. Almost passes for a fashionable wrist wrap.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_o_06",
         "text": "Told myself loud mouths caused my trouble, yet sharp blades sting worse!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_o_07",
         "text": "Save extra wraps once the bleeding stops. I heal quick when pampered.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_o_08",
         "text": "Watch our flank while tying that knot, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_pat_o_09",
         "text": "Good snug tie. Ready to charm or bolt as required!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_o_10",
         "text": "Lifesaver, {listener}. Owe you top cut next score!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.patching.reply": [
@@ -472,7 +712,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_r_02",
@@ -480,7 +722,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_r_03",
@@ -488,7 +732,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_r_04",
@@ -496,7 +742,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_r_05",
@@ -504,7 +752,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_r_06",
@@ -512,12 +762,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_r_07",
         "text": "Stay upright with us, {listener}. Knot's holding firm.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_r_08",
@@ -525,81 +779,111 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_pat_r_09",
         "text": "Catch your wind before standing up, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_pat_r_10",
         "text": "All patched and handsome again, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.grief.open": [
       {
         "id": "uniq_blue_eyes_grf_o_01",
         "text": "All the stolen millions and clever lies in the Empire can't buy {dead} back...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_grf_o_02",
         "text": "Drop the grin and the bragging. Losing {dead} genuinely breaks my heart.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_grf_o_03",
         "text": "{dead} stood solid when cons failed and blades came out. Real gold.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_grf_o_04",
         "text": "Even Mourn's dead streets never felt empty like camp without {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_grf_o_05",
         "text": "Pour the finest bottle out on the dust for {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_grf_o_06",
         "text": "Sleep sweet and free of every law, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.blue_eyes.grief.reply": [
       {
         "id": "uniq_blue_eyes_grf_r_01",
         "text": "No slick speech fixes this ache, {listener}. {dead} meant the world to us.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_grf_r_02",
         "text": "{dead} had zero fake shine, pure loyalty right to the finish.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_grf_r_03",
         "text": "Stay close beside me, {listener}. Can't stomach losing you after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_grf_r_04",
         "text": "We live free and bold enough for {dead}'s share too, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_blue_eyes_grf_r_05",
         "text": "Let's lay {dead} somewhere peaceful beyond bounty reach.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_grf_r_06",
         "text": "To {dead}, {listener}. Never forgotten.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.blue_eyes.crime.open": [
@@ -611,7 +895,9 @@
           "crime": "Stealing",
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 3,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_o_02",
@@ -620,7 +906,9 @@
         "when": {
           "crime": "Smuggling",
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_o_03",
@@ -628,7 +916,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_crm_o_04",
@@ -636,7 +926,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_o_05",
@@ -645,7 +937,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_o_06",
@@ -653,7 +947,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_o_07",
@@ -661,7 +957,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_o_08",
@@ -669,7 +967,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       }
     ],
     "character.blue_eyes.crime.reply": [
@@ -679,7 +979,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_r_02",
@@ -687,7 +989,9 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_r_03",
@@ -695,7 +999,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_r_04",
@@ -703,49 +1009,67 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_r_05",
         "text": "If talking fails over {crime}, sprint for open country!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_crm_r_06",
         "text": "Cool heads and quick heels, {listener}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.combat.taunt": [
       {
         "id": "uniq_blue_eyes_taunt_01",
         "text": "Come collect Blue Eyes's ten thousand cats if you fancy dying broke!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_taunt_02",
         "text": "Search with your ears peeled and catch cold steel instead!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_taunt_03",
         "text": "{enemy} fell harder than gullible Empire tax clerks!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_taunt_04",
         "text": "Too slow to catch a master of disguise!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_taunt_05",
         "text": "Hands off the merchandise, bounty dogs!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_taunt_06",
         "text": "{enemy} walked straight into the wrong ambush!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_taunt_07",
@@ -753,44 +1077,60 @@
         "stance": "Accusing",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_taunt_08",
         "text": "All flash, sharp steel, zero mercy!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_taunt_09",
         "text": "Tell the magistrates Blue Eyes sends warm kisses!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_taunt_10",
         "text": "{enemy} couldn't corner a drunk Gorillo in Mourn!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_taunt_11",
         "text": "Pocket their coin once they hit dirt!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_taunt_12",
         "text": "Life's sweet and your luck's dry!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.combat.ally_down": [
       {
         "id": "uniq_blue_eyes_ad_01",
         "text": "{subject} dropped! Nobody collects on {subject}! Cover 'em!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_ad_02",
         "text": "Hands off {subject}, you filthy dogs!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_ad_03",
@@ -799,7 +1139,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_ad_04",
@@ -807,12 +1149,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_ad_05",
         "text": "Keep blades between them and {subject}! Move!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_ad_06",
@@ -820,17 +1166,23 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_ad_07",
         "text": "Step near {subject} and pay in blood!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_ad_08",
         "text": "Haul {subject} out of reach quick!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_ad_09",
@@ -838,108 +1190,256 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_ad_10",
         "text": "Stay with us, {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.blue_eyes.intro.give": [
       {
         "id": "uniq_blue_eyes_int_g_01",
         "text": "Call me Blue Eyes, unless you're an Imperial magistrate counting missing millions.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_int_g_02",
         "text": "Blue Eyes. Con artist, survivor, connoisseur of lawless horizons and fine rum.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_int_g_03",
         "text": "Hello there! Name's Blue Eyes, though half the Empire knows me under richer titles.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_int_g_04",
         "text": "I'm Blue Eyes. Ignore the ten-thousand-cat posters; they flatter my drinking tab.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_int_g_05",
         "text": "Blue Eyes here. Quick wits, light fingers, and much better company than bounty hounds.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_int_g_06",
         "text": "Pleasure's yours! Blue Eyes graces your road!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.intro.reply": [
       {
         "id": "uniq_blue_eyes_int_r_01",
         "text": "Charmed, {listener}! Keep your purse tucked inside Empire towns, trust an expert!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_int_r_02",
         "text": "Blue Eyes! May your drinks pour smooth and bounty hunters look elsewhere, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_int_r_03",
         "text": "Delightful meeting someone without a warrant in hand, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_int_r_04",
         "text": "If anyone asks, {listener}, you never heard my laugh on this road!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_int_r_05",
         "text": "Sweet luck and fat profits ahead, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_int_r_06",
         "text": "Travel clever out there, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.blue_eyes.any": [
       {
         "id": "uniq_blue_eyes_any_01",
         "text": "No laws, no restraints, good company. Beats dodging hounds solo.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_any_02",
         "text": "Ten-thousand-cat bounty just proves quality craftsmanship.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_any_03",
         "text": "Practicing three backup cover stories as we walk. Professional habit.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_blue_eyes_any_04",
         "text": "Wonder if the Stone Rats ever found that note I left back in the Swamp.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_blue_eyes_any_05",
         "text": "Keeping ears peeled for bounty packs along the wind.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_blue_eyes_any_06",
         "text": "Life stays sweet long as you outsmart the cuffs.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.blue_eyes.mask_strain.compliance": [
+      {
+        "id": "uniq_blue_eyes_msc_01",
+        "text": "Sure thing, chief-boss... ordering Blue Eyes around wastes top-shelf con artistry.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_blue_eyes_msc_02",
+        "text": "Playing along nicely, {listener}, though smart crews consult the talent first.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.blue_eyes.mask_strain.defiance": [
+      {
+        "id": "uniq_blue_eyes_msd_01",
+        "text": "Whoa, deal's off on that stunt, {listener}! Scammed millions by NOT dying stupid!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_blue_eyes_msd_02",
+        "text": "Blue Eyes wears disguises, {listener}, never collars! Run that suicide play solo!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.blue_eyes.silence.reply": [
+      {
+        "id": "uniq_blue_eyes_sil_01",
+        "text": "[Blue Eyes flashes a razor-thin fake smile and says pointedly nothing.]",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_blue_eyes_sil_02",
+        "text": "[Examines her fingernails casually, letting {listener}'s words drop dead.]",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.blue_eyes.memory.snapped_at_ally": [
+      {
+        "id": "uniq_blue_eyes_snp_01",
+        "text": "Darlin', pardon my sour snap earlier, {listener}! Dry flask ruins fine charm!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_blue_eyes_snp_02",
+        "text": "Barked unpretty back there, {listener}; next stolen rum round's on Blue Eyes!",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "domain": "Loyalty",
+        "when": {
+          "indoors": true,
+          "robot": false
+        }
+      }
+    ],
+    "character.blue_eyes.stress": [
+      {
+        "id": "uniq_blue_eyes_str_01",
+        "text": "Ten-thousand-cat bounty taught rule one under heat: smile wide and slip sideways!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_blue_eyes_str_02",
+        "text": "Mourn bonefields had uglier odds than this, {listener}. Keep cool and improvise!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

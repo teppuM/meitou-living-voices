@@ -1,21 +1,136 @@
 {
   "packId": "lv_unique_longen",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Acceptable",
+    "Actuator",
+    "Adjusts",
+    "Admirable",
+    "Allow",
     "Anti-Slavers",
+    "Applying",
+    "Assess",
+    "Assets",
+    "Assign",
+    "Atrocious",
+    "Attend",
+    "Audit",
+    "Beneath",
     "Bloodrum",
+    "Breaking",
+    "Breathe",
+    "Brisk",
+    "Caravans",
+    "Catalogue",
+    "Chaos",
+    "Clamping",
+    "Close",
+    "Commerce",
+    "Competent",
+    "Composure",
+    "Contract",
     "Cross",
+    "Cross-forged",
+    "Crude",
+    "Dark",
+    "Dead",
+    "Defaulted",
+    "Deliver",
+    "Did",
+    "Discretion",
+    "Do",
+    "Dust",
+    "Dyed",
     "Edge",
+    "Efficient",
     "Emperor",
     "Empire",
+    "Experiencing",
+    "Eyes",
+    "Feel",
+    "Ferals",
+    "Gates",
+    "Gently",
+    "Genuine",
+    "Greetings",
+    "Guard",
+    "Guards",
     "Guild",
+    "Halt",
+    "Have",
+    "Heft",
     "I",
+    "Indiscreet",
+    "Inspect",
+    "Investing",
+    "Keeping",
+    "Kneel",
+    "Let",
     "Longen",
+    "Magistrates",
+    "Maintain",
+    "Master",
+    "May",
+    "Measured",
+    "Medkits",
+    "Mistaking",
+    "Mmm",
+    "Money",
+    "Neat",
+    "Night",
+    "Observe",
+    "Officers",
+    "Open",
+    "Order",
+    "Patch",
+    "Pour",
+    "Precision",
+    "Proceed",
+    "Profitable",
+    "Prosperous",
+    "Pull",
+    "Pulse",
+    "Recover",
+    "Rescuing",
+    "Rest",
+    "Restored",
+    "Resume",
+    "Ruined",
+    "Safe",
+    "Save",
+    "Scan",
+    "Secure",
+    "See",
+    "Sentimentalists",
+    "Severed",
+    "Shackling",
+    "Sloppy",
+    "Smuggling",
+    "Sound",
+    "Step",
+    "Strike",
+    "Subdue",
+    "Supply",
+    "Tailored",
+    "Take",
+    "Tally",
     "Tengu",
+    "Thieving",
     "Tinfist",
     "Trader",
+    "Trader's",
     "Traders",
+    "Trust",
+    "Unbalanced",
     "United",
+    "Unleashed",
+    "Valued",
+    "Walk",
+    "Watches",
+    "Well-fed",
+    "What",
+    "Whoever",
+    "Wrote",
     "Yamdu"
   ],
   "characterSets": [
@@ -39,17 +154,23 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_o_02",
         "text": "Emperor Tengu wears the crown; the Traders Guild keeps every city fed and solvent.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_tav_o_03",
         "text": "Tinfist frees slaves only to unleash starving ferals upon innocent caravans.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_tav_o_04",
@@ -57,12 +178,16 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_o_05",
         "text": "A feral remains a feral; leashing wild beasts protects them and society alike.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_tav_o_06",
@@ -70,12 +195,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_o_07",
         "text": "Never attempt fooling my eyes with stolen rags; I spot an escaped slave instantly.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_tav_o_08",
@@ -83,12 +212,16 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_tav_o_09",
         "text": "Two hundred thousand cats in pocket liquidity opens gates iron rams never scratch.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_tav_o_10",
@@ -96,7 +229,9 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_tav_o_11",
@@ -105,7 +240,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_o_12",
@@ -113,12 +250,16 @@
         "stance": "Grumbling",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_o_13",
         "text": "Cross forged this longsword for refined hands, though hired steel handles rough labour.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_o_14",
@@ -126,14 +267,18 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       }
     ],
     "character.longen.tavern.reply": [
       {
         "id": "uniq_longen_tav_r_01",
         "text": "Sound commercial instinct, {listener}. Yamdu couldn't calculate it cleaner.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_r_02",
@@ -141,17 +286,23 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_r_03",
         "text": "Sentimentalists weep over chains, then starve the week slave farms stop harvesting.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_tav_r_04",
         "text": "Every war profits the Guild provided we finance the winning supply line, {listener}.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_tav_r_05",
@@ -159,12 +310,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_r_06",
         "text": "Order, industry, harvest: remove the leash and civilization reverts to cannibalism.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_tav_r_07",
@@ -172,12 +327,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_r_08",
         "text": "Deliver Tinfist in irons someday and name almost any price within Trader's Edge.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_tav_r_09",
@@ -185,12 +344,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_r_10",
         "text": "An investment worth making, {listener}. Proceed.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_tav_r_11",
@@ -198,54 +361,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_tav_r_12",
         "text": "Let business advance smoothly, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.longen.road.open": [
       {
         "id": "uniq_longen_rd_o_01",
         "text": "Gates of {town}. Guild membership opens customs smoother than imperial warrants.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_o_02",
         "text": "Inspect {town}'s slave markets and stone yards; workforce health predicts grain prices.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_rd_o_03",
         "text": "Watch the alleys in {town}, {listener}. Anti-Slaver fanatics target Guild grandees.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_rd_o_04",
         "text": "Safe arrival at {town}. Profitable caravans run on punctuality and armed escorts.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_rd_o_05",
         "text": "Brisk march, though Trader's Edge cushions beat desert grit considerably.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_rd_o_06",
         "text": "Scan passing drifters closely; half these road vagrants carry hidden slave brands.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_rd_o_07",
         "text": "Secure the perimeter like a bullion convoy before anyone unstraps gear.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_o_08",
         "text": "Dyed robes offer scant cut protection, so keep samurai formation tight round me.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_o_09",
@@ -253,29 +436,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_o_10",
         "text": "Audit our rations and medical stock; wastefulness erodes net return.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_o_11",
         "text": "Every trade artery crossing these dunes answers ultimately to Trader's Edge.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_rd_o_12",
         "text": "Halt established. Maintain professional guard rotations.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.longen.road.reply": [
       {
         "id": "uniq_longen_rd_r_01",
         "text": "Walking comfortably inside the escort ring, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_r_02",
@@ -283,96 +476,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_r_03",
         "text": "Assign heavy freight to pack-hands; executives carry capital and Cross steel.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_r_04",
         "text": "Acceptable vantage point for securing our merchandise.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_r_05",
         "text": "Resume caravan pace at your signal, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_rd_r_06",
         "text": "Commerce marches onward.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.longen.afterbattle.open": [
       {
         "id": "uniq_longen_ab_o_01",
         "text": "Ferals put down cleanly! Look what lawless chaos {enemy} brings to honest roads!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_o_02",
         "text": "Any survivors among {enemy} would serve society far better shackled in stone camps!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_o_03",
         "text": "Cross-forged steel still bites deep when riffraff press past my officers!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_o_04",
         "text": "See my point, {listener}? Without armed Guild order, {enemy} devours every merchant!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_ab_o_05",
         "text": "Assess losses and salvage immediately! Every skirmish carries a balance sheet!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_o_06",
         "text": "Keep guards posted! Accomplice packs from {enemy} often circle distressed caravans!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_o_07",
         "text": "Admirable escort work against {enemy}, {listener}. Worthy of Guild retainer rates.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_longen_ab_o_08",
         "text": "Check my robes for tears; fine dyed cloth costs more than {enemy} earned all life.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_o_09",
         "text": "If {enemy} carried contraband or Guild property, reclaim every cat of value.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_ab_o_10",
         "text": "Tinfist calls raiders like {enemy} 'free spirits'. I call them unleased hazards.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_ab_o_11",
         "text": "Patch wounded guards promptly; trained muscle represents capital investment.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_o_12",
         "text": "Order restored and profit margin preserved.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       }
     ],
     "character.longen.afterbattle.reply": [
       {
         "id": "uniq_longen_ab_r_01",
         "text": "Sound return on security expenditure, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_r_02",
@@ -380,7 +609,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_r_03",
@@ -388,84 +619,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_r_04",
         "text": "Efficient, professional neutralization of {enemy}, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_r_05",
         "text": "{enemy} learned disrupting Guild principals carries terminal penalties.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_r_06",
         "text": "Catalogue everything saleable and move the column clear.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_ab_r_07",
         "text": "Assets intact and road cleared.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_ab_r_08",
         "text": "Proceed when medical triage concludes.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.longen.patching.open": [
       {
         "id": "uniq_longen_pat_o_01",
         "text": "Attend this swiftly, {listener}! Dyed robes offer zero armour rating against brutes!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_o_02",
         "text": "Gently with the linen! Ruining silk sleeves annoys me almost as much as bleeding!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_o_03",
         "text": "Competent medical service, {listener}. Expect a generous bonus upon return.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_o_04",
         "text": "My so-called bodyguards let a blade reach Guild leadership! Unacceptable!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_o_05",
         "text": "Maintain three-sixty sentry coverage while I sit exposed, {listener}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_pat_o_06",
         "text": "Clean tight dressing. Good medicine protects long-term enterprise.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_o_07",
         "text": "A sip of bloodrum steadies the pulse wonderfully after rough stitches.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_o_08",
         "text": "Save surplus bandages for the heavy escorts once this seals.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_o_09",
         "text": "Pulse calm, sword hand functional. Satisfactory.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_o_10",
         "text": "My thanks, {listener}. Back to business.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.longen.patching.reply": [
@@ -475,7 +738,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_r_02",
@@ -483,7 +748,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_r_03",
@@ -491,7 +758,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_r_04",
@@ -499,7 +768,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_r_05",
@@ -507,7 +778,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_r_06",
@@ -515,12 +788,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_r_07",
         "text": "Dead partners collect zero dividends. Endure the knot, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_r_08",
@@ -528,81 +805,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_r_09",
         "text": "Take five calm breaths before standing, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_pat_r_10",
         "text": "Restored to full operational value, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.longen.grief.open": [
       {
         "id": "uniq_longen_grf_o_01",
         "text": "No ledger entry balances losing a trusted associate like {dead}...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_grf_o_02",
         "text": "Two hundred thousand cats buys mercenaries by the dozen, never loyalty like {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_grf_o_03",
         "text": "Even fine bloodrum tastes flat toast-drinking {dead}'s memory alone.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_grf_o_04",
         "text": "Chaos in these outlands claims far too many capable lives like {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_grf_o_05",
         "text": "Whoever destroyed {dead} shall find Guild bounty hunters hounding every shadow.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_grf_o_06",
         "text": "Rest in earned quiet, {dead}. Your account stands honoured.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.longen.grief.reply": [
       {
         "id": "uniq_longen_grf_r_01",
         "text": "Genuine competence and loyalty are rare commodities, {listener}. {dead} had both.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_grf_r_02",
         "text": "Keep composure sharp, {listener}; disorder compounds what we lost in {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_grf_r_03",
         "text": "Stay inside heavy escort cover, {listener}. Cannot write off another loss after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_grf_r_04",
         "text": "We settle {dead}'s debt comprehensively and permanently.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_grf_r_05",
         "text": "See {dead} given dignified burial worthy of Guild rank.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_grf_r_06",
         "text": "A solemn glass for {dead}, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.longen.crime.open": [
@@ -613,7 +920,9 @@
         "when": {
           "crime": "Stealing",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_crm_o_02",
@@ -622,7 +931,9 @@
         "when": {
           "crime": "Enslaving",
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_crm_o_03",
@@ -631,7 +942,9 @@
         "when": {
           "crime": "FreeingPrisoners",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 2,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_crm_o_04",
@@ -640,7 +953,9 @@
         "when": {
           "crime": "Smuggling",
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_crm_o_05",
@@ -649,7 +964,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_crm_o_06",
@@ -657,7 +974,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_crm_o_07",
@@ -665,7 +984,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_crm_o_08",
@@ -673,7 +994,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.longen.crime.reply": [
@@ -683,7 +1006,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_crm_r_02",
@@ -691,7 +1016,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_crm_r_03",
@@ -699,12 +1026,16 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_crm_r_04",
         "text": "Keep officers screening me if local watchmen turn overzealous over {crime}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_crm_r_05",
@@ -712,44 +1043,60 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_crm_r_06",
         "text": "Money smooths laws, provided blades stay clean first.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.longen.combat.taunt": [
       {
         "id": "uniq_longen_taunt_01",
         "text": "Unleashed ferals! Put every last one of them on a leash!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_taunt_02",
         "text": "Officers, form wall! Do not let {enemy} soil Guild silk!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_taunt_03",
         "text": "Cross-forged steel teaches expensive lessons, rabble!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_taunt_04",
         "text": "{enemy} disrupted Empire commerce and paid in blood!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_taunt_05",
         "text": "Subdue the sturdy ones for stone camps; butcher the rest!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_taunt_06",
         "text": "Did Tinfist send amateurs like {enemy} to test Longen?!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_taunt_07",
@@ -757,44 +1104,60 @@
         "stance": "Wary",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_taunt_08",
         "text": "Order triumphs over wild anarchy!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_taunt_09",
         "text": "{enemy} couldn't rob a crippled caravan!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_taunt_10",
         "text": "Two hundred thousand cats backs every blade facing you!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_taunt_11",
         "text": "Kneel in irons or rot in sand!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_taunt_12",
         "text": "Guild order prevails!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.longen.combat.ally_down": [
       {
         "id": "uniq_longen_ad_01",
         "text": "{subject} collapsed! Protect {subject} before our guard ring breaks!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_ad_02",
         "text": "Officers! Cut down the brute standing over {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_ad_03",
@@ -803,7 +1166,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_ad_04",
@@ -811,12 +1176,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_ad_05",
         "text": "Do not lose {subject} or let our perimeter thin!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_ad_06",
@@ -824,17 +1193,23 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_ad_07",
         "text": "Strike {subject} again and face Guild execution!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_ad_08",
         "text": "Pull {subject} behind samurai shields now!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_ad_09",
@@ -842,108 +1217,471 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_longen_ad_10",
         "text": "Recover your footing, {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.longen.intro.give": [
       {
         "id": "uniq_longen_int_g_01",
         "text": "Longen, Master of the Traders Guild. Perhaps you care for a sip of fine bloodrum?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_int_g_02",
         "text": "I am Longen of Trader's Edge. Every caravan and market in this Empire knows my seal.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_int_g_03",
         "text": "Greetings, countryman. Longen stands before you, architect of Guild prosperity.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_g_04",
         "text": "Master Longen. Speak with Yamdu for routine membership, or impress me directly.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_g_05",
         "text": "Longen. Do not bother hiding your past; my eyes read every traveller's station.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_g_06",
         "text": "I am Longen. Commerce, order, and profitable alliances.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       }
     ],
     "character.longen.intro.reply": [
       {
         "id": "uniq_longen_int_r_01",
         "text": "A pleasure, {listener}. Reliable partners always find profit at Trader's Edge.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_int_r_02",
         "text": "Longen. Keep clear of Tinfist's madmen if you value solvent roads, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_r_03",
         "text": "May your ventures yield steady margins and disciplined labour, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_r_04",
         "text": "Feel fortunate, {listener}; Longen feels generous with counsel when respected.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_r_05",
         "text": "Yamdu handles alliance rates whenever your coffers mature, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_int_r_06",
         "text": "Prosperous travels, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.longen.any": [
       {
         "id": "uniq_longen_any_01",
         "text": "Fine bloodrum, balanced ledgers, leashed workforce. Pillars of civilization.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_any_02",
         "text": "My eyes still catch a disguised runaway slave at forty paces without trying.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_any_03",
         "text": "Tinfist breaks chains without asking who feeds the cities afterward.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_longen_any_04",
         "text": "Keeping samurai escorts alert between profitable stops.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_longen_any_05",
         "text": "Cross steel at my hip and half the Empire's liquidity in reach.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_longen_any_06",
         "text": "Every crisis is merely an unpriced supply contract.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
+      }
+    ],
+    "character.longen.mask_strain.compliance": [
+      {
+        "id": "uniq_longen_msc_01",
+        "text": "Taking field directives like a junior caravan clerk... savour the novelty, {listener}.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_longen_msc_02",
+        "text": "The Traders Guild honours active contracts, {listener}, however questionable the margin.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_longen_msc_03",
+        "text": "Proceeding as requested, though Yamdu manages logistics with ten times your grace.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.longen.mask_strain.defiance": [
+      {
+        "id": "uniq_longen_msd_01",
+        "text": "Contract terminated, {listener}. Longen bankrolls empires; I do not march into bankruptcy!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_longen_msd_02",
+        "text": "Mistaking Guild courtesy for servility is fatal, {listener}. Order refused.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_longen_msd_03",
+        "text": "Two hundred thousand cats in my purse says find another pawn, {listener}!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.longen.silence.reply": [
+      {
+        "id": "uniq_longen_sil_01",
+        "text": "[Longen swirls an imaginary glass of Bloodrum, smiling in cold ledger silence.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
+      },
+      {
+        "id": "uniq_longen_sil_02",
+        "text": "[Adjusts his dyed silk cuffs without deigning to answer {listener}.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
+      },
+      {
+        "id": "uniq_longen_sil_03",
+        "text": "[Watches {listener} with the silent, appraising gaze of a slave auctioneer.]",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.longen.memory.snapped_at_ally": [
+      {
+        "id": "uniq_longen_snp_01",
+        "text": "Pardon my unseemly sharpness earlier, {listener}. Bad margins spoil civil manners.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_longen_snp_02",
+        "text": "Allow me to pour fine Bloodrum next stop, {listener}; earlier friction costs profit.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_longen_snp_03",
+        "text": "Valued partners deserve silkier courtesy than I showed back there, {listener}.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.longen.stress": [
+      {
+        "id": "uniq_longen_str_01",
+        "text": "Atrocious overhead out here! Every ambush eats straight into Guild net margins!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_longen_str_02",
+        "text": "Ferals everywhere off leash! Keep Cross steel ready around the merchandise!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_longen_str_03",
+        "text": "Composure, {listener}; panic liquidates portfolios faster than Tinfist's raids.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_longen_str_04",
+        "text": "What I wouldn't pay right now for Trader's Edge walls and chilled Bloodrum.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "underStress": true,
+          "robot": false
+        }
+      }
+    ],
+    "character.longen.scar.active.starvation_scarred": [
+      {
+        "id": "uniq_longen_sas_01",
+        "text": "Supply chain collapse hitting MY own plate! Unacceptable logistical negligence!",
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_longen_sas_02",
+        "text": "Guard every ration crate closely; famine turns civilized clerks feral inside hours.",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.longen.scar.weathered.starvation_scarred": [
+      {
+        "id": "uniq_longen_sws_01",
+        "text": "Experiencing raw scarcity firsthand sharpened my grain-reserve calculations permanently.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
+      },
+      {
+        "id": "uniq_longen_sws_02",
+        "text": "Well-fed partners protect investments cleaner; take proper rations, {listener}.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.longen.scar.active.betrayal_hardened": [
+      {
+        "id": "uniq_longen_sab_01",
+        "text": "Defaulted contracts and anti-slaver spies everywhere; audit every stranger's past!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_longen_sab_02",
+        "text": "My eye spots escaped slaves and double-dealers before their first lie finishes.",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.longen.scar.weathered.betrayal_hardened": [
+      {
+        "id": "uniq_longen_swb_01",
+        "text": "Commerce breeds opportunists, which makes reliable partners like {listener} priceless.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_longen_swb_02",
+        "text": "Trust verified ledgers and battle-proven associates; discount everything else.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.longen.scar.active.battle_tested": [
+      {
+        "id": "uniq_longen_sat_01",
+        "text": "Ruined silk robes and dented Cross steel, yet the Guild Master stands solvent!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_longen_sat_02",
+        "text": "Tally medical costs promptly; replacing trained guards ruins quarterly balance.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
+      }
+    ],
+    "character.longen.scar.weathered.battle_tested": [
+      {
+        "id": "uniq_longen_swt_01",
+        "text": "Beneath soft dyed robes sits Cross-forged Meitou swordsmanship. Raiders forget that.",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_longen_swt_02",
+        "text": "Measured blade strokes, minimal expenditure, decisive liquidation of threats.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.longen.scar.active.mercy_touched": [
+      {
+        "id": "uniq_longen_sam_01",
+        "text": "Rescuing Longen without demanding two hundred thousand cats ransom... curious arithmetic.",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_longen_sam_02",
+        "text": "An unbilled life-debt sits awkwardly on Guild ledgers, {listener}. Call it honoured.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.longen.scar.weathered.mercy_touched": [
+      {
+        "id": "uniq_longen_swm_01",
+        "text": "Investing scarce medkits into fallen partners yields loyalty money never buys.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_longen_swm_02",
+        "text": "Longen always settles prime accounts: nobody in this partnership gets left behind.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.longen.scar.active.limb_lost": [
+      {
+        "id": "uniq_longen_sal_01",
+        "text": "Severed limb! Do you have ANY calculation of what Guild Master downtime costs?!",
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Gain"
+      },
+      {
+        "id": "uniq_longen_sal_02",
+        "text": "Unbalanced sword stance offends my training. Commission Masterwork robotics immediately!",
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.longen.scar.weathered.limb_lost": [
+      {
+        "id": "uniq_longen_swl_01",
+        "text": "Precision Masterwork prosthetic swings my Meitou longsword smoother than mortal sinew!",
+        "stance": "Bragging",
+        "specificity": 2,
+        "domain": "Gain",
+        "when": {
+          "prosthetic": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_longen_swl_02",
+        "text": "Wrote off the lost flesh as sunk cost and upgraded to permanent iron dividend.",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "robot": false
+        }
       }
     ]
   }

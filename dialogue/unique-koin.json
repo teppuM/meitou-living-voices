@@ -1,26 +1,109 @@
 {
   "packId": "lv_unique_koin",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Account",
     "Anti-Slavers",
+    "Assaulting",
+    "Attacking",
+    "Attend",
     "Bast",
+    "Bind",
+    "Bolts",
+    "Breaking",
+    "Breathe",
+    "Call",
+    "Ceremonial",
+    "Competent",
+    "Conserve",
+    "Dark",
+    "Defend",
+    "Dependable",
     "Diplomat",
+    "Diplomatic",
+    "Do",
+    "Dressing",
+    "Efficiently",
     "Emperor",
     "Empire",
+    "Endure",
+    "Establish",
+    "Eyes",
+    "Fighting",
+    "Fit",
+    "For",
+    "Gates",
+    "Gather",
+    "Genuine",
+    "Guards",
+    "Halt",
+    "Heavy",
     "Heft",
+    "Heft's",
     "Holy",
+    "Honouring",
     "I",
+    "Keeping",
     "Koin",
+    "Lawless",
+    "Let",
     "Lord",
+    "Maintain",
+    "Medkits",
+    "Monitoring",
+    "Municipal",
+    "Neat",
+    "Night",
+    "Noted",
     "Okran",
+    "Open",
+    "Order",
+    "Orderly",
+    "Overworked",
+    "Pain",
+    "Palace",
+    "Patrol",
+    "Pity's",
+    "Plating",
+    "Please",
+    "Post",
+    "Pull",
+    "Push",
+    "Reached",
+    "Ready",
+    "Reckless",
+    "Require",
+    "Rest",
+    "Rubs",
     "Samurai",
+    "Sandstorms",
+    "Scanning",
+    "Securing",
+    "See",
+    "Sensible",
     "Shek",
+    "Sigh",
     "Simion",
     "Sinkuun",
+    "Smart",
+    "Stability",
+    "Stabilize",
+    "Stand",
+    "Staunch",
+    "Steady",
+    "Strike",
+    "Striking",
     "Tengu",
+    "Three-front",
+    "Tie",
     "Tinfist",
+    "Unacceptable",
+    "Unfortunate",
     "United",
-    "Valtena"
+    "Valtena",
+    "Verify",
+    "Walk",
+    "Watching"
   ],
   "characterSets": [
     {
@@ -40,17 +123,23 @@
       {
         "id": "uniq_koin_tav_o_01",
         "text": "*Sigh*... Managing imperial affairs leaves scant quiet even off palace grounds.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_o_02",
         "text": "Please never goad Lord Tengu with rash war notions; cleaning up afterwards falls on me.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_o_03",
         "text": "If western balance tips too far, unruly Shek barbarians pillage our desert next.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_o_04",
@@ -58,7 +147,9 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_koin_tav_o_05",
@@ -66,12 +157,16 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_o_06",
         "text": "The Holy Nation makes a convenient buffer keeping Shek warlords occupied west of Bast.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_o_07",
@@ -79,12 +174,16 @@
         "stance": "Grumbling",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_o_08",
         "text": "Striking an Imperial diplomat carries a five-thousand-cat terrorism warrant.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_koin_tav_o_09",
@@ -92,12 +191,16 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_o_10",
         "text": "Push Valtena out of Okran's Shield and the Holy Nation sticks inside its own plains.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_koin_tav_o_11",
@@ -105,7 +208,9 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_o_12",
@@ -114,7 +219,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_o_13",
@@ -122,7 +229,9 @@
         "stance": "Grumbling",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_o_14",
@@ -130,19 +239,25 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       }
     ],
     "character.koin.tavern.reply": [
       {
         "id": "uniq_koin_tav_r_01",
         "text": "Sensible assessment, {listener}. We need smart statecraft, not impulse.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_r_02",
         "text": "*Sigh*... If only court petitioners spoke half as clearly as you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_r_03",
@@ -150,12 +265,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_koin_tav_r_04",
         "text": "Lord Tengu may not show gratitude openly, {listener}, yet results keep Heft calm.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_r_05",
@@ -163,17 +282,23 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_r_06",
         "text": "Taking defensive border positions beats costly crusades into unknown territories.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_tav_r_07",
         "text": "Anti-Slavers do hiding best, unfortunately. Cowardly nuisance.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_tav_r_08",
@@ -181,7 +306,9 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_koin_tav_r_09",
@@ -189,12 +316,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_r_10",
         "text": "Noted for the record, {listener}. Proceed.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_r_11",
@@ -202,54 +333,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_tav_r_12",
         "text": "Let us conclude this business orderly.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.koin.road.open": [
       {
         "id": "uniq_koin_rd_o_01",
         "text": "Gates of {town}. Diplomatic credentials ensure courteous passage through watch posts.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_rd_o_02",
         "text": "Check {town}'s granaries, {listener}; slave-camp disruptions ripple into cities.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_rd_o_03",
         "text": "Maintain clean imperial bearing entering {town}. Appearances uphold order.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_rd_o_04",
         "text": "Reached {town} intact despite clanking around inside heavy palace armour.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_rd_o_05",
         "text": "Marching dunes in full ceremonial plate builds unwelcome respect for field officers.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_rd_o_06",
         "text": "Keep distance from Sinkuun borders unless hunting Simion's rebels in force.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_rd_o_07",
         "text": "Establish clear sentry lines at halt; outlaws care zero for diplomatic seals.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_rd_o_08",
         "text": "Bast proved how ugly border wars turn without defensive buffer forts.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_rd_o_09",
@@ -257,29 +408,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_rd_o_10",
         "text": "Verify rations and first aid reserves; logistical collapse topples empires.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_rd_o_11",
         "text": "Steady progress across the Great Desert.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_rd_o_12",
         "text": "Halt logged. Rest efficiently.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.koin.road.reply": [
       {
         "id": "uniq_koin_rd_r_01",
         "text": "Keeping pace inside the formation, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_rd_r_02",
@@ -287,96 +448,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_rd_r_03",
         "text": "Heavy samurai armour taxes stealth and carry margin alike; pack accordingly.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_koin_rd_r_04",
         "text": "Orderly ground for a scheduled pause.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_rd_r_05",
         "text": "Ready whenever the escort advances, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_rd_r_06",
         "text": "Proceeding on schedule.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.koin.afterbattle.open": [
       {
         "id": "uniq_koin_ab_o_01",
         "text": "Lawless dregs neutralized. Glad getting {enemy} out of our hair.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_ab_o_02",
         "text": "Ceremonial plate isn't masterwork, yet held together adequately against {enemy}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_ab_o_03",
         "text": "Fighting {enemy} firsthand explains why border captains beg for reinforcements.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_ab_o_04",
         "text": "Assaulting an Imperial diplomat constitutes terrorism; {enemy} paid the statutory price.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_koin_ab_o_05",
         "text": "Account for casualties promptly, {listener}. Good governance starts with survivors.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_ab_o_06",
         "text": "Competent, decisive work clearing {enemy}, {listener}. Makes my job easier.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_ab_o_07",
         "text": "Post sentries while bandaging; desperate remnants from {enemy} lack all honour.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_koin_ab_o_08",
         "text": "Do not bother stripping uniform rags off {enemy}; resale margins fetch pennies.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_ab_o_09",
         "text": "Order in the desert requires periodically reminding packs like {enemy} where power sits.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_ab_o_10",
         "text": "Check everyone's bindings and blades before resuming travel.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_ab_o_11",
         "text": "Clean engagement, minimal strategic disruption.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_ab_o_12",
         "text": "Stabilize the wounded and reform column.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.koin.afterbattle.reply": [
       {
         "id": "uniq_koin_ab_r_01",
         "text": "Efficiently handled, {listener}. Worthy of an Empire commendation.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_koin_ab_r_02",
@@ -384,7 +581,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_ab_r_03",
@@ -392,84 +591,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_ab_r_04",
         "text": "Dependable field execution out there, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_ab_r_05",
         "text": "{enemy} lacked discipline once organized steel answered.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_ab_r_06",
         "text": "Gather essential supplies and depart cleanly.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_koin_ab_r_07",
         "text": "Order restored to the route.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_ab_r_08",
         "text": "Ready when ranks form, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.koin.patching.open": [
       {
         "id": "uniq_koin_pat_o_01",
         "text": "Bind it neatly beneath the breastplate strap, {listener}. Much obliged.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_o_02",
         "text": "*Sigh*... Diplomatic status manifestly failed to impress that enemy blade.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_o_03",
         "text": "Steady hands, {listener}. Better medical care than half Heft's barracks.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_o_04",
         "text": "Tie the dressing firm; metal plates chafe loose bandages raw.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_o_05",
         "text": "Maintain perimeter watch while armour buckles sit loose, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_o_06",
         "text": "Attend frontline fighters next; my combat contribution remains admittedly modest.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_o_07",
         "text": "Pain is manageable. Clean order matters more.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_pat_o_08",
         "text": "Conserve spare linen prudently for remaining miles.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_o_09",
         "text": "Dressing secure. Thank you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_o_10",
         "text": "Ready to resume duties.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.koin.patching.reply": [
@@ -479,7 +710,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_r_02",
@@ -487,7 +720,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_r_03",
@@ -495,7 +730,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_koin_pat_r_04",
@@ -503,7 +740,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_r_05",
@@ -511,7 +750,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_r_06",
@@ -519,12 +760,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_r_07",
         "text": "Endure the knot tension briefly, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_r_08",
@@ -532,81 +777,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_r_09",
         "text": "Steady your balance before strapping weapons back on.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_pat_r_10",
         "text": "Fit for travel again, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.koin.grief.open": [
       {
         "id": "uniq_koin_grf_o_01",
         "text": "*Sigh*... Heavy loss. Capable, steady souls like {dead} hold everything together.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_grf_o_02",
         "text": "Palace reports reduce losses to ink numbers; watching {dead} fall hits starkly real.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_grf_o_03",
         "text": "{dead} carried out hard duty without theatrical boasting.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_grf_o_04",
         "text": "Order costs blood, and {dead} paid the steepest share here.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_grf_o_05",
         "text": "I shall see {dead}'s service remembered properly beyond barren sand.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_grf_o_06",
         "text": "Rest in dignified peace, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.koin.grief.reply": [
       {
         "id": "uniq_koin_grf_r_01",
         "text": "Genuine competence is irreplaceable, {listener}. Losing {dead} diminishes us.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_grf_r_02",
         "text": "Maintain discipline forward, {listener}; unravelling now squanders what {dead} protected.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_grf_r_03",
         "text": "Keep tighter guard spacing, {listener}. Cannot absorb another loss after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_grf_r_04",
         "text": "Stability and victory remain the truest monument to {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_grf_r_05",
         "text": "See {dead} interred respectfully before moving column.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_grf_r_06",
         "text": "Honouring {dead}'s duty, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.koin.crime.open": [
@@ -616,7 +891,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_crm_o_02",
@@ -625,7 +902,9 @@
         "when": {
           "crime": "FreeingPrisoners",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 2,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_crm_o_03",
@@ -634,7 +913,9 @@
         "when": {
           "crime": "AttackingNoble",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 2,
+        "domain": "Gain"
       },
       {
         "id": "uniq_koin_crm_o_04",
@@ -643,7 +924,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_crm_o_05",
@@ -651,7 +934,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_crm_o_06",
@@ -659,7 +944,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_crm_o_07",
@@ -667,7 +954,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_crm_o_08",
@@ -675,7 +964,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.koin.crime.reply": [
@@ -685,7 +976,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_crm_r_02",
@@ -693,7 +986,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_crm_r_03",
@@ -701,7 +996,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_crm_r_04",
@@ -709,12 +1006,16 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_crm_r_05",
         "text": "Defend ourselves strictly if watchmen draw lethal steel.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_crm_r_06",
@@ -722,39 +1023,53 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.koin.combat.taunt": [
       {
         "id": "uniq_koin_taunt_01",
         "text": "Attacking an Imperial diplomat carries a terrorism sentence! Stand down!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_taunt_02",
         "text": "Samurai, form line and crush these outlaws!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_taunt_03",
         "text": "{enemy} mistook diplomatic patience for lack of steel!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_taunt_04",
         "text": "For the stability of the Empire, put them down!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_taunt_05",
         "text": "Heavy ceremonial plate blocks clumsier swings than yours!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_taunt_06",
         "text": "{enemy} will scatter like leaderless bandits!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_koin_taunt_07",
@@ -762,44 +1077,60 @@
         "stance": "Wary",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_taunt_08",
         "text": "Lawless barbarians! Meet Imperial iron!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_taunt_09",
         "text": "Hold disciplined ranks and break their rush!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_taunt_10",
         "text": "{enemy} signed their own execution warrant!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_taunt_11",
         "text": "Heft's authority does not yield to rabble!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_taunt_12",
         "text": "Order prevails!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.koin.combat.ally_down": [
       {
         "id": "uniq_koin_ad_01",
         "text": "{subject} collapsed! Close escort ranks around {subject} immediately!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_ad_02",
         "text": "Stand away from {subject} in the Emperor's name!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_ad_03",
@@ -808,7 +1139,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_ad_04",
@@ -816,12 +1149,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_ad_05",
         "text": "Hold defensive formation over {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_ad_06",
@@ -829,17 +1166,23 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_ad_07",
         "text": "Strike {subject} again and face Imperial execution!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_ad_08",
         "text": "Pull {subject} safely behind our Samurai screen!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_ad_09",
@@ -847,108 +1190,252 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_ad_10",
         "text": "Hold steady, {subject}! Help is here!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.koin.intro.give": [
       {
         "id": "uniq_koin_int_g_01",
         "text": "Diplomat Koin of Heft. Lord Tengu stays busy, so Empire business passes through me.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_int_g_02",
         "text": "I am Koin, Imperial spokesperson. State your allegiance and business plainly.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_int_g_03",
         "text": "Koin. If you seek sensible discussion with the United Cities, you found the right desk.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_int_g_04",
         "text": "Diplomat Koin. Keep Holy Nation sermons and Anti-Slaver treason outside earshot.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_int_g_05",
         "text": "Call me Koin. Balancing Empire frontiers takes patience and plain speech.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_int_g_06",
         "text": "Koin of Heft's palace. Let us speak practically.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.koin.intro.reply": [
       {
         "id": "uniq_koin_int_r_01",
         "text": "Diplomat Koin. Reasonable travellers remain welcome across Empire roads, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_int_r_02",
         "text": "Keep balance in mind before toppling border rivals, {listener}. Safe travels.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_int_r_03",
         "text": "If you clear out Simion or Tinfist, {listener}, Heft rewards results.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_int_r_04",
         "text": "Do not provoke Lord Tengu's temper if you visit the palace, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_int_r_05",
         "text": "Noted your name cordially, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_koin_int_r_06",
         "text": "Orderly passage to you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.koin.any": [
       {
         "id": "uniq_koin_any_01",
         "text": "*Sigh*... Keeping both Lord Tengu and three hostile borders contained is full-time work.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_koin_any_02",
         "text": "Let the Holy Nation and Shek wear each other thin while our desert prospers.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_any_03",
         "text": "Ceremonial Samurai plate creaks every step, yet duty requires proper uniform.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_any_04",
         "text": "Monitoring the road ahead with administrative caution.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_any_05",
         "text": "Valtena, not 'Vlahahlena'... still echoes in my ears.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_koin_any_06",
         "text": "Smart diplomacy saves ten garrisons of wasted soldiers.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.koin.mask_strain.compliance": [
+      {
+        "id": "uniq_koin_msc_01",
+        "text": "*Sigh*... Yes, {listener}. Years serving Lord Tengu trained infinite compliance.",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_koin_msc_02",
+        "text": "Executing your directive, {listener}, while mentally drafting the damage treaty.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.koin.mask_strain.defiance": [
+      {
+        "id": "uniq_koin_msd_01",
+        "text": "Diplomatic immunity invoked, {listener}! Even Tengu never ordered ruin that stark!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_koin_msd_02",
+        "text": "Three-front imperial collapse starts with blunders like that, {listener}. Refused.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.koin.silence.reply": [
+      {
+        "id": "uniq_koin_sil_01",
+        "text": "[Koin exhales a long palace sigh under heavy Samurai plates, saying nothing.]",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_koin_sil_02",
+        "text": "[Rubs tired temples behind his gauntlet, letting silence speak volumes.]",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.koin.memory.snapped_at_ally": [
+      {
+        "id": "uniq_koin_snp_01",
+        "text": "Forgive my curtness earlier, {listener}. Heft crisis habits leaked onto the road.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_koin_snp_02",
+        "text": "Overworked diplomat's temper slipped back there, {listener}. Deeply regrettable.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.koin.stress": [
+      {
+        "id": "uniq_koin_str_01",
+        "text": "Ceremonial Samurai armour weighs forty pounds too much for crises this sharp!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_koin_str_02",
+        "text": "Maintain calm negotiation posture, {listener}, and blades ready when talks fail!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

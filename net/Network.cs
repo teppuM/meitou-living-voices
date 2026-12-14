@@ -249,7 +249,7 @@ internal static class LivingVoicesNet
     /// </summary>
     internal sealed class ViewCodec : ISnapshotExtraCodec<LivingVoicesView>
     {
-        const byte Format = 1;
+        const byte Format = 2;
         LivingVoicesView? _lastView;
         byte[]? _lastBytes;
         int _largestLogged;
@@ -295,6 +295,11 @@ internal static class LivingVoicesNet
                 w.Write((byte)p.Mood);
                 w.Write((byte)p.Rank);
                 w.Write(p.Place ?? "");
+                w.Write((byte)p.StressStyle);
+                w.Write(p.ValuesSummary ?? "");
+                w.Write(p.ScarsSummary ?? "");
+                w.Write((byte)p.Register);
+                w.Write((byte)p.Known);
                 w.Write(p.Traits.Count);
                 foreach (var t in p.Traits)
                 {
@@ -310,6 +315,7 @@ internal static class LivingVoicesNet
                     w.Write(b.Trust);
                     w.Write(b.Respect);
                     w.Write(b.RegardText ?? "");
+                    w.Write(b.Moniker ?? "");
                     w.Write(b.Memories.Count);
                     foreach (var m in b.Memories) w.Write(m ?? "");
                 }
@@ -350,14 +356,19 @@ internal static class LivingVoicesNet
                 var mood = (MoodKind)r.ReadByte();
                 var rank = (RankTier)r.ReadByte();
                 string place = r.ReadString();
+                var stressStyle = (StressArchetype)r.ReadByte();
+                string valuesSummary = r.ReadString();
+                string scarsSummary = r.ReadString();
+                var register = (VocabularyRegister)r.ReadByte();
+                var known = (ProfileKnowledge)r.ReadByte();
                 int tc = r.ReadInt32();
                 var traits = new List<TraitView>(tc);
                 for (int t = 0; t < tc; t++)
                 {
                     string tid = r.ReadString();
-                    bool known = r.ReadBoolean();
+                    bool tKnown = r.ReadBoolean();
                     var def = TraitCatalog.Find(tid);
-                    traits.Add(new TraitView(tid, def?.Name ?? tid, def?.Summary ?? "", known, def?.Social ?? false, def?.Criminal ?? false));
+                    traits.Add(new TraitView(tid, def?.Name ?? tid, def?.Summary ?? "", tKnown, def?.Social ?? false, def?.Criminal ?? false));
                 }
                 int bc = r.ReadInt32();
                 var bonds = new List<BondView>(bc);
@@ -367,12 +378,13 @@ internal static class LivingVoicesNet
                     string targetName = r.ReadString();
                     int bw = r.ReadInt32(), bt = r.ReadInt32(), br = r.ReadInt32();
                     string regard = r.ReadString();
+                    string moniker = r.ReadString();
                     int mc = r.ReadInt32();
                     var mems = new List<string>(mc);
                     for (int m = 0; m < mc; m++) mems.Add(r.ReadString());
-                    bonds.Add(new BondView(target, targetName, bw, bt, br, regard, mems));
+                    bonds.Add(new BondView(target, targetName, bw, bt, br, regard, mems, moniker));
                 }
-                var pv = new CharacterProfileView(id, lid, name, basePersonality, voice, culture, warmth, boldness, pride, cadence, mood, traits, bonds, rank, place);
+                var pv = new CharacterProfileView(id, lid, name, basePersonality, voice, culture, warmth, boldness, pride, cadence, mood, traits, bonds, rank, place, stressStyle, valuesSummary, scarsSummary, register, known);
                 byLid[lid] = pv;
                 if (!id.IsNone) byChar[id] = pv;
             }

@@ -1,22 +1,121 @@
 {
   "packId": "lv_unique_tinfist",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Acid",
+    "Across",
+    "Actuators",
     "Anti-Slavers",
+    "Apply",
+    "BOOM",
+    "Back",
+    "Bandages",
+    "Bo",
+    "Bolting",
+    "Break",
+    "Broke",
+    "Call",
+    "Careful",
     "Cat-Lon",
+    "Cat-Lon's",
+    "Cease",
+    "Conserve",
+    "Dark",
+    "Do",
+    "Drop",
+    "Dust",
     "Empire",
+    "Empty",
+    "Escort",
+    "FIST",
+    "Fighting",
+    "Fist",
+    "Flying",
+    "For",
+    "Four",
+    "Freedom",
+    "Gates",
+    "Gather",
     "Gatwood",
+    "Give",
+    "Greetings",
     "Grey",
+    "Gyroscopes",
+    "Haha",
+    "Halt",
+    "Heavy",
+    "Heroic",
+    "High",
+    "Hydraulics",
     "I",
+    "Inspect",
     "Jaegar",
+    "Jailbreak",
+    "Justice",
     "Kana",
+    "Kidnapping",
+    "Knuckle",
+    "Learned",
+    "Long",
     "Longen",
+    "Look",
+    "Lost",
+    "Magnificent",
+    "May",
+    "Minor",
+    "NO",
+    "Night",
+    "Nobody",
+    "Oil",
+    "Onward",
+    "Optics",
+    "Patching",
+    "Perimeter",
+    "Pile",
+    "Pull",
+    "Reinforced",
+    "Rest",
+    "Resting",
+    "Restored",
+    "SLAVER",
+    "SMASH",
+    "Scan",
+    "Seal",
     "Second",
+    "See",
+    "Sensors",
+    "Shakes",
+    "Skeleton",
+    "Slave",
+    "Solid",
+    "Solidarity",
+    "Someday",
     "Spring",
+    "Spring's",
+    "Stabilize",
+    "Stand",
+    "Stands",
     "Stobe",
+    "Stobe's",
+    "Striding",
+    "Supply",
+    "Survived",
+    "Swords",
+    "Tear",
+    "Tell",
     "Tengu",
+    "Thank",
     "Tinfist",
-    "Traders"
+    "Toppling",
+    "Touch",
+    "Traders",
+    "Unarmed",
+    "Visit",
+    "Watching",
+    "Wise",
+    "Witness",
+    "Wonder",
+    "Wonderful"
   ],
   "characterSets": [
     {
@@ -35,17 +134,23 @@
       {
         "id": "uniq_tinfist_tav_o_01",
         "text": "When you fight unarmed, nobody can ever disarm you, even chained! Perfect slave weapon!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_tav_o_02",
         "text": "Gatwood the Soft taught me undefeated martial arts! Granted, Gatwood never killed slavers!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_tav_o_03",
         "text": "Longen prices Tinfist at one hundred thousand cats! Let their Samurai try collecting!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_tav_o_04",
@@ -53,7 +158,9 @@
         "stance": "Accusing",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_tinfist_tav_o_05",
@@ -61,12 +168,16 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_tav_o_06",
         "text": "Cat-Lon and I once stood together... watching his fall proved tyranny always rots!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_tav_o_07",
@@ -74,12 +185,16 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_tinfist_tav_o_08",
         "text": "Grey frets over supply lines after camps burn; freedom sorts itself out eventually!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_tav_o_09",
@@ -87,7 +202,9 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_tav_o_10",
@@ -95,7 +212,9 @@
         "stance": "Bragging",
         "when": {
           "weather": "Acid"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_tav_o_11",
@@ -103,7 +222,9 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_tav_o_12",
@@ -112,7 +233,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_tav_o_13",
@@ -120,7 +243,9 @@
         "stance": "Bragging",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_tav_o_14",
@@ -128,19 +253,25 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       }
     ],
     "character.tinfist.tavern.reply": [
       {
         "id": "uniq_tinfist_tav_r_01",
         "text": "Haha! Heroic spirit, {listener}! Freedom rings louder already!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_tav_r_02",
         "text": "Grey handles cautious vetting; Tinfist handles punching slaver gates off their hinges!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_tav_r_03",
@@ -148,12 +279,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_tav_r_04",
         "text": "Swords snap and get confiscated; trained empty hands remain lethal forever, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_tav_r_05",
@@ -161,17 +296,23 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_tav_r_06",
         "text": "Longen calls freed captives 'wild ferals' because free mortals terrify tyrants!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_tav_r_07",
         "text": "One millennium fighting oppression and my actuators still swing full power, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_tav_r_08",
@@ -179,7 +320,9 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_tav_r_09",
@@ -187,12 +330,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_tav_r_10",
         "text": "Zero chains, zero masters! Ready whenever you call it, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_tav_r_11",
@@ -200,54 +347,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_tav_r_12",
         "text": "Onward for justice!!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.tinfist.road.open": [
       {
         "id": "uniq_tinfist_rd_o_01",
         "text": "Gates of {town}! Check immediately whether slave shops cage people inside!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_rd_o_02",
         "text": "Keep low entering {town}, {listener}; famous martial-arts Skeletons draw garrison panic!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_rd_o_03",
         "text": "Someday every town like {town} stands free like Spring without one slave quarry!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_rd_o_04",
         "text": "If nobles parade captives through {town}, my iron fists will rearrange their guards!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_rd_o_05",
         "text": "Zero servo wear across that entire march! Piston legs outlast empires!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_rd_o_06",
         "text": "High volcanic ridges round Stobe's Gamble trained our squad for rough climbs!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_rd_o_07",
         "text": "Scan the road for chained columns! Liberating one caravan makes the whole trek worthwhile!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_rd_o_08",
         "text": "I stand outer sentry! Skeleton optics never dim or drift offline!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_rd_o_09",
@@ -255,29 +422,39 @@
         "stance": "Reassuring",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_rd_o_10",
         "text": "Inspect repair kits and mortal medical supplies before resting!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_tinfist_rd_o_11",
         "text": "Every mile marched spreads hope to captives locked in stone camps!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_rd_o_12",
         "text": "Perimeter secured! Rest easy beside Tinfist!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.tinfist.road.reply": [
       {
         "id": "uniq_tinfist_rd_r_01",
         "text": "Striding point right beside you, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_rd_r_02",
@@ -285,96 +462,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_rd_r_03",
         "text": "Pile heavy gear onto my chassis; ancient hydraulics barely notice!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_rd_r_04",
         "text": "Solid camp position with clear rescue sightlines!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_rd_r_05",
         "text": "Give the word and the Fist of Justice rolls out, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_tinfist_rd_r_06",
         "text": "Marching for liberation!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.tinfist.afterbattle.open": [
       {
         "id": "uniq_tinfist_ab_o_01",
         "text": "BOOM!! {enemy} crumpled before unarmed martial arts!! Fist of Justice!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_tinfist_ab_o_02",
         "text": "Nobody disarms empty iron hands! {enemy} learned Gatwood's art the hard way!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_ab_o_03",
         "text": "If {enemy} carried prisoner keys or shackles, unlock everyone and smash the irons!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_ab_o_04",
         "text": "Check every mortal comrade immediately! Fragile allies need prompt care!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_ab_o_05",
         "text": "One hundred thousand cats Longen offers, and {enemy} couldn't dent my dustcoat!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_ab_o_06",
         "text": "Magnificent righteous fighting beside me against {enemy}, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_ab_o_07",
         "text": "Hold perimeter watch! Secondary slaver packs behind {enemy} hunt wounded heroes!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_ab_o_08",
         "text": "Every oppressor squad like {enemy} we flatten brings the Empire's chains closer to dust!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_ab_o_09",
         "text": "Sure, toppling tyrants causes messy confusion afterward, yet freedom finds a way!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_ab_o_10",
         "text": "Check my knuckles for dented plating... nope, solid ancient steel!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_ab_o_11",
         "text": "Gather medical kits off {enemy} for the next liberation raid!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_ab_o_12",
         "text": "Justice triumphs under open sky!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.tinfist.afterbattle.reply": [
       {
         "id": "uniq_tinfist_ab_r_01",
         "text": "Haha! Tyrants and bullies shatter every single clash, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_ab_r_02",
@@ -382,7 +595,9 @@
         "stance": "Reassuring",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_ab_r_03",
@@ -390,84 +605,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_ab_r_04",
         "text": "Heroic strikes out there, {listener}! Spring cheers your name!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_ab_r_05",
         "text": "{enemy} brought weapons against unstoppable martial technique!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_ab_r_06",
         "text": "Stabilize all injured comrades and march free!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_ab_r_07",
         "text": "Long live freedom!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_ab_r_08",
         "text": "Actuators primed and ready!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.tinfist.patching.open": [
       {
         "id": "uniq_tinfist_pat_o_01",
         "text": "Apply that repair kit briskly, {listener}! Justice cannot pause for bent struts!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_tinfist_pat_o_02",
         "text": "Heavy impact cracked my outer casing! Even thousand-year steel takes wear!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_o_03",
         "text": "Fine mechanical work, {listener}! Grey himself couldn't torque bolts cleaner!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_o_04",
         "text": "Seal that knuckle actuator snug; slaver helmets dent hard!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_pat_o_05",
         "text": "Keep watch outward while my chestplate sits unlatched, {listener}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_o_06",
         "text": "Conserve mortal medical kits for organics; Skeleton frames need only repair wrenches!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_o_07",
         "text": "Survived the Second Empire's collapse; one skirmish won't shut Tinfist down!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_o_08",
         "text": "Hydraulics reading full pressure again!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_o_09",
         "text": "Thank you, comrade! Fist of Justice returns online!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_pat_o_10",
         "text": "Good as new and twice as righteous!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.tinfist.patching.reply": [
@@ -477,7 +724,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_pat_r_02",
@@ -485,7 +734,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_pat_r_03",
@@ -493,7 +744,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_pat_r_04",
@@ -501,7 +754,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_r_05",
@@ -509,7 +764,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_r_06",
@@ -517,12 +774,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_r_07",
         "text": "No Anti-Slaver comrade gets left fallen behind! Hang firm, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_pat_r_08",
@@ -530,81 +791,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_r_09",
         "text": "Stabilize your balance before rejoining the vanguard, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_pat_r_10",
         "text": "Restored to fight oppression again, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.tinfist.grief.open": [
       {
         "id": "uniq_tinfist_grf_o_01",
         "text": "Across ten centuries I watched brave mortals fall... losing {dead} still weighs heavy.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_grf_o_02",
         "text": "Cat-Lon grew cold toward human loss; I refuse ever forgetting heroes like {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_grf_o_03",
         "text": "{dead} gave their brief mortal span fighting so strangers might walk unchained.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_grf_o_04",
         "text": "Even ancient iron feels hollow silence where {dead} stood beside us.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_grf_o_05",
         "text": "Every slave camp we smash hereafter falls as monument to {dead}!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_grf_o_06",
         "text": "Rest unchained forever, heroic {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.tinfist.grief.reply": [
       {
         "id": "uniq_tinfist_grf_r_01",
         "text": "{dead} lived and fell brighter than ten dynasties of Emperors, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_grf_r_02",
         "text": "Do not lose hope, {listener}; carrying liberation forward honours {dead} truest.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_grf_r_03",
         "text": "Stay behind my chassis guard, {listener}. Cannot lose another hero after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_grf_r_04",
         "text": "Spring's memory holds {dead} permanently among the liberators.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_grf_r_05",
         "text": "See {dead} laid to rest on free ground untouched by slavers, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_grf_r_06",
         "text": "Justice remembers {dead} always.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.tinfist.crime.open": [
@@ -614,7 +905,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_crm_o_02",
@@ -622,7 +915,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_crm_o_03",
@@ -630,7 +925,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "Jailbreak"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_crm_o_04",
@@ -638,7 +935,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "AttackingNoble"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_crm_o_05",
@@ -647,7 +946,9 @@
         "when": {
           "crime": "Kidnapping",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_crm_o_06",
@@ -656,7 +957,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_crm_o_07",
@@ -664,7 +967,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_crm_o_08",
@@ -672,7 +977,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.tinfist.crime.reply": [
@@ -682,7 +989,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_crm_r_02",
@@ -690,7 +999,9 @@
         "stance": "Bragging",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_crm_r_03",
@@ -698,96 +1009,132 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_crm_r_04",
         "text": "If Samurai charge over {crime}, my unarmed strikes clear the exit!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_crm_r_05",
         "text": "Escort lighter comrades behind my frame out the gate!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_crm_r_06",
         "text": "Freedom answers higher laws than Tengu's!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.tinfist.combat.taunt": [
       {
         "id": "uniq_tinfist_taunt_01",
         "text": "FIST OF JUSTICE!! Smash every chain to splinters!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_taunt_02",
         "text": "No weapon needed to cave slaver chestplates straight in!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_taunt_03",
         "text": "{enemy} cannot disarm empty iron hands!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_taunt_04",
         "text": "One hundred thousand cats bounty! Come try collecting it!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_taunt_05",
         "text": "Witness Gatwood's martial arts at thousand-year power!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_taunt_06",
         "text": "{enemy} served tyranny and crumbled like rust!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_taunt_07",
         "text": "Tell Longen and Tengu that Tinfist is coming for every camp!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_taunt_08",
         "text": "Flying kick of liberation!!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_taunt_09",
         "text": "{enemy} bounced off ancient Second Empire steel!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_taunt_10",
         "text": "Drop your shackles and run while your armour still holds!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_taunt_11",
         "text": "Unarmed, unchained, unstoppable!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_taunt_12",
         "text": "For freedom!!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.tinfist.combat.ally_down": [
       {
         "id": "uniq_tinfist_ad_01",
         "text": "{subject} fell! Nobody puts shackles on {subject}! Shield wall!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_ad_02",
         "text": "Back off {subject} and face Tinfist's fists!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_ad_03",
@@ -796,7 +1143,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_ad_04",
@@ -804,12 +1153,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_ad_05",
         "text": "Anti-Slavers leave zero heroes behind! Rally on {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_ad_06",
@@ -817,17 +1170,23 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_ad_07",
         "text": "Touch {subject} again and fly twenty yards backward!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_ad_08",
         "text": "Pull {subject} behind my dustcoat immediately!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_ad_09",
@@ -835,108 +1194,460 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_tinfist_ad_10",
         "text": "Hold firm, {subject}! Tinfist covers you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.tinfist.intro.give": [
       {
         "id": "uniq_tinfist_int_g_01",
         "text": "Haha! I am Tinfist of Spring! Tearing down slavery with two empty iron hands!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_int_g_02",
         "text": "Tinfist! Speak with Grey if you want formal vetting, or smash chains right beside me!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_int_g_03",
         "text": "Greetings, comrade! You stand before Tinfist, student of Gatwood and enemy of slavers!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_int_g_04",
         "text": "I am Tinfist! Long as you despise shackles, you are welcome in Spring!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_int_g_05",
         "text": "Tinfist here! One hundred thousand cats on my chassis and still swinging for justice!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_int_g_06",
         "text": "Call me Tinfist! Champion of everyone caged by tyrants!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.tinfist.intro.reply": [
       {
         "id": "uniq_tinfist_int_r_01",
         "text": "Wonderful meeting free spirits, {listener}! Smash a slaver padlock whenever able!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_int_r_02",
         "text": "Tinfist salutes you, {listener}! Train your empty hands so nobody ever disarms you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_int_r_03",
         "text": "Visit Grey up in Spring if you ever join our war on chains, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_int_r_04",
         "text": "Never kneel to Traders Guild bullies out there, {listener}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_int_r_05",
         "text": "May freedom light every horizon you cross, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_int_r_06",
         "text": "Onward in justice, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.tinfist.any": [
       {
         "id": "uniq_tinfist_any_01",
         "text": "Empty hands can never be disarmed, even stripped and shackled!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_tinfist_any_02",
         "text": "Wonder what Cat-Lon would say seeing me still fighting for mortals...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_tinfist_any_03",
         "text": "Sure, toppling slave lords gets messy, yet free air cures everything eventually!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_any_04",
         "text": "Optics scanning the horizon for chained caravans needing rescue.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_any_05",
         "text": "Gatwood taught peace; slavers unfortunately require flying iron kicks.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_tinfist_any_06",
         "text": "Spring stands high until the last cage on earth rusts shut!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
+      }
+    ],
+    "character.tinfist.mask_strain.compliance": [
+      {
+        "id": "uniq_tinfist_msc_01",
+        "text": "Careful, {listener}; bossing comrades around sounds dangerously like Guild overseers.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_msc_02",
+        "text": "Following your lead for team unity, {listener}, though freedom hates barked commands.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_msc_03",
+        "text": "Grey tells me to pick arguments wisely, so I'm marching... reluctantly!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.tinfist.mask_strain.defiance": [
+      {
+        "id": "uniq_tinfist_msd_01",
+        "text": "NO! Spent ten centuries breaking chains, {listener}; won't wear yours! Fist of Justice!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_msd_02",
+        "text": "Broke with Emperor Cat-Lon over tyranny! I refuse unjust orders flat, {listener}!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_msd_03",
+        "text": "Anti-Slavers follow conscience, never reckless strongmen! Stand down, {listener}!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.tinfist.silence.reply": [
+      {
+        "id": "uniq_tinfist_sil_01",
+        "text": "[Tinfist folds iron fists together, optics dim with thousand-year disappointment.]",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_tinfist_sil_02",
+        "text": "[Stands immovable as Spring granite, letting silent principle answer {listener}.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_tinfist_sil_03",
+        "text": "[Shakes his ancient metal head slowly without uttering one word.]",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.tinfist.memory.snapped_at_ally": [
+      {
+        "id": "uniq_tinfist_snp_01",
+        "text": "Whoa, my actuators ran way too hot barking at you earlier, {listener}! Sorry, comrade!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_tinfist_snp_02",
+        "text": "Fighting slavers for centuries leaves sharp edges; pardon my outburst earlier, {listener}!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_tinfist_snp_03",
+        "text": "Fist of Apology, {listener}! Heroes own up when they snap at true allies!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.tinfist.stress": [
+      {
+        "id": "uniq_tinfist_str_01",
+        "text": "Heavy odds just mean bigger justice when our fists break through! Hold strong!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_str_02",
+        "text": "Gatwood taught calm balance when surrounded: nobody can disarm bare iron fists!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_str_03",
+        "text": "Keep freed comrades behind my chassis, {listener}! Guild hounds won't take one!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_str_04",
+        "text": "Supply details look messy right now, sure, yet justice always finds a road!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "underStress": true
+        }
+      }
+    ],
+    "character.tinfist.scar.active.starvation_scarred": [
+      {
+        "id": "uniq_tinfist_sas_01",
+        "text": "Grey warned me liberating slave farms empties town granaries... guard mortal supplies!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_tinfist_sas_02",
+        "text": "Watching freed folk go short on provisions weighs heavier than iron shackles.",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.tinfist.scar.weathered.starvation_scarred": [
+      {
+        "id": "uniq_tinfist_sws_01",
+        "text": "Learned Grey's lesson well: haul extra grain crates alongside breaking chains!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_tinfist_sws_02",
+        "text": "Freedom needs full storehouses too; keeping our mortal crew provisioned comes first!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.tinfist.scar.active.betrayal_hardened": [
+      {
+        "id": "uniq_tinfist_sab_01",
+        "text": "Watching Cat-Lon turn tyrant broke my oldest trust... verify every new ally's deeds.",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_tinfist_sab_02",
+        "text": "Traders Guild plants paid informers everywhere; guard Spring's routes closely!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.tinfist.scar.weathered.betrayal_hardened": [
+      {
+        "id": "uniq_tinfist_swb_01",
+        "text": "Cat-Lon's fall hurt for centuries, yet comrades like {listener} prove hope survives!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_tinfist_swb_02",
+        "text": "Wise optics spot Guild spies without losing faith in liberation!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.tinfist.scar.active.battle_tested": [
+      {
+        "id": "uniq_tinfist_sat_01",
+        "text": "Knuckle plating dented smashing heavy samurai armour! Calibrating wrist servos!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_tinfist_sat_02",
+        "text": "Check every comrade for damage! Longen's mercenaries swing dirty when cornered!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.tinfist.scar.weathered.battle_tested": [
+      {
+        "id": "uniq_tinfist_swt_01",
+        "text": "A millennium of unarmed martial arts makes chaotic battle feel clear as kata.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_tinfist_swt_02",
+        "text": "No weapon to break, no chain strong enough to hold: steady Fist of Justice!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
+      }
+    ],
+    "character.tinfist.scar.active.mercy_touched": [
+      {
+        "id": "uniq_tinfist_sam_01",
+        "text": "You repaired this battered hundred-thousand-cat outlaw without hesitation! True heroism!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_tinfist_sam_02",
+        "text": "Even ancient liberators need lifting sometimes; your kindness recharged my core!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.tinfist.scar.weathered.mercy_touched": [
+      {
+        "id": "uniq_tinfist_swm_01",
+        "text": "Solidarity saved my chassis once, and solidarity will break every cage standing!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_tinfist_swm_02",
+        "text": "Justice isn't lone heroics: it's comrades mending each other across hard miles!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.tinfist.scar.active.limb_lost": [
+      {
+        "id": "uniq_tinfist_sal_01",
+        "text": "Lost a chassis limb?! Hah! Gatwood taught fighters to strike lethal regardless!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_tinfist_sal_02",
+        "text": "Gyroscopes compensating for missing hardware; single-fist kata still shatters chains!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.tinfist.scar.weathered.limb_lost": [
+      {
+        "id": "uniq_tinfist_swl_01",
+        "text": "Reinforced replacement arm hits slave shackles like falling meteors! Justice upgraded!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_tinfist_swl_02",
+        "text": "Tear off iron pieces and liberation still marches forward unstoppable!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ]
   }

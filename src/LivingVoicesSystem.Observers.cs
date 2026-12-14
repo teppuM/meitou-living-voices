@@ -34,12 +34,15 @@ public sealed partial class LivingVoicesSystem
             ulong aLid = world.LastingIds.GetOrGive(hit.Attacker).Value;
             ulong vLid = world.LastingIds.GetOrGive(hit.Victim).Value;
             EnsureProfile(world, aLid, attacker);
-            EnsureProfile(world, vLid, victim);
+            var vProf = EnsureProfile(world, vLid, victim);
+            vProf.NoteProvocation(aLid, 45, world.GameHours);
 
             if (TryGetOrCreateBond(world, vLid, aLid) is { } bond)
             {
                 bond.ApplySignal(SignalClass.Costly, dWarmth: -4, dTrust: -6, dRespect: -3, world.GameHours, signalTag: 10, mods: ModsFor(world, vLid, aLid));
                 bond.AddMemory(MemoryKind.FriendlyFire, world.GameHours, "", strength: 4);
+                if (bond.Trust <= -30)
+                    vProf.AcquireScar(FormativeScarKind.BetrayalHardened, DialogueName(attacker, aLid), world.GameHours);
             }
             if (ChronicleBridge.IsActive)
                 ChronicleBridge.RecordNotableEvent(
@@ -89,11 +92,13 @@ public sealed partial class LivingVoicesSystem
                 {
                     fb1.ApplySignal(SignalClass.Costly, 1, 2, 2, world.GameHours, graceTrust: 4, signalTag: 11, mods: ModsFor(world, aLid, allyLid));
                     fb1.AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
+                    TryEarnMoniker(world, aLid, allyLid, fb1, MemoryKind.FoughtTogether, ally.Race?.IsRobot ?? false);
                 }
                 if (TryGetOrCreateBond(world, allyLid, aLid) is { } fb2)
                 {
                     fb2.ApplySignal(SignalClass.Costly, 1, 2, 2, world.GameHours, graceTrust: 4, signalTag: 11, mods: ModsFor(world, allyLid, aLid));
                     fb2.AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
+                    TryEarnMoniker(world, allyLid, aLid, fb2, MemoryKind.FoughtTogether, attacker.Race?.IsRobot ?? false);
                 }
                 _dirty = true;
             }
@@ -142,6 +147,12 @@ public sealed partial class LivingVoicesSystem
             bond.ApplySignal(SignalClass.Costly, dWarmth: 6, dTrust: 8, dRespect: 4, world.GameHours,
                 graceWarmth: 12, graceTrust: 14, graceRespect: 6, signalTag: 12, mods: ModsFor(world, pLid, mLid));
             bond.AddMemory(MemoryKind.SavedMyLife, world.GameHours, "", strength: 6);
+            TryEarnMoniker(world, pLid, mLid, bond, MemoryKind.SavedMyLife, medic.Race?.IsRobot ?? false);
+            // Counter-experience: being patched up by a trusted ally weathers BetrayalHardened rather than deleting it.
+            if (bond.EffectiveTrust >= 25)
+                pProf.WeatherScar(FormativeScarKind.BetrayalHardened);
+            else if (bond.Warmth <= -15)
+                pProf.AcquireScar(FormativeScarKind.MercyTouched, DialogueName(medic, mLid), world.GameHours);
             if (ChronicleBridge.IsActive)
                 ChronicleBridge.RecordNotableEvent(
                     world, _data, "lv_saved_life", pPos, patient.StatusTown,
@@ -186,6 +197,7 @@ public sealed partial class LivingVoicesSystem
             bond.ApplySignal(SignalClass.Costly, dWarmth: 8, dTrust: 10, dRespect: 6, world.GameHours,
                 graceWarmth: 14, graceTrust: 16, graceRespect: 8, signalTag: 13, mods: ModsFor(world, vLid, cLid));
             bond.AddMemory(MemoryKind.CarriedMeOut, world.GameHours, "", strength: 7);
+            TryEarnMoniker(world, vLid, cLid, bond, MemoryKind.CarriedMeOut, carrier.Race?.IsRobot ?? false);
         }
         if (ChronicleBridge.IsActive)
             ChronicleBridge.RecordNotableEvent(
@@ -269,6 +281,7 @@ public sealed partial class LivingVoicesSystem
         ulong vLid = world.LastingIds.GetOrGive(change.Character).Value;
         var vProf = EnsureProfile(world, vLid, victim);
         SetTransientMood(vLid, MoodKind.Grim, world.Tick + MoodDurationTicks * 2);
+        vProf.AcquireScar(FormativeScarKind.LimbLost, string.IsNullOrWhiteSpace(change.PartName) ? "limb" : change.PartName, world.GameHours);
         if (victim.InCombat) Grow(world, vLid, slot, PersonalityGrowth.Axis.Pride, -40);
 
         var pos = table.Next[slot].Position;

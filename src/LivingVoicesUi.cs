@@ -98,36 +98,19 @@ public sealed class LivingVoicesUi : IUiExtension
     {
         var lid = context.Character.LastingId;
         if (lid.IsNone || !LivingVoicesSystem.View.ByLastingId.TryGetValue(lid.Value, out var pv)) yield break;
+        bool voiceKnown = (pv.Known & ProfileKnowledge.VoiceAndVocabulary) != 0;
+        bool baseKnown = (pv.Known & ProfileKnowledge.BasePersonality) != 0;
+        bool axesKnown = (pv.Known & ProfileKnowledge.AxesAndValues) != 0;
         string moodPart = pv.Mood == MoodKind.Steady ? "" : $" ({PersonalityProfile.MoodLabel(pv.Mood)})";
-        yield return new UiCharacterLine("Voice", $"{PersonalityProfile.VoiceLabel(pv.Voice)}{moodPart}",
-            Tooltip: $"Warmth {pv.Warmth:+0;-0;0}, Boldness {pv.Boldness:+0;-0;0}, Pride {pv.Pride:+0;-0;0}, Cadence {pv.Cadence:+0;-0;0}. Right-click -> Personality & bonds to inspect.");
-        yield return new UiCharacterLine("Personality", StockPersonality.NameOf(pv.BasePersonality),
-            Tooltip: "Kenshi's own personality for this character, from the game's data. It decides which voices and traits they roll; set those directly in the character editor to override it.");
-
-        if (pv.Traits.Count > 0)
-        {
-            var knownNames = new List<string>();
-            var tipLines = new List<string>();
-            int hidden = 0;
-            foreach (var t in pv.Traits)
-            {
-                if (t.Known)
-                {
-                    knownNames.Add(t.Name);
-                    tipLines.Add(string.IsNullOrEmpty(t.Summary) ? t.Name : $"{t.Name}: {t.Summary}");
-                }
-                else
-                {
-                    hidden++;
-                }
-            }
-            string value = knownNames.Count > 0
-                ? (hidden > 0 ? $"{string.Join(", ", knownNames)} (+{hidden} hidden)" : string.Join(", ", knownNames))
-                : (hidden == 1 ? "1 hidden" : $"{hidden} hidden");
-            if (hidden == 1) tipLines.Add("1 trait not yet known (revealed through behavior).");
-            else if (hidden > 1) tipLines.Add($"{hidden} traits not yet known (revealed through behavior).");
-            yield return new UiCharacterLine("Traits", value, Tooltip: string.Join("\n", tipLines));
-        }
+        string voiceVal = voiceKnown ? $"{PersonalityProfile.VoiceLabel(pv.Voice)}{moodPart}" : $"Unknown{moodPart}";
+        string voiceTip = axesKnown
+            ? $"Warmth {pv.Warmth:+0;-0;0}, Boldness {pv.Boldness:+0;-0;0}, Pride {pv.Pride:+0;-0;0}, Cadence {pv.Cadence:+0;-0;0}. Right-click -> Personality & bonds to inspect."
+            : "Uncovered through dialogue exchanges. Right-click -> Personality & bonds to inspect or reveal.";
+        yield return new UiCharacterLine("Voice", voiceVal, Tooltip: voiceTip);
+        yield return new UiCharacterLine("Personality", baseKnown ? StockPersonality.NameOf(pv.BasePersonality) : "Unknown",
+            Tooltip: baseKnown
+                ? "Kenshi's own personality for this character, uncovered through conversation."
+                : "Hidden until uncovered through dialogue exchanges (or revealed in Personality & bonds).");
     }
 
     static void Send(SimCommand cmd)
@@ -335,11 +318,19 @@ public sealed class LivingVoicesUi : IUiExtension
             return;
         }
 
+        bool voiceKnown = (focus.Known & ProfileKnowledge.VoiceAndVocabulary) != 0;
+        bool baseKnown = (focus.Known & ProfileKnowledge.BasePersonality) != 0;
+        bool stressKnown = (focus.Known & ProfileKnowledge.StressStyle) != 0;
+        bool axesKnown = (focus.Known & ProfileKnowledge.AxesAndValues) != 0;
+        bool scarsKnown = (focus.Known & ProfileKnowledge.Scars) != 0;
+
         var hdrRow = new UiNode(keys.Node("prof-hdr-row")) { Placement = P(UiLength.Fill, 24f), Style = keys.GroupHead };
+        string hdrVoice = voiceKnown ? PersonalityProfile.VoiceLabel(focus.Voice) : "Unknown voice";
+        string hdrBase = baseKnown ? StockPersonality.NameOf(focus.BasePersonality) : "Unknown personality";
         hdrRow.Children.Add(new UiNode(keys.Node("prof-hdr"), UiNodeKind.Label)
         {
             Placement = P(new UiLength(-64f, 1f), 24f, 0f, 0f), Style = keys.GroupHead,
-            Text = $"{HexBright}{Esc(focus.Name)}  {HexGold}· {PersonalityProfile.VoiceLabel(focus.Voice)}  {HexDim}· {StockPersonality.NameOf(focus.BasePersonality)} · {PersonalityProfile.CultureLabel(focus.Culture)} · Mood: {PersonalityProfile.MoodLabel(focus.Mood)}",
+            Text = $"{HexBright}{Esc(focus.Name)}  {HexGold}· {hdrVoice}  {HexDim}· {hdrBase} · {PersonalityProfile.CultureLabel(focus.Culture)} · Mood: {PersonalityProfile.MoodLabel(focus.Mood)}",
         });
         if (LivingVoicesSystem.View.ByLastingId.Count > 1)
         {
@@ -358,8 +349,10 @@ public sealed class LivingVoicesUi : IUiExtension
         var axesRow = new UiNode(keys.Node("prof-axes-row")) { Placement = P(UiLength.Fill, 24f), Pickable = false };
         axesRow.Children.Add(new UiNode(keys.Node("prof-axes"), UiNodeKind.Label)
         {
-            Placement = P(new UiLength(-148f, 1f), 22f, 0f, 1f), Style = keys.Text,
-            Text = $"  Warmth {AxisText(focus.Warmth)}   Boldness {AxisText(focus.Boldness)}   Pride {AxisText(focus.Pride)}   Cadence {AxisText(focus.Cadence)}",
+            Placement = P(new UiLength(-148f, 1f), 22f, 0f, 1f), Style = axesKnown ? keys.Text : keys.Note,
+            Text = axesKnown
+                ? $"  Warmth {AxisText(focus.Warmth)}   Boldness {AxisText(focus.Boldness)}   Pride {AxisText(focus.Pride)}   Cadence {AxisText(focus.Cadence)}"
+                : "  Temperament: Unknown (uncovered through dialogue exchanges)",
         });
         axesRow.Children.Add(new UiNode(keys.Node("rank-cycle-btn"), UiNodeKind.Button)
         {
@@ -370,10 +363,27 @@ public sealed class LivingVoicesUi : IUiExtension
         });
         scroll.Children.Add(axesRow);
 
-        // Traits block (known traits with summaries + count of hidden traits and one-click reveal button for inspection).
+        string vocabPart = voiceKnown ? IndividualityRoll.RegisterLabel(focus.Register) : "Unknown";
+        string stressPart = stressKnown ? focus.StressStyle.ToString() : "Unknown";
+        string valuesPart = axesKnown && !string.IsNullOrEmpty(focus.ValuesSummary) ? $"   Values: {Esc(focus.ValuesSummary)}" : "   Values: Unknown";
+        scroll.Children.Add(new UiNode(keys.Node("prof-indiv"), UiNodeKind.Label)
+        {
+            Placement = P(UiLength.Fill, 20f), Style = keys.Note,
+            Text = $"  Vocabulary: {vocabPart}   Stress style: {stressPart}{valuesPart}",
+        });
+        if (scarsKnown && !string.IsNullOrEmpty(focus.ScarsSummary))
+        {
+            scroll.Children.Add(new UiNode(keys.Node("prof-scars"), UiNodeKind.Label)
+            {
+                Placement = P(UiLength.Fill, 20f), Style = keys.Note,
+                Text = $"  Formative scars: {Esc(focus.ScarsSummary)}",
+            });
+        }
+
+        // Traits block + unified debug reveal button whenever any personality detail or trait is still hidden.
+        int hiddenCount = 0;
         if (focus.Traits.Count > 0)
         {
-            int hiddenCount = 0;
             for (int ti = 0; ti < focus.Traits.Count; ti++)
             {
                 var tr = focus.Traits[ti];
@@ -391,24 +401,27 @@ public sealed class LivingVoicesUi : IUiExtension
                     });
                 }
             }
-            if (hiddenCount > 0)
+        }
+        bool anyHiddenProfile = focus.Known != ProfileKnowledge.All;
+        if (hiddenCount > 0 || anyHiddenProfile)
+        {
+            string label = hiddenCount > 0
+                ? (hiddenCount == 1
+                    ? "  1 trait and other personality details not yet uncovered."
+                    : $"  {hiddenCount} traits and other personality details not yet uncovered.")
+                : "  Some personality details not yet uncovered through conversation.";
+            var hiddenRow = new UiNode(keys.Node("trait-hidden-row")) { Placement = P(UiLength.Fill, 22f), Pickable = false };
+            hiddenRow.Children.Add(new UiNode(keys.Node("trait-hidden"), UiNodeKind.Label)
             {
-                string label = hiddenCount == 1
-                    ? "  1 trait not yet known (revealed through behavior)."
-                    : $"  {hiddenCount} traits not yet known (revealed through behavior).";
-                var hiddenRow = new UiNode(keys.Node("trait-hidden-row")) { Placement = P(UiLength.Fill, 22f), Pickable = false };
-                hiddenRow.Children.Add(new UiNode(keys.Node("trait-hidden"), UiNodeKind.Label)
-                {
-                    Placement = P(new UiLength(-124f, 1f), 20f, 0f, 1f), Style = keys.Note,
-                    Text = label,
-                });
-                hiddenRow.Children.Add(new UiNode(keys.Node("trait-reveal-btn"), UiNodeKind.Button)
-                {
-                    Placement = P(112f, 20f, Right: 4f, Top: 1f), Style = keys.Small,
-                    Text = "Reveal hidden", Action = keys.Do, Argument = $"reveal:{focus.LastingId}",
-                });
-                scroll.Children.Add(hiddenRow);
-            }
+                Placement = P(new UiLength(-144f, 1f), 20f, 0f, 1f), Style = keys.Note,
+                Text = label,
+            });
+            hiddenRow.Children.Add(new UiNode(keys.Node("trait-reveal-btn"), UiNodeKind.Button)
+            {
+                Placement = P(136f, 20f, Right: 4f, Top: 1f), Style = keys.Small,
+                Text = "Reveal all (debug)", Action = keys.Do, Argument = $"reveal:{focus.LastingId}",
+            });
+            scroll.Children.Add(hiddenRow);
         }
 
         // Live topic test bar
@@ -469,10 +482,11 @@ public sealed class LivingVoicesUi : IUiExtension
                 Placement = P(150f, 20f, 6f, 3f), Style = keys.Small,
                 Text = Esc(b.TargetName), Action = keys.Do, Argument = $"focus:{b.TargetId}",
             });
+            string monikerNote = string.IsNullOrEmpty(b.Moniker) ? "" : $"  (calls \"{Esc(b.Moniker)}\")";
             row.Children.Add(new UiNode(keys.Node($"bond-reg-{i}"), UiNodeKind.Label)
             {
                 Placement = P(new UiLength(-166f, 1f), 20f, 162f, 3f), Style = keys.Text,
-                Text = Esc(b.RegardText),
+                Text = $"{Esc(b.RegardText)}{monikerNote}",
             });
             if (b.Memories.Count > 0)
             {

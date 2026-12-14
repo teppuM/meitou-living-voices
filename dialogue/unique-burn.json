@@ -1,16 +1,105 @@
 {
   "packId": "lv_unique_burn",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Acid",
+    "Agreed",
+    "Anchoring",
+    "Ancient",
+    "Another",
+    "Appreciate",
+    "Asked",
+    "Bandits",
+    "Break",
     "Burn",
+    "Call",
+    "Careless",
+    "Centuries",
+    "Chassis",
+    "Checks",
+    "Clamping",
+    "Clear",
     "Deadlands",
+    "Did",
+    "Disarm",
+    "Discrete",
+    "Drawing",
+    "Dressing",
+    "Drop",
+    "Endure",
+    "Fair",
     "Floodlands",
+    "Form",
+    "Gates",
+    "Gauze",
+    "Glad",
+    "Ground",
+    "Guarded",
+    "Halt",
     "I",
+    "Intact",
+    "Iron",
+    "Joint",
+    "Keeping",
+    "Left",
+    "Let's",
+    "Living",
+    "Long",
+    "Lower",
+    "Maximum",
+    "Minor",
+    "Misplaced",
+    "Morning",
+    "Mortals",
+    "Name's",
+    "Night",
+    "Nobody",
+    "Noted",
     "Obedience",
+    "Observant",
     "Okran",
+    "Open",
+    "Operational",
+    "Optical",
+    "Pack",
+    "Patrols",
+    "Perimeter's",
+    "Pleasant",
+    "Poor",
+    "Quick",
+    "Reached",
+    "Removing",
+    "Repair",
+    "Repairs",
+    "Resupply",
+    "Return",
+    "Rusty",
+    "Scan",
+    "Scanning",
+    "Seal",
+    "Sealing",
     "Second",
+    "Seen",
+    "Sensors",
     "Skeleton",
-    "Skeletons"
+    "Skeletons",
+    "Sound",
+    "Standing",
+    "Steady",
+    "Step",
+    "Stopping",
+    "Survived",
+    "Sweep",
+    "Take",
+    "Tend",
+    "Took",
+    "Travelling",
+    "Turrets",
+    "Walk",
+    "Watched",
+    "Watching",
+    "Well",
+    "Worn"
   ],
   "characterSets": [
     {
@@ -32,17 +121,23 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_burn_tav_o_02",
         "text": "Every hit trims maximum chassis integrity a fraction. Good spending what's left exploring.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_o_03",
         "text": "Mortals call sunken labs 'lost ruins'; half of 'em were ordinary supply depots once.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_o_04",
@@ -50,7 +145,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_o_05",
@@ -58,12 +155,16 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_burn_tav_o_06",
         "text": "Always keep spare repair kits stocked. First aid wraps do zero for iron frames.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_o_07",
@@ -71,7 +172,9 @@
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_o_08",
@@ -79,7 +182,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_burn_tav_o_09",
@@ -87,7 +192,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_o_10",
@@ -96,7 +203,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_o_11",
@@ -104,7 +213,9 @@
         "stance": "Neutral",
         "when": {
           "morning": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_o_12",
@@ -112,7 +223,9 @@
         "stance": "Reassuring",
         "when": {
           "weather": "Acid,Gas,Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_o_13",
@@ -120,7 +233,9 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_o_14",
@@ -128,29 +243,39 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.burn.tavern.reply": [
       {
         "id": "uniq_burn_tav_r_01",
         "text": "Sound reasoning. Centuries reward practical habits.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_burn_tav_r_02",
         "text": "Agreed. My frame's ready whenever the march resumes.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_r_03",
         "text": "Seen impatient expeditions vanish in the Floodlands ignoring advice like that.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_r_04",
         "text": "Fair plan. Beats standing stationary waiting to seize up.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_r_05",
@@ -158,7 +283,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_tav_r_06",
@@ -166,7 +293,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_r_07",
@@ -174,17 +303,23 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_r_08",
         "text": "No rush, no wasted motion. Proper explorer's pace.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_r_09",
         "text": "Long as repair kits hold out, count my blade in.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_r_10",
@@ -192,29 +327,39 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_r_11",
         "text": "Noted. Adjusting stride.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_tav_r_12",
         "text": "Let's see what lies past the next ridge.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       }
     ],
     "character.burn.road.open": [
       {
         "id": "uniq_burn_rd_o_01",
         "text": "{town} ahead. Let's inspect what passes for civilization this century.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_o_02",
         "text": "Gates of {town}. Check local attitudes toward Skeletons before strolling deep.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_o_03",
@@ -222,32 +367,44 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_o_04",
         "text": "Resupply repair kits in {town} while trade counters stand open.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_burn_rd_o_05",
         "text": "Reached our marker intact. Good discipline across rough country.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_o_06",
         "text": "Halt reached. Inspect pack latches and joint seals before resting.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_o_07",
         "text": "Long leg behind us. My servos held cleaner than expected.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_o_08",
         "text": "Sweep surrounding rocks first. Ruin scavengers trail unwary halts.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_o_09",
@@ -255,7 +412,9 @@
         "stance": "Wary",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_burn_rd_o_10",
@@ -263,7 +422,9 @@
         "stance": "Wary",
         "when": {
           "wanted": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_o_11",
@@ -271,12 +432,16 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_o_12",
         "text": "Ground looks stable enough for a halt. Take stock.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.burn.road.reply": [
@@ -286,7 +451,9 @@
         "stance": "Neutral",
         "when": {
           "prevStance": "Neutral,Reassuring"
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_burn_rd_r_02",
@@ -294,12 +461,16 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_r_03",
         "text": "Another stretch of the living world mapped clean.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_r_04",
@@ -307,29 +478,39 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_rd_r_05",
         "text": "Good arriving alongside steady travelers, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_rd_r_06",
         "text": "Standing first watch. Skeletons require zero rest.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.burn.afterbattle.open": [
       {
         "id": "uniq_burn_ab_o_01",
         "text": "{enemy} tested worn iron and broke first. Acceptable trade.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_burn_ab_o_02",
         "text": "Asked {enemy} silently if they were bandits; their swing answered plain.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_o_03",
@@ -337,27 +518,37 @@
         "stance": "Wary",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_o_04",
         "text": "Tend mortal wounds first! Skeleton wear waits far longer than mortal injuries.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_o_05",
         "text": "Disarm downed fighters from {enemy} before sorting salvage.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_o_06",
         "text": "{enemy} fought without patience. Old explorer habits still hold.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_o_07",
         "text": "Scan surrounding ridges in case {enemy} had trailing patrols.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_o_08",
@@ -365,27 +556,37 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_o_09",
         "text": "Check pouches on {enemy} for repair kits or compact trade goods.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_burn_ab_o_10",
         "text": "Rusty cleaver or fine steel, reach and timing still decide fights.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_o_11",
         "text": "Glad our company came through {enemy} unbroken.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_o_12",
         "text": "Clear this ground steady before scavengers circle.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.burn.afterbattle.reply": [
@@ -395,7 +596,9 @@
         "stance": "Reassuring",
         "when": {
           "prevStance": "Neutral,Reassuring"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_r_02",
@@ -403,12 +606,16 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_r_03",
         "text": "{enemy} left serviceable scrap behind.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_r_04",
@@ -416,7 +623,9 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_ab_r_05",
@@ -424,84 +633,116 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_r_06",
         "text": "Quick chassis check, then ready to march.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_r_07",
         "text": "No fatal losses. Worth every dent.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_r_08",
         "text": "Perimeter's calm. Finish repairs and dressings.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_r_09",
         "text": "Old combat subroutines still function adequately.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_ab_r_10",
         "text": "Pack the salvage and press on.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.burn.patching.open": [
       {
         "id": "uniq_burn_pat_o_01",
         "text": "Took direct wear on that chest plate. Apply the repair kit steady, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_o_02",
         "text": "Always kept my tower stocked with repair kits for moments right like this.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_o_03",
         "text": "Maximum integrity drops a fraction per dent, yet clamping keeps me walking.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_o_04",
         "text": "Seal that hydraulic line first, {listener}. Oil loss slows swing torque.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_o_05",
         "text": "Appreciate skilled maintenance on an aging frame, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_o_06",
         "text": "Not shutting down on this ridge yet. Tighten that shoulder pin.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_o_07",
         "text": "Clean weld work, {listener}. Better than solo tower repairs.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_o_08",
         "text": "Chassis housing holds firm again. Good hands.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_o_09",
         "text": "Minor structural wear. Worth the price of seeing open roads.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_burn_pat_o_10",
         "text": "Operational again. Thank you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.burn.patching.reply": [
@@ -511,7 +752,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_r_02",
@@ -519,7 +762,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_r_03",
@@ -527,7 +772,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_r_04",
@@ -535,12 +782,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_burn_pat_r_05",
         "text": "Steady now, {listener}. Careful maintenance keeps explorers alive.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_r_06",
@@ -548,7 +799,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_r_07",
@@ -556,7 +809,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_r_08",
@@ -564,7 +819,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_pat_r_09",
@@ -572,76 +829,104 @@
         "stance": "Neutral",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_pat_r_10",
         "text": "Repairs complete, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.burn.grief.open": [
       {
         "id": "uniq_burn_grf_o_01",
         "text": "Left solitude knowing mortal lives pass brief, yet losing {dead} weighs deep.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_grf_o_02",
         "text": "Long memory archives preserve {dead} clearer than stone monuments.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_grf_o_03",
         "text": "Watched whole eras vanish, and {dead}'s absence still stands stark.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_grf_o_04",
         "text": "{dead} showed why the living world remained worth walking one final time.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_grf_o_05",
         "text": "Quiet rank beside me where {dead} travelled.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_grf_o_06",
         "text": "I'll carry {dead}'s record intact until my own frame finally shuts down.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.burn.grief.reply": [
       {
         "id": "uniq_burn_grf_r_01",
         "text": "Take steady comfort where possible, {listener}. {dead} walked admirably.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_grf_r_02",
         "text": "Ancient memory holds {dead} permanent alongside us, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_grf_r_03",
         "text": "Stay close inside formation, {listener}. Guarding what {dead} helped build.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_grf_r_04",
         "text": "{dead} faced harsh ground without faltering. Worth honouring quietly.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_grf_r_05",
         "text": "Endure one league after another for {dead}, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_grf_r_06",
         "text": "Standing watch while you grieve {dead}, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.burn.crime.open": [
@@ -651,7 +936,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_o_02",
@@ -659,7 +946,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Violence"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_o_03",
@@ -667,7 +956,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Trespassing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_o_04",
@@ -675,12 +966,16 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_burn_crm_o_05",
         "text": "Hold there. That's {crime} in full sight of witnesses.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_o_06",
@@ -688,7 +983,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_o_07",
@@ -696,7 +993,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_o_08",
@@ -704,7 +1003,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.burn.crime.reply": [
@@ -714,7 +1015,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_r_02",
@@ -723,7 +1026,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_r_03",
@@ -731,7 +1036,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_r_04",
@@ -739,7 +1046,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_r_05",
@@ -747,86 +1056,118 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_crm_r_06",
         "text": "Quiet withdrawal. Now.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.burn.combat.taunt": [
       {
         "id": "uniq_burn_taunt_01",
         "text": "Bandits after all? Then I strike before you pull us down!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_taunt_02",
         "text": "Survived Floodlands iron spiders; {enemy} won't dismantle me!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_taunt_03",
         "text": "Worn iron still cleaves careless raiders clean!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_taunt_04",
         "text": "{enemy} mistook an aging Skeleton for easy scrap!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_taunt_05",
         "text": "Not shutting down for amateurs!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_taunt_06",
         "text": "Centuries of reach and leverage behind this swing!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_burn_taunt_07",
         "text": "Drop your blades and walk back alive!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_taunt_08",
         "text": "{enemy} threw brittle steel against old alloy!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_taunt_09",
         "text": "Poor footing, telegraphed strike!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_taunt_10",
         "text": "Did {enemy} truly think numbers alone break heavy iron?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_taunt_11",
         "text": "Hold the line! Old frames anchor firm!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_taunt_12",
         "text": "Another raider pack broken on ancient steel.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.burn.combat.ally_down": [
       {
         "id": "uniq_burn_ad_01",
         "text": "{subject} went down! Stepping forward to shield them!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_ad_02",
         "text": "Clear back from {subject} immediately!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_ad_03",
@@ -835,7 +1176,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_ad_04",
@@ -844,7 +1187,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": true
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_ad_05",
@@ -852,7 +1197,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_ad_06",
@@ -860,123 +1207,267 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_ad_07",
         "text": "Nobody falls unguarded here! Cover {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_ad_08",
         "text": "Form tight guard round {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_ad_09",
         "text": "Break through my plating before touching {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_burn_ad_10",
         "text": "Hold steady over {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.burn.intro.give": [
       {
         "id": "uniq_burn_int_g_01",
         "text": "I'm Burn. Left my tower in the Floodlands to walk the world again.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_int_g_02",
         "text": "Call me Burn. Not a bandit, assuming you aren't one either.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_int_g_03",
         "text": "Name's Burn. Old explorer seeing what this age built.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_int_g_04",
         "text": "Burn. Peaceful travels suit an aging frame fine.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_int_g_05",
         "text": "I'm Burn. Plenty of lost treasure out there without fighting strangers.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_int_g_06",
         "text": "Burn here. Fair greetings on open road.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.burn.intro.reply": [
       {
         "id": "uniq_burn_int_r_01",
         "text": "Burn. Well met on the trail, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_int_r_02",
         "text": "I'm Burn, {listener}. Watch out for iron spiders if heading toward Floodlands.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_int_r_03",
         "text": "Call me Burn. Civil encounters remain refreshing across any era, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_int_r_04",
         "text": "Name's Burn, {listener}. Safe roads ahead.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_int_r_05",
         "text": "Fair travels to your company, {listener}. I'm Burn.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_int_r_06",
         "text": "Burn here, {listener}. Walk steady.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.burn.any": [
       {
         "id": "uniq_burn_any_01",
         "text": "Floodlands ruins hold rich relics for crews patient around spider bots.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_any_02",
         "text": "Every league walked beats standing silent waiting to rust shut.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_any_03",
         "text": "Old maps change names, yet ridges and iron wrecks stay familiar.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_burn_any_04",
         "text": "Keep repair kits accessible before crossing deep country.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_any_05",
         "text": "Living company moves loud, fast, and strangely admirable.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_burn_any_06",
         "text": "Sensors clear across the approach.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.burn.mask_strain.compliance": [
+      {
+        "id": "uniq_burn_msc_01",
+        "text": "Complying, {listener}, though centuries of ruin expeditions argue against that call.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_burn_msc_02",
+        "text": "Proceeding as instructed. Youthful haste rarely heeds ancient observation.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.burn.mask_strain.defiance": [
+      {
+        "id": "uniq_burn_msd_01",
+        "text": "No, {listener}. I left Floodlands retirement to observe life, not march into folly.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_burn_msd_02",
+        "text": "Two millennia teach when a commander loses perspective, {listener}. Directive refused.",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.burn.silence.reply": [
+      {
+        "id": "uniq_burn_sil_01",
+        "text": "[Burn gazes across the waste with dim, ancient optics, saying nothing.]",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_burn_sil_02",
+        "text": "[Checks a worn actuator joint quietly, letting historical silence answer.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.burn.memory.snapped_at_ally": [
+      {
+        "id": "uniq_burn_snp_01",
+        "text": "Forgive my dry impatience earlier, {listener}. Old circuits grow brusque under hazard.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_burn_snp_02",
+        "text": "Misplaced sharpness back there, {listener}. Travelling beside living crew remains welcome.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.burn.stress": [
+      {
+        "id": "uniq_burn_str_01",
+        "text": "Floodlands ruins held worse mechanical ambushes than this. Conserve motion and watch.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_burn_str_02",
+        "text": "Keep fragile organics behind my chassis frame while pressure peaks, {listener}.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

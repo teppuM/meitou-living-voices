@@ -47,6 +47,8 @@ public enum MemoryKind : byte
     Hardened = 15,
     WarmedUp = 16,
     Humbled = 17,
+    // Spillover apology: speaker snapped harshly at a warm ally from displaced anger and wants to make amends once cooled.
+    SnappedAtAlly = 18,
 }
 
 /// <summary>
@@ -88,6 +90,7 @@ public sealed record SharedMemory(MemoryKind Kind, double GameHours, string Deta
         MemoryKind.Hardened => "Grew harder",
         MemoryKind.WarmedUp => "Warmed up",
         MemoryKind.Humbled => "Was humbled",
+        MemoryKind.SnappedAtAlly => "Snapped at them in anger",
         _ => "None",
     };
 
@@ -96,10 +99,10 @@ public sealed record SharedMemory(MemoryKind Kind, double GameHours, string Deta
     /// </summary>
     public static bool FitsTopic(MemoryKind kind, DialogueTopic topic) => topic switch
     {
-        DialogueTopic.PatchingUp => kind is MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.PutMeToBed or MemoryKind.FriendlyFire or MemoryKind.SawMeFall,
-        DialogueTopic.AfterBattle => kind is MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.UnresolvedExchange or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled,
-        DialogueTopic.RoadArrival => kind is MemoryKind.SharedRoads or MemoryKind.RecruitedTogether or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled,
-        DialogueTopic.TavernChatter => kind is MemoryKind.UnresolvedExchange or MemoryKind.SharedRoads or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.RecruitedTogether or MemoryKind.FreedFromCage or MemoryKind.SavedMyLife or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled,
+        DialogueTopic.PatchingUp => kind is MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.PutMeToBed or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.SnappedAtAlly,
+        DialogueTopic.AfterBattle => kind is MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.UnresolvedExchange or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly,
+        DialogueTopic.RoadArrival => kind is MemoryKind.SharedRoads or MemoryKind.RecruitedTogether or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly,
+        DialogueTopic.TavernChatter => kind is MemoryKind.UnresolvedExchange or MemoryKind.SharedRoads or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.RecruitedTogether or MemoryKind.FreedFromCage or MemoryKind.SavedMyLife or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly,
         DialogueTopic.Grief => kind is MemoryKind.LostMutualFriend or MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.SharedRoads,
         DialogueTopic.CrimeReaction => kind is MemoryKind.WitnessedCrime or MemoryKind.UnresolvedExchange or MemoryKind.FreedFromCage or MemoryKind.FriendlyFire,
         DialogueTopic.CombatTaunt => kind is MemoryKind.FoughtTogether or MemoryKind.FriendlyFire or MemoryKind.WitnessedCrime,
@@ -184,6 +187,9 @@ public sealed class BondRecord
 
     /// <summary>True once the observer has been introduced to (or shares a faction/history with) the target and knows their name.</summary>
     public bool Acquainted { get; set; }
+
+    /// <summary>Earned dyadic nickname or epithet this observer uses for the target (saved since format 8; empty if none).</summary>
+    public string Moniker { get; set; } = "";
 
     public int EffectiveWarmth => Math.Clamp(Warmth + GraceWarmth, -100, 100);
     public int EffectiveTrust => Math.Clamp(Trust + GraceTrust, -100, 100);
@@ -303,9 +309,21 @@ public sealed class BondRecord
         // Cheap positive talk is discounted when Trust is low (or observer is Paranoid); Gullible never discounts cheap talk.
         bool discountPositive = signalClass == SignalClass.Cheap && !mods.Gullible && (EffectiveTrust <= -20 || mods.Paranoid);
 
-        Warmth = ApplyAxisStep(Warmth, ScaleDelta(dWarmth, repeatDivisor, discountPositive));
-        Trust = ApplyAxisStep(Trust, ScaleDelta(dTrust, repeatDivisor, discountPositive));
-        Respect = ApplyAxisStep(Respect, ScaleDelta(dRespect, repeatDivisor, discountPositive));
+        // Expectation-violation shock: costly betrayals against positive Trust or Warmth cut sharply through inertia.
+        int effWarmth = ScaleDelta(dWarmth, repeatDivisor, discountPositive);
+        int effTrust = ScaleDelta(dTrust, repeatDivisor, discountPositive);
+        int effRespect = ScaleDelta(dRespect, repeatDivisor, discountPositive);
+        if (signalClass == SignalClass.Costly)
+        {
+            if (effTrust <= -5 && Trust > 0)
+                effTrust = Math.Clamp(effTrust * (100 + Trust * 3 / 2) / 100, -45, -1);
+            if (effWarmth <= -5 && Warmth > 0)
+                effWarmth = Math.Clamp(effWarmth * (100 + Warmth) / 100, -40, -1);
+        }
+
+        Warmth = ApplyAxisStep(Warmth, effWarmth);
+        Trust = ApplyAxisStep(Trust, effTrust);
+        Respect = ApplyAxisStep(Respect, effRespect);
 
         if (signalClass == SignalClass.Costly)
         {
@@ -503,6 +521,7 @@ public sealed class BondRecord
             w.Write(m.Strength);
         }
         w.Write(Acquainted);
+        w.Write(Moniker ?? "");
     }
 
     public static BondRecord Read(BinaryReader r, int saveVersion = 4)
@@ -532,6 +551,8 @@ public sealed class BondRecord
         for (int n = r.ReadInt32(); n > 0; n--)
             bond.Memories.Add(new SharedMemory((MemoryKind)r.ReadByte(), r.ReadDouble(), r.ReadString(), r.ReadInt32()));
         bond.Acquainted = saveVersion >= 4 ? r.ReadBoolean() : true;
+        if (saveVersion >= 8)
+            bond.Moniker = r.ReadString();
         return bond;
     }
 
@@ -548,6 +569,7 @@ public sealed class BondRecord
         hasher.Add((int)RecentSignalTag);
         hasher.Add(RecentSignalCount);
         hasher.Add(Acquainted);
+        hasher.Add(Rng.StableHash(Moniker ?? ""));
         hasher.Add(Memories.Count);
         foreach (var m in Memories)
         {

@@ -1,20 +1,102 @@
 {
   "packId": "lv_unique_mukai_the_mountain",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Anchor",
+    "Anchoring",
+    "Another",
+    "Approach",
+    "Armour",
+    "Bedrock",
+    "Bind",
+    "Bolts",
+    "Bracing",
+    "Breathe",
+    "Bring",
+    "Call",
+    "Carry",
+    "Cold",
+    "Confront",
+    "Conserve",
     "Cross",
+    "Cross-forged",
+    "Cutpurse",
+    "Dark",
+    "Dishonourable",
+    "Distasteful",
+    "Drawing",
+    "Dressing",
+    "Dust",
+    "Endure",
     "Esata",
+    "Face",
+    "Feeble",
+    "Feel",
+    "Garrisons",
+    "Gates",
+    "Gather",
+    "Give",
+    "Halt",
+    "Head-on",
+    "Heavy",
+    "Holding",
     "Holy",
+    "Honour",
     "I",
+    "Immovable",
+    "Inspect",
     "Kral",
+    "Kral's",
+    "Lay",
+    "Let",
+    "Live",
+    "Long",
+    "Low",
+    "Masterwork",
+    "May",
+    "Medics",
+    "Meets",
     "Mountain",
+    "Mountains",
     "Mukai",
+    "Night",
+    "None",
     "Okranite",
     "Okranites",
+    "Out",
     "Phoenix",
+    "Place",
+    "Plating",
+    "Pull",
+    "Ready",
+    "Respect",
+    "Rest",
+    "Restock",
+    "Root",
+    "Scanning",
+    "Scars",
+    "Set",
     "Shek",
+    "Signal",
+    "Slaver",
+    "Smashing",
+    "Sneaking",
+    "Solid",
     "Squin",
-    "Stenn"
+    "Stalemates",
+    "Stand",
+    "Standing",
+    "Staunch",
+    "Steady",
+    "Stenn",
+    "Step",
+    "Strong",
+    "Takes",
+    "Tend",
+    "Unmovable",
+    "Unyielding",
+    "Walls",
+    "Watching"
   ],
   "characterSets": [
     {
@@ -35,17 +117,23 @@
       {
         "id": "uniq_mukai_the_mountain_tav_o_01",
         "text": "Cross forged this heavy axe in ages past. Only mountain shoulders swing it true.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_02",
         "text": "Stalemates rot warrior spirit slow. Sooner or later, iron must face the Holy Nation.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_03",
         "text": "Mountains do not step aside for storms or armies. Stand rooted.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_04",
@@ -53,7 +141,9 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_05",
@@ -61,7 +151,9 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_06",
@@ -69,17 +161,23 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_07",
         "text": "Let the Phoenix dread Shek succession; drop one leader and a heavier peak rises.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_08",
         "text": "Masterwork plate and ancient iron demand relentless daily conditioning.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_09",
@@ -87,7 +185,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_10",
@@ -95,7 +195,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_11",
@@ -103,7 +205,9 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_12",
@@ -112,7 +216,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_13",
@@ -120,7 +226,9 @@
         "stance": "Neutral",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_o_14",
@@ -128,19 +236,25 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.mukai_the_mountain.tavern.reply": [
       {
         "id": "uniq_mukai_the_mountain_tav_r_01",
         "text": "Solid words, {listener}. Back them with unyielding stance.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_02",
         "text": "Confront danger head-on rather than waiting behind crumbling truce lines.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_03",
@@ -148,12 +262,16 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_04",
         "text": "Place me dead centre when enemy lines advance, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_05",
@@ -161,17 +279,23 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_06",
         "text": "If Esata's truce ever shatters, Squin's warriors will not kneel.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_07",
         "text": "Heavy iron settles arguments cleaner than diplomats.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_08",
@@ -179,7 +303,9 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_09",
@@ -187,64 +313,88 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_10",
         "text": "Armour strapped, Meitou edge gleaming. Ready.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_11",
         "text": "Hold tight discipline until blades meet.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_tav_r_12",
         "text": "March forward, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.mukai_the_mountain.road.open": [
       {
         "id": "uniq_mukai_the_mountain_rd_o_01",
         "text": "Gates of {town}. Heavy vanguard leads so nobody doubts our strength.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_02",
         "text": "Inspect {town}'s approaches, {listener}. Fortresses fall when outer roads go soft.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_03",
         "text": "We enter {town} standing immovable as bedrock.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_04",
         "text": "Restock supplies in {town} swiftly; garrisons grow sluggish sitting still.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_05",
         "text": "Long march in full heavy plate barely slows conditioned bone.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_06",
         "text": "Set watch on high stone where charges break uphill against us.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_07",
         "text": "Stenn Desert taught one law: endure heat, carry iron, never retreat.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_08",
         "text": "I anchor first watch. Rest behind solid steel, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_09",
@@ -252,29 +402,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_10",
         "text": "Check weapon bindings and legplates now before dawn contact.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_11",
         "text": "Another league crossed without yielding an inch.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_o_12",
         "text": "Halt grounded firm. Stand ready.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.mukai_the_mountain.road.reply": [
       {
         "id": "uniq_mukai_the_mountain_rd_r_01",
         "text": "Anchoring the vanguard beside you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_r_02",
@@ -282,96 +442,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_r_03",
         "text": "Give heaviest loads to strongest shoulders. Simple order.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_r_04",
         "text": "Bedrock footing here makes a sound camp.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_r_05",
         "text": "Signal whenever the column pushes forward, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_rd_r_06",
         "text": "Unmovable and ready.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.mukai_the_mountain.afterbattle.open": [
       {
         "id": "uniq_mukai_the_mountain_ab_o_01",
         "text": "{enemy} crashed against the Mountain and shattered!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_02",
         "text": "One clean sweep of Cross-forged steel split {enemy} wide open!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_03",
         "text": "Head-on confrontation breaks cowards faster than ten seasons of waiting.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_04",
         "text": "Check every warrior's wounds first. Strong lines protect their own.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_05",
         "text": "{enemy} lacked the mass and courage to move our centre one step.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_06",
         "text": "You stood unshaken beside heavy iron against {enemy}, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_07",
         "text": "Hold perimeter guard! Stragglers from {enemy} may test our flanks.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_08",
         "text": "Let word reach Blister Hill how swiftly {enemy} fell here.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_09",
         "text": "Masterwork plate shrugged off {enemy} while ancient steel finished them.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_10",
         "text": "Gather usable weapons and medkits before marching onward.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_11",
         "text": "Kral's children were forged for decisive clashes just like that.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_o_12",
         "text": "Clean the axe blade and reform vanguard order.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.mukai_the_mountain.afterbattle.reply": [
       {
         "id": "uniq_mukai_the_mountain_ab_r_01",
         "text": "Immovable front, broken foe, {listener}. Proper Shek war.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_r_02",
@@ -379,7 +575,9 @@
         "stance": "Neutral",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_r_03",
@@ -387,84 +585,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_r_04",
         "text": "Unyielding strikes out there, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_r_05",
         "text": "{enemy} broke like dry shale under a boulder.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_r_06",
         "text": "Bind wounds promptly so momentum holds.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_r_07",
         "text": "The Mountain stands undefeated.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_ab_r_08",
         "text": "Ready to advance, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.mukai_the_mountain.patching.open": [
       {
         "id": "uniq_mukai_the_mountain_pat_o_01",
         "text": "Bind it tight around the plate seam, {listener}. Heavy swings pull loose knots.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_o_02",
         "text": "Takes far deeper cuts than this to topple Mukai the Mountain.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_o_03",
         "text": "Steady hands, {listener}. Clean warrior triage.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_o_04",
         "text": "Pull firm pressure over the gash and tie off briskly.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_o_05",
         "text": "Watch the approaches while I unbuckle this pauldron, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_o_06",
         "text": "Tend lighter-armoured comrades next once bleeding halts.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_o_07",
         "text": "Scars under Masterwork plate mark battles faced squarely.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_o_08",
         "text": "Conserve bandages cleanly. Campaigns run long.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_o_09",
         "text": "Dressing holds. Hand me the Fragment Axe.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_o_10",
         "text": "My thanks, {listener}. Vanguard resumes.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.mukai_the_mountain.patching.reply": [
@@ -474,7 +704,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_r_02",
@@ -482,7 +714,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_r_03",
@@ -490,7 +724,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_r_04",
@@ -498,7 +734,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_r_05",
@@ -506,7 +744,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_r_06",
@@ -514,12 +754,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_r_07",
         "text": "Live to swing iron again, {listener}. Knot holds solid.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_r_08",
@@ -527,81 +771,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_r_09",
         "text": "Steady your footing before lifting weapons.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_pat_r_10",
         "text": "Stand firm again, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.mukai_the_mountain.grief.open": [
       {
         "id": "uniq_mukai_the_mountain_grf_o_01",
         "text": "Even mountains lose sheer rock to time and iron... {dead} stood tall.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_grf_o_02",
         "text": "{dead} faced the enemy square without turning one inch.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_grf_o_03",
         "text": "Heavy silence where {dead} anchored our flank.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_grf_o_04",
         "text": "Kral's hall welcomes warriors who fell immovable like {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_grf_o_05",
         "text": "My axe carries {dead}'s weight into the next enemy line.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_grf_o_06",
         "text": "Rest unbowed in stone and honour, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.mukai_the_mountain.grief.reply": [
       {
         "id": "uniq_mukai_the_mountain_grf_r_01",
         "text": "{dead} died facing forward as true kin, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_grf_r_02",
         "text": "Root your feet deeper for {dead}, {listener}. Never yield.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_grf_r_03",
         "text": "Stay beside my guard, {listener}. None else falls after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_grf_r_04",
         "text": "We answer {dead}'s loss with crushing resolve.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_grf_r_05",
         "text": "Lay {dead} beneath clean stone before marching.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_grf_r_06",
         "text": "Honour endures for {dead}, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.mukai_the_mountain.crime.open": [
@@ -611,7 +885,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_o_02",
@@ -619,7 +895,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_o_03",
@@ -628,7 +906,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_o_04",
@@ -636,7 +916,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_o_05",
@@ -644,7 +926,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_o_06",
@@ -652,7 +936,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_o_07",
@@ -660,7 +946,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_o_08",
@@ -668,7 +956,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.mukai_the_mountain.crime.reply": [
@@ -678,7 +968,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_r_02",
@@ -686,7 +978,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_r_03",
@@ -694,12 +988,16 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_r_04",
         "text": "Heavy steel ready if patrols bar our exit over {crime}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_r_05",
@@ -707,7 +1005,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_crm_r_06",
@@ -715,81 +1015,111 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.mukai_the_mountain.combat.taunt": [
       {
         "id": "uniq_mukai_the_mountain_taunt_01",
         "text": "Face Mukai the Mountain! Break yourselves upon stone and Cross steel!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_02",
         "text": "Confront me head-on if your spine holds!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_03",
         "text": "{enemy} struck bedrock with brittle twigs!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_04",
         "text": "Zero retreat! Not half a step!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_05",
         "text": "Feel the full arc of ancient Meitou iron!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_06",
         "text": "{enemy} will be crushed flat beneath Squin's vanguard!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_07",
         "text": "Okranites and raiders alike shatter against the Mountain!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_08",
         "text": "Bring your heaviest champion forward!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_09",
         "text": "Feeble blows bounce off Masterwork plate!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_10",
         "text": "{enemy} cannot move what refuses to yield!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_11",
         "text": "Stand and take total war!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_taunt_12",
         "text": "The Mountain crushes all!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.mukai_the_mountain.combat.ally_down": [
       {
         "id": "uniq_mukai_the_mountain_ad_01",
         "text": "{subject} fell! Plant shields like bedrock around {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_ad_02",
         "text": "Step away from {subject} and face the Mountain!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_ad_03",
@@ -798,7 +1128,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_ad_04",
@@ -806,12 +1138,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_ad_05",
         "text": "None pass my reach to strike {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_ad_06",
@@ -819,17 +1155,23 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_ad_07",
         "text": "Approach {subject} and get cleaved through armour and bone!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_ad_08",
         "text": "Pull {subject} behind my heels now!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_ad_09",
@@ -837,108 +1179,246 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_ad_10",
         "text": "Endure, {subject}! The Mountain shields you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.mukai_the_mountain.intro.give": [
       {
         "id": "uniq_mukai_the_mountain_int_g_01",
         "text": "I am Mukai the Mountain. My axe faces enemies head-on.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_int_g_02",
         "text": "Mukai the Mountain. Masterwork plate, Cross-forged steel, zero retreat.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_int_g_03",
         "text": "You stand before Mukai the Mountain of the Shek.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_int_g_04",
         "text": "Call me Mukai. Speak plainly and stand tall.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_int_g_05",
         "text": "Mukai the Mountain. Built to hold when storms break.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_int_g_06",
         "text": "I am Mukai. Respect goes to warriors who confront danger square.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.mukai_the_mountain.intro.reply": [
       {
         "id": "uniq_mukai_the_mountain_int_r_01",
         "text": "Mukai. Hold your ground firm on harsh roads, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_int_r_02",
         "text": "Solid stance on you, {listener}. Walk unbowed.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_int_r_03",
         "text": "May your steel never flinch from head-on trials, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_int_r_04",
         "text": "The Mountain remembers steadfast warriors, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_mukai_the_mountain_int_r_05",
         "text": "Stand immovable out there, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_int_r_06",
         "text": "Honour on your road, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.mukai_the_mountain.any": [
       {
         "id": "uniq_mukai_the_mountain_any_01",
         "text": "Cross-forged weight on my back and bedrock resolve underneath.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_any_02",
         "text": "Mountains neither boast nor bend; they simply outlast the storm.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_any_03",
         "text": "Cold truces crack eventually; heavy steel must stay ready.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_mukai_the_mountain_any_04",
         "text": "Scanning the northern passes with unblinking patience.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_mukai_the_mountain_any_05",
         "text": "Confront hardship square and watch lesser threats scatter.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_mukai_the_mountain_any_06",
         "text": "Squin and Kral's blood endure while one peak stands upright.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.mukai_the_mountain.mask_strain.compliance": [
+      {
+        "id": "uniq_mukai_the_mountain_msc_01",
+        "text": "Advancing as agreed, {listener}, though mountains do not take hurried barking.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_msc_02",
+        "text": "Holding line under your call, {listener}. Earn command through vanguard weight.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.mukai_the_mountain.mask_strain.defiance": [
+      {
+        "id": "uniq_mukai_the_mountain_msd_01",
+        "text": "Immovable stone refuses dishonourable blunders, {listener}! Command rejected!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_msd_02",
+        "text": "Mukai faces enemies head-on, {listener}, never as someone's whipped thrall!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.mukai_the_mountain.silence.reply": [
+      {
+        "id": "uniq_mukai_the_mountain_sil_01",
+        "text": "[Mukai stands planted like Squin bedrock, Meitou Fragment Axe resting silent.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_sil_02",
+        "text": "[Meets {listener}'s gaze with heavy, unyielding warrior silence.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.mukai_the_mountain.memory.snapped_at_ally": [
+      {
+        "id": "uniq_mukai_the_mountain_snp_01",
+        "text": "Heavy words struck rough earlier, {listener}. Frontline pressure spoke, not malice.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_snp_02",
+        "text": "Respect holds firm between us, {listener}; disregard my earlier rumble.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.mukai_the_mountain.stress": [
+      {
+        "id": "uniq_mukai_the_mountain_str_01",
+        "text": "Let storms and zealots crash full force! Mountains never step backward!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_str_02",
+        "text": "Anchor your flank against my Masterwork plate, {listener}. Nothing breaks through.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

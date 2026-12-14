@@ -1,16 +1,83 @@
 {
   "packId": "lv_unique_hamut",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Agreed",
+    "Back",
+    "Barkeep",
+    "Bolts",
+    "Call",
+    "Careful",
+    "Clamping",
+    "Clear",
+    "Count",
+    "Cruel",
+    "Cut",
+    "Damn",
+    "Dark",
+    "Decent",
+    "Don't",
+    "Drop",
+    "Dry",
+    "Easy",
     "Empire",
+    "Eyes",
+    "Fair",
+    "Finish",
+    "For",
+    "Form",
+    "Gates",
+    "Get",
+    "Grit",
     "Hamut",
+    "Hand",
+    "Help",
+    "Hurts",
     "I",
+    "Just",
+    "Lean",
+    "Let",
+    "Let's",
+    "Lost",
+    "Made",
     "Miu",
+    "Name's",
+    "Nobody",
+    "Oil",
     "Okranites",
+    "Open",
+    "Patch",
+    "Patched",
+    "Pull",
+    "Put",
+    "Ready",
+    "Rest",
+    "Right",
+    "Say",
+    "Scan",
+    "Search",
     "Shark",
+    "She",
+    "Sitting",
+    "Slaver",
     "Slavers",
+    "Slip",
+    "Smash",
+    "Solid",
+    "Spits",
+    "Stand",
+    "Steady",
+    "Stealing",
+    "Step",
+    "Swallow",
     "Swamp",
-    "Traders"
+    "Thanks",
+    "Touch",
+    "Traders",
+    "Wasn't",
+    "Watching",
+    "Wipe",
+    "Wrap"
   ],
   "characterSets": [
     {
@@ -29,7 +96,9 @@
       {
         "id": "uniq_hamut_tav_o_01",
         "text": "Every time I see shackles on a road, my hand goes straight for my hilt.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_o_02",
@@ -37,12 +106,16 @@
         "stance": "Somber",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_o_03",
         "text": "Sitting idle in Shark never broke a single slave collar. Glad we're moving.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_tav_o_04",
@@ -50,7 +123,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_o_05",
@@ -58,22 +133,30 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_o_06",
         "text": "Slavers took my wife and called it lawful commerce. Law means nothing to scum.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_tav_o_07",
         "text": "Keep Miu and the back line close when patrols pass, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_o_08",
         "text": "A strong squad is the only language flesh-traders respect.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hamut_tav_o_09",
@@ -81,7 +164,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_tav_o_10",
@@ -89,12 +174,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_o_11",
         "text": "I promised I'd live on and pull their camps down brick by brick.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_o_12",
@@ -103,7 +192,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_o_13",
@@ -111,24 +202,32 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_o_14",
         "text": "Every mile stronger brings us closer to smashing slave pens open.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.hamut.tavern.reply": [
       {
         "id": "uniq_hamut_tav_r_01",
         "text": "Say the word when slavers cross our trail, {listener}. I'm ready.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_tav_r_02",
         "text": "Agreed. Nobody takes any of ours in chains while I draw breath.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_tav_r_03",
@@ -136,7 +235,9 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_hamut_tav_r_04",
@@ -144,17 +245,23 @@
         "stance": "Bragging",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_r_05",
         "text": "Hard truth, {listener}. Still beats pretending this world plays fair.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_hamut_tav_r_06",
         "text": "I won't let anger make me reckless. Clean steel hits harder than blind rage.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_r_07",
@@ -162,7 +269,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_r_08",
@@ -170,69 +279,95 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_r_09",
         "text": "One broken shackle at a time. We will see it done.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_r_10",
         "text": "Count my blade in whenever the odds turn ugly, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_r_11",
         "text": "Finish our rest, then march.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_tav_r_12",
         "text": "Right beside you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hamut.road.open": [
       {
         "id": "uniq_hamut_rd_o_01",
         "text": "Gates of {town}. Check whether slave traders run cages inside.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hamut_rd_o_02",
         "text": "Keep tight ranks entering {town}, {listener}. Nobody walks off alone.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_o_03",
         "text": "Made {town} with every comrade free and standing. Good road.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_rd_o_04",
         "text": "If manhunters work {town}'s roads, let 'em learn to cross the street.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_o_05",
         "text": "Solid march. Everyone still keeping pace in the rear?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_o_06",
         "text": "Scan the ridge for chained columns or slaver scouts before halting.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_rd_o_07",
         "text": "Dry ground feels cleaner than Shark's boardwalks ever did.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_o_08",
         "text": "I'll stand outer watch first. Rest your legs, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_o_09",
@@ -240,29 +375,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_o_10",
         "text": "Every hard march builds the strength I lacked when they took her.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_o_11",
         "text": "Check canteens and medkits before unrolling gear.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_o_12",
         "text": "Clear horizon so far. Stay sharp anyway.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hamut.road.reply": [
       {
         "id": "uniq_hamut_rd_r_01",
         "text": "Right behind you, {listener}. Watching our rear trail.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_r_02",
@@ -270,96 +415,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_r_03",
         "text": "Hand me the heavy load if someone's lagging, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_r_04",
         "text": "Good spot to catch breath and check edges.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hamut_rd_r_05",
         "text": "Ready to push forward on your mark.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_rd_r_06",
         "text": "Nobody gets left behind on this road.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hamut.afterbattle.open": [
       {
         "id": "uniq_hamut_ab_o_01",
         "text": "{enemy} hit dirt! Nobody's dragging a single one of us off!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_o_02",
         "text": "If {enemy} carried shackles, smash every pair into scrap!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_o_03",
         "text": "Still standing, {listener}? Good. Nobody gets taken on my watch.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_o_04",
         "text": "{enemy} preyed on lone travelers. Met a real squad instead.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ab_o_05",
         "text": "My blade's getting steadier every fight. Closer to settling old scores.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_o_06",
         "text": "Check our back rank fast! Make sure {enemy} didn't clip anyone deep!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_o_07",
         "text": "Every bully like {enemy} we put down leaves these roads safer.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_o_08",
         "text": "Search {enemy} for cage keys or supplies, then move clear.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_ab_o_09",
         "text": "Keep watch up while bandaging. Vultures trail behind {enemy}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_o_10",
         "text": "She never had armed comrades standing beside her. You lot do.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ab_o_11",
         "text": "Clean work, {listener}. Held our ground start to finish.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_o_12",
         "text": "Wipe the blood off and check straps before marching.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hamut.afterbattle.reply": [
       {
         "id": "uniq_hamut_ab_r_01",
         "text": "Damn straight, {listener}. Free and standing.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_ab_r_02",
@@ -367,7 +548,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_ab_r_03",
@@ -375,84 +558,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hamut_ab_r_04",
         "text": "Good fierce swinging out there, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_r_05",
         "text": "{enemy} learned quick we don't fold.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_r_06",
         "text": "Help me get the injured patched up first, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_ab_r_07",
         "text": "One more fight survived together.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ab_r_08",
         "text": "Ready to move once cuts are bound.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hamut.patching.open": [
       {
         "id": "uniq_hamut_pat_o_01",
         "text": "Wrap it firm, {listener}. I've still got slaver accounts to settle.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_pat_o_02",
         "text": "Thanks. Can't help anyone if I bleed out in the dust.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_o_03",
         "text": "Grit and gauze, {listener}. Pull the knot tight.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_o_04",
         "text": "Better taking steel up front than letting 'em reach our back line.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_o_05",
         "text": "Steady hands, {listener}. Appreciate it.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_o_06",
         "text": "Hurts less than sitting helpless back in Shark ever did.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_o_07",
         "text": "Patch anyone hurt worse once this bleeding stops.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_o_08",
         "text": "Just a flesh gash. My sword arm still lifts fine.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_o_09",
         "text": "Thanks for having my back, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_o_10",
         "text": "Good wrap. Hand me my weapon.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hamut.patching.reply": [
@@ -462,7 +677,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_pat_r_02",
@@ -470,7 +687,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_r_03",
@@ -478,7 +697,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_r_04",
@@ -486,7 +707,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_r_05",
@@ -494,7 +717,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_r_06",
@@ -502,12 +727,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_r_07",
         "text": "I swore nobody else gets lost while I'm standing. Hang on, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_r_08",
@@ -515,81 +744,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_r_09",
         "text": "Lean on my shoulder if you're still unsteady, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_pat_r_10",
         "text": "Patched and whole. Watch your guard next clash.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.hamut.grief.open": [
       {
         "id": "uniq_hamut_grf_o_01",
         "text": "Not another good soul... losing {dead} tears old scars wide open.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_grf_o_02",
         "text": "{dead} died free beside comrades, never in chains. Hold onto that.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_grf_o_03",
         "text": "I swore I'd keep everyone safe this time. Sorry, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_grf_o_04",
         "text": "Cruel world keeps taking the decent ones like {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_grf_o_05",
         "text": "We carry {dead}'s fight forward with everything left in us.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_grf_o_06",
         "text": "Rest free and unchained, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.hamut.grief.reply": [
       {
         "id": "uniq_hamut_grf_r_01",
         "text": "I know how hollow that ache feels, {listener}. Remember {dead} proud.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_grf_r_02",
         "text": "Don't let grief rot into despair, {listener}. Live on for {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_grf_r_03",
         "text": "Stay near me on the road, {listener}. Not losing you after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_grf_r_04",
         "text": "{dead} stood for this squad until the end. Never forget it.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_grf_r_05",
         "text": "Let's bury {dead} clear of scavengers and slavers alike.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_grf_r_06",
         "text": "We march on for {dead}, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.hamut.crime.open": [
@@ -599,7 +858,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_crm_o_02",
@@ -607,7 +868,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Kidnapping"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_crm_o_03",
@@ -615,7 +878,9 @@
         "stance": "Reassuring",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_crm_o_04",
@@ -623,7 +888,9 @@
         "stance": "Reassuring",
         "when": {
           "crime": "Jailbreak"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_crm_o_05",
@@ -632,7 +899,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_crm_o_06",
@@ -640,7 +909,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_crm_o_07",
@@ -649,7 +920,9 @@
         "when": {
           "crime": "Stealing",
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_crm_o_08",
@@ -657,7 +930,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.hamut.crime.reply": [
@@ -667,7 +942,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_crm_r_02",
@@ -675,12 +952,16 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_crm_r_03",
         "text": "If slaver guards rush us over {crime}, my blade's already out.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_crm_r_04",
@@ -688,7 +969,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_crm_r_05",
@@ -696,86 +979,118 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_crm_r_06",
         "text": "Not letting anyone slap cuffs on this squad.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.hamut.combat.taunt": [
       {
         "id": "uniq_hamut_taunt_01",
         "text": "No chains! No cages! Come taste free iron!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_taunt_02",
         "text": "You won't lay one finger on my squad!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_taunt_03",
         "text": "{enemy} preyed on the weak! Try fighting back against steel!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_taunt_04",
         "text": "Every slaver and bandit bleeds the exact same red!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_taunt_05",
         "text": "Step closer and pay for every broken life!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hamut_taunt_06",
         "text": "{enemy} picked a fight with the wrong man!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_taunt_07",
         "text": "Drop in the dirt where predators belong!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_taunt_08",
         "text": "Nobody takes my people! Nobody!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_taunt_09",
         "text": "Swallow cold iron, you scum!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_taunt_10",
         "text": "{enemy} will break right here!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_taunt_11",
         "text": "Stand between me and freedom and get cut down!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_taunt_12",
         "text": "For everyone you bastards ever chained!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.hamut.combat.ally_down": [
       {
         "id": "uniq_hamut_ad_01",
         "text": "{subject} is down! Nobody drags {subject} off while I breathe!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ad_02",
         "text": "Back off {subject}, you bastards! Fight me!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ad_03",
@@ -784,7 +1099,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ad_04",
@@ -792,12 +1109,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ad_05",
         "text": "Form up over {subject}! Zero captives taken from this squad!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ad_06",
@@ -805,17 +1126,23 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ad_07",
         "text": "Touch {subject} and lose your head!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ad_08",
         "text": "Pull {subject} behind my guard! Move!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ad_09",
@@ -823,108 +1150,262 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_ad_10",
         "text": "Stay with us, {subject}! We don't leave comrades!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.hamut.intro.give": [
       {
         "id": "uniq_hamut_int_g_01",
         "text": "Name's Hamut. If you hate slavers half as much as I do, we'll get along.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_int_g_02",
         "text": "I'm Hamut. Left Shark looking for comrades strong enough to break chains.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_int_g_03",
         "text": "Hamut. Honest blade, zero patience for flesh-traders.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hamut_int_g_04",
         "text": "Call me Hamut. Long as you don't deal in slaves, speak freely.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_int_g_05",
         "text": "Hamut here. Marching with free folk and keeping 'em free.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_int_g_06",
         "text": "I'm Hamut. Keep your steel clean and your people unchained.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.hamut.intro.reply": [
       {
         "id": "uniq_hamut_int_r_01",
         "text": "Hamut. Walk free and watch out for manhunters, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_int_r_02",
         "text": "Good meeting decent folk on hard roads, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_int_r_03",
         "text": "Keep clear of Slave Traders out there, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_hamut_int_r_04",
         "text": "Fair travels to you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_int_r_05",
         "text": "Hamut remembers straight-dealing travelers, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_int_r_06",
         "text": "Stay sharp and stay unchained, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.hamut.any": [
       {
         "id": "uniq_hamut_any_01",
         "text": "This breeze... sometimes I swear it still carries her scent.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_hamut_any_02",
         "text": "Every slaver patrol we outgrow is one step closer to real justice.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_any_03",
         "text": "Watching our flanks. Manhunters love careless columns.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_hamut_any_04",
         "text": "Good squad, free air, sharp iron. Worth fighting to protect.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_any_05",
         "text": "Slavers twist everything they touch; we refuse to break.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_hamut_any_06",
         "text": "Eyes up and blades loose in the scabbard.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.hamut.mask_strain.compliance": [
+      {
+        "id": "uniq_hamut_msc_01",
+        "text": "Doing it, {listener}, though barking orders like slave-drivers turns my stomach.",
+        "stance": "Grumbling",
+        "specificity": 2,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_hamut_msc_02",
+        "text": "Marching where told, {listener}. Just never forget we're free partners here.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.hamut.mask_strain.defiance": [
+      {
+        "id": "uniq_hamut_msd_01",
+        "text": "Stop right there, {listener}! Swore nobody wears overseer boots over me or Miu!",
+        "stance": "Accusing",
+        "specificity": 2,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_hamut_msd_02",
+        "text": "Lost my wife to chain-men barking like that! Order refused flat, {listener}!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.hamut.silence.reply": [
+      {
+        "id": "uniq_hamut_sil_01",
+        "text": "[Hamut stares grimly down the trail, jaw locked tight around old grief.]",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_hamut_sil_02",
+        "text": "[Spits dry dust aside and keeps silent watch over the rear flank.]",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "robot": false,
+          "inSettlement": false
+        }
+      }
+    ],
+    "character.hamut.memory.snapped_at_ally": [
+      {
+        "id": "uniq_hamut_snp_01",
+        "text": "Damn, {listener}, sorry I barked rough earlier. Bad memories bled into the road.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_hamut_snp_02",
+        "text": "Wasn't mad at you back there, {listener}; slaver country puts my teeth raw.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.hamut.stress": [
+      {
+        "id": "uniq_hamut_str_01",
+        "text": "Nobody gets dragged away in chains while I'm breathing! Stay tight, {listener}!",
+        "stance": "Accusing",
+        "specificity": 2,
+        "domain": "Loyalty",
+        "when": {
+          "underStress": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_hamut_str_02",
+        "text": "Bad odds just mean swinging twice as fierce so every comrade walks out free!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

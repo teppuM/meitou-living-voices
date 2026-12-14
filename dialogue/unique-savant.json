@@ -1,23 +1,139 @@
 {
   "packId": "lv_unique_savant",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Acid",
+    "Adapted",
+    "Admirable",
+    "Ah",
+    "Another",
     "Ashlands",
+    "Attend",
+    "Authentic",
+    "Balanced",
+    "Barbaric",
+    "Barely",
+    "Beware",
+    "Blend",
+    "Blunt",
+    "Brisk",
+    "Calibrating",
+    "Call",
+    "Can't",
+    "Careful",
+    "Charmed",
+    "Citizens",
+    "Clinical",
+    "Colleagues",
+    "Come",
+    "Compose",
+    "Consider",
+    "Crude",
+    "Damaged",
+    "Dark",
+    "Delicate",
+    "Delightful",
+    "Delightfully",
+    "Do",
     "Doctor",
+    "Eighty-thousand-cat",
     "Empire",
+    "Exercise",
+    "Exquisite",
+    "Extract",
+    "Eyes",
+    "Farewell",
+    "Fascinating",
+    "Fitting",
+    "Folds",
+    "Fresh",
+    "Gates",
+    "Genius",
+    "Genuine",
+    "Greetings",
+    "Guard",
+    "Had",
+    "Halt",
+    "Hauling",
     "Heft",
     "Hiver",
     "I",
+    "In",
+    "Indiscreet",
+    "Inspect",
+    "Instruments",
+    "Joyless",
+    "Lead",
     "Legion",
+    "Let",
+    "MY",
+    "Magistrates",
+    "Maintain",
+    "Malnutrition",
+    "Masterfully",
+    "May",
+    "Mind",
+    "Much",
+    "Night",
+    "Observing",
+    "Ordering",
+    "Outsiders",
+    "Ow",
+    "Pack",
+    "Past",
     "Peeler",
+    "People",
+    "Plating",
+    "Pleasant",
+    "Precision",
+    "Procure",
+    "Protect",
+    "Provincial",
+    "Pure",
+    "Push",
+    "Quite",
+    "Ready",
+    "Refining",
+    "Refreshing",
+    "Relax",
+    "Remembering",
+    "Remove",
+    "Rest",
+    "Salvage",
     "Savant",
+    "Says",
+    "Science",
+    "See",
+    "Set",
     "Shek",
     "Skeleton",
     "Skeletons",
     "Skin",
     "Skinhouse",
     "Skinned",
-    "Sonorous"
+    "So",
+    "Soft",
+    "Sonorous",
+    "Step",
+    "Stitch",
+    "Stroll",
+    "Strolling",
+    "Studied",
+    "Subtle",
+    "Surgical",
+    "Thank",
+    "Touch",
+    "Tragic",
+    "Tsk",
+    "Unhand",
+    "Unlocking",
+    "Unseemly",
+    "Use",
+    "Walk",
+    "Watching",
+    "Whenever",
+    "Whisper",
+    "Whoever"
   ],
   "characterSets": [
     {
@@ -38,12 +154,16 @@
       {
         "id": "uniq_savant_tav_o_01",
         "text": "I studied Skeleton psychology for three years at age ten, you know. Fascinating minds.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_o_02",
         "text": "Empire posters call me 'Skin Eater'! Vulgar lie! Peeler science is tailoring, not dining!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_savant_tav_o_03",
@@ -51,12 +171,16 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_o_04",
         "text": "Ashlands cinders drive Skeletons mad; warm skin robes soothe their damaged cores!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_o_05",
@@ -64,7 +188,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_o_06",
@@ -72,22 +198,30 @@
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_o_07",
         "text": "Shek plates and Hiver chitin peel dreadfully stiff; only genuine human hide drapes right.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_o_08",
         "text": "Heft offers eighty thousand cats for Doctor Savant! Genius terrifies mediocre minds!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_tav_o_09",
         "text": "Keep blades away from smooth skin, {listener}; punctured leather ruins Peeler yields!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_o_10",
@@ -95,7 +229,9 @@
         "stance": "Wary",
         "when": {
           "weather": "Acid"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_o_11",
@@ -103,7 +239,9 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_tav_o_12",
@@ -112,7 +250,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_o_13",
@@ -120,7 +260,9 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_o_14",
@@ -128,19 +270,25 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.savant.tavern.reply": [
       {
         "id": "uniq_savant_tav_r_01",
         "text": "Delightfully rational observation, {listener}! Worthy of a fellow man of science!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_savant_tav_r_02",
         "text": "People call me crazy, yet fifty ancient Skeletons obey Doctor Savant affectionately!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_savant_tav_r_03",
@@ -148,12 +296,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_r_04",
         "text": "Joyless Ashland machines rampage blind without my psychological therapy stabilizing them!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_savant_tav_r_05",
@@ -161,12 +313,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_r_06",
         "text": "Pure science requires bold methodology, {listener}, however squeamish outsiders whine.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_r_07",
@@ -174,7 +330,9 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_r_08",
@@ -182,17 +340,23 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_r_09",
         "text": "Let bounty hunters march south into Sonorous Dark; they donate lovely new suits!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_tav_r_10",
         "text": "Instruments oiled and schematics folded. Shall we proceed, {listener}?",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_r_11",
@@ -200,54 +364,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_tav_r_12",
         "text": "Lead on smoothly, colleague!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.savant.road.open": [
       {
         "id": "uniq_savant_rd_o_01",
         "text": "Gates of {town}! Smile warmly like ordinary fellow humans enjoying digestive systems!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_o_02",
         "text": "Keep my eighty-thousand-cat poster face shaded entering {town}, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_rd_o_03",
         "text": "So many healthy, unscarred townsfolk inside {town}... purely an academic observation!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_o_04",
         "text": "Procure clean oil and surgical linen in {town} without arousing provincial magistrates.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_o_05",
         "text": "Brisk refreshing walk! Keeps one's natural human skin glowing and elastic!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_o_06",
         "text": "Much calmer road than dodging rogue Sniperbots outside Sonorous Dark.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_o_07",
         "text": "Watch for Skeleton Legion scouts if we drift southeast; cinder-madness makes them unruly.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_o_08",
         "text": "Set neat camp perimeter, {listener}. Scientific minds abhor messy ambushes.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_o_09",
@@ -255,29 +439,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_o_10",
         "text": "Inspect medkits and blade edges; clean incisions separate doctors from butchers.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_o_11",
         "text": "Another pleasant league shared among flesh-and-metal associates.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_o_12",
         "text": "Halt established. Breathe the air with real lungs!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.savant.road.reply": [
       {
         "id": "uniq_savant_rd_r_01",
         "text": "Strolling pleasantly right beside you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_r_02",
@@ -285,96 +479,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_r_03",
         "text": "Keep heavy machinery parts off my shoulders; Doctor Savant handles delicate work.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_rd_r_04",
         "text": "Quite an agreeable spot to rest our mortal frames.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_r_05",
         "text": "Whenever you wish to resume our expedition, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_rd_r_06",
         "text": "Advancing cordially.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.savant.afterbattle.open": [
       {
         "id": "uniq_savant_ab_o_01",
         "text": "Tsk, look how badly {enemy} got hacked up! Barely two intact square feet of hide left!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_o_02",
         "text": "Hard deciding whether {enemy} acted stupid or crazy attacking Doctor Savant!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_o_03",
         "text": "Had my Skinned Ones been here, {enemy} would already be neatly folded in Skinhouse chests!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_o_04",
         "text": "Attend our own wounded promptly! Ruining comrade skin is terribly wasteful!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_ab_o_05",
         "text": "Eighty thousand cats bounty remains safe, while {enemy} donated useful field data!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_ab_o_06",
         "text": "Exquisite precision out there against {enemy}, {listener}! Clean surgical strokes!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_o_07",
         "text": "Maintain perimeter watch! Companions of {enemy} often rush back blindly!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_o_08",
         "text": "Blunt trauma preserves dermis far cleaner than jagged hackers, just for future reference.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_o_09",
         "text": "Salvage medical kits and valuables off {enemy}; leave torn scraps to carrion.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_o_10",
         "text": "Even damaged Skeletons learn manners faster than thugs like {enemy}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_o_11",
         "text": "Check that zero survivors from {enemy} crawl near my ankles.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_o_12",
         "text": "Delightful outcome overall. Everyone whole?",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.savant.afterbattle.reply": [
       {
         "id": "uniq_savant_ab_r_01",
         "text": "Masterfully resolved, {listener}! Clinical and decisive!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_r_02",
@@ -382,7 +612,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_r_03",
@@ -390,84 +622,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_r_04",
         "text": "Admirable efficiency neutralizing {enemy}, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_r_05",
         "text": "{enemy} walked straight into a gutter den unprepared.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_r_06",
         "text": "Pack usable supplies neatly before we depart.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_savant_ab_r_07",
         "text": "All specimens accounted for.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_ab_r_08",
         "text": "Ready to stroll onward, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.savant.patching.open": [
       {
         "id": "uniq_savant_pat_o_01",
         "text": "Stitch that cleanly, {listener}! Unlike my followers, I actually grew this skin myself!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_pat_o_02",
         "text": "Careful with the seam alignment! Crooked scars offend Doctor Savant's professional pride!",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_o_03",
         "text": "Delicate, steady fingers, {listener}. You possess genuine surgical promise!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_pat_o_04",
         "text": "Use clean gauze so infection doesn't discolour the epidermis!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_o_05",
         "text": "Keep watch outward while I sit under treatment, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_o_06",
         "text": "A reminder that authentic human flesh tears distressingly easier than iron.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_o_07",
         "text": "Check our front-liners next once this suture lies flat.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_savant_pat_o_08",
         "text": "Barely going to leave a blemish! Commendable!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_o_09",
         "text": "Thank you kindly, {listener}. Pulse feels splendid.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_o_10",
         "text": "Doctor Savant resumes practice!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.savant.patching.reply": [
@@ -477,7 +741,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_r_02",
@@ -485,7 +751,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_r_03",
@@ -493,7 +761,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_r_04",
@@ -501,7 +771,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_r_05",
@@ -509,7 +781,9 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_r_06",
@@ -517,12 +791,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_r_07",
         "text": "Relax into the doctor's care, {listener}. Almost complete.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_r_08",
@@ -530,81 +808,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_r_09",
         "text": "Rest five breaths so the stitching settles flat, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_pat_r_10",
         "text": "Good as freshly tailored new, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.savant.grief.open": [
       {
         "id": "uniq_savant_grf_o_01",
         "text": "Tragic waste of rare intellect and loyalty... {dead} cannot be replaced by machines.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_o_02",
         "text": "Damaged Skeletons forget losses fast; sane minds carry {dead}'s absence starkly.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_o_03",
         "text": "No machine blueprint restores a genuine companion once {dead} grows cold.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_o_04",
         "text": "{dead} treated my eccentricities without flinching. Genuinely rare soul.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_o_05",
         "text": "Whoever destroyed {dead} deserves slow acquaintance with my Peeler prototype!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_o_06",
         "text": "Farewell, colleague {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.savant.grief.reply": [
       {
         "id": "uniq_savant_grf_r_01",
         "text": "Clinical composure cracks slightly losing someone as dependable as {dead}, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_r_02",
         "text": "{dead} walked grim roads beside us with admirable nerve.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_r_03",
         "text": "Guard yourself carefully hereafter, {listener}. Cannot replace you after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_r_04",
         "text": "We honour {dead} through cold, methodical payback.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_grf_r_05",
         "text": "See {dead} laid to rest intact and undisturbed, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_grf_r_06",
         "text": "Remembering {dead} with genuine respect.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.savant.crime.open": [
@@ -615,7 +923,9 @@
         "when": {
           "crime": "Kidnapping",
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_o_02",
@@ -624,7 +934,9 @@
         "when": {
           "crime": "Enslaving",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 2,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_savant_crm_o_03",
@@ -632,7 +944,9 @@
         "stance": "Reassuring",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_savant_crm_o_04",
@@ -641,7 +955,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_o_05",
@@ -649,7 +965,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_o_06",
@@ -657,7 +975,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_o_07",
@@ -665,7 +985,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_o_08",
@@ -673,7 +995,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.savant.crime.reply": [
@@ -683,7 +1007,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_r_02",
@@ -691,7 +1017,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_crm_r_03",
@@ -699,12 +1027,16 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_r_04",
         "text": "If watchmen corner us over {crime}, aim neatly and move fast!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_r_05",
@@ -712,7 +1044,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_crm_r_06",
@@ -720,39 +1054,53 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.savant.combat.taunt": [
       {
         "id": "uniq_savant_taunt_01",
         "text": "Can't decide whether you're stupid or crazy attacking Doctor Savant!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_taunt_02",
         "text": "Mind the skin, comrades; club the noisy ones unconscious!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_taunt_03",
         "text": "{enemy} just volunteered for Peeler Machine calibration!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_taunt_04",
         "text": "Come closer, flesh brothers! Let the doctor examine you!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_taunt_05",
         "text": "Eighty-thousand-cat mastermind doesn't fall to thugs!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_taunt_06",
         "text": "{enemy} exhibited fascinatingly self-destructive psychology!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_taunt_07",
@@ -760,44 +1108,60 @@
         "stance": "Wary",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_taunt_08",
         "text": "Fresh specimens marching straight to our doorstep!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_taunt_09",
         "text": "{enemy} swung like cinder-crazed scrap!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_taunt_10",
         "text": "Precision cuts! Minimal wastage!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_taunt_11",
         "text": "Sonorous Dark sends warm regards!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_taunt_12",
         "text": "Science triumphs!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.savant.combat.ally_down": [
       {
         "id": "uniq_savant_ad_01",
         "text": "{subject} collapsed! Protect {subject} before crude blades ruin them!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_ad_02",
         "text": "Unhand {subject}, you uncultured butchers!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_ad_03",
@@ -806,7 +1170,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_ad_04",
@@ -814,12 +1180,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_ad_05",
         "text": "Keep hostiles off {subject} right now!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_ad_06",
@@ -827,17 +1197,23 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_ad_07",
         "text": "Touch {subject} again and meet Peeler steel!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_ad_08",
         "text": "Extract {subject} behind our vanguard cleanly!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_ad_09",
@@ -845,108 +1221,490 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_ad_10",
         "text": "Stay conscious, colleague {subject}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.savant.intro.give": [
       {
         "id": "uniq_savant_int_g_01",
         "text": "Doctor Savant. A pleasure to meet you. Scholar of Skeleton psychology and finer tailoring.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_int_g_02",
         "text": "I am Savant of Sonorous Dark. Ignore the crude 'Skin Eater' posters; pure slander.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_int_g_03",
         "text": "Greetings! Doctor Savant, guiding damaged machines toward warmer human harmony.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_int_g_04",
         "text": "Call me Doctor Savant. Studying Skeleton minds at age ten pays lifelong dividends.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_int_g_05",
         "text": "Savant here. Provided you appreciate bold science, we shall converse splendidly.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_int_g_06",
         "text": "Doctor Savant at your service, fellow traveller.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.savant.intro.reply": [
       {
         "id": "uniq_savant_int_r_01",
         "text": "Charmed, {listener}! Do take exquisite care of your complexion out in acid country!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_int_r_02",
         "text": "Doctor Savant remembers polite visitors, {listener}. Wander Sonorous Dark carefully!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_int_r_03",
         "text": "Beware cinder-afflicted Legion patrols if you explore southeast, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_int_r_04",
         "text": "Refreshing meeting someone who doesn't scream immediately, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_int_r_05",
         "text": "May your travels remain scientifically enlightening, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_int_r_06",
         "text": "Pleasant roads ahead, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.savant.any": [
       {
         "id": "uniq_savant_any_01",
         "text": "Still the only sane psychologist keeping fifty burnt-core Skeletons civil.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_any_02",
         "text": "'Skin Eater'... honestly, magistrates possess zero grasp of mechanical tailoring.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_any_03",
         "text": "Refining roller-blade tolerances in my head as we walk.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_savant_any_04",
         "text": "Watching the horizon for cinder-mad patrols and bounty hounds alike.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_savant_any_05",
         "text": "Authentic human skin really does handle desert breeze best.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_savant_any_06",
         "text": "Genius always walks misunderstood.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.savant.mask_strain.compliance": [
+      {
+        "id": "uniq_savant_msc_01",
+        "text": "Ordering Doctor Savant like an unlettered lab assistant... delightfully bold, {listener}.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_savant_msc_02",
+        "text": "Complying politely, {listener}. Genius humours mediocre management when convenient.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_savant_msc_03",
+        "text": "Careful with barked commands; loud stress wrinkles your lovely complexion, {listener}.",
+        "stance": "Reassuring",
+        "specificity": 2,
+        "domain": "Truth",
+        "when": {
+          "maskStrain": true,
+          "robot": false
+        }
+      }
+    ],
+    "character.savant.mask_strain.defiance": [
+      {
+        "id": "uniq_savant_msd_01",
+        "text": "Ah, afraid Doctor Savant must decline that suicidal directive, {listener}. Bad science!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_savant_msd_02",
+        "text": "Fifty ancient Skeletons obey MY voice in Sonorous Dark; I shan't obey folly!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_savant_msd_03",
+        "text": "Push Doctor Savant further, {listener}, and discover how Peeler rollers calibrate!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.savant.silence.reply": [
+      {
+        "id": "uniq_savant_sil_01",
+        "text": "[Savant smiles pleasantly in dead silence, studying {listener}'s skin quality.]",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_savant_sil_02",
+        "text": "[Folds delicate surgeon hands and offers only an eerie, polite tilt of his head.]",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_savant_sil_03",
+        "text": "[Says nothing, sketching roller measurements thoughtfully in the dust.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.savant.memory.snapped_at_ally": [
+      {
+        "id": "uniq_savant_snp_01",
+        "text": "Forgive my unclinical outburst earlier, {listener}! Scientific pressure frayed etiquette.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_savant_snp_02",
+        "text": "Doctor Savant rarely raises his voice at valued colleagues, {listener}. My apologies!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_savant_snp_03",
+        "text": "Consider earlier sharpness retracted, {listener}; true peers deserve velvet manners.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.savant.stress": [
+      {
+        "id": "uniq_savant_str_01",
+        "text": "Maintain clinical calm! Panic ruins perspiration balance and invites sloppy lacerations!",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "underStress": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_savant_str_02",
+        "text": "Eighty-thousand-cat bounty hunters AND wild brutes... dreadful working environment!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_savant_str_03",
+        "text": "Keep crude blades off Doctor Savant's authentic human epidermis, {listener}!",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "underStress": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_savant_str_04",
+        "text": "Studied Skeleton psychology at age ten; surely rational genius outwits this mess!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "underStress": true
+        }
+      }
+    ],
+    "character.savant.scar.active.starvation_scarred": [
+      {
+        "id": "uniq_savant_sas_01",
+        "text": "Empire posters call me Skin Eater, yet genuine hunger horrifies civilized doctors!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_savant_sas_02",
+        "text": "Malnutrition dries human dermis brittle as parchment! Protect our rations!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.savant.scar.weathered.starvation_scarred": [
+      {
+        "id": "uniq_savant_sws_01",
+        "text": "Balanced nutrition keeps mortal frames healthy and elastic. Rations measured neatly!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_savant_sws_02",
+        "text": "Past scarcity taught meticulous inventory; dine comfortably, colleague {listener}.",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.savant.scar.active.betrayal_hardened": [
+      {
+        "id": "uniq_savant_sab_01",
+        "text": "Provincial minds scream for watchmen the instant Peeler blueprints appear! Trust few!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_savant_sab_02",
+        "text": "Even burnt-core machines require constant soothing therapy lest cinder-madness turn!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.savant.scar.weathered.betrayal_hardened": [
+      {
+        "id": "uniq_savant_swb_01",
+        "text": "Outsiders slander genius, whereas {listener} exhibits rare enlightened loyalty.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_savant_swb_02",
+        "text": "Three years of childhood psychology study spots traitors early and treasures true allies.",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.savant.scar.active.battle_tested": [
+      {
+        "id": "uniq_savant_sat_01",
+        "text": "Barbaric hacking back there! Not one intact specimen hide survived!",
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Gain"
+      },
+      {
+        "id": "uniq_savant_sat_02",
+        "text": "Check sutures immediately; battlefield sepsis offends medical dignity!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.savant.scar.weathered.battle_tested": [
+      {
+        "id": "uniq_savant_swt_01",
+        "text": "Sonorous Dark expeditions honed clean, surgical blade economy under pressure.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_savant_swt_02",
+        "text": "Compose the pulse, place the incision, let brutes collapse neatly.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.savant.scar.active.mercy_touched": [
+      {
+        "id": "uniq_savant_sam_01",
+        "text": "Fascinating psychology: you bandaged infamous Doctor Savant expecting zero bounty!",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
+        "id": "uniq_savant_sam_02",
+        "text": "Genuine human altruism outside Skinhouse brotherhood... deeply moving data!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.savant.scar.weathered.mercy_touched": [
+      {
+        "id": "uniq_savant_swm_01",
+        "text": "Colleagues who preserved Doctor Savant's authentic hide enjoy lifelong surgical devotion!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_savant_swm_02",
+        "text": "True fellow humans mend one another graciously across hostile wastes.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.savant.scar.active.limb_lost": [
+      {
+        "id": "uniq_savant_sal_01",
+        "text": "MY OWN AUTHENTIC HUMAN LIMB SEVERED!! Deeply, excruciatingly ironic!!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_savant_sal_02",
+        "text": "Fitting mechanical limbs onto Doctor Savant inverts my entire philosophical thesis!",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "prosthetic": true
+        }
+      }
+    ],
+    "character.savant.scar.weathered.limb_lost": [
+      {
+        "id": "uniq_savant_swl_01",
+        "text": "Fascinating synthesis: human doctor wearing Skeleton iron while Skeletons wear human hide!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_savant_swl_02",
+        "text": "Adapted surgical balance splendidly; genius transcends missing anatomy!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ]
   }

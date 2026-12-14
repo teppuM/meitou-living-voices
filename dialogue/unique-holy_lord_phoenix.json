@@ -1,28 +1,133 @@
 {
   "packId": "lv_unique_holy_lord_phoenix",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "ABOMINATION",
+    "At",
+    "Attend",
+    "Await",
+    "Barren",
+    "Behold",
+    "Bind",
+    "Blasphemous",
+    "Blessed",
+    "Blight",
     "Blister",
+    "Bow",
+    "Choking",
+    "Cleanse",
+    "Closes",
+    "Command",
+    "Compassion",
+    "Condemning",
     "Creator",
+    "Cross",
+    "Crusade",
+    "Deceit",
+    "Dishonouring",
+    "Divine",
+    "Do",
+    "Draw",
+    "Dressings",
     "Enlightenment",
     "Esata",
+    "Esata's",
+    "Fasting",
+    "Fight",
     "Flame",
     "Flotsam",
+    "Form",
+    "Forward",
+    "Gates",
+    "Gaze",
     "Golden",
+    "Grievous",
+    "Grips",
+    "Guard",
+    "HERESY",
+    "Had",
+    "Halt",
+    "Have",
+    "Heathen",
     "High",
+    "Hill",
     "Holy",
+    "Horned",
+    "Hundreds",
     "I",
     "Inquisitor",
+    "Inspect",
+    "Judge",
+    "Kneel",
+    "Let",
+    "Live",
+    "Look",
     "Lord",
+    "Magistrates",
+    "Maimed",
+    "Maintain",
+    "Mercy",
+    "Mind",
     "Narko",
+    "Narko's",
+    "Neither",
+    "Night",
+    "Obey",
+    "Offer",
     "Okran",
+    "Okran's",
+    "Only",
+    "Pain",
     "Paladin",
     "Paladins",
+    "Perish",
     "Phoenix",
+    "Plain",
+    "Plains",
+    "Praise",
+    "Proceed",
+    "Protect",
+    "Pure",
+    "Purge",
+    "Purged",
+    "Purify",
     "Rebirth",
+    "Receive",
+    "Report",
+    "Resume",
+    "Righteous",
+    "Rise",
+    "Sacred",
+    "Sacrificed",
+    "Sanctify",
+    "Scan",
+    "See",
+    "Send",
+    "Sentenced",
+    "Servants",
     "Seta",
     "Shek",
-    "Valtena"
+    "Sinful",
+    "Sixty-two",
+    "Spawn",
+    "Stand",
+    "Step",
+    "Steward",
+    "Strength",
+    "Tend",
+    "Tie",
+    "To",
+    "Touch",
+    "Trial",
+    "Unbroken",
+    "Unholy",
+    "Unshackling",
+    "Valtena",
+    "Vile",
+    "Walk",
+    "Watching",
+    "Weep",
+    "Wicked"
   ],
   "characterSets": [
     {
@@ -43,17 +148,23 @@
       {
         "id": "uniq_holy_lord_phoenix_tav_o_01",
         "text": "Obey our Creator who shields mankind from the second extinction and Narko's night!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_02",
         "text": "At sixteen I condemned my own blood to purifying flame! None stand above Okran's purity!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_03",
         "text": "The devil woman Esata waits to butcher believers! Her horned kind must end first!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_04",
@@ -61,7 +172,9 @@
         "stance": "Accusing",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_05",
@@ -69,7 +182,9 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_06",
@@ -77,17 +192,23 @@
         "stance": "Accusing",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_07",
         "text": "Rebirth is mercy, not cruelty: labour cleanses twisted souls to be reborn human!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_08",
         "text": "I should have fores... I mean, I foresaw every trial of this road in the Holy Flame!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_09",
@@ -95,12 +216,16 @@
         "stance": "Accusing",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_10",
         "text": "Horned barbarians and Metallic abominations must be purged before the Golden Plains dawn!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_11",
@@ -108,7 +233,9 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_12",
@@ -117,7 +244,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_13",
@@ -125,7 +254,9 @@
         "stance": "Wary",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_o_14",
@@ -133,19 +264,25 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.holy_lord_phoenix.tavern.reply": [
       {
         "id": "uniq_holy_lord_phoenix_tav_r_01",
         "text": "Blessed obedience, {listener}. Only through the Phoenix does mankind find guidance.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_02",
         "text": "Do not presume to advise Okran's incarnate champion! The Sacred Flame reveals all!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_03",
@@ -153,12 +290,16 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_04",
         "text": "Hundreds of years of devil war end only when every horned warmonger lies extinct!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_05",
@@ -166,12 +307,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_06",
         "text": "To dishonour our Father brings human civilization back to the brink of ruin!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_07",
@@ -179,12 +324,16 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_08",
         "text": "Seta and Valtena hold my frontiers; here my own Paladin's Cross purges shadow!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_09",
@@ -192,12 +341,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_10",
         "text": "The Sacred Flame confirms our next march. Prepare!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_11",
@@ -205,54 +358,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_tav_r_12",
         "text": "Forward toward Enlightenment!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.holy_lord_phoenix.road.open": [
       {
         "id": "uniq_holy_lord_phoenix_rd_o_01",
         "text": "Gates of {town}! Let all faithful souls kneel before Holy Lord Phoenix the Sixty-Second!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_02",
         "text": "Inspect {town} for forbidden ancient tech, prosthetic heresy, and seditious women!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_03",
         "text": "Guard my person closely entering {town}, {listener}; dark assassins envy divine light.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_04",
         "text": "We bring Blister Hill's sacred radiance directly through {town}'s walls!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_05",
         "text": "Even harsh pilgrimages across dust strengthen mankind against the second extinction.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_06",
         "text": "Plain vegetables and clean water sustain a pure vessel cleaner than noble gluttony.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_07",
         "text": "High Paladins to every compass point! No shadow approaches Okran's champion!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_08",
         "text": "Look upon broken ruins from afar and curse the Skeleton devils who broke the world!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_09",
@@ -260,29 +433,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_10",
         "text": "Check every soldier's Holy Flame text alongside their bandages at halt!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_11",
         "text": "One step closer to peace across everlasting Golden Plains.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_o_12",
         "text": "Halt sanctified. Stand reverent watch.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.holy_lord_phoenix.road.reply": [
       {
         "id": "uniq_holy_lord_phoenix_rd_r_01",
         "text": "Walk in dutiful guard beside your Holy Lord, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_r_02",
@@ -290,96 +473,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_r_03",
         "text": "Servants bear the packs; the Phoenix bears mankind's salvation!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_r_04",
         "text": "Clean ground untouched by ancient blight. Acceptable halt.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_r_05",
         "text": "Resume the crusade upon my word, {listener}.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_rd_r_06",
         "text": "Okran's radiance leads!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.holy_lord_phoenix.afterbattle.open": [
       {
         "id": "uniq_holy_lord_phoenix_ab_o_01",
         "text": "Purged in holy iron! {enemy} stood against Okran's champion and perished!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_02",
         "text": "We sent {enemy} back to the Creator so their twisted souls may repent!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_03",
         "text": "I foresaw {enemy} breaking beneath my Paladin's Cross inside the Sacred Flame!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_04",
         "text": "Tend our wounded apostles immediately! Faithful human blood is sacred!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_05",
         "text": "See how {enemy} crumbled?! Neither horned devils nor heretics withstand divine wrath!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_06",
         "text": "Righteous zeal on the battlefield against {enemy}, {listener}! Okran smiles upon you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_07",
         "text": "Hold shields outward! Surviving agents from {enemy} serve Narko's treachery!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_08",
         "text": "Touch zero cursed ancient relics if {enemy} carried forbidden tech! Smash them!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_09",
         "text": "Every victory brings the centuries-old devil war closer to final extinction!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_10",
         "text": "Cleanse your blades and offer immediate praise to our Creator!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_11",
         "text": "One hundred thousand cats heathens price my head at, yet {enemy} lies in ash!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_o_12",
         "text": "Stand radiant, faithful warriors! Shadow retreats!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.holy_lord_phoenix.afterbattle.reply": [
       {
         "id": "uniq_holy_lord_phoenix_ab_r_01",
         "text": "Divine judgment executed without mercy, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_r_02",
@@ -387,7 +606,9 @@
         "stance": "Accusing",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_r_03",
@@ -395,84 +616,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_r_04",
         "text": "Your blade shone with pure devotion out there, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_r_05",
         "text": "{enemy} scattered like night mist before dawn!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_r_06",
         "text": "Bind pure human wounds swiftly and march onward.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_r_07",
         "text": "Okran's Will triumphs eternally!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_ab_r_08",
         "text": "Proceed in holy formation!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.holy_lord_phoenix.patching.open": [
       {
         "id": "uniq_holy_lord_phoenix_pat_o_01",
         "text": "Attend this wound reverently, {listener}! Heathen steel dared draw Phoenix blood!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_o_02",
         "text": "Even incarnate vessels bleed mortal red while walking fallen earth. Bind it firm!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_o_03",
         "text": "Blessed hands, {listener}. Healing Okran's champion earns highest grace!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_o_04",
         "text": "Form unbroken Paladin shields around me while linen wraps this cut!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_o_05",
         "text": "Tie it severe and clean; the Holy Lord never stoops before witnesses!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_o_06",
         "text": "Had my arm been severed, death itself would beat wearing unholy metal limbs!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_o_07",
         "text": "Pain purifies resolve sharper than temple fasting.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_o_08",
         "text": "Tend my loyal High Paladins next once this seals, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_o_09",
         "text": "Strength restored through faith and clean linen!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_o_10",
         "text": "Rise, {listener}. The Phoenix stands whole!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.holy_lord_phoenix.patching.reply": [
@@ -482,7 +735,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_r_02",
@@ -490,7 +745,9 @@
         "stance": "Accusing",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_r_03",
@@ -498,7 +755,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_r_04",
@@ -506,7 +765,9 @@
         "stance": "Accusing",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_r_05",
@@ -514,7 +775,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_r_06",
@@ -522,7 +785,9 @@
         "stance": "Accusing",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_r_07",
@@ -530,7 +795,9 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_r_08",
@@ -538,7 +805,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_r_09",
@@ -546,7 +815,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_pat_r_10",
@@ -554,71 +825,97 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.holy_lord_phoenix.grief.open": [
       {
         "id": "uniq_holy_lord_phoenix_grf_o_01",
         "text": "Okran welcome {dead} directly onto the everlasting Golden Plains!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_grf_o_02",
         "text": "Wicked shadow claimed {dead}'s mortal vessel, yet pure souls return in light!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_grf_o_03",
         "text": "Even a harsh Lord feels heavy sorrow when faithful champions like {dead} fall.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_grf_o_04",
         "text": "Holy crusade fire shall consume ten heretics for every drop {dead} shed!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_grf_o_05",
         "text": "I burned my own kin for heresy at sixteen; {dead} died truer family in faith.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_grf_o_06",
         "text": "Await Enlightenment in eternal radiance, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.holy_lord_phoenix.grief.reply": [
       {
         "id": "uniq_holy_lord_phoenix_grf_r_01",
         "text": "Weep not in despair, {listener}; {dead} ascended clean into our Creator's light.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_grf_r_02",
         "text": "Let holy wrath harden your shield arm in {dead}'s memory, {listener}!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_grf_r_03",
         "text": "Stay beside my Paladin guard, {listener}. No more faithful blood spills after {dead}!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_grf_r_04",
         "text": "{dead}'s martyrdom hastens the final victory over darkness.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_grf_r_05",
         "text": "Sanctify {dead}'s resting ground with Sacred Flame scripture, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_holy_lord_phoenix_grf_r_06",
         "text": "Blessed ascension to {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.holy_lord_phoenix.crime.open": [
@@ -628,7 +925,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_o_02",
@@ -637,7 +936,9 @@
         "when": {
           "crime": "FreeingPrisoners",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 2,
+        "domain": "Gain"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_o_03",
@@ -646,7 +947,9 @@
         "when": {
           "crime": "Enslaving",
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_o_04",
@@ -655,7 +958,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_o_05",
@@ -663,7 +968,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_o_06",
@@ -671,7 +978,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_o_07",
@@ -679,7 +988,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_o_08",
@@ -687,7 +998,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       }
     ],
     "character.holy_lord_phoenix.crime.reply": [
@@ -697,7 +1010,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_r_02",
@@ -705,7 +1020,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_r_03",
@@ -713,17 +1030,23 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_r_04",
         "text": "If unbelievers raise blades against the Phoenix over {crime}, smite them flat!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_r_05",
         "text": "High Paladins, shield my flank out the gate!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_crm_r_06",
@@ -731,34 +1054,46 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.holy_lord_phoenix.combat.taunt": [
       {
         "id": "uniq_holy_lord_phoenix_taunt_01",
         "text": "Bow or burn before Holy Lord Phoenix the Sixty-Second!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_02",
         "text": "Spawn of Narko! My Paladin's Cross banishes your shadow forever!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_03",
         "text": "{enemy} faced the living soul of Okran's champion!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_04",
         "text": "Purge these horned devils and heretics from creation!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_05",
         "text": "Fight the second extinction! Smite {enemy} down!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_06",
@@ -766,49 +1101,67 @@
         "stance": "Wary",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_07",
         "text": "Send their twisted souls back for Rebirth!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_08",
         "text": "{enemy} withered before the everlasting Sacred Flame!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_09",
         "text": "Blister Hill's divine wrath descends upon you!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_10",
         "text": "No mercy for agents of the dark demoness!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_11",
         "text": "Enlightenment comes through holy fire!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_taunt_12",
         "text": "Praise Okran and strike!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.holy_lord_phoenix.combat.ally_down": [
       {
         "id": "uniq_holy_lord_phoenix_ad_01",
         "text": "{subject} fell! High Paladins, close shields around {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_ad_02",
         "text": "Unholy dogs! Step back from {subject} and face the Phoenix!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_ad_03",
@@ -817,7 +1170,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_ad_04",
@@ -825,12 +1180,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_ad_05",
         "text": "Protect faithful blood! Rally around {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_ad_06",
@@ -838,17 +1197,23 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_ad_07",
         "text": "Touch {subject} again and burn in divine wrath!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_ad_08",
         "text": "Draw {subject} inside our Paladin ring!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_ad_09",
@@ -856,108 +1221,485 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_holy_lord_phoenix_ad_10",
         "text": "Okran's light sustain you, {subject}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.holy_lord_phoenix.intro.give": [
       {
         "id": "uniq_holy_lord_phoenix_int_g_01",
         "text": "Kneel in the Light! You stand before Holy Lord Phoenix LXII, champion of Okran!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_holy_lord_phoenix_int_g_02",
         "text": "I am Holy Lord Phoenix of Blister Hill, keeper of the everlasting Sacred Flame!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_int_g_03",
         "text": "Holy Lord Phoenix. If you bear pure human faith and the Holy Flame, approach humbly.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_int_g_04",
         "text": "Behold the sixty-second Phoenix, bulwark against Narko and the second extinction!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_int_g_05",
         "text": "I am Lord Phoenix. Heretics, skeletons, and horned devils find only judgment here!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_int_g_06",
         "text": "Holy Lord Phoenix blesses faithful servants who walk purely.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.holy_lord_phoenix.intro.reply": [
       {
         "id": "uniq_holy_lord_phoenix_int_r_01",
         "text": "Receive the Phoenix's blessing, {listener}. Obey Scripture and shun Narko's dark.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_holy_lord_phoenix_int_r_02",
         "text": "Keep the Holy Flame pressed over your heart on every road, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_int_r_03",
         "text": "Report any Flotsam witches or horned warbands to my Inquisitors, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_int_r_04",
         "text": "Guard your soul against ancient machine relics out there, {listener}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_int_r_05",
         "text": "Walk purely toward the Golden Plains, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_int_r_06",
         "text": "Blessed be Okran's faithful, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.holy_lord_phoenix.any": [
       {
         "id": "uniq_holy_lord_phoenix_any_01",
         "text": "Sixty-two lifetimes guarding mankind from Narko's shadow and machine extinction.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_any_02",
         "text": "Esata's horned devils and Moll's apostates shall both break before the Sacred Flame.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_any_03",
         "text": "Plain harvest greens, pure prayer, incorruptible iron.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_any_04",
         "text": "Watching every shadow for signs of Narko's corruption.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_any_05",
         "text": "I foresaw this exact horizon inside the Holy Flame. Unmistakably.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_holy_lord_phoenix_any_06",
         "text": "Only unyielding purity saves civilization from burning twice.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.holy_lord_phoenix.mask_strain.compliance": [
+      {
+        "id": "uniq_holy_lord_phoenix_msc_01",
+        "text": "You presume to direct Holy Lord Phoenix?! Only Okran's test stays my wrath!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_msc_02",
+        "text": "Walking your chosen path solely because the Holy Flame wills patience, {listener}.",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_msc_03",
+        "text": "Mind your mortal tongue; sixty-two lifetimes of sanctity do not take barking.",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true,
+          "robot": false
+        }
+      }
+    ],
+    "character.holy_lord_phoenix.mask_strain.defiance": [
+      {
+        "id": "uniq_holy_lord_phoenix_msd_01",
+        "text": "HERESY!! The Lord Phoenix bows to Okran alone, never reckless mortal folly!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_msd_02",
+        "text": "Narko whispers behind that command, {listener}! Blister Hill's throne refuses!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_msd_03",
+        "text": "Command me again like a servant and taste the Paladin's Cross!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.holy_lord_phoenix.silence.reply": [
+      {
+        "id": "uniq_holy_lord_phoenix_sil_01",
+        "text": "[Holy Lord Phoenix clutches his golden flame seal, staring in furious pious silence.]",
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_sil_02",
+        "text": "[Closes his eyes in stern prayer, refusing to dignify {listener} with speech.]",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_sil_03",
+        "text": "[Grips his Meitou Paladin's Cross tight, jaw set like Blister Hill marble.]",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.holy_lord_phoenix.memory.snapped_at_ally": [
+      {
+        "id": "uniq_holy_lord_phoenix_snp_01",
+        "text": "Righteous fire burned overly fierce at you earlier, {listener}. Walk absolved.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_snp_02",
+        "text": "I should have fores... I foresaw your steadfastness, {listener}; pardon earlier wrath.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_snp_03",
+        "text": "Even Okran's vessel speaks sternly under Narko's shadow, {listener}. Peace.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.holy_lord_phoenix.stress": [
+      {
+        "id": "uniq_holy_lord_phoenix_str_01",
+        "text": "Narko's temptations press from every shadow! Hold fast to the Holy Flame!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_str_02",
+        "text": "Do not falter! The second extinction threatens all pure humanity if we break!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_str_03",
+        "text": "Okran tests his sixty-second Phoenix fiercely along this cursed road!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_str_04",
+        "text": "Purge fear through discipline! Keep corrupt machines and beasts outside our ring!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "underStress": true
+        }
+      }
+    ],
+    "character.holy_lord_phoenix.scar.active.starvation_scarred": [
+      {
+        "id": "uniq_holy_lord_phoenix_sas_01",
+        "text": "Fasting purifies the spirit, yet starving weakens Okran's sword arm! Guard bread stores!",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_sas_02",
+        "text": "Blight upon Narko's barren wastes! Ration clean grain so the faithful endure!",
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.holy_lord_phoenix.scar.weathered.starvation_scarred": [
+      {
+        "id": "uniq_holy_lord_phoenix_sws_01",
+        "text": "Trial by hunger burned away palace softness; plain shared bread sustains righteousness.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_sws_02",
+        "text": "Steward Okran's harvest wisely, {listener}, so zero faithful brothers faint.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.holy_lord_phoenix.scar.active.betrayal_hardened": [
+      {
+        "id": "uniq_holy_lord_phoenix_sab_01",
+        "text": "Sentenced my own flesh kin to flame at sixteen; heresy hides inside closest circles!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Truth",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_sab_02",
+        "text": "Flotsam apostates and darkened spies lurk everywhere! Vigilance never sleeps!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.holy_lord_phoenix.scar.weathered.betrayal_hardened": [
+      {
+        "id": "uniq_holy_lord_phoenix_swb_01",
+        "text": "Deceit tested sixty-two reigns, yet {listener}'s deeds proved cleaner than court flattery.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_swb_02",
+        "text": "Judge souls by steadfast sacrifice under trial, never honeyed temple words.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
+      }
+    ],
+    "character.holy_lord_phoenix.scar.active.battle_tested": [
+      {
+        "id": "uniq_holy_lord_phoenix_sat_01",
+        "text": "Sacred blood spilled holding back Narko's tide! Bind the faithful swiftly!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_sat_02",
+        "text": "My Meitou Paladin's Cross struck true, yet darkness presses relentless!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.holy_lord_phoenix.scar.weathered.battle_tested": [
+      {
+        "id": "uniq_holy_lord_phoenix_swt_01",
+        "text": "Crusade fire tempered royal decree into battle-hardened certainty.",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_swt_02",
+        "text": "Neither horned barbarians nor desert lords shake Okran's anointed champion.",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.holy_lord_phoenix.scar.active.mercy_touched": [
+      {
+        "id": "uniq_holy_lord_phoenix_sam_01",
+        "text": "Okran worked mercy through your hands when darkness nearly claimed his Phoenix...",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_sam_02",
+        "text": "Compassion without corruption preserved this vessel. That grace stands remembered.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.holy_lord_phoenix.scar.weathered.mercy_touched": [
+      {
+        "id": "uniq_holy_lord_phoenix_swm_01",
+        "text": "True radiance shields fallen brethren fiercely as it smites Narko's wicked.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_swm_02",
+        "text": "Mercy toward loyal companions strengthens the Light cleaner than harsh suspicion.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.holy_lord_phoenix.scar.active.limb_lost": [
+      {
+        "id": "uniq_holy_lord_phoenix_sal_01",
+        "text": "Maimed in sacred battle! NEVER touch me with cursed Skeleton prosthetics!!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "missingLimb": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_sal_02",
+        "text": "Better one pure human arm swinging for Okran than unholy machine limbs!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.holy_lord_phoenix.scar.weathered.limb_lost": [
+      {
+        "id": "uniq_holy_lord_phoenix_swl_01",
+        "text": "Sacrificed mortal flesh upon Okran's altar and emerged twice as resolute!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_swl_02",
+        "text": "Unbroken faith drives my Paladin's Cross fiercer than whole heathens dare match!",
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ]
   }

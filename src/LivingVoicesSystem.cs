@@ -56,7 +56,8 @@ public sealed record BondView(
     int Trust,
     int Respect,
     string RegardText,
-    IReadOnlyList<string> Memories);
+    IReadOnlyList<string> Memories,
+    string Moniker = "");
 
 /// <summary>Immutable snapshot of one profiled character for the UI thread.</summary>
 public sealed record CharacterProfileView(
@@ -74,7 +75,12 @@ public sealed record CharacterProfileView(
     IReadOnlyList<TraitView> Traits,
     IReadOnlyList<BondView> Bonds,
     RankTier Rank = RankTier.Auto,
-    string Place = "");
+    string Place = "",
+    StressArchetype StressStyle = StressArchetype.Aggressive,
+    string ValuesSummary = "",
+    string ScarsSummary = "",
+    VocabularyRegister Register = VocabularyRegister.Plain,
+    ProfileKnowledge Known = ProfileKnowledge.None);
 
 /// <summary>Immutable snapshot published by <see cref="LivingVoicesSystem"/> for <see cref="LivingVoicesUi"/>.</summary>
 public sealed record LivingVoicesView(
@@ -119,7 +125,7 @@ public sealed partial class LivingVoicesSystem :
     IRecruitObserver
 {
     public const string ModId = "living_voices";
-    const int SaveVersion = 7;
+    const int SaveVersion = 8;
     public const int CurrentPresetRevision = 1;
     const int ScanEvery = 60;
     const int DecayEvery = 600;
@@ -567,16 +573,14 @@ public sealed partial class LivingVoicesSystem :
     void ApplyRevealCharacterTraits(ulong lastingId)
     {
         if (!_profiles.TryGetValue(lastingId, out var p)) return;
-        int count = 0;
-        for (int i = 0; i < p.Traits.Count; i++)
-            if (!p.Traits[i].Known) { p.Traits[i].Known = true; count++; }
+        int count = p.RevealAllDetails();
         if (count > 0) _dirty = true;
-        Log($"Revealed {count} hidden trait(s) on character #{lastingId}.");
+        Log($"Revealed hidden personality details ({count} item(s)) on character #{lastingId}.");
     }
 
     /// <summary>
-    /// Reveals every hidden trait; from a joined player (<paramref name="onlyFaction"/> 0 or more), only on their own faction's
-    /// characters.
+    /// Reveals every hidden personality detail and trait; from a joined player (<paramref name="onlyFaction"/> 0 or more),
+    /// only on their own faction's characters.
     /// </summary>
     void ApplyRevealAllTraits(World world, int onlyFaction)
     {
@@ -584,11 +588,10 @@ public sealed partial class LivingVoicesSystem :
         foreach (var (lid, p) in _profiles)
         {
             if (onlyFaction >= 0 && !IsOfFaction(world, lid, onlyFaction)) continue;
-            for (int i = 0; i < p.Traits.Count; i++)
-                if (!p.Traits[i].Known) { p.Traits[i].Known = true; count++; }
+            count += p.RevealAllDetails();
         }
         if (count > 0) _dirty = true;
-        Log($"Revealed {count} hidden trait(s) across {_profiles.Count} profile(s){(onlyFaction >= 0 ? $" of faction {onlyFaction}" : "")}.");
+        Log($"Revealed hidden personality details ({count} item(s)) across {_profiles.Count} profile(s){(onlyFaction >= 0 ? $" of faction {onlyFaction}" : "")}.");
     }
 
     void ApplySetTrait(World world, SetTraitCommand cmd)
@@ -1224,7 +1227,8 @@ public sealed partial class LivingVoicesSystem :
             ActiveRivalName: twr.ActiveRivalName ?? "",
             ActiveRivalPhase: twr.ActiveRivalPhase ?? "",
             TownName: spokenTownName,
-            SpeakerRecordId: cold.RecordId ?? "");
+            SpeakerRecordId: cold.RecordId ?? "",
+            GameHours: world.GameHours);
     }
 
     /// <summary>The region pool key (<c>situation.biome.&lt;key&gt;</c>) the packs give the region at <paramref name="at"/>; empty for none.</summary>
@@ -1408,7 +1412,7 @@ public sealed partial class LivingVoicesSystem :
             acquainted: starterAcquainted, speakerName: starterName,
             subjectName: "", subjectLostLimb: false,
             speakerIsSlave: starterRank == 0, listenerIsSlave: firstListenerRank == 0)
-            with { EnemyName = enemyName, DeadName = deadName, Crime = crime };
+            with { EnemyName = enemyName, DeadName = deadName, Crime = crime, ListenerId = firstListenerLid };
 
         RenderedTurn turn0 = DialogueEngine.RenderTurn(
             world.Seed + (ulong)tick, starterLid, RollPurpose, starterProfile, starterMood,
@@ -1416,6 +1420,22 @@ public sealed partial class LivingVoicesSystem :
             previousStance: TurnStance.Neutral, turnIndex: 0, budget, RecentOf(starterLid), _globalRecentLines, starterCtx);
         if (turn0.ConsumedUnresolvedMemory && starterBond is not null)
             starterBond.RemoveMemory(MemoryKind.UnresolvedExchange);
+        if (turn0.ConsumedApology && starterBond is not null)
+        {
+            starterBond.RemoveMemory(MemoryKind.SnappedAtAlly);
+            if (TryGetOrCreateBond(world, firstListenerLid, starterLid) is { } targetBond)
+                targetBond.ApplySignal(SignalClass.Costly, 2, 2, 1, world.GameHours, graceWarmth: 10, graceTrust: 6, signalTag: 19, mods: ModsFor(world, firstListenerLid, starterLid));
+            _dirty = true;
+        }
+        else if (turn0.Stance is TurnStance.Accusing or TurnStance.Grumbling
+            && turn0.Tension >= 40
+            && starterBond is { Warmth: >= 20 }
+            && starterProfile.GetCurrentAnger(world.GameHours) >= 25
+            && starterProfile.ProvocationTargetId != firstListenerLid)
+        {
+            starterBond.AddMemory(MemoryKind.SnappedAtAlly, world.GameHours, firstListenerName, strength: 5);
+            _dirty = true;
+        }
         if (turn0.IntroducedSelf && TryGetOrCreateBond(world, starterLid, firstListenerLid) is { } ib1
             && TryGetOrCreateBond(world, firstListenerLid, starterLid) is { } ib2)
         {
@@ -1425,6 +1445,10 @@ public sealed partial class LivingVoicesSystem :
         }
         if (!string.IsNullOrEmpty(turn0.ActedTraitId))
             NoteTraitActed(starterLid, turn0.ActedTraitId, steps: 1);
+        if (starterCtx.IsHungry && !starterCtx.IsRobot && starterProfile.AcquireScar(FormativeScarKind.StarvationScarred, starterCtx.TownName, world.GameHours))
+            _dirty = true;
+        if (starterProfile.NoteExchangeHeard(turn0.RuleId.StartsWith("scar_", StringComparison.Ordinal) || turn0.RuleId.Contains("_scar_", StringComparison.Ordinal)))
+            _dirty = true;
 
         string logStarterName = starterName.Length > 0 ? starterName : starterCold.Name;
         turns.Add(new ScheduledTurn(tick, starter, starterLid, logStarterName, starterProfile.Voice, starterMood,
@@ -1526,7 +1550,7 @@ public sealed partial class LivingVoicesSystem :
                 acquainted: peerAcquainted, speakerName: peer.Name,
                 subjectName: "", subjectLostLimb: false,
                 speakerIsSlave: peer.Rank == 0, listenerIsSlave: targetRank == 0)
-                with { EnemyName = enemyName, DeadName = deadName, Crime = crime };
+                with { EnemyName = enemyName, DeadName = deadName, Crime = crime, ListenerId = targetLid };
 
             RenderedTurn reply = DialogueEngine.RenderTurn(
                 world.Seed + (ulong)tick, peer.LastingId, RollPurpose, peerProfile, peerMood,
@@ -1534,6 +1558,22 @@ public sealed partial class LivingVoicesSystem :
                 previousStance: currentStance, turnIndex: r + 1, budget, RecentOf(peer.LastingId), _globalRecentLines, peerCtx);
             if (reply.ConsumedUnresolvedMemory && peerBond is not null)
                 peerBond.RemoveMemory(MemoryKind.UnresolvedExchange);
+            if (reply.ConsumedApology && peerBond is not null)
+            {
+                peerBond.RemoveMemory(MemoryKind.SnappedAtAlly);
+                if (TryGetOrCreateBond(world, targetLid, peer.LastingId) is { } targetBond)
+                    targetBond.ApplySignal(SignalClass.Costly, 2, 2, 1, world.GameHours, graceWarmth: 10, graceTrust: 6, signalTag: 19, mods: ModsFor(world, targetLid, peer.LastingId));
+                _dirty = true;
+            }
+            else if (reply.Stance is TurnStance.Accusing or TurnStance.Grumbling
+                && reply.Tension >= 40
+                && peerBond is { Warmth: >= 20 }
+                && peerProfile.GetCurrentAnger(world.GameHours) >= 25
+                && peerProfile.ProvocationTargetId != targetLid)
+            {
+                peerBond.AddMemory(MemoryKind.SnappedAtAlly, world.GameHours, targetName, strength: 5);
+                _dirty = true;
+            }
             if (reply.IntroducedSelf && TryGetOrCreateBond(world, peer.LastingId, targetLid) is { } rb1
                 && TryGetOrCreateBond(world, targetLid, peer.LastingId) is { } rb2)
             {
@@ -1543,6 +1583,10 @@ public sealed partial class LivingVoicesSystem :
             }
             if (!string.IsNullOrEmpty(reply.ActedTraitId))
                 NoteTraitActed(peer.LastingId, reply.ActedTraitId, steps: 1);
+            if (peerCtx.IsHungry && !peerCtx.IsRobot && peerProfile.AcquireScar(FormativeScarKind.StarvationScarred, peerCtx.TownName, world.GameHours))
+                _dirty = true;
+            if (peerProfile.NoteExchangeHeard(reply.RuleId.StartsWith("scar_", StringComparison.Ordinal) || reply.RuleId.Contains("_scar_", StringComparison.Ordinal)))
+                _dirty = true;
 
             int adjTension = hasPeacemaker ? Math.Max(0, reply.Tension - 12) : reply.Tension;
             string logPeerName = peer.Name.Length > 0 ? peer.Name : peerCold.Name;
@@ -1816,7 +1860,7 @@ public sealed partial class LivingVoicesSystem :
             var mems = new List<string>(bond.Memories.Count);
             foreach (var m in bond.Memories)
                 mems.Add(string.IsNullOrEmpty(m.Detail) ? SharedMemory.Label(m.Kind) : $"{SharedMemory.Label(m.Kind)} ({m.Detail})");
-            list.Add(new BondView(tgt, tgtName, bond.EffectiveWarmth, bond.EffectiveTrust, bond.EffectiveRespect, bond.RegardSummary(), mems));
+            list.Add(new BondView(tgt, tgtName, bond.EffectiveWarmth, bond.EffectiveTrust, bond.EffectiveRespect, bond.RegardSummary(), mems, bond.Moniker));
         }
 
         foreach (var (lid, profile) in _profiles)
@@ -1849,7 +1893,10 @@ public sealed partial class LivingVoicesSystem :
                 $"wealth={(MoneyOf(world, cold.Faction) is var money && money >= 0 && WorldPlaces.WealthTier(money) is { Length: > 0 } wt ? wt : "-")}",
                 $"carrying={(CarriedKind(world, cold) is var ck && ck != CarryKind.None ? DialogueEngine.CarryKey(ck) : cold.Carrying.IsNone ? "-" : "body")}",
                 $"growth={profile.Growth.Marked:x}");
-            var pv = new CharacterProfileView(cid, lid, name, profile.BasePersonality, profile.Voice, profile.Culture, profile.Warmth, profile.Boldness, profile.Pride, profile.Cadence, mood, traitViews, bonds, profile.Rank, place);
+            string scarsSummary = profile.Scars.Count == 0
+                ? ""
+                : string.Join(", ", profile.Scars.Select(s => FormativeScar.Label(s.Kind, s.State)));
+            var pv = new CharacterProfileView(cid, lid, name, profile.BasePersonality, profile.Voice, profile.Culture, profile.Warmth, profile.Boldness, profile.Pride, profile.Cadence, mood, traitViews, bonds, profile.Rank, place, profile.StressStyle, profile.Values.TopTwoSummary(), scarsSummary, profile.Register, profile.Known);
             byLid[lid] = pv;
             if (!cid.IsNone) byChar[cid] = pv;
         }
@@ -1896,8 +1943,19 @@ public sealed partial class LivingVoicesSystem :
         {
             _migrationScanned = false;
         }
+        foreach (var (lid, p) in _profiles)
+            p.EnsureIndividuality(world.Seed, lid);
         _dirty = true;
         View = BuildView(world);
+    }
+
+    internal void TryEarnMoniker(World world, ulong observerLid, ulong targetLid, BondRecord bond, MemoryKind trigger, bool targetIsRobot)
+    {
+        if (!string.IsNullOrEmpty(bond.Moniker)) return;
+        if (!_profiles.TryGetValue(observerLid, out var obsProf)) return;
+        string picked = LexiconLibrary.TryPickEarnedMoniker(world.Seed, observerLid, targetLid, obsProf, bond, trigger, targetIsRobot);
+        if (!string.IsNullOrEmpty(picked))
+            bond.Moniker = picked;
     }
 
     public void Write(Stream stream)

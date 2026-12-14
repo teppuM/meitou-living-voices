@@ -19,6 +19,8 @@ internal static class CharacterEditorHooks
     public const string KeyVoice = "voice";
     public const string KeyVoiceId = "voice_id"; // Legacy pre-0.8.0 pin key; read-only fallback for old saves.
     public const string KeyCulture = "culture";
+    public const string KeyRegister = "register";
+    public const string KeyStress = "stress";
     public const string KeyAxesMode = "axes";
     public const string KeyWarmth = "warmth";
     public const string KeyBoldness = "boldness";
@@ -55,6 +57,25 @@ internal static class CharacterEditorHooks
         new("HolyNation", "Holy Nation") { Description = "Okranite phrasing and Holy Nation expressions." },
         new("Swamp", "Swamp") { Description = "Swamper slang and gang-town expressions." },
         new("UnitedCities", "United Cities") { Description = "Empire and Traders Guild expressions." },
+    ];
+
+    static readonly LookChoice[] RegisterChoices =
+    [
+        new("", "Auto") { Description = "Roll vocabulary register naturally from culture, voice, and traits." },
+        new("Plain", "Plain") { Description = "Everyday wasteland vocabulary." },
+        new("Street", "Street") { Description = "Rough, clipped drifter and gutter slang." },
+        new("Formal", "Formal") { Description = "Measured, educated, noble or official phrasing." },
+        new("Mercenary", "Mercenary") { Description = "Hardened soldier and caravan-guard jargon." },
+        new("OldWorld", "Old-World") { Description = "Archaic, solemn, ancient phrasing." },
+    ];
+
+    static readonly LookChoice[] StressChoices =
+    [
+        new("", "Auto") { Description = "Roll stress-coping style naturally from personality and traits." },
+        new("Aggressive", "Aggressive") { Description = "Snaps and escalates under wounds, hunger, or crisis." },
+        new("Withdrawn", "Withdrawn") { Description = "Clams up and falls into pointed silence under pressure." },
+        new("Appeasing", "Appeasing") { Description = "Hedges, smooths tensions, and tries to de-escalate." },
+        new("Deflective", "Deflective") { Description = "Uses dry gallows humor and understatement to dodge pressure." },
     ];
 
     static readonly LookChoice[] RankChoices =
@@ -105,6 +126,8 @@ internal static class CharacterEditorHooks
     static readonly LookRow RowHeader = LookRow.Header(EditorTab.Face, "Living Voices");
     static readonly LookRow RowBasePersonality = LookRow.Pick(EditorTab.Face, KeyBasePersonality, "Base Personality", BasePersonalityChoices, "") with { Scope = LookRowScope.Character };
     static readonly LookRow RowCulture = LookRow.Pick(EditorTab.Face, KeyCulture, "Speech Culture", CultureChoices, "") with { Scope = LookRowScope.Character };
+    static readonly LookRow RowRegister = LookRow.Pick(EditorTab.Face, KeyRegister, "Vocabulary", RegisterChoices, "") with { Scope = LookRowScope.Character };
+    static readonly LookRow RowStress = LookRow.Pick(EditorTab.Face, KeyStress, "Stress Style", StressChoices, "") with { Scope = LookRowScope.Character };
     static readonly LookRow RowRank = LookRow.Pick(EditorTab.Face, KeyRank, "Rank", RankChoices, "") with { Scope = LookRowScope.Character };
     static readonly LookRow RowAxesMode = LookRow.Toggle(EditorTab.Face, KeyAxesMode, "Custom Personality Axes", false) with { Scope = LookRowScope.Character };
     static readonly LookRow RowWarmth = LookRow.Slider(EditorTab.Face, KeyWarmth, "Warmth", -100, 100, 0) with { Scope = LookRowScope.Character };
@@ -130,6 +153,8 @@ internal static class CharacterEditorHooks
             rows.Add(RowBasePersonality);
         rows.Add(rowVoice);
         rows.Add(RowCulture);
+        rows.Add(RowRegister);
+        rows.Add(RowStress);
         rows.Add(RowRank);
         rows.Add(RowAxesMode);
         if (customAxes)
@@ -360,6 +385,20 @@ internal static class CharacterEditorHooks
         if (PickedCulture(look) is { } desiredCulture && profile.Culture != desiredCulture)
         {
             profile.Culture = desiredCulture;
+            changed = true;
+        }
+
+        string? regId = ModLooks.Id(look, LivingVoicesSystem.ModId, KeyRegister);
+        if (!string.IsNullOrEmpty(regId) && IndividualityRoll.TryParseRegister(regId, out var desiredReg) && profile.Register != desiredReg)
+        {
+            profile.Register = desiredReg;
+            changed = true;
+        }
+
+        string? stressId = ModLooks.Id(look, LivingVoicesSystem.ModId, KeyStress);
+        if (!string.IsNullOrEmpty(stressId) && IndividualityRoll.TryParseStressArchetype(stressId, out var desiredStress) && profile.StressStyle != desiredStress)
+        {
+            profile.StressStyle = desiredStress;
             changed = true;
         }
 

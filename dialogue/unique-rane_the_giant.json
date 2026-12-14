@@ -1,17 +1,93 @@
 {
   "packId": "lv_unique_rane_the_giant",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Accept",
+    "Account",
     "Admag",
+    "Agreed",
+    "Among",
+    "Another",
+    "Back",
+    "Bind",
+    "Breaking",
+    "Breathe",
+    "Call",
+    "Carry",
+    "Challenge",
+    "Checks",
+    "Covering",
+    "Cross",
+    "Dishonourable",
+    "Do",
+    "Endure",
     "Esata",
+    "Face",
+    "Feel",
+    "Finished",
+    "First-rate",
+    "Form",
+    "Gates",
     "Giant",
+    "Halt",
+    "Heavy",
+    "High",
+    "Holding",
+    "Honour",
     "Hundred",
     "I",
     "Kral",
+    "Let",
+    "Long",
+    "Losing",
+    "Low",
+    "Maintain",
+    "May",
+    "Measured",
+    "Medics",
+    "Night",
+    "None",
+    "Oil",
     "Okranites",
+    "Open",
+    "Pain",
+    "Past",
+    "Patrols",
+    "Place",
+    "Pressure",
+    "Provoking",
+    "Pull",
     "Rane",
+    "Ready",
+    "Reform",
+    "Rest",
+    "Scan",
+    "Scar",
+    "Securing",
+    "Set",
     "Shek",
-    "Squin"
+    "Shields",
+    "Sightlines",
+    "Slaver",
+    "Sloppy",
+    "Sound",
+    "Spoke",
+    "Squin",
+    "Stabilize",
+    "Stand",
+    "Standard",
+    "Steady",
+    "Step",
+    "Strength",
+    "Structural",
+    "Supplies",
+    "Tavern",
+    "Tend",
+    "Thievery",
+    "Towering",
+    "Understood",
+    "Watching",
+    "Well"
   ],
   "characterSets": [
     {
@@ -31,17 +107,23 @@
       {
         "id": "uniq_rane_the_giant_tav_o_01",
         "text": "Esata herself named me The Giant. Past titles mean nothing without fresh deeds.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_02",
         "text": "Seven thousand five hundred cats buys Hundred Guardian discipline, not boasts.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_03",
         "text": "Among the Shek, only your latest clash counts. Old titles stay behind.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_04",
@@ -49,12 +131,16 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_05",
         "text": "Heavy boots slow careless feet, yet solid stance anchors every parry.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_06",
@@ -62,12 +148,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_07",
         "text": "Losing one duel cost my Guardian post. Losing my discipline would cost everything.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_08",
@@ -75,7 +165,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_09",
@@ -83,7 +175,9 @@
         "stance": "Grumbling",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_10",
@@ -91,7 +185,9 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_11",
@@ -99,7 +195,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_12",
@@ -108,7 +206,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_13",
@@ -116,19 +216,25 @@
         "stance": "Grumbling",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_o_14",
         "text": "Strength grows through impacts taken standing, never by shrinking back.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.rane_the_giant.tavern.reply": [
       {
         "id": "uniq_rane_the_giant_tav_r_01",
         "text": "Measured words, {listener}. Good command presence.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_02",
@@ -136,17 +242,23 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_03",
         "text": "Place me where the heaviest charge lands, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_04",
         "text": "A Hundred Guardian learns patience alongside heavy iron.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_05",
@@ -154,17 +266,23 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_06",
         "text": "Past defeats taught me sharper guard angles, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_07",
         "text": "First-rate Shek blood answers hardship without complaint.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_08",
@@ -172,7 +290,9 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_09",
@@ -180,64 +300,88 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_10",
         "text": "Let lesser mercenaries brag. Our record speaks on the field.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_11",
         "text": "Ready to break camp whenever you give word, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_tav_r_12",
         "text": "Sound judgment. I stand behind it.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.rane_the_giant.road.open": [
       {
         "id": "uniq_rane_the_giant_rd_o_01",
         "text": "Gates of {town}. Form tight ranks so guards see real discipline.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_02",
         "text": "We enter {town} unbroken and battle-ready.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_03",
         "text": "Scan {town}'s approaches, {listener}. Trouble favours bottleneck gates.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_04",
         "text": "Supplies and whetstones in {town}, then back to proving our steel.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_05",
         "text": "Clean march. Nobody straggled or broke formation.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_06",
         "text": "Set perimeter posts before unstrapping heavy packs.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_07",
         "text": "Long marches forged Hundred Guardian endurance long before blades clashed.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_08",
         "text": "I will anchor the outer watch. Rest your sword arms.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_09",
@@ -245,29 +389,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_10",
         "text": "Check armour buckles now rather than mid-ambush.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_11",
         "text": "Another league marched with proper warrior bearing.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_rd_o_12",
         "text": "High ground ahead gives clean sightlines over our halt.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.rane_the_giant.road.reply": [
       {
         "id": "uniq_rane_the_giant_rd_r_01",
         "text": "Holding the front post, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_r_02",
@@ -275,96 +429,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_r_03",
         "text": "Ready for the next stage whenever ordered.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_rane_the_giant_rd_r_04",
         "text": "My stride holds steady. Lead on, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_r_05",
         "text": "Keep the wounded inside our guard ring at halt.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_rd_r_06",
         "text": "Understood. Formation holds.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.rane_the_giant.afterbattle.open": [
       {
         "id": "uniq_rane_the_giant_ab_o_01",
         "text": "{enemy} broke against proper Guardian footwork.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_02",
         "text": "Honour answers only the latest battle, and this clash spoke clearly.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_03",
         "text": "Esata named me The Giant for holding lines exactly like that.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_04",
         "text": "{enemy} swung hard, yet undisciplined fury collapses against steady steel.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_05",
         "text": "Account for every comrade first. Victory means little with bleeding flanks.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_06",
         "text": "Seven thousand five hundred cats well proven against {enemy}, {listener}.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_07",
         "text": "You maintained clean spacing when {enemy} rushed us, {listener}. Well fought.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_08",
         "text": "Every tough blow absorbed makes Shek bone harder next battle.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_09",
         "text": "Watch the perimeter. Second waves from {enemy} punish careless looting.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_10",
         "text": "Clean kills, unbroken line. Worthy of the Hundred.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_11",
         "text": "Check blades for notches before sheathing.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_o_12",
         "text": "{enemy} tested our centre and paid full price.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       }
     ],
     "character.rane_the_giant.afterbattle.reply": [
       {
         "id": "uniq_rane_the_giant_ab_r_01",
         "text": "Our line stood immovable, {listener}. Proper warrior craft.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_ab_r_02",
@@ -372,7 +562,9 @@
         "stance": "Reassuring",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_r_03",
@@ -380,84 +572,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ab_r_04",
         "text": "Your blade work earned real respect out there, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_r_05",
         "text": "{enemy} lacked the nerve to crack a disciplined front.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_r_06",
         "text": "Tend wounds immediately so we stay combat-ready.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_r_07",
         "text": "One more victory added back to my name.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_ab_r_08",
         "text": "Reform ranks once salvage finishes.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.rane_the_giant.patching.open": [
       {
         "id": "uniq_rane_the_giant_pat_o_01",
         "text": "Bind it firm, {listener}. Shek constitution recovers stronger from heavy blows.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_02",
         "text": "Standard medkit work suffices. Save finest wraps for fragile limbs.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_03",
         "text": "A challenger once beat my guard worse than this. I survived and learned.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_04",
         "text": "Steady hands, {listener}. Clean dressing keeps me in the front line.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_05",
         "text": "Do not loosen the knot for comfort. Tight wraps stop bleeding.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_06",
         "text": "Pain is merely the price of frontline toughness.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_07",
         "text": "My thanks, {listener}. Disciplined squads tend their vanguard promptly.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_08",
         "text": "Check the back rank next. The Giant endures.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_09",
         "text": "Scar tissue outlasts cheap armour plating.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_o_10",
         "text": "Finished? Good. Hand me my blade.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.rane_the_giant.patching.reply": [
@@ -467,7 +691,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_r_02",
@@ -475,7 +701,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_r_03",
@@ -483,7 +711,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_r_04",
@@ -491,7 +721,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_r_05",
@@ -499,7 +731,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_r_06",
@@ -507,7 +741,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_r_07",
@@ -515,86 +751,118 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_pat_r_08",
         "text": "Endure the sting, {listener}. Nearly bound.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_r_09",
         "text": "Clean wrap. Rest briefly before taking combat stance.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_pat_r_10",
         "text": "Back on your feet with honour, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.rane_the_giant.grief.open": [
       {
         "id": "uniq_rane_the_giant_grf_o_01",
         "text": "{dead} fell standing in battle. No challenger can strip that honour.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_o_02",
         "text": "I survived losing my Guardian seat, yet losing {dead} cuts deeper.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_o_03",
         "text": "May Kral welcome {dead} among warriors who never yielded.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_o_04",
         "text": "My shield failed to reach {dead} in time. I carry that debt.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_o_05",
         "text": "We remember {dead} through unbroken discipline, not hollow tears.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_o_06",
         "text": "Rest in earned glory, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.rane_the_giant.grief.reply": [
       {
         "id": "uniq_rane_the_giant_grf_r_01",
         "text": "{dead}'s final stand honoured every warrior beside them, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_r_02",
         "text": "Stand tall for {dead}, {listener}. Grief must never break our line.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_r_03",
         "text": "Stay near my guard, {listener}. Nobody else falls after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_r_04",
         "text": "Every victory forward carries {dead}'s memory, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_r_05",
         "text": "We lay {dead} down with full warrior respect.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_grf_r_06",
         "text": "Honour to {dead}, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.rane_the_giant.crime.open": [
@@ -604,7 +872,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_crm_o_02",
@@ -612,7 +882,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_rane_the_giant_crm_o_03",
@@ -621,7 +893,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_crm_o_04",
@@ -629,7 +903,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_crm_o_05",
@@ -637,7 +913,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_crm_o_06",
@@ -645,7 +923,9 @@
         "stance": "Reassuring",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_rane_the_giant_crm_o_07",
@@ -653,7 +933,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_crm_o_08",
@@ -661,7 +943,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.rane_the_giant.crime.reply": [
@@ -671,7 +955,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_crm_r_02",
@@ -679,7 +965,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_rane_the_giant_crm_r_03",
@@ -687,7 +975,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_crm_r_04",
@@ -695,12 +985,16 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_crm_r_05",
         "text": "Shields ready if patrols force steel over {crime}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_crm_r_06",
@@ -708,81 +1002,111 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.rane_the_giant.combat.taunt": [
       {
         "id": "uniq_rane_the_giant_taunt_01",
         "text": "Face Rane the Giant! See why Esata granted that name!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_taunt_02",
         "text": "Hundred Guardian steel stands before you!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_taunt_03",
         "text": "{enemy} lacked the weight to move The Giant one pace!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_taunt_04",
         "text": "Step forward and test first-rate Shek blood!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_taunt_05",
         "text": "Sloppy footwork! Your guard lies wide open!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_rane_the_giant_taunt_06",
         "text": "{enemy} will break like dry reeds against this line!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_taunt_07",
         "text": "No ground yielded! Not one inch!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_taunt_08",
         "text": "Challenge me properly or fall aside!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_taunt_09",
         "text": "Feel the full reach of Guardian iron!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_taunt_10",
         "text": "{enemy} mistook numbers for warrior strength!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_taunt_11",
         "text": "Stand and take clean steel!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_taunt_12",
         "text": "The Giant holds this field!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.rane_the_giant.combat.ally_down": [
       {
         "id": "uniq_rane_the_giant_ad_01",
         "text": "{subject} fell! Form shield wall around {subject} immediately!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ad_02",
         "text": "Step away from {subject} and face The Giant!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ad_03",
@@ -791,7 +1115,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ad_04",
@@ -799,12 +1125,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ad_05",
         "text": "None of you touch {subject} while Rane draws breath!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ad_06",
@@ -812,22 +1142,30 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ad_07",
         "text": "Pull {subject} behind my stance! Now!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ad_08",
         "text": "Hold fast, {subject}! The Giant shields you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ad_09",
         "text": "Cross this line toward {subject} and die!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_rane_the_giant_ad_10",
@@ -835,103 +1173,239 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       }
     ],
     "character.rane_the_giant.intro.give": [
       {
         "id": "uniq_rane_the_giant_int_g_01",
         "text": "I am Rane the Giant, once of Esata's Hundred Guardians.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_int_g_02",
         "text": "Rane the Giant. First-rate Shek steel never sells at a discount.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_int_g_03",
         "text": "Call me Rane the Giant. My blade speaks plainer than titles.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_int_g_04",
         "text": "Rane, named The Giant by the Stone Golem herself.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_int_g_05",
         "text": "I am Rane the Giant. Seeking battles worthy of reclaiming high honour.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_int_g_06",
         "text": "Rane the Giant greets you, warrior to warrior.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.rane_the_giant.intro.reply": [
       {
         "id": "uniq_rane_the_giant_int_r_01",
         "text": "Well met, {listener}. Rane the Giant respects steady bearing.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_int_r_02",
         "text": "Rane the Giant. May your latest battle always bring honour, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       },
       {
         "id": "uniq_rane_the_giant_int_r_03",
         "text": "Stand tall on harsh roads, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_int_r_04",
         "text": "Good steel at your side, {listener}. Walk with discipline.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_int_r_05",
         "text": "I will remember your name, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_int_r_06",
         "text": "Honour on your march, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
       }
     ],
     "character.rane_the_giant.any": [
       {
         "id": "uniq_rane_the_giant_any_01",
         "text": "Past seats among the Hundred buy nothing. Only the next battle counts.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_any_02",
         "text": "Esata named me The Giant; every fight ahead proves she chose true.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_any_03",
         "text": "Towering reach, disciplined footwork, unbroken resolve.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_any_04",
         "text": "Watching the horizon with Guardian patience.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_rane_the_giant_any_05",
         "text": "First-rate Shek blood earns its price in hard steel.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_rane_the_giant_any_06",
         "text": "Honour is rebuilt one decisive victory at a time.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.rane_the_giant.mask_strain.compliance": [
+      {
+        "id": "uniq_rane_the_giant_msc_01",
+        "text": "Carrying out your order, {listener}. Hundred Guardian discipline holds even strained.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_rane_the_giant_msc_02",
+        "text": "Watch command arrogance, {listener}; seven-thousand-five-hundred cats bought peer steel.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.rane_the_giant.mask_strain.defiance": [
+      {
+        "id": "uniq_rane_the_giant_msd_01",
+        "text": "First-rate Shek blood refuses dishonourable blunders, {listener}! Stand down!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_rane_the_giant_msd_02",
+        "text": "Esata named me The Giant for warrior merit, {listener}, never blind servitude! Refused!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.rane_the_giant.silence.reply": [
+      {
+        "id": "uniq_rane_the_giant_sil_01",
+        "text": "[Rane towers motionless, staring down {listener} in disciplined Guardian silence.]",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_rane_the_giant_sil_02",
+        "text": "[Checks her heavy hilt bindings slowly without dignifying that with speech.]",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.rane_the_giant.memory.snapped_at_ally": [
+      {
+        "id": "uniq_rane_the_giant_snp_01",
+        "text": "Spoke sharper than warranted earlier, {listener}. Rebuilding standing makes pride stiff.",
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Honor"
+      },
+      {
+        "id": "uniq_rane_the_giant_snp_02",
+        "text": "Accept a warrior's apology for snapping earlier, {listener}. Your nerve holds true.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.rane_the_giant.stress": [
+      {
+        "id": "uniq_rane_the_giant_str_01",
+        "text": "Pressure tests whether warriors deserve their war-names. Hold the shield line!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_rane_the_giant_str_02",
+        "text": "Let odds stack tall; The Giant never yields one pace of ground!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

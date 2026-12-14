@@ -1,23 +1,116 @@
 {
   "packId": "lv_unique_big_grim",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Another",
+    "Ask",
+    "Barked",
+    "Bastard",
     "Big",
+    "Bind",
     "Blackshifters",
+    "Blades",
+    "Bleed",
+    "Blood",
+    "Bloody",
+    "Bolts",
+    "Breathe",
+    "Bury",
+    "Busting",
+    "Call",
+    "Careful",
+    "Clamping",
     "Clownsteady",
+    "Covering",
+    "Cracks",
+    "Crew's",
+    "Cross",
+    "Cut",
+    "Damn",
+    "Dark",
+    "Deadbeats",
+    "Deal's",
+    "Deliver",
+    "Don't",
+    "Dry",
     "Ears",
+    "Eyes",
+    "Fed",
+    "Find",
+    "Finish",
+    "Gate",
+    "Gates",
+    "Get",
     "Grayflayers",
     "Grim",
+    "Grit",
+    "Guard",
+    "Halt's",
     "Hash",
+    "Haul",
+    "Hemp",
     "Hound",
     "Hounds",
     "I",
+    "Knot",
+    "Look",
+    "Losing",
+    "Loyal",
+    "Loyalty",
+    "Made",
+    "Mean",
+    "Medkits",
+    "Messy",
+    "Miss",
+    "Name's",
+    "Night",
+    "Nineteen",
+    "Nobody",
+    "Out",
+    "Pacing",
+    "Pack",
+    "Patch",
+    "Patched",
+    "Pay",
+    "Plating",
+    "Pocket",
+    "Post",
+    "Pour",
+    "Profitable",
+    "Pull",
+    "Rain",
+    "Rest",
+    "Roll",
     "Rot",
+    "Set",
     "Shark",
+    "Shark's",
+    "Sharp",
+    "Slaver",
+    "Sloppy",
+    "Smash",
+    "Solid",
     "Stalker",
+    "Steady",
+    "Step",
     "Stone",
+    "Strip",
+    "Survived",
     "Swamp",
-    "Twinblades"
+    "Take",
+    "Tear",
+    "That's",
+    "Tie",
+    "Tight",
+    "Touch",
+    "Try",
+    "Twinblades",
+    "Unpaid",
+    "Up",
+    "Vicious",
+    "Walk",
+    "Watching",
+    "Whoever"
   ],
   "characterSets": [
     {
@@ -37,12 +130,16 @@
       {
         "id": "uniq_big_grim_tav_o_01",
         "text": "Big Grim runs the Swamps. Ask Hash and the Stalker Clan what crossing me buys.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_o_02",
         "text": "Deliver hashish runs on time, pay your cut clean, and the Hounds back you to the bone.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_tav_o_03",
@@ -50,7 +147,9 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_o_04",
@@ -58,7 +157,9 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_o_05",
@@ -66,17 +167,23 @@
         "stance": "Neutral",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_tav_o_06",
         "text": "Miss a payment deadline with Big Grim and you end up feeding swamp mud like Hash.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_tav_o_07",
         "text": "Grayflayers talk sleek business; Hounds own the muscle that keeps hemp farms standing.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_o_08",
@@ -84,7 +191,9 @@
         "stance": "Bragging",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_big_grim_tav_o_09",
@@ -92,7 +201,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_o_10",
@@ -100,7 +211,9 @@
         "stance": "Bragging",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_o_11",
@@ -109,7 +222,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_big_grim_tav_o_12",
@@ -117,7 +232,9 @@
         "stance": "Reassuring",
         "when": {
           "weather": "Rain"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_o_13",
@@ -125,24 +242,32 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_o_14",
         "text": "Keep our pouches dry and our blades oiled, {listener}. Business never sleeps.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.tavern.reply": [
       {
         "id": "uniq_big_grim_tav_r_01",
         "text": "Sharp earner talk right there, {listener}. Ears would sign off on it.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_r_02",
         "text": "Cross my word and bleed; keep faith and prosper. Simple Hounds law, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_r_03",
@@ -150,12 +275,16 @@
         "stance": "Wary",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_r_04",
         "text": "Nobody burns an outpost flying Big Grim's protection without catching hell.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_tav_r_05",
@@ -163,17 +292,23 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_tav_r_06",
         "text": "Hemp grows cheap in swamp mud and sells like gold bars in desert cities.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_r_07",
         "text": "Don't hand me excuses; hand me results and full cuts, {listener}.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_r_08",
@@ -181,7 +316,9 @@
         "stance": "Reassuring",
         "when": {
           "respect": "High"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_r_09",
@@ -189,12 +326,16 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_tav_r_10",
         "text": "Deal's set. Move the merchandise.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_r_11",
@@ -202,54 +343,74 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_tav_r_12",
         "text": "Roll out, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.road.open": [
       {
         "id": "uniq_big_grim_rd_o_01",
         "text": "Gates of {town}. Stash any hashish bricks off the main pack before bag checks!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_o_02",
         "text": "Find the Shinobi tower in {town} first if we're unloading swamp green.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_o_03",
         "text": "Walk into {town} like you own the boardwalk; timid runners draw gate searches.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_o_04",
         "text": "Made {town} right on schedule. Punctual runs keep Big Grim generous.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_o_05",
         "text": "Dry road beats swimming past Blood Spiders between Rot and Shark.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_o_06",
         "text": "Good smuggling trail here; wide blind gullies around the main road.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_big_grim_rd_o_07",
         "text": "Set perimeter muscle before resting packs. Cargo comes before naps.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_o_08",
         "text": "Hounds hold their own turf by hitting hard before rivals finish talking.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_o_09",
@@ -257,29 +418,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_o_10",
         "text": "Check hemp wrap seals and medkits before kicking back.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_o_11",
         "text": "Another profitable stretch put behind us.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_rd_o_12",
         "text": "Halt's quiet. Post two lookouts.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.road.reply": [
       {
         "id": "uniq_big_grim_rd_r_01",
         "text": "Pacing right beside you, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_r_02",
@@ -287,96 +458,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_r_03",
         "text": "Pack high-margin bricks tight; ditch heavy worthless junk.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_r_04",
         "text": "Solid hidden spot off caravan eyes.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_r_05",
         "text": "Call it when the crew's ready to push, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_rd_r_06",
         "text": "Moving clean.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.afterbattle.open": [
       {
         "id": "uniq_big_grim_ab_o_01",
         "text": "Fed {enemy} straight to the dirt, just like I fed Hash to my Hounds!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_o_02",
         "text": "Cross Big Grim's crew and pay in teeth! {enemy} learned swamp law fast!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_ab_o_03",
         "text": "Check our cargo and our earners first! Nobody bleeds out after winning!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_o_04",
         "text": "{enemy} hit softer than Stone Rat street punks!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_o_05",
         "text": "Strip every cat, weapon, and medkit off {enemy}. Turf pays tribute!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_ab_o_06",
         "text": "Mean, loyal fighting out there against {enemy}, {listener}. Proper Hound muscle!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_o_07",
         "text": "Post lookouts now! Gunshots and screaming draw rival gangs and beasts!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_o_08",
         "text": "Stalker Clan thought arrogance beat Hounds steel too; ended identical to {enemy}.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_o_09",
         "text": "Finish any twitching bastards from {enemy} reaching for dropped blades!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_o_10",
         "text": "Zero shipment lost, attackers flattened. Clean syndicate work.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_ab_o_11",
         "text": "Bind cuts quick before swamp rot or dust sets in.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_o_12",
         "text": "Nobody messes with the Hounds and walks home whole!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.afterbattle.reply": [
       {
         "id": "uniq_big_grim_ab_r_01",
         "text": "That's how the Hounds settle accounts, {listener}.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_r_02",
@@ -384,7 +591,9 @@
         "stance": "Grumbling",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_big_grim_ab_r_03",
@@ -392,84 +601,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_ab_r_04",
         "text": "Vicious clean work up front, {listener}. Earned your share double.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_r_05",
         "text": "{enemy} picked the wrong syndicate boss to jump.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_ab_r_06",
         "text": "Pocket their coin and clear the scene fast.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_ab_r_07",
         "text": "Crew's standing and paid in full.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_ab_r_08",
         "text": "Move out before patrols sniff around.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.patching.open": [
       {
         "id": "uniq_big_grim_pat_o_01",
         "text": "Tie it tight and fast, {listener}. Bosses bleed red, never weak.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_big_grim_pat_o_02",
         "text": "Bastard got lucky slipping past my guard. Won't live to brag about it.",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_o_03",
         "text": "Steady hands, {listener}. Better doc work than Doctor Chung gave Twinblades.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_o_04",
         "text": "Pull the gauze firm over the cut; loose wraps snag mid-brawl.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_o_05",
         "text": "Keep blades facing outward while your boss gets stitched, {listener}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_big_grim_pat_o_06",
         "text": "Patch the rest of the crew next; Hounds protect their own pack.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_o_07",
         "text": "Survived Shark's gang wars; one gash won't slow Big Grim.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_o_08",
         "text": "Don't waste clean rolls once bleeding shuts off.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_o_09",
         "text": "Knot holds solid. Good work, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_o_10",
         "text": "Up and dangerous again.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.patching.reply": [
@@ -479,7 +720,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_r_02",
@@ -487,7 +730,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_r_03",
@@ -495,7 +740,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_pat_r_04",
@@ -503,7 +750,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_r_05",
@@ -511,7 +760,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_r_06",
@@ -519,12 +770,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_r_07",
         "text": "Nobody leaves a Hound dying in mud. Hang tight, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_r_08",
@@ -532,81 +787,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_r_09",
         "text": "Take five seconds before lifting steel again.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_pat_r_10",
         "text": "Patched up solid, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.grief.open": [
       {
         "id": "uniq_big_grim_grf_o_01",
         "text": "Damn it all... {dead} ran solid and loyal right down to the last breath.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_grf_o_02",
         "text": "Swamp gangs bury plenty of bodies, yet losing family like {dead} burns cold.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_grf_o_03",
         "text": "Nineteen Hounds marching vengeance still won't put {dead} back at our table.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_grf_o_04",
         "text": "{dead} never shorted a cut or backed off a scrap. Real iron.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_grf_o_05",
         "text": "Whoever dropped {dead} gets fed piece by piece to swamp spiders!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_grf_o_06",
         "text": "Rest easy, {dead}. The Hounds remember their own.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.big_grim.grief.reply": [
       {
         "id": "uniq_big_grim_grf_r_01",
         "text": "Losing loyal pack like {dead} cuts deep, {listener}. Make it count.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_grf_r_02",
         "text": "Pay {dead} back by wiping out whoever crossed our line, {listener}!",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_grf_r_03",
         "text": "Watch your flank tight, {listener}. Not losing another earner after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_grf_r_04",
         "text": "{dead}'s share goes straight toward arming our survivors heavier.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_grf_r_05",
         "text": "Bury {dead} clean where marsh rot and scavengers stay off 'em.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_grf_r_06",
         "text": "Blood debt logged for {dead}, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.big_grim.crime.open": [
@@ -617,7 +902,9 @@
         "when": {
           "crime": "Smuggling",
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_crm_o_02",
@@ -626,7 +913,9 @@
         "when": {
           "crime": "Smuggling",
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 2,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_crm_o_03",
@@ -634,7 +923,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_crm_o_04",
@@ -642,7 +933,9 @@
         "stance": "Bragging",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_big_grim_crm_o_05",
@@ -651,7 +944,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_crm_o_06",
@@ -659,7 +954,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_crm_o_07",
@@ -667,7 +964,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_crm_o_08",
@@ -675,7 +974,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.crime.reply": [
@@ -685,7 +986,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_crm_r_02",
@@ -693,7 +996,9 @@
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_crm_r_03",
@@ -701,12 +1006,16 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_crm_r_04",
         "text": "If guards block the lane over {crime}, hit hard and break straight out!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_crm_r_05",
@@ -714,7 +1023,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_crm_r_06",
@@ -722,81 +1033,111 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.combat.taunt": [
       {
         "id": "uniq_big_grim_taunt_01",
         "text": "You crossed Big Grim! Time to feed you to the Hounds!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_taunt_02",
         "text": "Ask Hash and the Stalker Clan what happens next!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_taunt_03",
         "text": "{enemy} stepped onto Hounds turf and signed their death warrant!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_taunt_04",
         "text": "Tear 'em apart, pack! Leave zero breath in 'em!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_taunt_05",
         "text": "Nobody touches our merchandise or our crew!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_taunt_06",
         "text": "{enemy} fought softer than Blackshifter card cheats!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_taunt_07",
         "text": "Bleed out in the mud, bastards!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_taunt_08",
         "text": "Big Grim runs this fight start to finish!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_taunt_09",
         "text": "Try collecting off a Swamp boss and lose limbs!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_big_grim_taunt_10",
         "text": "{enemy} bit off way more Hound than they can chew!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_taunt_11",
         "text": "Smash their guard and finish it!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_taunt_12",
         "text": "Hounds rule here!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.combat.ally_down": [
       {
         "id": "uniq_big_grim_ad_01",
         "text": "{subject} dropped! Nobody finishes a Hound on the ground! Cover {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_ad_02",
         "text": "Get off {subject} or get fed to Blood Spiders!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_ad_03",
@@ -805,7 +1146,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_ad_04",
@@ -813,12 +1156,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_ad_05",
         "text": "Pack protects pack! Form wall over {subject}!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_ad_06",
@@ -826,17 +1173,23 @@
         "stance": "Bragging",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_ad_07",
         "text": "Touch {subject} again and die ugly!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_ad_08",
         "text": "Haul {subject} behind cover right now!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_ad_09",
@@ -844,108 +1197,252 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_big_grim_ad_10",
         "text": "Get back up fighting, {subject}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.big_grim.intro.give": [
       {
         "id": "uniq_big_grim_int_g_01",
         "text": "Big Grim. Boss of the Hounds, ruler of Rot, and owner of the Swamp's best routes.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_big_grim_int_g_02",
         "text": "I'm Big Grim. Pay on time and earn loyal backup; cross me and end up like Hash.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_int_g_03",
         "text": "Name's Big Grim. Talk to Ears for small errands, or talk straight profit with me.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_int_g_04",
         "text": "Big Grim of the Hounds. Only clan in the Swamp worth flying colours alongside.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_int_g_05",
         "text": "Call me Big Grim. Respect and punctual cuts buy long life around here.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_int_g_06",
         "text": "Big Grim. Keep rival gang colours off my roads and we'll get along fine.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.big_grim.intro.reply": [
       {
         "id": "uniq_big_grim_int_r_01",
         "text": "Big Grim. Never run late on a Hounds hashish delivery, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_int_r_02",
         "text": "Solid look on you, {listener}. Build near Rot and join forces smart.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_int_r_03",
         "text": "Keep clear of Stone Rat and Grayflayer traps if you cross the Swamp, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_int_r_04",
         "text": "Good earners always find work through Shark and Rot, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_int_r_05",
         "text": "Big Grim remembers straight dealers, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_int_r_06",
         "text": "Profitable roads ahead, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       }
     ],
     "character.big_grim.any": [
       {
         "id": "uniq_big_grim_any_01",
         "text": "Hash is dead, Stalkers are gone, and the Hounds run the Swamp.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_any_02",
         "text": "Hemp bricks packed dry fetch fortunes once runners clear desert gates.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_any_03",
         "text": "Loyalty backed by nineteen Hounds beats flimsy noble treaties.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_any_04",
         "text": "Watching the road with a syndicate boss's eye.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_big_grim_any_05",
         "text": "Deadbeats get one warning; traitors get none.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_big_grim_any_06",
         "text": "Dry air or swamp rain, profit moves on sharp steel.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Gain"
+      }
+    ],
+    "character.big_grim.mask_strain.compliance": [
+      {
+        "id": "uniq_big_grim_msc_01",
+        "text": "Careful barking orders at Big Grim, {listener}. Hounds remember tone.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_msc_02",
+        "text": "Playing along while business pays, {listener}. Don't mistake partnership for leash.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.big_grim.mask_strain.defiance": [
+      {
+        "id": "uniq_big_grim_msd_01",
+        "text": "Cross Big Grim with orders that dumb and feed swamp hounds, {listener}! No!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_msd_02",
+        "text": "Big Grim runs Rot and Shark, {listener}; nobody marches me into sucker traps!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.big_grim.silence.reply": [
+      {
+        "id": "uniq_big_grim_sil_01",
+        "text": "[Big Grim stares coldly across the bog, letting syndicate silence threaten.]",
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Autonomy"
+      },
+      {
+        "id": "uniq_big_grim_sil_02",
+        "text": "[Cracks scarred knuckles once without sparing {listener} one syllable.]",
+        "stance": "Grumbling",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "robot": false
+        }
+      }
+    ],
+    "character.big_grim.memory.snapped_at_ally": [
+      {
+        "id": "uniq_big_grim_snp_01",
+        "text": "Barked mean at you earlier, {listener}. Rival gang heat had me chewing iron.",
+        "stance": "Neutral",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_snp_02",
+        "text": "You pay cuts square, {listener}, so scratch my earlier snarl. Hounds back you.",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      }
+    ],
+    "character.big_grim.stress": [
+      {
+        "id": "uniq_big_grim_str_01",
+        "text": "Tight spots show who's Hound material and who's Stalker food! Swing mean!",
+        "stance": "Bragging",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "underStress": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_str_02",
+        "text": "Guard the merchandise and watch bog flanks, {listener}; nobody robs my crew!",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Gain",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }

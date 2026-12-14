@@ -1,19 +1,108 @@
 {
   "packId": "lv_unique_pia",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "properStarts": [
+    "Amazing",
+    "Back",
+    "Block",
+    "Bolts",
+    "Breathe",
+    "Call",
+    "Careful",
+    "Catch",
+    "Checking",
+    "Chest",
+    "Count",
+    "Daily",
+    "Dark",
+    "Drop",
+    "Dust",
+    "Eat",
+    "Everyone",
+    "Fast",
+    "Fastest",
+    "Fifty-grade",
     "Flotsam",
+    "Follow",
+    "For",
+    "Gates",
+    "Gentle",
+    "Get",
+    "Getting",
+    "Give",
+    "Glad",
+    "Grab",
+    "Hang",
+    "Hauling",
+    "Heart's",
+    "Hidden",
     "Holy",
+    "Honest",
+    "Hope",
+    "Hugs",
+    "Hurts",
     "I",
+    "Jogging",
+    "Laces",
+    "Lean",
+    "Leave",
+    "Leaving",
+    "Let",
+    "Let's",
+    "Listening",
+    "Long",
+    "Losing",
+    "Love",
+    "Made",
     "Moll",
     "Naevia",
+    "Naevia's",
+    "Name's",
+    "Neat",
+    "Night",
+    "Nobody",
+    "Nothing",
     "Okran",
     "Okranite",
     "Okranites",
+    "On",
+    "Out",
+    "Ow",
+    "Pacing",
     "Paladin",
     "Paladins",
+    "Patch",
+    "Patching",
+    "Patrols",
     "Pia",
-    "Rebirth"
+    "Plating",
+    "Put",
+    "Ready",
+    "Rebirth",
+    "Run",
+    "Safe",
+    "Save",
+    "Scan",
+    "Scanning",
+    "Shield",
+    "Simple",
+    "Sitting",
+    "So",
+    "Stealing",
+    "Stood",
+    "Streets",
+    "Testing",
+    "Thank",
+    "Thanks",
+    "Too",
+    "Took",
+    "Toss",
+    "Toughest",
+    "Try",
+    "Unlock",
+    "Want",
+    "Warm",
+    "Wrap"
   ],
   "characterSets": [
     {
@@ -32,17 +121,23 @@
       {
         "id": "uniq_pia_tav_o_01",
         "text": "Daily bread and open trail under fast boots. Really all I ever needed.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_tav_o_02",
         "text": "Naevia always forbade me touching a sword. Look at me marching armed now.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_o_03",
         "text": "Hope that three-thousand-cat donation bought Flotsam Village good medkits.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_pia_tav_o_04",
@@ -50,7 +145,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_o_05",
@@ -58,7 +155,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_o_06",
@@ -66,17 +165,23 @@
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_o_07",
         "text": "Naevia died fighting Paladins doing what she believed in. I run free for both of us.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_tav_o_08",
         "text": "If you ever need a message sprinted past patrols, I'm your runner, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_o_09",
@@ -84,7 +189,9 @@
         "stance": "Reassuring",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_tav_o_10",
@@ -92,7 +199,9 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_o_11",
@@ -100,7 +209,9 @@
         "stance": "Neutral",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_o_12",
@@ -109,7 +220,9 @@
         "when": {
           "night": true,
           "inSettlement": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_o_13",
@@ -117,29 +230,39 @@
         "stance": "Neutral",
         "when": {
           "weather": "Dust"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_o_14",
         "text": "Simple life suits me, long as nobody tries caging free women.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.pia.tavern.reply": [
       {
         "id": "uniq_pia_tav_r_01",
         "text": "Count on me, {listener}! Fast legs and zero complaints!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_r_02",
         "text": "Long as Holy Nation patrols stay upwind of us, sounds great.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_r_03",
         "text": "Naevia used to tell Flotsam runners the exact same thing, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_r_04",
@@ -147,7 +270,9 @@
         "stance": "Neutral",
         "when": {
           "indoors": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_r_05",
@@ -155,7 +280,9 @@
         "stance": "Reassuring",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_r_06",
@@ -163,7 +290,9 @@
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
-        }
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_pia_tav_r_07",
@@ -171,17 +300,23 @@
         "stance": "Wary",
         "when": {
           "inSettlement": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_r_08",
         "text": "Give me daily rations and clear orders and I'll outrun the wind.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_tav_r_09",
         "text": "Glad I stepped out of Flotsam Village with your crew, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_r_10",
@@ -189,59 +324,81 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_r_11",
         "text": "Laces tight and ready whenever we roll out, {listener}.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_tav_r_12",
         "text": "Let's hit the trail soon!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.road.open": [
       {
         "id": "uniq_pia_rd_o_01",
         "text": "Gates of {town}! Barely broke a sweat on that run!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_o_02",
         "text": "Check {town}'s garrison colours first, {listener}. Holy Nation banners mean turn wide.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_o_03",
         "text": "Made {town} quick and clean! Flotsam runner pacing pays off!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_pia_rd_o_04",
         "text": "Grab fresh bread in {town} and check the road rumors before heading out.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_o_05",
         "text": "Running free under wide sky beats every cramped outpost wall.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_rd_o_06",
         "text": "Want me jogging a quick loop up that ridge to check for Paladins?",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_o_07",
         "text": "Fifty-grade runner legs could carry another ten miles easy, {listener}!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_o_08",
         "text": "Good clear trail behind us. Zero dust plumes following our tracks.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_o_09",
@@ -249,29 +406,39 @@
         "stance": "Wary",
         "when": {
           "night": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_o_10",
         "text": "Naevia taught me always pick camp ground with two clean exit paths.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_o_11",
         "text": "Catch your breath, everyone! I'll fetch water skins round the line!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_pia_rd_o_12",
         "text": "Nothing beats clean wind and dusty trails behind you.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.road.reply": [
       {
         "id": "uniq_pia_rd_r_01",
         "text": "Pacing right beside you, {listener}! Slow down anytime you need!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_r_02",
@@ -279,96 +446,132 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_r_03",
         "text": "Toss light urgent gear in my pack so I stay nimble!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_r_04",
         "text": "Two escape routes spotted from this halt. Looks safe.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_r_05",
         "text": "Ready to sprint or march on your signal, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_rd_r_06",
         "text": "Fast feet, sharp eyes!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.afterbattle.open": [
       {
         "id": "uniq_pia_ab_o_01",
         "text": "We won! Oh, Naevia would've been proud seeing me stand my ground!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_o_02",
         "text": "{enemy} couldn't catch my footwork or break our line!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_pia_ab_o_03",
         "text": "Naevia forbade me touching swords, yet out here fighting saved my friends!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_ab_o_04",
         "text": "Everyone still on both legs?! Runners hate seeing broken ankles!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_o_05",
         "text": "{enemy} swung way too slow to pin a Flotsam courier!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_o_06",
         "text": "Keep watch up! Trust me, patrols near {enemy} bring backup fast!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_o_07",
         "text": "Heart's racing faster than a three-league sprint, yet we beat {enemy}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_o_08",
         "text": "Patch cuts quick so nobody loses marching speed if {enemy} rallies!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_pia_ab_o_09",
         "text": "Toughest Flotsam Ninja ever lived was my sister, and some of her rubbed off!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_o_10",
         "text": "You fought fiercely out there, {listener}! Kept us all standing!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_o_11",
         "text": "Grab medkits and clear the dust trail before stragglers arrive.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_o_12",
         "text": "Stood and fought instead of just running. Feels strong.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.afterbattle.reply": [
       {
         "id": "uniq_pia_ab_r_01",
         "text": "Naevia's definitely smiling somewhere watching that scrap, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_r_02",
@@ -376,7 +579,9 @@
         "stance": "Reassuring",
         "when": {
           "wounded": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_r_03",
@@ -384,84 +589,116 @@
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_r_04",
         "text": "Amazing teamwork out there, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_r_05",
         "text": "{enemy} couldn't match our pace start to finish.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_r_06",
         "text": "Let me haul bandages round the wounded quick!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_r_07",
         "text": "Clean win! Ready for the open trail again!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_ab_r_08",
         "text": "On our feet and moving soon!",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.patching.open": [
       {
         "id": "uniq_pia_pat_o_01",
         "text": "Ow! Please tell me my running tendon's still intact, {listener}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_o_02",
         "text": "Naevia warned me blades hurt worse than thorny forest trails. She wasn't kidding.",
-        "stance": "Grumbling"
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_o_03",
         "text": "Thank you, {listener}! Runner without working legs isn't much of a runner!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_o_04",
         "text": "Wrap it light and snug so I can still sprint if Paladins show up!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_o_05",
         "text": "Gentle hands, {listener}. Flotsam medics couldn't have dressed that cleaner.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_o_06",
         "text": "Hurts plenty, yet I stood beside my squad instead of bolting.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_pat_o_07",
         "text": "Save extra splints for the heavy fighters once I can jog, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_o_08",
         "text": "Keep peeking down the road while tying that knot, {listener}.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_o_09",
         "text": "Testing my ankle... holds weight! Huge relief!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Truth"
       },
       {
         "id": "uniq_pia_pat_o_10",
         "text": "Thanks a million, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.patching.reply": [
@@ -471,7 +708,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_r_02",
@@ -479,7 +718,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_r_03",
@@ -487,7 +728,9 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_r_04",
@@ -495,7 +738,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_r_05",
@@ -503,7 +748,9 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_r_06",
@@ -511,12 +758,16 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_r_07",
         "text": "Nobody gets left behind on the trail! Hang tight, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_r_08",
@@ -524,81 +775,111 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_r_09",
         "text": "Lean on me if walking hurts at first, {listener}.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_pat_r_10",
         "text": "All patched! Back on smooth footing!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.grief.open": [
       {
         "id": "uniq_pia_grf_o_01",
         "text": "Losing {dead} feels like hearing word about Naevia all over again...",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_grf_o_02",
         "text": "{dead} went down fighting for their comrades, just like my sister.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_grf_o_03",
         "text": "Fastest legs in the world still couldn't reach {dead} in time.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_grf_o_04",
         "text": "Chest aches deep. {dead} made rough roads feel warm and safe.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_grf_o_05",
         "text": "If Naevia meets {dead} beyond this world, they'll get along great.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_grf_o_06",
         "text": "Run free past all the chaos now, {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       }
     ],
     "character.pia.grief.reply": [
       {
         "id": "uniq_pia_grf_r_01",
         "text": "I know how much losing kin hurts, {listener}. Hold {dead} close inside.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_grf_r_02",
         "text": "{dead} died protecting people they cared about. That matters forever.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_grf_r_03",
         "text": "Stay right beside me on the trail, {listener}. Can't lose you after {dead}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_grf_r_04",
         "text": "Every free mile we run ahead honours {dead} and Naevia both.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_grf_r_05",
         "text": "Let's find quiet ground for {dead} before moving on, {listener}.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_grf_r_06",
         "text": "Carrying {dead} in every step forward.",
-        "stance": "Somber"
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.pia.crime.open": [
@@ -608,7 +889,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_crm_o_02",
@@ -616,7 +899,9 @@
         "stance": "Reassuring",
         "when": {
           "crime": "FreeingPrisoners"
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_crm_o_03",
@@ -624,7 +909,9 @@
         "stance": "Accusing",
         "when": {
           "crime": "Kidnapping"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_crm_o_04",
@@ -633,7 +920,9 @@
         "when": {
           "inTown": true,
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_crm_o_05",
@@ -641,7 +930,9 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_crm_o_06",
@@ -650,7 +941,9 @@
         "when": {
           "crime": "Stealing",
           "factionRel": "allied"
-        }
+        },
+        "specificity": 2,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_crm_o_07",
@@ -658,7 +951,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_crm_o_08",
@@ -666,7 +961,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ],
     "character.pia.crime.reply": [
@@ -676,7 +973,9 @@
         "stance": "Wary",
         "when": {
           "inTown": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_crm_r_02",
@@ -684,7 +983,9 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_crm_r_03",
@@ -692,12 +993,16 @@
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_crm_r_04",
         "text": "I'll draw pursuing guards wide if they chase us over {crime}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_crm_r_05",
@@ -705,86 +1010,118 @@
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_crm_r_06",
         "text": "Out of sight before crossbows span!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.combat.taunt": [
       {
         "id": "uniq_pia_taunt_01",
         "text": "For Naevia and Flotsam! Come catch me if you can!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Gain"
       },
       {
         "id": "uniq_pia_taunt_02",
         "text": "Too slow! Runners dance circles round clumsy iron!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_taunt_03",
         "text": "{enemy} swung at empty dust!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_taunt_04",
         "text": "Nobody cages free women on this road!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_taunt_05",
         "text": "Naevia taught me never kneel to bullies!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_taunt_06",
         "text": "{enemy} picked on a much tougher runner than expected!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_taunt_07",
         "text": "Eat dust and cold steel!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_taunt_08",
         "text": "Keep your fanatical hands off my comrades!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_taunt_09",
         "text": "Try pinning the wind while {enemy} stumbles!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_taunt_10",
         "text": "Fast feet, sharp strike!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_taunt_11",
         "text": "Stay back from my squad!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_taunt_12",
         "text": "Flotsam spirit never breaks!",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.combat.ally_down": [
       {
         "id": "uniq_pia_ad_01",
         "text": "{subject} fell! Sprinting straight over to {subject}!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_ad_02",
         "text": "Get away from {subject}! Fight me instead!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_ad_03",
@@ -793,7 +1130,9 @@
         "when": {
           "subjectLostLimb": true,
           "listenerRobot": false
-        }
+        },
+        "specificity": 2,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_ad_04",
@@ -801,12 +1140,16 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_ad_05",
         "text": "Block their front so I can pull {subject} clear at full speed!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_ad_06",
@@ -814,17 +1157,23 @@
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_ad_07",
         "text": "Nobody drags {subject} into chains! Hold the line!",
-        "stance": "Accusing"
+        "stance": "Accusing",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_ad_08",
         "text": "Hauling {subject} out of reach! Cover my back!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_ad_09",
@@ -832,108 +1181,250 @@
         "stance": "Wary",
         "when": {
           "listenerRobot": false
-        }
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_ad_10",
         "text": "Shield {subject} fast!",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Loyalty"
       }
     ],
     "character.pia.intro.give": [
       {
         "id": "uniq_pia_int_g_01",
         "text": "I'm Pia! Former Flotsam runner, honest worker, fast on dusty trails!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_int_g_02",
         "text": "Name's Pia. Need someone who spots Paladins early and runs free? That's me.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_int_g_03",
         "text": "Pia here! Simple woman asking only daily bread and open sky.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_int_g_04",
         "text": "Call me Pia, sister to Naevia of the Flotsam Ninjas.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_int_g_05",
         "text": "I'm Pia! Long as you aren't Holy Nation Paladins, glad to meet you!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_int_g_06",
         "text": "Pia. Fastest courier feet out of the Hidden Forest.",
-        "stance": "Bragging"
+        "stance": "Bragging",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.intro.reply": [
       {
         "id": "uniq_pia_int_r_01",
         "text": "Great meeting you, {listener}! Watch out for white Paladin armour out there!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_int_r_02",
         "text": "Pia! May your trails stay open and fast, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_int_r_03",
         "text": "Always nice meeting straight-talking travelers, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_int_r_04",
         "text": "Keep distance from Holy Nation patrols, {listener}. Bad news every time.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_int_r_05",
         "text": "Safe running out there, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_int_r_06",
         "text": "I'll remember your name along the trail, {listener}!",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       }
     ],
     "character.pia.any": [
       {
         "id": "uniq_pia_any_01",
         "text": "Leaving chaos behind in a dusty trail still feels wonderful.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_any_02",
         "text": "Checking the distant glare. Paladin plate shines unmistakable at range.",
-        "stance": "Wary"
+        "stance": "Wary",
+        "specificity": 0,
+        "domain": "Survival"
       },
       {
         "id": "uniq_pia_any_03",
         "text": "Daily bread, good comrades, open road. Naevia would approve.",
-        "stance": "Reassuring"
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_any_04",
         "text": "Laces snug, stride light, ready to bolt or stand together.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_pia_any_05",
         "text": "Hidden Forest taught caution; wide plains teach real freedom.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_pia_any_06",
         "text": "Listening to the wind across the ridge.",
-        "stance": "Neutral"
+        "stance": "Neutral",
+        "specificity": 0,
+        "domain": "Survival"
+      }
+    ],
+    "character.pia.mask_strain.compliance": [
+      {
+        "id": "uniq_pia_msc_01",
+        "text": "Running where you pointed, {listener}... though Naevia warned against bossy bullies.",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "uniq_pia_msc_02",
+        "text": "Doing it for the squad, {listener}, even if your tone sounds awfully stern.",
+        "stance": "Somber",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "character.pia.mask_strain.defiance": [
+      {
+        "id": "uniq_pia_msd_01",
+        "text": "No! Fled Holy Nation tyranny to live free, {listener}; won't obey cruel orders!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Autonomy",
+        "when": {
+          "defianceReady": true
+        }
+      },
+      {
+        "id": "uniq_pia_msd_02",
+        "text": "Naevia died fighting bullies like that! Pia stands her ground right here!",
+        "stance": "Accusing",
+        "specificity": 1,
+        "domain": "Honor",
+        "when": {
+          "defianceReady": true
+        }
+      }
+    ],
+    "character.pia.silence.reply": [
+      {
+        "id": "uniq_pia_sil_01",
+        "text": "[Pia bites her lip, scanning the horizon for white armour in tense silence.]",
+        "stance": "Wary",
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_pia_sil_02",
+        "text": "[Hugs her courier straps tight and looks away without speaking.]",
+        "stance": "Somber",
+        "specificity": 0,
+        "domain": "Autonomy"
+      }
+    ],
+    "character.pia.memory.snapped_at_ally": [
+      {
+        "id": "uniq_pia_snp_01",
+        "text": "So sorry I snapped earlier, {listener}! Thought I spotted Paladin patrols trailing us!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Loyalty"
+      },
+      {
+        "id": "uniq_pia_snp_02",
+        "text": "Forgive me barking back there, {listener}; want Naevia proud of how I treat friends!",
+        "stance": "Reassuring",
+        "specificity": 0,
+        "domain": "Honor"
+      }
+    ],
+    "character.pia.stress": [
+      {
+        "id": "uniq_pia_str_01",
+        "text": "Fast feet and brave hearts, {listener}! We can outrun or outlast any patrol!",
+        "stance": "Wary",
+        "specificity": 2,
+        "domain": "Survival",
+        "when": {
+          "underStress": true,
+          "robot": false
+        }
+      },
+      {
+        "id": "uniq_pia_str_02",
+        "text": "Stay together! Leaving chaos behind in a dusty trail starts with zero panic!",
+        "stance": "Reassuring",
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "underStress": true
+        }
       }
     ]
   }
