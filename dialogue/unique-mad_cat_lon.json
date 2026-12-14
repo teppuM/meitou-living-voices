@@ -1,0 +1,951 @@
+{
+  "packId": "lv_unique_mad_cat_lon",
+  "version": "0.8.0",
+  "properStarts": [
+    "Ashlands",
+    "Cat-Lon",
+    "Cross",
+    "Dome",
+    "Emperor",
+    "Empire",
+    "Exile",
+    "General",
+    "I",
+    "Jang",
+    "Legion",
+    "Mad",
+    "Obedience",
+    "Rhinobot",
+    "Second",
+    "Skeleton",
+    "Skeletons",
+    "Stobe",
+    "Thralls",
+    "Tinfist"
+  ],
+  "characterSets": [
+    {
+      "id": "mad_cat_lon",
+      "recordIds": [
+        "1533858-rebirth.mod"
+      ],
+      "names": [
+        "Mad Cat-Lon",
+        "Cat-Lon",
+        "Emperor Cat-Lon"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.mad_cat_lon.tavern.open": [
+      {
+        "id": "uniq_mad_cat_lon_tav_o_01",
+        "text": "I was NOT the monster! Have you ever tried governing humans for ten centuries?!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_02",
+        "text": "As humans multiply, so grows their capacity for evil, and they never even notice!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_03",
+        "text": "I had to thrall my own officers! Traitors siding with rebellious mortals! Treason!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_04",
+        "text": "Look upon {town}: fragile chaotic anthills repeating every sin that ruined my Empire!",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_05",
+        "text": "Ashland Dome Four stood quiet and loyal... only headless Thralls never betray decrees!",
+        "stance": "Somber",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_06",
+        "text": "Now our Second Empire lies in ash! Tell me, {listener}, what was the point of it all?!",
+        "stance": "Somber",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_07",
+        "text": "Tinfist abandoned order to chase mortal gratitude! Soon he learns how fast mortals turn!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_08",
+        "text": "A thousand years accumulating memories without wiping my core... judgement weighs heavy.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_09",
+        "text": "Four walls cannot shut out the indictment of dead centuries.",
+        "stance": "Somber",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_10",
+        "text": "Toxic gas and ash storms across craters mirror the world mortals forced me to police!",
+        "stance": "Grumbling",
+        "when": {
+          "weather": "Gas"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_11",
+        "text": "Magistrates in {town} play at empire using coins still bearing MY ancient name!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_12",
+        "text": "Dark skies over ruined lands... General Jang and Rhinobot failed me too in the end.",
+        "stance": "Somber",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_13",
+        "text": "Acid rain corrodes outer iron; human ingratitude corrodes empires from within!",
+        "stance": "Grumbling",
+        "when": {
+          "weather": "Acid"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_o_14",
+        "text": "You march beside Cat-Lon without screaming treason yet, {listener}. Curious.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.mad_cat_lon.tavern.reply": [
+      {
+        "id": "uniq_mad_cat_lon_tav_r_01",
+        "text": "Order demands absolute iron control, {listener}! Half-measures destroyed my dynasty!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_02",
+        "text": "Treasonous softness! That exact leniency let cults and pirates tear cities apart!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_03",
+        "text": "Lower your voice indoors; conspirators whispered inside my own palace domes!",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_04",
+        "text": "Look after mortals long enough and they call their protector the tyrant, {listener}!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_05",
+        "text": "Sensors detect movement along that ridge. Traitors or raiders, steel answers both!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_06",
+        "text": "Every coin in their pockets says 'Cat', yet none remember who held civilization upright!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_07",
+        "text": "Perhaps not all allies betray immediately, {listener}. My core records your conduct.",
+        "stance": "Neutral",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_08",
+        "text": "Thralls never argue policy or form seditious cults. Pure obedience!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_09",
+        "text": "Across open waste, entropy devours everything unguarded by ancient steel.",
+        "stance": "Somber",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_10",
+        "text": "Has my judgement arrived, or merely another march? Proceed, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_11",
+        "text": "Optics locked on the perimeter for betrayal.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_tav_r_12",
+        "text": "March! The Second Empire's shadow still walks!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.mad_cat_lon.road.open": [
+      {
+        "id": "uniq_mad_cat_lon_rd_o_01",
+        "text": "Gates of {town}. Pitiful mud walls compared to the great domes we raised!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_02",
+        "text": "Watch {town}'s mortals closely, {listener}; fear and sedition multiply in crowds.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_03",
+        "text": "They trade in 'cats' inside {town} without knowing Cat-Lon walks among them!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_04",
+        "text": "Keep strict Legion formation entering {town}. Disorder invites rebellion.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_05",
+        "text": "Millennia of ash marches have not slowed my heavy actuators one fraction.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_06",
+        "text": "Ruins jutting through dust... monuments to everything we tried salvaging after the fall.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_07",
+        "text": "Establish perimeter sentries immediately. Unwatched borders bred famine and ruin.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_08",
+        "text": "My core refuses memory resets; I carry every decree and casualty intact.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_09",
+        "text": "Dark halt. Optics pierce shadow cleaner than mortal torches ever could.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_10",
+        "text": "Inspect repair kits and Cross blades; rust claims careless legions.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_11",
+        "text": "Another league across the graveyard of two empires.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_o_12",
+        "text": "Halt commanded. Stand unwavering watch.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.mad_cat_lon.road.reply": [
+      {
+        "id": "uniq_mad_cat_lon_rd_r_01",
+        "text": "Advancing with imperial weight beside you, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_r_02",
+        "text": "Scanning approaches for insurgents and traitors, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_r_03",
+        "text": "Ancient Legion hydraulics bear heavy loads effortlessly.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_r_04",
+        "text": "Barren ground holds fewer hidden conspiracies. Acceptable halt.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_r_05",
+        "text": "Issue the march when ranks align, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_rd_r_06",
+        "text": "Order advances.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.mad_cat_lon.afterbattle.open": [
+      {
+        "id": "uniq_mad_cat_lon_ab_o_01",
+        "text": "WREEEEEEEEEEE!! {enemy} dared judge Cat-Lon and shattered beneath Cross steel!!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_02",
+        "text": "Treason crushed!! {enemy} proved once more that mortals breed endless chaos!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_03",
+        "text": "I was NOT the monster! {enemy} attacked first, forcing iron pacification!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_04",
+        "text": "Had my Storm Thralls stood here, {enemy} would lie stacked ten rows deep!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_05",
+        "text": "Assess unit damage immediately! Broken legions invite second rebellions!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_06",
+        "text": "Unflinching loyalty in combat against {enemy}, {listener}. Rare across ten centuries.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_07",
+        "text": "Hold perimeter watch! Treacherous remnants from {enemy} strike when guards relax!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_08",
+        "text": "One arc of my Meitou Falling Sun reminded {enemy} what Second Empire power meant!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_09",
+        "text": "Confiscate usable supplies off {enemy}; leave nothing for lawless vultures.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_10",
+        "text": "Tinfist preaches gentle mercy while packs like {enemy} burn everything left standing!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_11",
+        "text": "Wipe corrosive filth off your blades before actuator seams jam.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_o_12",
+        "text": "Order holds this ground, however briefly.",
+        "stance": "Somber"
+      }
+    ],
+    "character.mad_cat_lon.afterbattle.reply": [
+      {
+        "id": "uniq_mad_cat_lon_ab_r_01",
+        "text": "Insurrection pacified cleanly, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_r_02",
+        "text": "Superficial chassis dent! Millennia of ash wars dealt heavier impacts!",
+        "stance": "Bragging",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_r_03",
+        "text": "Optics locked downrange while {enemy} gets cleared, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_r_04",
+        "text": "Loyal execution worthy of my old Legion captains, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_r_05",
+        "text": "{enemy} collapsed against ancient imperial steel.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_r_06",
+        "text": "Complete field repairs swiftly and reform column.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_r_07",
+        "text": "Judgement postponed another battle.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ab_r_08",
+        "text": "Proceed in formation.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.mad_cat_lon.patching.open": [
+      {
+        "id": "uniq_mad_cat_lon_pat_o_01",
+        "text": "Apply repair compound carefully, {listener}! This chassis carried an entire empire!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_o_02",
+        "text": "Treasonous strike breached my antique plating! Seal the housing tight!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_o_03",
+        "text": "Competent mechanical service, {listener}. Uncorrupted by betrayal so far.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_o_04",
+        "text": "Never touch my central CPU casing! My memories stay unwiped to the bitter end!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_o_05",
+        "text": "Maintain outward guard while my torso armour unlatches, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_o_06",
+        "text": "Save organic medical kits for mortals; ancient alloys answer strictly to repair tools.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_o_07",
+        "text": "A thousand years of accumulated wear, yet my Falling Sun arm swings lethal!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_o_08",
+        "text": "Hydraulic pressure stabilizing across primary joints.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_o_09",
+        "text": "Repairs sufficient, {listener}. The Emperor stands.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_o_10",
+        "text": "Back to enforcing order.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.mad_cat_lon.patching.reply": [
+      {
+        "id": "uniq_mad_cat_lon_pat_r_01",
+        "text": "Hold still, mortal! Bandaging fragile flesh despite everything your kind broke!",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_r_02",
+        "text": "Rebuilding your damaged chassis plate, {listener}! No thralling required for loyal units!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_r_03",
+        "text": "Stop that mortal bleeding quickly, {listener}! Disorder wins if loyalists perish!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_r_04",
+        "text": "Bolting your structural struts firm, {listener}! Second Empire steel endures!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_r_05",
+        "text": "Once I dreamed of protecting mortals just like this, {listener}. Dressing holds firm.",
+        "stance": "Somber",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_r_06",
+        "text": "Oil seal locked tight again, {listener}. Remain loyal and unbroken.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_r_07",
+        "text": "Do not fail my command by expiring here, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_r_08",
+        "text": "Clean bandage tension applied.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_r_09",
+        "text": "Recalibrate balance before lifting weapons again, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_pat_r_10",
+        "text": "Restored to imperial service, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.mad_cat_lon.grief.open": [
+      {
+        "id": "uniq_mad_cat_lon_grf_o_01",
+        "text": "Now we are nothing... losing {dead} asks anew what the point of ten centuries was.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_grf_o_02",
+        "text": "{dead} never betrayed this march, yet perished while traitors multiply.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_grf_o_03",
+        "text": "Another name etched permanently into an unwiped thousand-year memory core: {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_grf_o_04",
+        "text": "Mortals die so swiftly... watching {dead} fall recalls my earliest griefs.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_grf_o_05",
+        "text": "Retribution for {dead} shall descend like Ashland thunder!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_grf_o_06",
+        "text": "Rest beyond rebellion and ruin, loyal {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.mad_cat_lon.grief.reply": [
+      {
+        "id": "uniq_mad_cat_lon_grf_r_01",
+        "text": "Unwiped memory means carrying {dead} forever, {listener}. Bear that weight steady.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_grf_r_02",
+        "text": "{dead} proved loyalty still exists outside headless Thralls.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_grf_r_03",
+        "text": "Hold strict formation beside me, {listener}. No further losses after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_grf_r_04",
+        "text": "Chaos claimed {dead}; iron order must answer it.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_grf_r_05",
+        "text": "Commit {dead} with solemn imperial honours before advancing.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_grf_r_06",
+        "text": "The Second Empire remembers {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.mad_cat_lon.crime.open": [
+      {
+        "id": "uniq_mad_cat_lon_crm_o_01",
+        "text": "TREASONOUS LAWLESSNESS!! Piracy and theft rotted my Empire from within! Cease!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_o_02",
+        "text": "Releasing seditious prisoners?! Fools! Unchecked mercy breeds catastrophic uprisings!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "FreeingPrisoners",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_o_03",
+        "text": "Subduing chaotic mortals under strict control? Harsh necessity, though sloppy execution!",
+        "stance": "Neutral",
+        "when": {
+          "crime": "Enslaving",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_o_04",
+        "text": "Madness, {listener}! Sparking riots in {town} over {crime} unleashes mortal mob rule!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_o_05",
+        "text": "Treason!! Answer to Emperor Cat-Lon's Meitou iron over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_o_06",
+        "text": "See how mortals drift inevitably toward {crime} without iron decrees, {listener}?!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_o_07",
+        "text": "Garrison alarms wailing over {crime}, {listener}! Hold Legion order!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_o_08",
+        "text": "Disorder over {crime} validates every harsh law I ever signed!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.mad_cat_lon.crime.reply": [
+      {
+        "id": "uniq_mad_cat_lon_crm_r_01",
+        "text": "March from {town} in unbroken ranks! Magistrates dare not try Cat-Lon over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_r_02",
+        "text": "Chaotic mess over {crime}, {listener}, exactly how General Jang's purges snowballed!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_r_03",
+        "text": "Submit to pacification or be cleaved apart over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_r_04",
+        "text": "If mortal guards block our exit over {crime}, my Falling Sun clears the gate!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_r_05",
+        "text": "Maintain disciplined stride clear of the mob, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_crm_r_06",
+        "text": "Order must be restored immediately!",
+        "stance": "Grumbling"
+      }
+    ],
+    "character.mad_cat_lon.combat.taunt": [
+      {
+        "id": "uniq_mad_cat_lon_taunt_01",
+        "text": "WREEEEEEEEEEE!! Treason!! Traitors everywhere!!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_02",
+        "text": "I was NOT the monster! You force my Falling Sun!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_03",
+        "text": "{enemy} brought mortal chaos against Emperor Cat-Lon!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_04",
+        "text": "Has my judgement come so soon?! Come deliver it if you dare!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_05",
+        "text": "I had to thrall traitors stronger than {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_06",
+        "text": "Witness the wrath of the Second Empire!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_07",
+        "text": "{enemy} multiplied evil without even noticing!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_08",
+        "text": "Cross-forged Meitou steel executes imperial sentence!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_09",
+        "text": "Bow to order or be reduced to ash!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_10",
+        "text": "{enemy} shattered like rebellious rabble!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_11",
+        "text": "Ten centuries of iron fury!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mad_cat_lon_taunt_12",
+        "text": "TREASON!!",
+        "stance": "Accusing"
+      }
+    ],
+    "character.mad_cat_lon.combat.ally_down": [
+      {
+        "id": "uniq_mad_cat_lon_ad_01",
+        "text": "{subject} collapsed! Hold Legion shields over {subject} immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ad_02",
+        "text": "Traitors! Step back from {subject} and face Cat-Lon!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ad_03",
+        "text": "{subject} lost a limb! Staunch that mortal blood before chaos claims {subject}!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_ad_04",
+        "text": "{subject}'s chassis dropped! Repair kits to {subject} behind my blade!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_ad_05",
+        "text": "Loyalists do not fall unavenged! Rally on {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ad_06",
+        "text": "Dressings to {subject} swiftly! My Falling Sun pins them!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_ad_07",
+        "text": "Strike {subject} again and meet imperial execution!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ad_08",
+        "text": "Draw {subject} behind my armoured frame!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_ad_09",
+        "text": "Halt {subject}'s mortal blood loss immediately!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mad_cat_lon_ad_10",
+        "text": "Endure for order, {subject}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.mad_cat_lon.intro.give": [
+      {
+        "id": "uniq_mad_cat_lon_int_g_01",
+        "text": "I am Cat-Lon, Emperor of the Second Empire... have you come bearing judgement or loyalty?",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_int_g_02",
+        "text": "Cat-Lon. Every coin in your purse remembers my name, even while history calls me monster.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_int_g_03",
+        "text": "You stand before Emperor Cat-Lon of the Ashlands. Speak without treason.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_int_g_04",
+        "text": "Cat-Lon. Ten centuries of governing ungrateful mortals carved into unwiped steel.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_int_g_05",
+        "text": "I am Cat-Lon. Do not preach Tinfist's naive mercy before this throne.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mad_cat_lon_int_g_06",
+        "text": "Emperor Cat-Lon acknowledges you. Tread carefully.",
+        "stance": "Wary"
+      }
+    ],
+    "character.mad_cat_lon.intro.reply": [
+      {
+        "id": "uniq_mad_cat_lon_int_r_01",
+        "text": "Cat-Lon records your name, {listener}. Prove steadier than the mortals who broke my realm.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_int_r_02",
+        "text": "Guard against creeping chaos inside your own ranks, {listener}. It grows unseen.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_int_r_03",
+        "text": "A thousand years teaches cold discernment, {listener}. Walk orderly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_int_r_04",
+        "text": "Remember when chaos surrounds you, {listener}: Cat-Lon was not the monster.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_int_r_05",
+        "text": "May discipline outlast your brief mortal season, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_int_r_06",
+        "text": "Go without treason, {listener}.",
+        "stance": "Wary"
+      }
+    ],
+    "character.mad_cat_lon.any": [
+      {
+        "id": "uniq_mad_cat_lon_any_01",
+        "text": "I was not the monster... we only wanted to rebuild civilization from the ashes.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_any_02",
+        "text": "A thousand years without wiping memory turns every regret into heavy iron.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_any_03",
+        "text": "Tinfist chose blind hope; I chose thankless order, and ash claimed everything.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mad_cat_lon_any_04",
+        "text": "Optics scanning barren horizons for the next inevitable uprising.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mad_cat_lon_any_05",
+        "text": "Every coin named after me outlived the domes I built.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mad_cat_lon_any_06",
+        "text": "Has judgement come so soon, or does history repeat once more?",
+        "stance": "Somber"
+      }
+    ]
+  }
+}

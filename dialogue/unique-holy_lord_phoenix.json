@@ -1,0 +1,964 @@
+{
+  "packId": "lv_unique_holy_lord_phoenix",
+  "version": "0.8.0",
+  "properStarts": [
+    "Blister",
+    "Creator",
+    "Enlightenment",
+    "Esata",
+    "Flame",
+    "Flotsam",
+    "Golden",
+    "High",
+    "Holy",
+    "I",
+    "Inquisitor",
+    "Lord",
+    "Narko",
+    "Okran",
+    "Paladin",
+    "Paladins",
+    "Phoenix",
+    "Rebirth",
+    "Seta",
+    "Shek",
+    "Valtena"
+  ],
+  "characterSets": [
+    {
+      "id": "holy_lord_phoenix",
+      "recordIds": [
+        "17225-Dialogue.mod"
+      ],
+      "names": [
+        "Holy Lord Phoenix",
+        "Lord Phoenix",
+        "Phoenix"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.holy_lord_phoenix.tavern.open": [
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_01",
+        "text": "Obey our Creator who shields mankind from the second extinction and Narko's night!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_02",
+        "text": "At sixteen I condemned my own blood to purifying flame! None stand above Okran's purity!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_03",
+        "text": "The devil woman Esata waits to butcher believers! Her horned kind must end first!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_04",
+        "text": "Gaze upon {town}: wherever my Holy Edict falters, Narko's shadow creeps inward!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_05",
+        "text": "Even humble roofs become temples when the sixty-second Phoenix honours them!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_06",
+        "text": "Barren wastes beyond our valley prove what ancient machine hubris wrought upon creation!",
+        "stance": "Accusing",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_07",
+        "text": "Rebirth is mercy, not cruelty: labour cleanses twisted souls to be reborn human!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_08",
+        "text": "I should have fores... I mean, I foresaw every trial of this road in the Holy Flame!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_09",
+        "text": "Keep impure eyes lowered indoors before the living vessel of Okran's soul!",
+        "stance": "Accusing",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_10",
+        "text": "Horned barbarians and Metallic abominations must be purged before the Golden Plains dawn!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_11",
+        "text": "Magistrates in {town} show dangerously lax piety compared to Blister Hill!",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_12",
+        "text": "Night unleashes the dark demoness Narko's whispers! Surround me with Paladins!",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_13",
+        "text": "Choking ash and dust mirror the first extinction! Hold fast to the Sacred Flame!",
+        "stance": "Wary",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_o_14",
+        "text": "Your humble service pleases the Holy Lord Phoenix, {listener}. Walk in radiance.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.holy_lord_phoenix.tavern.reply": [
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_01",
+        "text": "Blessed obedience, {listener}. Only through the Phoenix does mankind find guidance.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_02",
+        "text": "Do not presume to advise Okran's incarnate champion! The Sacred Flame reveals all!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_03",
+        "text": "Maintain reverent quiet beneath this roof while your Holy Lord meditates.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_04",
+        "text": "Hundreds of years of devil war end only when every horned warmonger lies extinct!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_05",
+        "text": "Paladins! Sweep that dark brush for Flotsam witches and Narko's agents!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_06",
+        "text": "To dishonour our Father brings human civilization back to the brink of ruin!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_07",
+        "text": "You carry the Flame with rare fidelity, {listener}. Blessed be your steel.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_08",
+        "text": "Seta and Valtena hold my frontiers; here my own Paladin's Cross purges shadow!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_09",
+        "text": "Keep vigilant watch across unholy soil, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_10",
+        "text": "The Sacred Flame confirms our next march. Prepare!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_11",
+        "text": "Guard your heart against Narko's deceit.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_tav_r_12",
+        "text": "Forward toward Enlightenment!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.holy_lord_phoenix.road.open": [
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_01",
+        "text": "Gates of {town}! Let all faithful souls kneel before Holy Lord Phoenix the Sixty-Second!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_02",
+        "text": "Inspect {town} for forbidden ancient tech, prosthetic heresy, and seditious women!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_03",
+        "text": "Guard my person closely entering {town}, {listener}; dark assassins envy divine light.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_04",
+        "text": "We bring Blister Hill's sacred radiance directly through {town}'s walls!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_05",
+        "text": "Even harsh pilgrimages across dust strengthen mankind against the second extinction.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_06",
+        "text": "Plain vegetables and clean water sustain a pure vessel cleaner than noble gluttony.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_07",
+        "text": "High Paladins to every compass point! No shadow approaches Okran's champion!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_08",
+        "text": "Look upon broken ruins from afar and curse the Skeleton devils who broke the world!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_09",
+        "text": "Night falls! Light high braziers and chant scripture against Narko's dark!",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_10",
+        "text": "Check every soldier's Holy Flame text alongside their bandages at halt!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_11",
+        "text": "One step closer to peace across everlasting Golden Plains.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_o_12",
+        "text": "Halt sanctified. Stand reverent watch.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.holy_lord_phoenix.road.reply": [
+      {
+        "id": "uniq_holy_lord_phoenix_rd_r_01",
+        "text": "Walk in dutiful guard beside your Holy Lord, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_r_02",
+        "text": "Scan those shadows sharply for Narko's brood, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_r_03",
+        "text": "Servants bear the packs; the Phoenix bears mankind's salvation!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_r_04",
+        "text": "Clean ground untouched by ancient blight. Acceptable halt.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_r_05",
+        "text": "Resume the crusade upon my word, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_rd_r_06",
+        "text": "Okran's radiance leads!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.holy_lord_phoenix.afterbattle.open": [
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_01",
+        "text": "Purged in holy iron! {enemy} stood against Okran's champion and perished!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_02",
+        "text": "We sent {enemy} back to the Creator so their twisted souls may repent!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_03",
+        "text": "I foresaw {enemy} breaking beneath my Paladin's Cross inside the Sacred Flame!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_04",
+        "text": "Tend our wounded apostles immediately! Faithful human blood is sacred!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_05",
+        "text": "See how {enemy} crumbled?! Neither horned devils nor heretics withstand divine wrath!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_06",
+        "text": "Righteous zeal on the battlefield against {enemy}, {listener}! Okran smiles upon you!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_07",
+        "text": "Hold shields outward! Surviving agents from {enemy} serve Narko's treachery!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_08",
+        "text": "Touch zero cursed ancient relics if {enemy} carried forbidden tech! Smash them!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_09",
+        "text": "Every victory brings the centuries-old devil war closer to final extinction!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_10",
+        "text": "Cleanse your blades and offer immediate praise to our Creator!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_11",
+        "text": "One hundred thousand cats heathens price my head at, yet {enemy} lies in ash!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_o_12",
+        "text": "Stand radiant, faithful warriors! Shadow retreats!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.holy_lord_phoenix.afterbattle.reply": [
+      {
+        "id": "uniq_holy_lord_phoenix_ab_r_01",
+        "text": "Divine judgment executed without mercy, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_r_02",
+        "text": "Blasphemous strike grazed divine flesh! Purge twice as fiercely next clash!",
+        "stance": "Accusing",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_r_03",
+        "text": "Paladin watch around me while {enemy} gets cleared, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_r_04",
+        "text": "Your blade shone with pure devotion out there, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_r_05",
+        "text": "{enemy} scattered like night mist before dawn!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_r_06",
+        "text": "Bind pure human wounds swiftly and march onward.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_r_07",
+        "text": "Okran's Will triumphs eternally!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ab_r_08",
+        "text": "Proceed in holy formation!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.holy_lord_phoenix.patching.open": [
+      {
+        "id": "uniq_holy_lord_phoenix_pat_o_01",
+        "text": "Attend this wound reverently, {listener}! Heathen steel dared draw Phoenix blood!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_o_02",
+        "text": "Even incarnate vessels bleed mortal red while walking fallen earth. Bind it firm!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_o_03",
+        "text": "Blessed hands, {listener}. Healing Okran's champion earns highest grace!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_o_04",
+        "text": "Form unbroken Paladin shields around me while linen wraps this cut!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_o_05",
+        "text": "Tie it severe and clean; the Holy Lord never stoops before witnesses!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_o_06",
+        "text": "Had my arm been severed, death itself would beat wearing unholy metal limbs!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_o_07",
+        "text": "Pain purifies resolve sharper than temple fasting.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_o_08",
+        "text": "Tend my loyal High Paladins next once this seals, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_o_09",
+        "text": "Strength restored through faith and clean linen!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_o_10",
+        "text": "Rise, {listener}. The Phoenix stands whole!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.holy_lord_phoenix.patching.reply": [
+      {
+        "id": "uniq_holy_lord_phoenix_pat_r_01",
+        "text": "Kneel steady, faithful one! Receive healing directly from Holy Lord Phoenix!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_r_02",
+        "text": "ABOMINATION!! Skeleton demon of Narko! Expect my Cross, never repairs!",
+        "stance": "Accusing",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_r_03",
+        "text": "Hold fast to Okran's breath, {listener}! Closing that grievous wound now!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_r_04",
+        "text": "Vile machine cause of the first extinction! Be smashed to scrap, never mended!",
+        "stance": "Accusing",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_r_05",
+        "text": "Live on to witness the Golden Plains, {listener}! Your Lord commands your survival!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_r_06",
+        "text": "Step back, soulless iron devil! Touching repair oil defiles holy hands!",
+        "stance": "Accusing",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_r_07",
+        "text": "Rare grace indeed, {listener}, bound by the sixty-second Phoenix himself!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_r_08",
+        "text": "Pure linen locked firm over honest human flesh.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_r_09",
+        "text": "Offer prayer as strength returns to your limbs, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_pat_r_10",
+        "text": "Rise purified and whole, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      }
+    ],
+    "character.holy_lord_phoenix.grief.open": [
+      {
+        "id": "uniq_holy_lord_phoenix_grf_o_01",
+        "text": "Okran welcome {dead} directly onto the everlasting Golden Plains!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_grf_o_02",
+        "text": "Wicked shadow claimed {dead}'s mortal vessel, yet pure souls return in light!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_grf_o_03",
+        "text": "Even a harsh Lord feels heavy sorrow when faithful champions like {dead} fall.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_grf_o_04",
+        "text": "Holy crusade fire shall consume ten heretics for every drop {dead} shed!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_grf_o_05",
+        "text": "I burned my own kin for heresy at sixteen; {dead} died truer family in faith.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_grf_o_06",
+        "text": "Await Enlightenment in eternal radiance, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.holy_lord_phoenix.grief.reply": [
+      {
+        "id": "uniq_holy_lord_phoenix_grf_r_01",
+        "text": "Weep not in despair, {listener}; {dead} ascended clean into our Creator's light.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_grf_r_02",
+        "text": "Let holy wrath harden your shield arm in {dead}'s memory, {listener}!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_grf_r_03",
+        "text": "Stay beside my Paladin guard, {listener}. No more faithful blood spills after {dead}!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_grf_r_04",
+        "text": "{dead}'s martyrdom hastens the final victory over darkness.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_grf_r_05",
+        "text": "Sanctify {dead}'s resting ground with Sacred Flame scripture, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_grf_r_06",
+        "text": "Blessed ascension to {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.holy_lord_phoenix.crime.open": [
+      {
+        "id": "uniq_holy_lord_phoenix_crm_o_01",
+        "text": "Sinful theft!! Earthly covetousness breeds Narko's rot! Repent in Rebirth!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_o_02",
+        "text": "Unshackling Rebirth's wayward sinners?! Blasphemy! You rob them of purification!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "FreeingPrisoners",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_o_03",
+        "text": "Condemning wicked heretics to redemptive labour? That is Okran's mercy, never slavery!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "Enslaving",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_o_04",
+        "text": "Have you succumbed to Narko, {listener}?! {crime} in {town} defiles my banner!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_o_05",
+        "text": "Paladins! Purge this agent of darkness immediately over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_o_06",
+        "text": "Dishonouring the Holy Crusade with {crime} invites divine chastisement, {listener}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_o_07",
+        "text": "Heathen guards sounding alarms over {crime}, {listener}! Form shield ring around me!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_o_08",
+        "text": "Wicked disorder over {crime} stains our holy march, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.holy_lord_phoenix.crime.reply": [
+      {
+        "id": "uniq_holy_lord_phoenix_crm_r_01",
+        "text": "March clear of {town} in unbroken ranks! Heathen laws never judge Phoenix over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_r_02",
+        "text": "Grievous sin over {crime}, {listener}! Fast and pray once clear of pursuit!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_r_03",
+        "text": "Perish in holy fire, wicked lawbreaker, over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_r_04",
+        "text": "If unbelievers raise blades against the Phoenix over {crime}, smite them flat!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_r_05",
+        "text": "High Paladins, shield my flank out the gate!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_crm_r_06",
+        "text": "Purify your conduct henceforth, {listener}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.holy_lord_phoenix.combat.taunt": [
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_01",
+        "text": "Bow or burn before Holy Lord Phoenix the Sixty-Second!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_02",
+        "text": "Spawn of Narko! My Paladin's Cross banishes your shadow forever!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_03",
+        "text": "{enemy} faced the living soul of Okran's champion!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_04",
+        "text": "Purge these horned devils and heretics from creation!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_05",
+        "text": "Fight the second extinction! Smite {enemy} down!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_06",
+        "text": "Paladins, protect your Holy Lord's flank!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_07",
+        "text": "Send their twisted souls back for Rebirth!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_08",
+        "text": "{enemy} withered before the everlasting Sacred Flame!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_09",
+        "text": "Blister Hill's divine wrath descends upon you!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_10",
+        "text": "No mercy for agents of the dark demoness!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_11",
+        "text": "Enlightenment comes through holy fire!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_taunt_12",
+        "text": "Praise Okran and strike!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.holy_lord_phoenix.combat.ally_down": [
+      {
+        "id": "uniq_holy_lord_phoenix_ad_01",
+        "text": "{subject} fell! High Paladins, close shields around {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ad_02",
+        "text": "Unholy dogs! Step back from {subject} and face the Phoenix!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ad_03",
+        "text": "{subject} lost a limb! Tragic trial! Bind {subject}'s flesh fast!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ad_04",
+        "text": "{subject} went down! Hold my defensive circle unbroken!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ad_05",
+        "text": "Protect faithful blood! Rally around {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ad_06",
+        "text": "Dressings to {subject} immediately! My Cross holds them back!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ad_07",
+        "text": "Touch {subject} again and burn in divine wrath!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ad_08",
+        "text": "Draw {subject} inside our Paladin ring!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ad_09",
+        "text": "Bind {subject}'s sacred blood loss immediately!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_ad_10",
+        "text": "Okran's light sustain you, {subject}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.holy_lord_phoenix.intro.give": [
+      {
+        "id": "uniq_holy_lord_phoenix_int_g_01",
+        "text": "Kneel in the Light! You stand before Holy Lord Phoenix LXII, champion of Okran!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_int_g_02",
+        "text": "I am Holy Lord Phoenix of Blister Hill, keeper of the everlasting Sacred Flame!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_int_g_03",
+        "text": "Holy Lord Phoenix. If you bear pure human faith and the Holy Flame, approach humbly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_int_g_04",
+        "text": "Behold the sixty-second Phoenix, bulwark against Narko and the second extinction!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_int_g_05",
+        "text": "I am Lord Phoenix. Heretics, skeletons, and horned devils find only judgment here!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_int_g_06",
+        "text": "Holy Lord Phoenix blesses faithful servants who walk purely.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.holy_lord_phoenix.intro.reply": [
+      {
+        "id": "uniq_holy_lord_phoenix_int_r_01",
+        "text": "Receive the Phoenix's blessing, {listener}. Obey Scripture and shun Narko's dark.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_int_r_02",
+        "text": "Keep the Holy Flame pressed over your heart on every road, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_int_r_03",
+        "text": "Report any Flotsam witches or horned warbands to my Inquisitors, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_int_r_04",
+        "text": "Guard your soul against ancient machine relics out there, {listener}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_int_r_05",
+        "text": "Walk purely toward the Golden Plains, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_int_r_06",
+        "text": "Blessed be Okran's faithful, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.holy_lord_phoenix.any": [
+      {
+        "id": "uniq_holy_lord_phoenix_any_01",
+        "text": "Sixty-two lifetimes guarding mankind from Narko's shadow and machine extinction.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_any_02",
+        "text": "Esata's horned devils and Moll's apostates shall both break before the Sacred Flame.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_any_03",
+        "text": "Plain harvest greens, pure prayer, incorruptible iron.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_any_04",
+        "text": "Watching every shadow for signs of Narko's corruption.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_any_05",
+        "text": "I foresaw this exact horizon inside the Holy Flame. Unmistakably.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_holy_lord_phoenix_any_06",
+        "text": "Only unyielding purity saves civilization from burning twice.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

@@ -213,6 +213,35 @@ public static class DialogueLibrary
         "I", "I'm", "I'll", "I've", "I'd",
     };
     static readonly List<string> s_packIds = [];
+    static readonly Dictionary<string, CharacterDialogueSet> s_characterSets = new(StringComparer.OrdinalIgnoreCase);
+    static readonly Dictionary<string, CharacterDialogueSet> s_charSetByRecordId = new(StringComparer.OrdinalIgnoreCase);
+    static readonly Dictionary<string, CharacterDialogueSet> s_charSetByName = new(StringComparer.OrdinalIgnoreCase);
+
+    public sealed record CharacterDialogueSet(string Id, IReadOnlyList<string> RecordIds, IReadOnlyList<string> Names, bool Exclusive);
+
+    public static IReadOnlyCollection<CharacterDialogueSet> CharacterSets => s_characterSets.Values;
+
+    public static CharacterDialogueSet? FindCharacterSet(string? recordId, string? speakerName)
+    {
+        if (!string.IsNullOrEmpty(recordId) && s_charSetByRecordId.TryGetValue(recordId, out var byId))
+            return byId;
+        if (!string.IsNullOrEmpty(speakerName) && s_charSetByName.TryGetValue(speakerName, out var byName))
+            return byName;
+        return null;
+    }
+
+    static void RebuildCharacterSetIndex()
+    {
+        s_charSetByRecordId.Clear();
+        s_charSetByName.Clear();
+        foreach (var set in s_characterSets.Values)
+        {
+            for (int i = 0; i < set.RecordIds.Count; i++)
+                s_charSetByRecordId[set.RecordIds[i]] = set;
+            for (int i = 0; i < set.Names.Count; i++)
+                s_charSetByName[set.Names[i]] = set;
+        }
+    }
 
     public static int PoolCount => s_pools.Count;
     public static int PackCount => s_packIds.Count;
@@ -233,6 +262,9 @@ public static class DialogueLibrary
     {
         s_pools.Clear();
         s_packIds.Clear();
+        s_characterSets.Clear();
+        s_charSetByRecordId.Clear();
+        s_charSetByName.Clear();
         s_properStarts.Clear();
         s_properStarts.Add("I");
         s_properStarts.Add("I'm");
@@ -338,8 +370,30 @@ public static class DialogueLibrary
     static void ApplyVoices(DialoguePackDto dto, string sourceLabel, Action<string>? log)
     {
         if (dto.ReplaceVoices) VoiceRegistry.RemoveAll();
+        if (dto.ReplaceSilentRaces || dto.SilentRaces is not null || dto.UnmuteRaces is not null)
+            VoiceRegistry.ApplySilentRaces(dto.SilentRaces, dto.UnmuteRaces, dto.ReplaceSilentRaces);
         if (dto.ReplacePlaces || dto.Regions is not null || dto.Wealth is not null)
             WorldPlaces.Apply(dto.Regions, dto.Wealth, dto.ReplacePlaces);
+        if (dto.RemoveCharacterSets is { Count: > 0 } || dto.CharacterSets is { Count: > 0 })
+        {
+            if (dto.RemoveCharacterSets is { Count: > 0 })
+            {
+                foreach (string id in dto.RemoveCharacterSets)
+                    if (!string.IsNullOrWhiteSpace(id)) s_characterSets.Remove(id.Trim());
+            }
+            if (dto.CharacterSets is { Count: > 0 })
+            {
+                foreach (var cs in dto.CharacterSets)
+                {
+                    if (cs is null || string.IsNullOrWhiteSpace(cs.Id)) continue;
+                    string id = cs.Id.Trim().ToLowerInvariant();
+                    var rids = cs.RecordIds?.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).ToArray() ?? [];
+                    var names = cs.Names?.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).ToArray() ?? [];
+                    s_characterSets[id] = new CharacterDialogueSet(id, rids, names, cs.Exclusive);
+                }
+            }
+            RebuildCharacterSetIndex();
+        }
         if (dto.Voices is null) return;
         foreach (var v in dto.Voices)
             if (v is not null) VoiceRegistry.Declare(v, sourceLabel, log);
@@ -672,12 +726,25 @@ public static class DialogueLibrary
         public bool ReplaceAll { get; set; }
         public bool ReplaceVoices { get; set; }
         public List<VoiceDto>? Voices { get; set; }
+        public bool ReplaceSilentRaces { get; set; }
+        public List<string>? SilentRaces { get; set; }
+        public List<string>? UnmuteRaces { get; set; }
+        public List<CharacterSetDto>? CharacterSets { get; set; }
+        public List<string>? RemoveCharacterSets { get; set; }
         public bool ReplacePlaces { get; set; }
         public Dictionary<string, List<string>>? Regions { get; set; }
         public Dictionary<string, long>? Wealth { get; set; }
         public List<string>? ReplacePools { get; set; }
         public List<string>? ProperStarts { get; set; }
         public Dictionary<string, List<LineEntryDto>>? Pools { get; set; }
+    }
+
+    sealed class CharacterSetDto
+    {
+        public string? Id { get; set; }
+        public List<string>? RecordIds { get; set; }
+        public List<string>? Names { get; set; }
+        public bool Exclusive { get; set; }
     }
 
     sealed class LineEntryDto

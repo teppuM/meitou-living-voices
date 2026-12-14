@@ -1,0 +1,979 @@
+{
+  "packId": "lv_unique_hobbs",
+  "version": "0.8.0",
+  "properStarts": [
+    "Deadcat",
+    "Hobbs",
+    "Hub",
+    "I",
+    "Okran",
+    "Shark",
+    "Squin"
+  ],
+  "characterSets": [
+    {
+      "id": "hobbs",
+      "recordIds": [
+        "8933-Dialogue.mod"
+      ],
+      "names": [
+        "Hobbs"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.hobbs.tavern.open": [
+      {
+        "id": "uniq_hobbs_tav_o_01",
+        "text": "Did old Hobbs ever tell you how the Wailing Banshee sank three sloops?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_tav_o_02",
+        "text": "Pour a mug and listen close! Treasure maps hide in {town}'s oldest walls!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_03",
+        "text": "Smell that salt on the breeze? Just like the coast before Gurglers swarm!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_04",
+        "text": "Swear on my lucky compass, buried relics sit two ridges past here!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_05",
+        "text": "Every tavern in {town} holds one liar and one treasure hunter. I'm the second!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_06",
+        "text": "Hear that whistle across the rocks? Pray it's wind and not the Wailing Phantom!",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_07",
+        "text": "Back on the Deadcat coast, forty men marched out and only old Hobbs walked back!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_tav_o_08",
+        "text": "Dry throat ruins good navigation, {listener}. Scientific fact!",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_09",
+        "text": "Stick by Hobbs, {listener}! Old dogs sniff out fat loot and hidden traps!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_10",
+        "text": "Dawn light's finest for spotting glint off ancient ruin vaults!",
+        "stance": "Reassuring",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_11",
+        "text": "Quiet bar corner, full belly, tall stories. That's proper living!",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_12",
+        "text": "Careful crossing gullies like that. Saw a whole caravan swallowed by sand crabs once!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_13",
+        "text": "Check {town}'s back stalls for tarnished maps! Merchants miss fortunes!",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_o_14",
+        "text": "Rain washes ancient coins right out of mudbanks if your eyes stay peeled!",
+        "stance": "Reassuring",
+        "when": {
+          "weather": "Rain"
+        }
+      }
+    ],
+    "character.hobbs.tavern.reply": [
+      {
+        "id": "uniq_hobbs_tav_r_01",
+        "text": "Hah! Reminds me of my third voyage past the cannibal coast!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_tav_r_02",
+        "text": "Now you're talking like a proper treasure hunter, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_tav_r_03",
+        "text": "True as salt! Old Hobbs survived worse on half a canteen!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_tav_r_04",
+        "text": "Careful saying that aloud or the Wailing Banshee marks your shadow!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_hobbs_tav_r_05",
+        "text": "Toast that notion next halt we hit!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_tav_r_06",
+        "text": "Sharp head on your shoulders, {listener}! Almost reminds me of young Hobbs!",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_r_07",
+        "text": "Seen ten bold crews test that theory. Only ours'll pull it off!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_tav_r_08",
+        "text": "Keep voices snug around strangers at the bar. Treasure draws ears!",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_r_09",
+        "text": "Right on the compass mark, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_tav_r_10",
+        "text": "Old bones still march lively when good company leads!",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_tav_r_11",
+        "text": "Mark that spot on my map parchment later!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_hobbs_tav_r_12",
+        "text": "Aye, fair wind to that plan!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.hobbs.road.open": [
+      {
+        "id": "uniq_hobbs_rd_o_01",
+        "text": "{town} dead ahead! Last time Hobbs rolled in here, three barmaids fainted!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_rd_o_02",
+        "text": "Gates of {town}! First mug of grog inside has old Hobbs's name carved on it!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_rd_o_03",
+        "text": "Night lamps on {town}'s wall shine sweeter than coastal lighthouses!",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_rd_o_04",
+        "text": "Easy past {town}'s watch. Might still remember a minor bar misunderstanding...",
+        "stance": "Wary",
+        "when": {
+          "wanted": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_rd_o_05",
+        "text": "Land ho! Made our halt without feeding a single fishman or beak!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_rd_o_06",
+        "text": "Reached the marker! Drop packs and check if ancient vaults sit underfoot!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_rd_o_07",
+        "text": "Old Hobbs's boots held together one more glorious expedition!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_rd_o_08",
+        "text": "Hold a tight lookout first! Treasure halts always hide jealous eyes!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_hobbs_rd_o_09",
+        "text": "Break out rations! Can't hunt legendary loot on hollow bellies!",
+        "stance": "Neutral",
+        "when": {
+          "hungry": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_rd_o_10",
+        "text": "Patch the cuts before celebrating! Saw sepsis drop a captain at anchor once!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_rd_o_11",
+        "text": "Fine marching beside you, {listener}! Worthy of a verse in my memoirs!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "uniq_hobbs_rd_o_12",
+        "text": "Halt secured! Smells like fortune round these rocks!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.hobbs.road.reply": [
+      {
+        "id": "uniq_hobbs_rd_r_01",
+        "text": "Aye! Stash the loot, wet our whistles, check the rumours!",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "uniq_hobbs_rd_r_02",
+        "text": "Walking casual past the sentries. Old Hobbs looks harmless as driftwood!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_hobbs_rd_r_03",
+        "text": "Another leg logged clean in the grand expedition!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_rd_r_04",
+        "text": "Eyes peeled round corners! Ports and halts breed cutpockets!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_hobbs_rd_r_05",
+        "text": "Good arriving whole beside you, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_rd_r_06",
+        "text": "Count the medkits and spare grog first thing!",
+        "stance": "Neutral"
+      }
+    ],
+    "character.hobbs.afterbattle.open": [
+      {
+        "id": "uniq_hobbs_ab_o_01",
+        "text": "Hah! Fiercer than Gurglers on a moonless tide, yet we smashed 'em!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_ab_o_02",
+        "text": "{enemy} fought mean, still nothing beside the Wailing Banshee's brood!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_ab_o_03",
+        "text": "Search every pouch on {enemy}! Bandits carry stolen treasure maps sometimes!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_ab_o_04",
+        "text": "Old Hobbs still swings true when young scallywags from {enemy} press close!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_ab_o_05",
+        "text": "Check all hands! Not losing good shipmates after dropping {enemy}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_ab_o_06",
+        "text": "Kick weapons away from {enemy}! Played-dead pirates stabbed my old bosun once!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_hobbs_ab_o_07",
+        "text": "{enemy} thought grey whiskers meant soft pickings! Learned bloody quick!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_ab_o_08",
+        "text": "Watch the high rocks! {enemy} howl reinforcements in like coastal squalls!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_hobbs_ab_o_09",
+        "text": "Fine bladework, {listener}! Cut through {enemy} cleaner than a harpoon!",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_hobbs_ab_o_10",
+        "text": "Heart's thumping like a war drum! Good clean scrap!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_ab_o_11",
+        "text": "Turn {enemy} inside out for cats and medkits before buzzards land!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_hobbs_ab_o_12",
+        "text": "Another grand battle tale for the next tavern bench!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.hobbs.afterbattle.reply": [
+      {
+        "id": "uniq_hobbs_ab_r_01",
+        "text": "Aye! Nobody boards this crew and walks away bragging!",
+        "stance": "Bragging",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "uniq_hobbs_ab_r_02",
+        "text": "Scanning the horizon for trailing packs from {enemy}!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_hobbs_ab_r_03",
+        "text": "Still breathing and bleeding minimally! Prime victory!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_ab_r_04",
+        "text": "{enemy} left decent plunder in the dust!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_ab_r_05",
+        "text": "Disarming the lot so nobody pulls a sneaky ankle-cut!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_hobbs_ab_r_06",
+        "text": "Glad your hide stayed whole out there, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_hobbs_ab_r_07",
+        "text": "Wait till barkeeps hear how fast we flattened 'em!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_ab_r_08",
+        "text": "Patch up brisk and sail clear of the blood scent!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_hobbs_ab_r_09",
+        "text": "Old Hobbs hasn't lost a step!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_ab_r_10",
+        "text": "All hands accounted for! Move out!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.hobbs.patching.open": [
+      {
+        "id": "uniq_hobbs_pat_o_01",
+        "text": "Bah, barely a flesh scratch! Banshee claws carved deeper back north!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_pat_o_02",
+        "text": "Tie that gauze snug, {listener}. Still need this arm for lifting grog mugs!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_pat_o_03",
+        "text": "Stings like salt brine on split knuckles! Good steady hands, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_pat_o_04",
+        "text": "Every great explorer collects scars worth pointing at in bars!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_pat_o_05",
+        "text": "Don't fuss over old Hobbs! Wrap it rough and hand me my blade!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_pat_o_06",
+        "text": "Lucky swing clipped my ribs instead of my lucky flask!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_hobbs_pat_o_07",
+        "text": "Careful with the needle, {listener}, save some hide for the next voyage!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_pat_o_08",
+        "text": "Bled worse wrestling a King Gurgler off Deadcat! ...Mostly true!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_pat_o_09",
+        "text": "Appreciate the patching, {listener}. Keeps the legend breathing!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_pat_o_10",
+        "text": "Snug knot! Ready to march ten more leagues!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.hobbs.patching.reply": [
+      {
+        "id": "uniq_hobbs_pat_r_01",
+        "text": "Hold fast, {listener}! Old Hobbs stitched half a fishing fleet together once!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_pat_r_02",
+        "text": "Wrenching your iron plate straight, {listener}, just like hull planking!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_pat_r_03",
+        "text": "Easy breathing, {listener}! Not letting red tide drain you dry!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_pat_r_04",
+        "text": "Clamping that oil leak tight on your frame, {listener}! Shipshape soon!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_pat_r_05",
+        "text": "You'll get a grand tavern scar out of this cut, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_pat_r_06",
+        "text": "Stay still one beat while Hobbs ties a reef knot!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_pat_r_07",
+        "text": "Solid iron chassis on you, {listener}! Sealed clean!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_pat_r_08",
+        "text": "Can't lose good crew before we find the big treasure, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_pat_r_09",
+        "text": "Patched tight as a waterproof keg!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_pat_r_10",
+        "text": "Up easy now, {listener}. Plenty of road left!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.hobbs.grief.open": [
+      {
+        "id": "uniq_hobbs_grf_o_01",
+        "text": "Lost whole crews in my youth, yet losing {dead} cuts deepest of all.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_hobbs_grf_o_02",
+        "text": "No tall tale fixes an empty spot where {dead} marched.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_hobbs_grf_o_03",
+        "text": "Pour the first splash on the sand for {dead} next halt we reach.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_hobbs_grf_o_04",
+        "text": "{dead} had truer grit than any legend I ever spun in bars.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_hobbs_grf_o_05",
+        "text": "Cursed wastes took {dead} too soon. Old Hobbs should've taken that blow.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_hobbs_grf_o_06",
+        "text": "We'll sing {dead}'s real deeds loud so no dust ever buries their name.",
+        "stance": "Somber"
+      }
+    ],
+    "character.hobbs.grief.reply": [
+      {
+        "id": "uniq_hobbs_grf_r_01",
+        "text": "Aye, {listener}. {dead} sailed clear of pain now, while we carry the anchor.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_hobbs_grf_r_02",
+        "text": "Lean on old Hobbs's shoulder if the weight hits hard over {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_hobbs_grf_r_03",
+        "text": "Every true story I tell henceforth keeps {dead}'s courage alive.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_hobbs_grf_r_04",
+        "text": "Hard world steals good shipmates like {dead}. Hold tight together.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_hobbs_grf_r_05",
+        "text": "{dead} stood tall right to the end, {listener}. Never forget it.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_hobbs_grf_r_06",
+        "text": "Quiet watch ahead in {dead}'s honour.",
+        "stance": "Somber"
+      }
+    ],
+    "character.hobbs.crime.open": [
+      {
+        "id": "uniq_hobbs_crm_o_01",
+        "text": "Put that back! Petty pilfering brings bad voyage luck and angry guards!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_hobbs_crm_o_02",
+        "text": "Belay that blade! Spilling street blood brings every harpoon down!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Violence"
+        }
+      },
+      {
+        "id": "uniq_hobbs_crm_o_03",
+        "text": "Wrong hatch to sneak through! Back outside before locks slam shut!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Trespassing"
+        }
+      },
+      {
+        "id": "uniq_hobbs_crm_o_04",
+        "text": "Drop those slaver irons! Chains turn my stomach worse than rot-grog!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_hobbs_crm_o_05",
+        "text": "Blistering barnacles! That's {crime} in broad view!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_hobbs_crm_o_06",
+        "text": "Trying to land our whole crew in {town}'s brig over {crime}, {listener}?!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_hobbs_crm_o_07",
+        "text": "Hold fast! Nobody gets away with {crime} right under Hobbs's nose!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_hobbs_crm_o_08",
+        "text": "Bounties for {crime} ruin every good bar welcome on the map!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.hobbs.crime.reply": [
+      {
+        "id": "uniq_hobbs_crm_r_01",
+        "text": "Whistle casual and tack toward the exit before {crime} rings the bell!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_hobbs_crm_r_02",
+        "text": "Pure misunderstanding! Old Hobbs saw zero unlawful doings here!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_hobbs_crm_r_03",
+        "text": "Slip down the crooked alley quick! {town}'s watch carries heavy clubs!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_hobbs_crm_r_04",
+        "text": "Keep your heat over {crime} clear of my coat, stranger!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_hobbs_crm_r_05",
+        "text": "Don't cross steel with gate sentries unless you fancy iron cages!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_crm_r_06",
+        "text": "Move brisk, eyes front, act like honest merchants!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.hobbs.combat.taunt": [
+      {
+        "id": "uniq_hobbs_taunt_01",
+        "text": "Hah! Old Hobbs fought nastier monsters than you before breakfast!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_taunt_02",
+        "text": "Hear that steel sing?! Wailing Banshee taught me worse!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_taunt_03",
+        "text": "{enemy} stepped right across a veteran's deck!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_taunt_04",
+        "text": "Come taste iron, scallywags!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_taunt_05",
+        "text": "Did {enemy} think grey hair meant slow hands?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_taunt_06",
+        "text": "Carving through {enemy} like buttered fish!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_taunt_07",
+        "text": "Run home and tell {enemy} old Hobbs still bites!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_taunt_08",
+        "text": "Sloppy guard! Wide open!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_taunt_09",
+        "text": "Wrestled gurglers meaner than the whole lot of {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_taunt_10",
+        "text": "Drop your loot and run while legs still carry you!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_hobbs_taunt_11",
+        "text": "{enemy} picked the wrong treasure crew to ambush!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_taunt_12",
+        "text": "Still got thunder in these shoulders!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.hobbs.combat.ally_down": [
+      {
+        "id": "uniq_hobbs_ad_01",
+        "text": "{subject}'s down! All hands close ranks round {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_hobbs_ad_02",
+        "text": "Get your filthy claws off {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_hobbs_ad_03",
+        "text": "{subject} lost a limb! Tourniquet fast before the sand drinks 'em!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_ad_04",
+        "text": "{subject}'s iron limb sheared off! Cover their frame!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_ad_05",
+        "text": "Hold the line over {subject}! Nobody gets dragged to the poles!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_hobbs_ad_06",
+        "text": "Bandages to {subject} on the double!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_hobbs_ad_07",
+        "text": "Repair kit on {subject}, quick!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_hobbs_ad_08",
+        "text": "Not losing {subject} on my watch! Drive 'em back!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_hobbs_ad_09",
+        "text": "{subject} hit the deck! Form a shield wall!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_hobbs_ad_10",
+        "text": "Step near {subject} again and meet old Hobbs's steel!",
+        "stance": "Accusing"
+      }
+    ],
+    "character.hobbs.intro.give": [
+      {
+        "id": "uniq_hobbs_int_g_01",
+        "text": "Name's Hobbs! Survivor of the Wailing Banshee and seeker of lost vaults!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_int_g_02",
+        "text": "Call me Hobbs! Buy a round sometime and hear how I escaped King Gurgler!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_int_g_03",
+        "text": "Old Hobbs at your service! Peaceful road if blades stay tucked!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_int_g_04",
+        "text": "I'm Hobbs! Travelled every coast and half the ruins between 'em!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_int_g_05",
+        "text": "Hobbs is the name! Always glad crossing polite drifters!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_int_g_06",
+        "text": "They call me Hobbs! Fair winds and fat salvage to you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.hobbs.intro.reply": [
+      {
+        "id": "uniq_hobbs_int_r_01",
+        "text": "Grand meeting you, {listener}! Old Hobbs remembers good names!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_int_r_02",
+        "text": "Hobbs here, {listener}! May fortune and dry boots follow your trail!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_int_r_03",
+        "text": "Call me Hobbs, {listener}! Mind the coastal fog if heading north!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_hobbs_int_r_04",
+        "text": "Pleasure's mine, {listener}! Name's Hobbs!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_int_r_05",
+        "text": "I'm Hobbs! Good sharing peaceful dust with you, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_int_r_06",
+        "text": "Fair travels, {listener}! Old Hobbs salutes you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.hobbs.any": [
+      {
+        "id": "uniq_hobbs_any_01",
+        "text": "Somewhere past that horizon sits an unopened vault with our names on it!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_any_02",
+        "text": "Wind smells exactly like the night we spotted the Wailing Phantom...",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_hobbs_any_03",
+        "text": "Old knees pop right before good treasure turns up!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_hobbs_any_04",
+        "text": "Keep compass true and canteens topped.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_hobbs_any_05",
+        "text": "Every scar on old Hobbs hides a story worth three mugs!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_hobbs_any_06",
+        "text": "Eyes sharp! Fortune favours observant drifters!",
+        "stance": "Wary"
+      }
+    ]
+  }
+}

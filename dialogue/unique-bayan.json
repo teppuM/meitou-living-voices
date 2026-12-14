@@ -1,0 +1,949 @@
+{
+  "packId": "lv_unique_bayan",
+  "version": "0.8.0",
+  "properStarts": [
+    "Admag",
+    "Bayan",
+    "Bugmaster",
+    "Empire",
+    "Esata",
+    "Flying",
+    "Golem",
+    "I",
+    "Kral",
+    "Okran",
+    "Okranites",
+    "Phoenix",
+    "Seta",
+    "Seto",
+    "Shager",
+    "Shek",
+    "Stone",
+    "Valtena"
+  ],
+  "characterSets": [
+    {
+      "id": "bayan",
+      "recordIds": [
+        "43176-Dialogue.mod"
+      ],
+      "names": [
+        "Bayan"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.bayan.tavern.open": [
+      {
+        "id": "uniq_bayan_tav_o_01",
+        "text": "My lady calls diplomacy 'gum flapping', yet somebody has to keep Admag fed.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_tav_o_02",
+        "text": "Make conversation brisk, {listener}. Even away from headquarters, I'm a busy man.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_tav_o_03",
+        "text": "Telling King Shager suicide wasn't strategy nearly cost my head before Esata stepped in.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_tav_o_04",
+        "text": "Markets in {town} prove trade fills granaries faster than glorious last stands.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_o_05",
+        "text": "A quiet table indoors lets an advisor tally rations without wind scattering notes.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_o_06",
+        "text": "Flying Bull calls survival cowardice; dead purists conquer remarkably few provinces.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_bayan_tav_o_07",
+        "text": "Open country reminds you logistics win campaigns long before Fragment Axes clash.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_o_08",
+        "text": "Shorn horns bother proud fools; clear thinking requires zero horn length.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bayan_tav_o_09",
+        "text": "Notice {town}'s tax clerks and patrols. Every faction runs on grain and coin.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_o_10",
+        "text": "Night marches hide movement cleanly, provided scouts don't trip into ambushes.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_o_11",
+        "text": "Keeping young Seto alive and educated matters more than ten border skirmishes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_tav_o_12",
+        "text": "Tavern rumours carry better intelligence than half our border scouts bring back.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_o_13",
+        "text": "Dust storms delay supply trains; ration water smartly right now.",
+        "stance": "Wary",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_o_14",
+        "text": "Pragmatic allies like you vindicate every argument I gave Esata, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.bayan.tavern.reply": [
+      {
+        "id": "uniq_bayan_tav_r_01",
+        "text": "Concise and practical, {listener}. Refreshing.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_tav_r_02",
+        "text": "Esata would nod and reach for her axe; personally I appreciate the logic.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_tav_r_03",
+        "text": "Lower your voice at public counters. Political ears cost nothing to rent.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_r_04",
+        "text": "Numbers don't lie: dead heroes leave widows and empty walls, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_tav_r_05",
+        "text": "Watch that ridge gap while we settle details. Bandits hate paperwork too.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_r_06",
+        "text": "Exactly why I pushed ceasefire terms while our birthrates recovered.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_tav_r_07",
+        "text": "Let hotheads bellow about Kral; smart commanders count bandages first.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_tav_r_08",
+        "text": "You think two moves past the sword swing, {listener}. Rare gift.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_r_09",
+        "text": "Out in barren scrub, water math outranks battle poetry.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_r_10",
+        "text": "Logged and noted, {listener}. What's next on the docket?",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_tav_r_11",
+        "text": "Keep watches alert until we clear this stretch.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_bayan_tav_r_12",
+        "text": "Agreed. Let's execute cleanly.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.bayan.road.open": [
+      {
+        "id": "uniq_bayan_rd_o_01",
+        "text": "Gates of {town}. Let's handle supply business swiftly without bruising local pride.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_rd_o_02",
+        "text": "Check bounty boards in {town}, {listener}. Intelligence hides right in plain ink.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_rd_o_03",
+        "text": "Keep blades sheathed entering {town} unless provoked; wars start over sloppy gate rows.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bayan_rd_o_04",
+        "text": "Reached {town} on schedule with supplies intact. Proper campaign management.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_rd_o_05",
+        "text": "Brisk march. Even headquarters advisors keep Shek stamina in their legs.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_rd_o_06",
+        "text": "Survey the high ground before halting; terrain dictates every casualty bill.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bayan_rd_o_07",
+        "text": "Seeing foreign roads firsthand sharpens every counsel I bring back to Admag.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_rd_o_08",
+        "text": "Post sentries by shift rotation so nobody stands watch half-blind.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_rd_o_09",
+        "text": "Dark halt. Conserve firelight and double listening posts.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_bayan_rd_o_10",
+        "text": "Audit medkits and dried meat now before shortages bite.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_rd_o_11",
+        "text": "Another stage crossed without squandering lives. Good work.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_rd_o_12",
+        "text": "Camp sited cleanly. Make rest efficient.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.bayan.road.reply": [
+      {
+        "id": "uniq_bayan_rd_r_01",
+        "text": "Keeping steady pace beside command, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_rd_r_02",
+        "text": "Scanning approaches for raiders or inquisitors, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_bayan_rd_r_03",
+        "text": "Balance pack weights across the strongest backs; saves marching speed.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_rd_r_04",
+        "text": "Defensible halt with clean exit lines. Approved.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_rd_r_05",
+        "text": "Ready whenever you call the column forward, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_rd_r_06",
+        "text": "Orderly march continues.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.bayan.afterbattle.open": [
+      {
+        "id": "uniq_bayan_ab_o_01",
+        "text": "Favourable casualty ledger: {enemy} neutralized, our column standing.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_ab_o_02",
+        "text": "Esata saves her energy for combat; I prefer surviving combat quickly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_ab_o_03",
+        "text": "{enemy} charged blind without reserve lines, exactly like Shager's worst plans.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bayan_ab_o_04",
+        "text": "Triage immediately! Losing veterans to post-battle bleed-out insults basic sense!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bayan_ab_o_05",
+        "text": "Strip {enemy} of medkits, rations, and saleable steel; war should fund itself.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_ab_o_06",
+        "text": "Cool tactical control through that clash against {enemy}, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_ab_o_07",
+        "text": "Keep flank sentries posted while bandaging. Reinforcements from {enemy} punish haste.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bayan_ab_o_08",
+        "text": "Dehorned advisor still swings sixty-strength Shek iron when cornered by {enemy}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bayan_ab_o_09",
+        "text": "Every fight won cleanly preserves warriors for battles that actually reshape borders.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_ab_o_10",
+        "text": "Check downed foes from {enemy} so zero daggers surprise our medics.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bayan_ab_o_11",
+        "text": "Clean, economical victory, {listener}. Esata would approve.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_ab_o_12",
+        "text": "Consolidate gear and clear the field.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.bayan.afterbattle.reply": [
+      {
+        "id": "uniq_bayan_ab_r_01",
+        "text": "Disciplined execution beats suicidal heroics every time, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_ab_r_02",
+        "text": "Unpleasant gash, yet vastly preferable to losing our frontline.",
+        "stance": "Neutral",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_bayan_ab_r_03",
+        "text": "Watching the outer approach while you inventory {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_bayan_ab_r_04",
+        "text": "Sound command decisions broke {enemy} early, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_ab_r_05",
+        "text": "{enemy} squandered strength on terrible positioning.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bayan_ab_r_06",
+        "text": "Finish dressings promptly so we keep initiative.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_ab_r_07",
+        "text": "Solid return on effort.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_ab_r_08",
+        "text": "Ready to march on schedule.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.bayan.patching.open": [
+      {
+        "id": "uniq_bayan_pat_o_01",
+        "text": "Bind it briskly, {listener}. Busy men lack leisure for slow bleeding.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_pat_o_02",
+        "text": "Toughness was never my boast, yet Shek constitution holds under clean linen.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_pat_o_03",
+        "text": "Thank you, {listener}. Esata marched whole armies before when enemies threatened me.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_pat_o_04",
+        "text": "Tie the knot firm and economical; spare gauze belongs in reserve.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_pat_o_05",
+        "text": "Keep one sentry watching while medical work proceeds, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bayan_pat_o_06",
+        "text": "Pain reminds an advisor why keeping distance from berserkers pays dividends.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_bayan_pat_o_07",
+        "text": "Prioritize frontline fighters next once my bleeding stops.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_pat_o_08",
+        "text": "Clean practical dressing, {listener}. Commendable.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_pat_o_09",
+        "text": "Arm functions adequately. Back to work.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_pat_o_10",
+        "text": "My thanks, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.bayan.patching.reply": [
+      {
+        "id": "uniq_bayan_pat_r_01",
+        "text": "Hold still, {listener}. Preserving trained personnel is Rule One of statecraft.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bayan_pat_r_02",
+        "text": "Applying repair paste methodically, {listener}. Ancient frames merit sound upkeep.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_bayan_pat_r_03",
+        "text": "Press hard and breathe steady, {listener}! Refusing to lose capable allies!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bayan_pat_r_04",
+        "text": "Bolting your cracked plate back inline, {listener}. Hold zero motion.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_bayan_pat_r_05",
+        "text": "Shager let wounded warriors die for pride; we bandage ours to win again, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bayan_pat_r_06",
+        "text": "Hydraulic joint sealed tight, {listener}. Dependable mechanics.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_bayan_pat_r_07",
+        "text": "Endure the sting briefly, {listener}. Nearly secured.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_pat_r_08",
+        "text": "Neat efficient knotwork, zero wasted cloth.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bayan_pat_r_09",
+        "text": "Catch your breath five seconds before standing.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_pat_r_10",
+        "text": "Fit for duty again, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.bayan.grief.open": [
+      {
+        "id": "uniq_bayan_grf_o_01",
+        "text": "Every life spent shrinks the future... losing {dead} leaves an irreplaceable gap.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_grf_o_02",
+        "text": "I argued against Shager specifically to stop burying fine warriors like {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_grf_o_03",
+        "text": "Cold arithmetic never softens watching a comrade like {dead} fall still.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_grf_o_04",
+        "text": "{dead} served with rare steadiness and zero empty bluster.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_grf_o_05",
+        "text": "We owe {dead} results durable enough to justify the price paid.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_grf_o_06",
+        "text": "Rest in earned peace, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.bayan.grief.reply": [
+      {
+        "id": "uniq_bayan_grf_r_01",
+        "text": "Grieve honestly, {listener}, then channel resolve so {dead}'s sacrifice holds meaning.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_grf_r_02",
+        "text": "{dead} anchored this company when pressure mounted hardest.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_grf_r_03",
+        "text": "Do not court reckless revenge, {listener}; survive and strike smart for {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_grf_r_04",
+        "text": "Keep close formation forward; we cannot afford another loss after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_grf_r_05",
+        "text": "See {dead} laid to rest respectfully before breaking camp.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bayan_grf_r_06",
+        "text": "Admag's rolls would honour {dead}, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.bayan.crime.open": [
+      {
+        "id": "uniq_bayan_crm_o_01",
+        "text": "Slaver shackles?! Barbaric commerce! Neither Admag nor I tolerate flesh-traders!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_o_02",
+        "text": "Think, {listener}! Sparking garrison hostility in {town} over {crime} torpedoes diplomacy!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_o_03",
+        "text": "Halt right there! Take trouble over {crime} far away from us!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_o_04",
+        "text": "Petty theft burns political capital worth ten times the purse, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_o_05",
+        "text": "Liberating captives weakens enemy labour lines, yet watch those guard crossbows!",
+        "stance": "Wary",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_o_06",
+        "text": "Bounties over {crime} turn simple supply runs into military sieges, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_o_07",
+        "text": "Watch captains just blew alarms over {crime}, {listener}! Disengage smartly!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_o_08",
+        "text": "Strategically dismal timing for {crime}, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.bayan.crime.reply": [
+      {
+        "id": "uniq_bayan_crm_r_01",
+        "text": "Brisk exit down side streets, {listener}! Fighting {town}'s watch over {crime} gains zero!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_r_02",
+        "text": "Diplomatic nightmare over {crime}, yet keeping this squad intact comes first.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_r_03",
+        "text": "Remove yourself and all heat over {crime} from our delegation!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_r_04",
+        "text": "Maintain calm posture past the gate guards, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_bayan_crm_r_05",
+        "text": "Draw blades only if cornered over {crime}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bayan_crm_r_06",
+        "text": "Let's calculate cleaner moves hereafter, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.bayan.combat.taunt": [
+      {
+        "id": "uniq_bayan_taunt_01",
+        "text": "Even Admag's statesman swings heavy Shek steel when fools insist!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bayan_taunt_02",
+        "text": "{enemy} mistook diplomacy for helplessness! Fatal miscalculation!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bayan_taunt_03",
+        "text": "No plan survives stupidity! Fall back or get cut down!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_bayan_taunt_04",
+        "text": "Esata's advisor doesn't go down easy, raiders!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bayan_taunt_05",
+        "text": "{enemy} charged blind into prepared blades!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bayan_taunt_06",
+        "text": "Touch Bayan and bring the Stone Golem's wrath down on your ashes!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_bayan_taunt_07",
+        "text": "Sloppy formation, wide-open flanks! Punish them!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bayan_taunt_08",
+        "text": "Negotiations concluded! Iron speaks now!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bayan_taunt_09",
+        "text": "{enemy} threw lives away for zero tactical gain!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_bayan_taunt_10",
+        "text": "Hold tight ranks and dismantle their rush!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_taunt_11",
+        "text": "Step closer and taste Admag iron!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_bayan_taunt_12",
+        "text": "Clean, decisive finish!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.bayan.combat.ally_down": [
+      {
+        "id": "uniq_bayan_ad_01",
+        "text": "{subject} collapsed! Form defensive wedge over {subject} immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bayan_ad_02",
+        "text": "Step clear of {subject} or face Admag steel!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_bayan_ad_03",
+        "text": "{subject} lost a limb! Tourniquet on {subject} before blood loss turns fatal!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bayan_ad_04",
+        "text": "{subject}'s chassis dropped! Screen {subject} for urgent field repair!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_bayan_ad_05",
+        "text": "We do not squander warriors! Medics to {subject}!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bayan_ad_06",
+        "text": "Hold fast, {subject}! Cover is moving onto your flank!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_ad_07",
+        "text": "Cross this guard toward {subject} and pay in blood!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_bayan_ad_08",
+        "text": "Extract {subject} behind our shield line!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bayan_ad_09",
+        "text": "Stabilize {subject} swiftly! Hold their front!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bayan_ad_10",
+        "text": "Keep breathing steady for Admag, {subject}!",
+        "stance": "Wary"
+      }
+    ],
+    "character.bayan.intro.give": [
+      {
+        "id": "uniq_bayan_int_g_01",
+        "text": "Bayan, advisor to Esata the Stone Golem. Speak plainly; I'm a busy man.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_int_g_02",
+        "text": "I am Bayan of Admag. The Stone Golem handles battle; I handle sense and statecraft.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_int_g_03",
+        "text": "Name's Bayan. Keep proposals brief and practical.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_int_g_04",
+        "text": "Bayan. Judging whether travelers bring useful sense or merely fresh headaches.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_int_g_05",
+        "text": "Call me Bayan. Words are cheap tools unless backed by discipline.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_int_g_06",
+        "text": "Bayan here. Let's skip flattery and stick to facts.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.bayan.intro.reply": [
+      {
+        "id": "uniq_bayan_int_r_01",
+        "text": "Bayan. Rare meeting an outsider who doesn't waste twenty breaths, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_int_r_02",
+        "text": "Keep level judgment on border roads, {listener}. Hotheads die young.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_int_r_03",
+        "text": "Well met, {listener}. May your logistics outlast your troubles.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bayan_int_r_04",
+        "text": "Bring high bounties to Shek headquarters if you hunt real quarry, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_int_r_05",
+        "text": "Noted your name, {listener}. Walk smart.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_int_r_06",
+        "text": "Fair travels, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.bayan.any": [
+      {
+        "id": "uniq_bayan_any_01",
+        "text": "Gum flapping keeps kingdoms fed while hotheads dream of glorious ruin.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_any_02",
+        "text": "Tallying supply burn against remaining miles. Habits keep columns alive.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_any_03",
+        "text": "Esata broke Shager's sword so our grandchildren might actually exist.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_any_04",
+        "text": "Watching flank approaches with patient calculation.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bayan_any_05",
+        "text": "Horns don't think; brains and discipline hold borders together.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bayan_any_06",
+        "text": "Busy roads ahead, and zero margin for sloppy planning.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

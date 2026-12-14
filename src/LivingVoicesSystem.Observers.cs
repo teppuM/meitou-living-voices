@@ -36,9 +36,11 @@ public sealed partial class LivingVoicesSystem
             EnsureProfile(world, aLid, attacker);
             EnsureProfile(world, vLid, victim);
 
-            var bond = GetOrCreateBond(vLid, aLid);
-            bond.ApplySignal(SignalClass.Costly, dWarmth: -4, dTrust: -6, dRespect: -3, world.GameHours, signalTag: 10, mods: ModsFor(world, vLid, aLid));
-            bond.AddMemory(MemoryKind.FriendlyFire, world.GameHours, "", strength: 4);
+            if (TryGetOrCreateBond(world, vLid, aLid) is { } bond)
+            {
+                bond.ApplySignal(SignalClass.Costly, dWarmth: -4, dTrust: -6, dRespect: -3, world.GameHours, signalTag: 10, mods: ModsFor(world, vLid, aLid));
+                bond.AddMemory(MemoryKind.FriendlyFire, world.GameHours, "", strength: 4);
+            }
             if (ChronicleBridge.IsActive)
                 ChronicleBridge.RecordNotableEvent(
                     world, _data, "lv_friendly_fire", table.Next[vSlot].Position, victim.StatusTown,
@@ -83,10 +85,16 @@ public sealed partial class LivingVoicesSystem
                 _recentFightCredit[pairKey] = world.Tick;
 
                 EnsureProfile(world, allyLid, ally);
-                GetOrCreateBond(aLid, allyLid).ApplySignal(SignalClass.Costly, 1, 2, 2, world.GameHours, graceTrust: 4, signalTag: 11, mods: ModsFor(world, aLid, allyLid));
-                GetOrCreateBond(aLid, allyLid).AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
-                GetOrCreateBond(allyLid, aLid).ApplySignal(SignalClass.Costly, 1, 2, 2, world.GameHours, graceTrust: 4, signalTag: 11, mods: ModsFor(world, allyLid, aLid));
-                GetOrCreateBond(allyLid, aLid).AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
+                if (TryGetOrCreateBond(world, aLid, allyLid) is { } fb1)
+                {
+                    fb1.ApplySignal(SignalClass.Costly, 1, 2, 2, world.GameHours, graceTrust: 4, signalTag: 11, mods: ModsFor(world, aLid, allyLid));
+                    fb1.AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
+                }
+                if (TryGetOrCreateBond(world, allyLid, aLid) is { } fb2)
+                {
+                    fb2.ApplySignal(SignalClass.Costly, 1, 2, 2, world.GameHours, graceTrust: 4, signalTag: 11, mods: ModsFor(world, allyLid, aLid));
+                    fb2.AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
+                }
                 _dirty = true;
             }
         }
@@ -128,9 +136,8 @@ public sealed partial class LivingVoicesSystem
         var pProf = EnsureProfile(world, pLid, patient);
         var mProf = EnsureProfile(world, mLid, medic);
 
-        if (IsNamedIndividual(medic))
+        if (TryGetOrCreateBond(world, pLid, mLid) is { } bond)
         {
-            var bond = GetOrCreateBond(pLid, mLid);
             bond.Acquainted = true;
             bond.ApplySignal(SignalClass.Costly, dWarmth: 6, dTrust: 8, dRespect: 4, world.GameHours,
                 graceWarmth: 12, graceTrust: 14, graceRespect: 6, signalTag: 12, mods: ModsFor(world, pLid, mLid));
@@ -174,10 +181,12 @@ public sealed partial class LivingVoicesSystem
         _recentCarrier[vLid] = (cLid, world.Tick);
         if (carried.IsPlayer && cProf.Warmth >= 25) Grow(world, vLid, vSlot, PersonalityGrowth.Axis.Warmth, 25);
 
-        var bond = GetOrCreateBond(vLid, cLid);
-        bond.ApplySignal(SignalClass.Costly, dWarmth: 8, dTrust: 10, dRespect: 6, world.GameHours,
-            graceWarmth: 14, graceTrust: 16, graceRespect: 8, signalTag: 13, mods: ModsFor(world, vLid, cLid));
-        bond.AddMemory(MemoryKind.CarriedMeOut, world.GameHours, "", strength: 7);
+        if (TryGetOrCreateBond(world, vLid, cLid) is { } bond)
+        {
+            bond.ApplySignal(SignalClass.Costly, dWarmth: 8, dTrust: 10, dRespect: 6, world.GameHours,
+                graceWarmth: 14, graceTrust: 16, graceRespect: 8, signalTag: 13, mods: ModsFor(world, vLid, cLid));
+            bond.AddMemory(MemoryKind.CarriedMeOut, world.GameHours, "", strength: 7);
+        }
         if (ChronicleBridge.IsActive)
             ChronicleBridge.RecordNotableEvent(
                 world, _data, "lv_carried_out", table.Next[vSlot].Position, carried.StatusTown,
@@ -221,7 +230,7 @@ public sealed partial class LivingVoicesSystem
             if (d2 > 220f * 220f) continue;
             ulong aLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
             EnsureProfile(world, aLid, ally);
-            GetOrCreateBond(aLid, vLid).AddMemory(MemoryKind.SawMeFall, world.GameHours, "", strength: 3);
+            TryGetOrCreateBond(world, aLid, vLid)?.AddMemory(MemoryKind.SawMeFall, world.GameHours, "", strength: 3);
             _dirty = true;
 
             if (d2 < closestD2 && ally.Medical is { Dead: false, Incapacitated: false })
@@ -287,7 +296,7 @@ public sealed partial class LivingVoicesSystem
                 long dur = aProf.HasTrait(TraitCatalog.Cautious) ? MoodDurationTicks * 2 : MoodDurationTicks;
                 SetTransientMood(aLid, MoodKind.Rattled, world.Tick + dur);
             }
-            GetOrCreateBond(aLid, vLid).AddMemory(MemoryKind.SawMeFall, world.GameHours, change.PartName, strength: 6);
+            TryGetOrCreateBond(world, aLid, vLid)?.AddMemory(MemoryKind.SawMeFall, world.GameHours, change.PartName, strength: 6);
             _dirty = true;
 
             if (d2 < closestD2 && ally.Medical is { Dead: false, Incapacitated: false })
@@ -342,8 +351,8 @@ public sealed partial class LivingVoicesSystem
         for (int i = 0; i < mourners.Count; i++)
             for (int j = i + 1; j < mourners.Count; j++)
             {
-                GetOrCreateBond(mourners[i].Lid, mourners[j].Lid).AddMemory(MemoryKind.LostMutualFriend, world.GameHours, deadName, strength: 7);
-                GetOrCreateBond(mourners[j].Lid, mourners[i].Lid).AddMemory(MemoryKind.LostMutualFriend, world.GameHours, deadName, strength: 7);
+                TryGetOrCreateBond(world, mourners[i].Lid, mourners[j].Lid)?.AddMemory(MemoryKind.LostMutualFriend, world.GameHours, deadName, strength: 7);
+                TryGetOrCreateBond(world, mourners[j].Lid, mourners[i].Lid)?.AddMemory(MemoryKind.LostMutualFriend, world.GameHours, deadName, strength: 7);
             }
 
         if (mourners.Count > 0)
@@ -378,10 +387,12 @@ public sealed partial class LivingVoicesSystem
             {
                 _recentCarrier.Remove(tLid);
                 EnsureProfile(world, tLid, target);
-                var bond = GetOrCreateBond(tLid, rc.CarrierLid);
-                bond.ApplySignal(SignalClass.Costly, dWarmth: 5, dTrust: 6, dRespect: 3, world.GameHours,
-                    graceWarmth: 8, graceTrust: 10, graceRespect: 4, signalTag: 19, mods: ModsFor(world, tLid, rc.CarrierLid));
-                bond.AddMemory(MemoryKind.PutMeToBed, world.GameHours, "", strength: 5);
+                if (TryGetOrCreateBond(world, tLid, rc.CarrierLid) is { } bond)
+                {
+                    bond.ApplySignal(SignalClass.Costly, dWarmth: 5, dTrust: 6, dRespect: 3, world.GameHours,
+                        graceWarmth: 8, graceTrust: 10, graceRespect: 4, signalTag: 19, mods: ModsFor(world, tLid, rc.CarrierLid));
+                    bond.AddMemory(MemoryKind.PutMeToBed, world.GameHours, "", strength: 5);
+                }
                 _dirty = true;
             }
             return;
@@ -399,10 +410,12 @@ public sealed partial class LivingVoicesSystem
                 ulong hLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
                 EnsureProfile(world, tLid, target);
                 EnsureProfile(world, hLid, helper);
-                var bond = GetOrCreateBond(tLid, hLid);
-                bond.ApplySignal(SignalClass.Costly, dWarmth: 10, dTrust: 12, dRespect: 8, world.GameHours,
-                    graceWarmth: 18, graceTrust: 20, graceRespect: 10, signalTag: 14, mods: ModsFor(world, tLid, hLid));
-                bond.AddMemory(MemoryKind.FreedFromCage, world.GameHours, "", strength: 8);
+                if (TryGetOrCreateBond(world, tLid, hLid) is { } bond)
+                {
+                    bond.ApplySignal(SignalClass.Costly, dWarmth: 10, dTrust: 12, dRespect: 8, world.GameHours,
+                        graceWarmth: 18, graceTrust: 20, graceRespect: 10, signalTag: 14, mods: ModsFor(world, tLid, hLid));
+                    bond.AddMemory(MemoryKind.FreedFromCage, world.GameHours, "", strength: 8);
+                }
                 if (ChronicleBridge.IsActive)
                     ChronicleBridge.RecordNotableEvent(
                         world, _data, "lv_freed_cage", pos, target.StatusTown,
@@ -444,9 +457,11 @@ public sealed partial class LivingVoicesSystem
             if (wProf.HasTrait(TraitCatalog.Snitch)) NoteTraitActed(wLid, TraitCatalog.Snitch, steps: 1);
         }
 
-        var bond = GetOrCreateBond(wLid, cLid);
-        bond.ApplySignal(SignalClass.Costly, dWarmth: dw, dTrust: dt, dRespect: dr, world.GameHours, signalTag: 15, mods: ModsFor(world, wLid, cLid));
-        bond.AddMemory(MemoryKind.WitnessedCrime, world.GameHours, crime.Code.ToString(), strength: 6);
+        if (TryGetOrCreateBond(world, wLid, cLid) is { } bond)
+        {
+            bond.ApplySignal(SignalClass.Costly, dWarmth: dw, dTrust: dt, dRespect: dr, world.GameHours, signalTag: 15, mods: ModsFor(world, wLid, cLid));
+            bond.AddMemory(MemoryKind.WitnessedCrime, world.GameHours, crime.Code.ToString(), strength: 6);
+        }
         if (ChronicleBridge.IsActive)
             ChronicleBridge.RecordNotableEvent(
                 world, _data, "lv_witnessed_crime", table.Next[wSlot].Position, witness.StatusTown,
@@ -467,7 +482,7 @@ public sealed partial class LivingVoicesSystem
                 ulong lLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
                 if (lLid == wLid || lLid == cLid) continue;
                 EnsureProfile(world, lLid, listener);
-                GetOrCreateBond(lLid, cLid).ApplySignal(SignalClass.Cheap, dWarmth: -2, dTrust: -3, dRespect: -1, world.GameHours, signalTag: 18, mods: ModsFor(world, lLid, cLid));
+                TryGetOrCreateBond(world, lLid, cLid)?.ApplySignal(SignalClass.Cheap, dWarmth: -2, dTrust: -3, dRespect: -1, world.GameHours, signalTag: 18, mods: ModsFor(world, lLid, cLid));
             }
         }
         _dirty = true;
@@ -490,13 +505,15 @@ public sealed partial class LivingVoicesSystem
 
         ulong bLid = world.LastingIds.GetOrGive(sale.Buyer.Character).Value;
         ulong sLid = world.LastingIds.GetOrGive(sale.Seller.Character).Value;
+        if (TryGetOrCreateBond(world, bLid, sLid) is not { } tb1 || TryGetOrCreateBond(world, sLid, bLid) is not { } tb2)
+            return;
         EnsureProfile(world, bLid, buyer);
         EnsureProfile(world, sLid, seller);
 
-        GetOrCreateBond(bLid, sLid).ApplySignal(SignalClass.Cheap, 1, 1, 0, world.GameHours, signalTag: 1, mods: ModsFor(world, bLid, sLid));
-        GetOrCreateBond(bLid, sLid).AddMemory(MemoryKind.TradedTogether, world.GameHours, "", strength: 1);
-        GetOrCreateBond(sLid, bLid).ApplySignal(SignalClass.Cheap, 1, 1, 0, world.GameHours, signalTag: 1, mods: ModsFor(world, sLid, bLid));
-        GetOrCreateBond(sLid, bLid).AddMemory(MemoryKind.TradedTogether, world.GameHours, "", strength: 1);
+        tb1.ApplySignal(SignalClass.Cheap, 1, 1, 0, world.GameHours, signalTag: 1, mods: ModsFor(world, bLid, sLid));
+        tb1.AddMemory(MemoryKind.TradedTogether, world.GameHours, "", strength: 1);
+        tb2.ApplySignal(SignalClass.Cheap, 1, 1, 0, world.GameHours, signalTag: 1, mods: ModsFor(world, sLid, bLid));
+        tb2.AddMemory(MemoryKind.TradedTogether, world.GameHours, "", strength: 1);
         _dirty = true;
     }
 
@@ -526,10 +543,16 @@ public sealed partial class LivingVoicesSystem
             if (mProf.HasTrait(TraitCatalog.Recruiter)) NoteTraitActed(mLid, TraitCatalog.Recruiter, steps: 1);
             if (mProf.HasTrait(TraitCatalog.FastFriend)) NoteTraitActed(mLid, TraitCatalog.FastFriend, steps: 1);
 
-            GetOrCreateBond(rLid, mLid).ApplySignal(SignalClass.Costly, 3 + welcomeBonus, 2, 2, world.GameHours, graceWarmth: 6, signalTag: 16, mods: ModsFor(world, rLid, mLid));
-            GetOrCreateBond(rLid, mLid).AddMemory(MemoryKind.RecruitedTogether, world.GameHours, "", strength: 3);
-            GetOrCreateBond(mLid, rLid).ApplySignal(SignalClass.Costly, 2 + welcomeBonus, 1, 1, world.GameHours, graceWarmth: 4, signalTag: 16, mods: ModsFor(world, mLid, rLid));
-            GetOrCreateBond(mLid, rLid).AddMemory(MemoryKind.RecruitedTogether, world.GameHours, "", strength: 3);
+            if (TryGetOrCreateBond(world, rLid, mLid) is { } rb1)
+            {
+                rb1.ApplySignal(SignalClass.Costly, 3 + welcomeBonus, 2, 2, world.GameHours, graceWarmth: 6, signalTag: 16, mods: ModsFor(world, rLid, mLid));
+                rb1.AddMemory(MemoryKind.RecruitedTogether, world.GameHours, "", strength: 3);
+            }
+            if (TryGetOrCreateBond(world, mLid, rLid) is { } rb2)
+            {
+                rb2.ApplySignal(SignalClass.Costly, 2 + welcomeBonus, 1, 1, world.GameHours, graceWarmth: 4, signalTag: 16, mods: ModsFor(world, mLid, rLid));
+                rb2.AddMemory(MemoryKind.RecruitedTogether, world.GameHours, "", strength: 3);
+            }
         }
         _dirty = true;
     }

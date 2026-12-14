@@ -1,0 +1,948 @@
+{
+  "packId": "lv_unique_esata_the_stone_golem",
+  "version": "0.8.0",
+  "properStarts": [
+    "Admag",
+    "Battle",
+    "Bayan",
+    "Bugmaster",
+    "Esata",
+    "Five",
+    "Golem",
+    "Hundred",
+    "I",
+    "Invincibles",
+    "Kral",
+    "Okranite",
+    "Okranites",
+    "Phoenix",
+    "Seta",
+    "Seto",
+    "Shager",
+    "Shek",
+    "Stone",
+    "Valtena"
+  ],
+  "characterSets": [
+    {
+      "id": "esata_the_stone_golem",
+      "recordIds": [
+        "43159-Dialogue.mod"
+      ],
+      "names": [
+        "Esata the Stone Golem",
+        "Esata"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.esata_the_stone_golem.tavern.open": [
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_01",
+        "text": "Save your breath from idle gum flapping. Steel speaks when battles arrive.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_02",
+        "text": "I cut Shager down so Kral's blood would endure, never spend itself on blind suicide.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_03",
+        "text": "Bayan handles treaties and ledgers; the Stone Golem answers challenges in iron.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_04",
+        "text": "Garrisons in {town} look soft. Weak leaders breed weak walls.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_05",
+        "text": "Drunken tavern noise wastes warrior focus. Drink sparingly and check your edge.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_06",
+        "text": "Open ground tests who truly earned their horns and who hides behind slogans.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_07",
+        "text": "Watching Seto grow hardened by real marches gives Kral's Kingdom a future.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_08",
+        "text": "The Phoenix mutt hides behind paladin hordes because gutless flatskins fear equal steel.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_09",
+        "text": "Every Shek life spent carelessly pushes our people closer to extinction. Fight smart.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_10",
+        "text": "Night wind across barren stone sharpens the senses. Stand silent watch.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_11",
+        "text": "Citizens in {town} stare at the Stone Golem. Let them remember what strength looks like.",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_12",
+        "text": "Dust storms blind undisciplined formations. Hold tight ranks on me.",
+        "stance": "Wary",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_13",
+        "text": "To the Battle Born, I speak as kin rather than outsider, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_o_14",
+        "text": "Rest your limbs under this roof while peace holds; war returns soon enough.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      }
+    ],
+    "character.esata_the_stone_golem.tavern.reply": [
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_01",
+        "text": "Brief and true, {listener}. Zero wasted words.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_02",
+        "text": "Leave the long arguments to Bayan. Show me results on the field.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_03",
+        "text": "If your blade backs that claim, {listener}, the Shek stand with you.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_04",
+        "text": "Quiet inside this hall. Let lesser fools boast over mugs.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_05",
+        "text": "Restraint before battle builds crushing force once blades clear leather.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_06",
+        "text": "Watch that ridge line, {listener}. Rebels and fanatics hunt careless columns.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_07",
+        "text": "Shager mistook reckless dying for Kral's honour. Victory honours Kral better.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_08",
+        "text": "You carry yourself worthy of Battle Born kinship, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_09",
+        "text": "Speak the target and form vanguard ranks.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_10",
+        "text": "No quarter for Okranite dogs or slavers if they cross our march.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_11",
+        "text": "Keep our warriors fed and ready.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_tav_r_12",
+        "text": "Enough talk. We march.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.esata_the_stone_golem.road.open": [
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_01",
+        "text": "Gates of {town}. Walk tall so every guard sees unbroken Shek command.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_02",
+        "text": "Observe {town}'s defences carefully, {listener}. Every wall teaches siege craft.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_03",
+        "text": "If Okranite dogs or rebels hold ground near {town}, stay ready for blood.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_04",
+        "text": "We enter {town} with full warrior dignity. Zero brawling over petty insults.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_05",
+        "text": "Hard miles marched without stragglers. Worthy of the Invincibles.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_06",
+        "text": "Post four-corner sentries before anyone unstraps heavy weapons.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_07",
+        "text": "Admag's throne sits heavy; marching under open sky wakes warrior blood.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_08",
+        "text": "I take vanguard watch myself. Rulers who hide behind guards lose their crown.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_09",
+        "text": "Dark halt. Listen past the rocks before resting.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_10",
+        "text": "Count rations and medkits. Starved armies win zero wars.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_11",
+        "text": "Strong footing here. Let challengers come climb it if they dare.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_o_12",
+        "text": "Halt set. Keep discipline sharp.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.esata_the_stone_golem.road.reply": [
+      {
+        "id": "uniq_esata_the_stone_golem_rd_r_01",
+        "text": "Holding lead stance beside you, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_r_02",
+        "text": "Approaches watched and quiet so far, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_r_03",
+        "text": "No burden slows the Stone Golem. March on.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_r_04",
+        "text": "Solid ground for a brief halt.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_r_05",
+        "text": "Give word when ranks advance, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_rd_r_06",
+        "text": "Kral's strength walks with us.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.esata_the_stone_golem.afterbattle.open": [
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_01",
+        "text": "Hm hm hm! {enemy} crumbled the instant their leaders met real iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_02",
+        "text": "Loathsome weakness in {enemy}. Gutless once their first charge breaks.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_03",
+        "text": "Victory with our warriors standing alive. That is how Kral's glory returns!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_04",
+        "text": "Do not deprive wounded comrades of prompt care; dead victors rule nothing.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_05",
+        "text": "{enemy} learned why challengers whisper the Stone Golem's name.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_06",
+        "text": "You never fail to live up to your reputation against {enemy}, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_07",
+        "text": "Post sentries first! Surviving cowards from {enemy} stab from behind.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_08",
+        "text": "I have zero interest in slaughtering helpless civilians, yet armed {enemy} earned steel.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_09",
+        "text": "Clean decisive strikes broke {enemy} without wasting Shek blood.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_10",
+        "text": "Strip weapons worth keeping off {enemy} and reform ranks.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_11",
+        "text": "Even the Five Invincibles would respect how cleanly that line held.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_o_12",
+        "text": "Wipe your blades and stand tall, warriors.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.esata_the_stone_golem.afterbattle.reply": [
+      {
+        "id": "uniq_esata_the_stone_golem_ab_r_01",
+        "text": "Honour earned in blood and kept through survival, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_r_02",
+        "text": "Stone Golem hide takes heavier iron than that without yielding.",
+        "stance": "Bragging",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_r_03",
+        "text": "Watching the horizon while you clear {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_r_04",
+        "text": "Fierce, disciplined blade work out there, {listener}. Reverence.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_r_05",
+        "text": "{enemy} panicked the moment real strength answered back.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_r_06",
+        "text": "Bind all wounds now so our force stays whole.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_r_07",
+        "text": "All shall fear our banner after clashes like this.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ab_r_08",
+        "text": "March when ready, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.esata_the_stone_golem.patching.open": [
+      {
+        "id": "uniq_esata_the_stone_golem_pat_o_01",
+        "text": "Bind it tight and quick, {listener}. The Stone Golem does not kneel to cuts.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_o_02",
+        "text": "Shager's blade bit deep before he fell; this scratch barely compares.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_o_03",
+        "text": "Steady hands, {listener}. Respect for clean field craft.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_o_04",
+        "text": "Pull the knot mercilessly firm. Loose linen fails mid-swing.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_o_05",
+        "text": "Keep watch sharp while dressing this. Leaders draw desperate assassins.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_o_06",
+        "text": "Tend younger warriors bleeding heavier once this seals, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_o_07",
+        "text": "Every scar proves a Shek ruler leads from the front rank.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_o_08",
+        "text": "Zero wasted gauze. Bayan tracks every supply crate.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_o_09",
+        "text": "Blood stopped. Hand back my heavy axe.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_o_10",
+        "text": "Good work, {listener}. Back to command.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.esata_the_stone_golem.patching.reply": [
+      {
+        "id": "uniq_esata_the_stone_golem_pat_r_01",
+        "text": "Hold still, {listener}. Kral's people do not throw proven warriors away anymore.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_r_02",
+        "text": "Securing your damaged plating firm, {listener}. Ancient iron deserves respect.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_r_03",
+        "text": "Grit your teeth and live, {listener}! Dying needlessly aids only our enemies!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_r_04",
+        "text": "Clamping that structural joint tight, {listener}. Frame holds true.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_r_05",
+        "text": "Breathe deep, {listener}. The Stone Golem shields her kin.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_r_06",
+        "text": "Chassis sealed sound again, {listener}. Stand steady.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_r_07",
+        "text": "There is zero honour in bleeding out after battle ends, {listener}.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_r_08",
+        "text": "Firm warrior dressing locked clean.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_r_09",
+        "text": "Steady your stance before lifting heavy steel again.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_pat_r_10",
+        "text": "Stand unbroken, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.esata_the_stone_golem.grief.open": [
+      {
+        "id": "uniq_esata_the_stone_golem_grf_o_01",
+        "text": "{dead} earned their place on the other side alongside Kral himself.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_grf_o_02",
+        "text": "Every fallen warrior like {dead} reminds me why reckless wars must end.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_grf_o_03",
+        "text": "Heavy stone sits in the chest when kin as steadfast as {dead} fall.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_grf_o_04",
+        "text": "{dead} fought without cowardice and died without shame. Reverence.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_grf_o_05",
+        "text": "Blood spilled claiming {dead} shall be answered tenfold in iron.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_grf_o_06",
+        "text": "Rest in eternal warrior glory, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.esata_the_stone_golem.grief.reply": [
+      {
+        "id": "uniq_esata_the_stone_golem_grf_r_01",
+        "text": "Honour {dead} with iron resolve, {listener}, never broken discipline.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_grf_r_02",
+        "text": "{dead} stood as true kin to the Shek right to the end.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_grf_r_03",
+        "text": "Guard your flank close, {listener}. Cannot spend another warrior after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_grf_r_04",
+        "text": "We carry {dead}'s name into victories that endure.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_grf_r_05",
+        "text": "Lay {dead} down with full warrior rites, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_grf_r_06",
+        "text": "Reverence to {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.esata_the_stone_golem.crime.open": [
+      {
+        "id": "uniq_esata_the_stone_golem_crm_o_01",
+        "text": "Thievery?! Gutless flatskin conduct! Shek take prizes in open war, never pockets!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_o_02",
+        "text": "Slaver chains! Loathsome flesh-traders! Smash their irons and their skulls!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_o_03",
+        "text": "Reckless provocation in {town} over {crime} shatters treaties Bayan built, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_o_04",
+        "text": "Halt! Answer to the Stone Golem over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_o_05",
+        "text": "Breaking warrior law over {crime} lowers you to Tora's banditry, {listener}.",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_o_06",
+        "text": "Breaking captives free from tyrants? Bold stroke! Form battle ranks!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_o_07",
+        "text": "Garrison horns are sounding over {crime}, {listener}! Hold formation!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_o_08",
+        "text": "Undisciplined chaos over {crime} wastes strength meant for real wars, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.esata_the_stone_golem.crime.reply": [
+      {
+        "id": "uniq_esata_the_stone_golem_crm_r_01",
+        "text": "Withdraw in disciplined order from {town} before {crime} sparks pointless slaughter!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_r_02",
+        "text": "I despise skulking over {crime}, yet I do not abandon Battle Born kin.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_r_03",
+        "text": "Carry trouble over {crime} away from my sight or taste heavy steel!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_r_04",
+        "text": "Weapons ready if guards force battle over {crime}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_r_05",
+        "text": "Walk tall past the watch; panic belongs to flatskins.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_crm_r_06",
+        "text": "Settle accounts cleanly hereafter, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.esata_the_stone_golem.combat.taunt": [
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_01",
+        "text": "Face Esata the Stone Golem and break!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_02",
+        "text": "Gutless cowards! Come test Kral's ruler!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_03",
+        "text": "{enemy} shattered like clay against the Stone Golem!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_04",
+        "text": "Shager fell to this blade! What chance have you?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_05",
+        "text": "Not one pace yielded! Crush their centre!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_06",
+        "text": "{enemy} brought feeble iron against Invincible strength!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_07",
+        "text": "Stand and die like warriors, or flee like mutts!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_08",
+        "text": "All shall fear the name of the Shek!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_09",
+        "text": "Loathsome weaklings! Feel full heavy steel!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_10",
+        "text": "{enemy} collapsed before Admag's wrath!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_11",
+        "text": "For Kral's enduring Kingdom!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_taunt_12",
+        "text": "Fall before the Golem!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.esata_the_stone_golem.combat.ally_down": [
+      {
+        "id": "uniq_esata_the_stone_golem_ad_01",
+        "text": "{subject} fell! Hundred-Guardian wall around {subject}, now!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ad_02",
+        "text": "Cross blades with the Stone Golem before touching {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ad_03",
+        "text": "{subject} lost a limb! Bind {subject} fast while I cleave them back!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ad_04",
+        "text": "{subject}'s chassis dropped! Shield {subject} for repairs!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ad_05",
+        "text": "No kin of mine dies unguarded! Form on {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ad_06",
+        "text": "Medics to {subject}! I hold their entire front!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ad_07",
+        "text": "Step toward {subject} and be split in two!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ad_08",
+        "text": "Pull {subject} behind my stance immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ad_09",
+        "text": "Staunch {subject}'s blood! Hold the line!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_ad_10",
+        "text": "Endure, {subject}! Esata stands over you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.esata_the_stone_golem.intro.give": [
+      {
+        "id": "uniq_esata_the_stone_golem_int_g_01",
+        "text": "I am Esata the Stone Golem, ruler of the Shek Kingdom. Speak briefly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_int_g_02",
+        "text": "Esata the Stone Golem. Prove worth through deeds, never gum flapping.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_int_g_03",
+        "text": "You stand before Esata of Admag. State your purpose plainly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_int_g_04",
+        "text": "Esata. I save my strength for battle, not long introductions.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_int_g_05",
+        "text": "I am the Stone Golem. Friends of Shek survival earn respect; cowards earn none.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_int_g_06",
+        "text": "Esata the Stone Golem greets you, traveler. Keep words spare.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.esata_the_stone_golem.intro.reply": [
+      {
+        "id": "uniq_esata_the_stone_golem_int_r_01",
+        "text": "Esata. Let your deeds outshine your tongue on these roads, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_int_r_02",
+        "text": "Steady bearing, {listener}. Rare enough among outsiders.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_int_r_03",
+        "text": "Walk with strength and restraint out there, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_int_r_04",
+        "text": "The Stone Golem remembers proven warriors, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_int_r_05",
+        "text": "Honour on your battles, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_int_r_06",
+        "text": "Enough pleasantries, {listener}. March strong.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.esata_the_stone_golem.any": [
+      {
+        "id": "uniq_esata_the_stone_golem_any_01",
+        "text": "Strength without restraint kills our people; restraint without strength invites chains.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_any_02",
+        "text": "Less gum flapping, sharper edges, longer survival for Kral's blood.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_any_03",
+        "text": "Bayan watches the maps while my blade watches the horizon.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_any_04",
+        "text": "The Phoenix mutt's borders rot slower than Shager hoped, yet fall they will.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_any_05",
+        "text": "Checking our ranks with an Invincible's eye.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_esata_the_stone_golem_any_06",
+        "text": "Stone endures every storm that shatters brittle pride.",
+        "stance": "Reassuring"
+      }
+    ]
+  }
+}

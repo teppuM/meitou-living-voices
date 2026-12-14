@@ -39,6 +39,12 @@ public sealed record SetTraitCommand(CharacterId Character, string TraitId, bool
 /// <summary>Sets the hierarchy rank tier on <paramref name="Character"/> (or by <paramref name="LastingId"/> from the inspector).</summary>
 public sealed record SetRankCommand(CharacterId Character, RankTier Rank, ulong LastingId = 0) : SimCommand;
 
+/// <summary>Responds to the one-time first-load preset migration prompt (<paramref name="Apply"/> true patches unedited characters, false keeps existing profiles).</summary>
+public sealed record ApplyPresetMigrationCommand(bool Apply) : SimCommand;
+
+/// <summary>Pending one-time migration summary shown to the host on the first load of an older save.</summary>
+public sealed record MigrationPromptView(int SilentRaceCount, IReadOnlyList<string> PresetNames);
+
 /// <summary>Immutable snapshot of one trait for the UI thread.</summary>
 public sealed record TraitView(string Id, string Name, string Summary, bool Known, bool Social, bool Criminal);
 
@@ -76,7 +82,8 @@ public sealed record LivingVoicesView(
     IReadOnlyDictionary<ulong, CharacterProfileView> ByLastingId,
     IReadOnlyList<ChatterLogEntry> ChatterLog,
     int ProfileCount,
-    int BondCount)
+    int BondCount,
+    MigrationPromptView? PendingMigration = null)
 {
     /// <summary>True for a view a joined player's game read off the wire (multiplayer); false for one this machine's world built.</summary>
     public bool Remote { get; init; }
@@ -112,7 +119,8 @@ public sealed partial class LivingVoicesSystem :
     IRecruitObserver
 {
     public const string ModId = "living_voices";
-    const int SaveVersion = 6;
+    const int SaveVersion = 7;
+    public const int CurrentPresetRevision = 1;
     const int ScanEvery = 60;
     const int DecayEvery = 600;
     const int ChatterEvery = 450; // 15 seconds between ambient group checks
@@ -146,6 +154,7 @@ public sealed partial class LivingVoicesSystem :
         static (x, y) => x.A != y.A ? x.A.CompareTo(y.A) : x.B.CompareTo(y.B));
 
     readonly SortedDictionary<ulong, PersonalityProfile> _profiles = [];
+    readonly SortedDictionary<ulong, string> _knownNames = [];
     readonly Dictionary<ulong, int> _lastLookHash = [];
     readonly SortedDictionary<(ulong Observer, ulong Target), BondRecord> _bonds = new(PairComparer);
     readonly SortedDictionary<ulong, (MoodKind Mood, long UntilTick)> _transientMoods = [];
@@ -175,6 +184,9 @@ public sealed partial class LivingVoicesSystem :
     // The view last handed to the snapshot (multiplayer), and the tick it was handed over.
     LivingVoicesView? _netView;
     long _netViewTick = long.MinValue;
+    int _presetRevision = CurrentPresetRevision;
+    bool _migrationScanned;
+    MigrationPromptView? _pendingMigration;
     // BIOME_GROUP id to its name, for packs that name regions by name.
     Dictionary<string, string>? _biomeNames;
 
@@ -305,7 +317,7 @@ public sealed partial class LivingVoicesSystem :
         for (int i = 0; i < protectiveFriends.Count; i++)
         {
             ulong friendId = protectiveFriends[i];
-            var b = GetOrCreateBond(friendId, culpritId);
+            if (TryGetOrCreateBond(world, friendId, culpritId) is not { } b) continue;
             var mods = ModsFor(world, friendId, culpritId);
             b.ApplySignal(SignalClass.Costly, dWarmth: -8, dTrust: -6, dRespect: -4, world.GameHours, signalTag: 17, mods: mods);
             NoteTraitActed(friendId, TraitCatalog.Protective, steps: 2);
@@ -321,8 +333,7 @@ public sealed partial class LivingVoicesSystem :
     internal void RecordExternalEvent(World world, ulong observerId, ulong targetId, int dWarmth, int dTrust, int dRespect,
         MemoryKind memory, string detail, int strength)
     {
-        if (observerId == 0 || targetId == 0 || observerId == targetId) return;
-        var bond = GetOrCreateBond(observerId, targetId);
+        if (TryGetOrCreateBond(world, observerId, targetId) is not { } bond) return;
         bond.ApplySignal(SignalClass.Costly, dWarmth, dTrust, dRespect, world.GameHours, mods: ModsFor(world, observerId, targetId));
         if (memory != MemoryKind.None) bond.AddMemory(memory, world.GameHours, detail, strength);
         _dirty = true;
@@ -380,8 +391,145 @@ public sealed partial class LivingVoicesSystem :
                 case SetRankCommand sr:
                     ApplySetRank(world, sr);
                     break;
+                case ApplyPresetMigrationCommand pm:
+                    ApplyPresetMigration(world, pm.Apply);
+                    break;
             }
         }
+    }
+
+    void ScanPresetMigration(World world)
+    {
+        if (_migrationScanned) return;
+        _migrationScanned = true;
+        if (_presetRevision >= CurrentPresetRevision)
+        {
+            _pendingMigration = null;
+            return;
+        }
+
+        int silentCount = 0;
+        var presetNames = new List<string>();
+        var table = world.Characters;
+        foreach (var (lid, prof) in _profiles)
+        {
+            var cid = world.LastingIds.Find(new LastingId(lid));
+            if (cid.IsNone || !table.TryResolveNext(cid, out int slot) || table.Cold(slot) is not { } cold || SquadRegistry.IsAnimal(cold)) continue;
+
+            if (VoiceRegistry.IsSilentRace(cold.Race) && !VoiceRegistry.Get(prof.Voice).Silent)
+            {
+                silentCount++;
+                continue;
+            }
+
+            var rec = !string.IsNullOrEmpty(cold.RecordId) ? _data.Db.Find(cold.RecordId) : null;
+            bool isUnique = rec?.GetBool("unique") == true;
+            if (isUnique && CharacterPresets.Find(rec?.StringId, rec?.Name ?? cold.Name, true) is { } preset
+                && ProfileDiffersFromPreset(prof, preset, cold.Race?.IsRobot ?? false))
+            {
+                presetNames.Add(cold.Name);
+            }
+        }
+
+        if (silentCount > 0 || presetNames.Count > 0)
+        {
+            presetNames.Sort(StringComparer.OrdinalIgnoreCase);
+            _pendingMigration = new MigrationPromptView(silentCount, presetNames);
+            _dirty = true;
+            Log($"Old save preset revision {_presetRevision} < {CurrentPresetRevision}: {silentCount} non-speaking race(s) and {presetNames.Count} unique character(s) eligible for patching.");
+        }
+        else
+        {
+            _presetRevision = CurrentPresetRevision;
+            _pendingMigration = null;
+            _dirty = true;
+        }
+    }
+
+    static bool ProfileDiffersFromPreset(PersonalityProfile prof, CharacterPreset preset, bool isRobot)
+    {
+        if (VoiceRegistry.TryFind(preset.Voice, out var v) && prof.Voice != (VoiceArchetype)v.Index) return true;
+        if (preset.Culture is { } c && prof.Culture != c) return true;
+        if (preset.Rank is { } rk && prof.Rank != rk) return true;
+        if (preset.Traits.Count > 0)
+        {
+            var wanted = new List<string>(3);
+            for (int i = 0; i < preset.Traits.Count && wanted.Count < 3; i++)
+                if (TraitCatalog.Find(preset.Traits[i]) is { } def && (!isRobot || !def.SkipRobots))
+                    wanted.Add(def.Id);
+            if (wanted.Count != prof.Traits.Count) return true;
+            for (int i = 0; i < wanted.Count; i++)
+                if (!prof.HasTrait(wanted[i])) return true;
+        }
+        return false;
+    }
+
+    void ApplyPresetMigration(World world, bool apply)
+    {
+        if (apply)
+        {
+            int silenced = 0, patched = 0;
+            var table = world.Characters;
+            foreach (var (lid, prof) in _profiles)
+            {
+                var cid = world.LastingIds.Find(new LastingId(lid));
+                if (cid.IsNone || !table.TryResolveNext(cid, out int slot) || table.Cold(slot) is not { } cold || SquadRegistry.IsAnimal(cold)) continue;
+
+                if (VoiceRegistry.IsSilentRace(cold.Race) && !VoiceRegistry.Get(prof.Voice).Silent)
+                {
+                    prof.Voice = VoiceRegistry.SilentVoiceIndex();
+                    if (cold.Race?.Name.Contains("Deadhive", StringComparison.OrdinalIgnoreCase) == true)
+                        prof.Culture = CultureTag.Neutral;
+                    CharacterEditorHooks.ClearPresetOverrides(cold);
+                    _lastLookHash[lid] = CharacterEditorHooks.ComputeLookHash(cold);
+                    silenced++;
+                    continue;
+                }
+
+                var rec = !string.IsNullOrEmpty(cold.RecordId) ? _data.Db.Find(cold.RecordId) : null;
+                bool isUnique = rec?.GetBool("unique") == true;
+                bool isRobot = cold.Race?.IsRobot ?? false;
+                if (isUnique && CharacterPresets.Find(rec?.StringId, rec?.Name ?? cold.Name, true) is { } preset
+                    && ProfileDiffersFromPreset(prof, preset, isRobot))
+                {
+                    if (VoiceRegistry.TryFind(preset.Voice, out var v)) prof.Voice = (VoiceArchetype)v.Index;
+                    if (preset.Culture is { } c) prof.Culture = c;
+                    if (preset.Warmth is { } w) prof.Warmth = w;
+                    if (preset.Boldness is { } b) prof.Boldness = b;
+                    if (preset.Pride is { } p) prof.Pride = p;
+                    if (preset.Cadence is { } cd) prof.Cadence = cd;
+                    if (preset.Rank is { } rk) prof.Rank = rk;
+                    prof.Growth.Bands = 0;
+                    if (preset.Traits.Count > 0)
+                    {
+                        var oldKnown = new Dictionary<string, (bool Known, int Progress)>(StringComparer.Ordinal);
+                        for (int t = 0; t < prof.Traits.Count; t++)
+                            oldKnown[prof.Traits[t].Id] = (prof.Traits[t].Known, prof.Traits[t].Progress);
+                        prof.Traits.Clear();
+                        for (int t = 0; t < preset.Traits.Count && prof.Traits.Count < 3; t++)
+                        {
+                            if (TraitCatalog.Find(preset.Traits[t]) is { } def && (!isRobot || !def.SkipRobots))
+                            {
+                                (bool Known, int Progress) prev = oldKnown.TryGetValue(def.Id, out var k) ? k : (false, 0);
+                                prof.Traits.Add(new TraitEntry { Id = def.Id, Known = prev.Known, Progress = prev.Progress });
+                            }
+                        }
+                    }
+                    CharacterEditorHooks.ClearPresetOverrides(cold);
+                    _lastLookHash[lid] = CharacterEditorHooks.ComputeLookHash(cold);
+                    patched++;
+                }
+            }
+            Log($"Preset migration applied: silenced {silenced} non-speaking race character(s), updated {patched} unique character(s).");
+        }
+        else
+        {
+            Log("Preset migration declined by player: keeping existing character profiles.");
+        }
+
+        _presetRevision = CurrentPresetRevision;
+        _pendingMigration = null;
+        _dirty = true;
     }
 
     void ApplySetRank(World world, SetRankCommand cmd)
@@ -518,7 +666,7 @@ public sealed partial class LivingVoicesSystem :
     void ApplyAdjustRegard(World world, AdjustRegardCommand cmd)
     {
         if (cmd.ObserverId == 0 || cmd.TargetId == 0 || cmd.ObserverId == cmd.TargetId) return;
-        var bond = GetOrCreateBond(cmd.ObserverId, cmd.TargetId);
+        var bond = GetOrCreateBondUnchecked(cmd.ObserverId, cmd.TargetId);
         bond.Warmth = Math.Clamp(cmd.Warmth, -100, 100);
         bond.Trust = Math.Clamp(cmd.Trust, -100, 100);
         bond.Respect = Math.Clamp(cmd.Respect, -100, 100);
@@ -530,7 +678,7 @@ public sealed partial class LivingVoicesSystem :
     void ApplyAddMemory(World world, AddMemoryCommand cmd)
     {
         if (cmd.ObserverId == 0 || cmd.TargetId == 0 || cmd.ObserverId == cmd.TargetId) return;
-        var bond = GetOrCreateBond(cmd.ObserverId, cmd.TargetId);
+        var bond = GetOrCreateBondUnchecked(cmd.ObserverId, cmd.TargetId);
         bond.AddMemory(cmd.Kind, world.GameHours, cmd.Detail, strength: 6);
         bond.LastInteractionHour = world.GameHours;
         _dirty = true;
@@ -581,10 +729,12 @@ public sealed partial class LivingVoicesSystem :
 
     void RecordInterruptedExchange(World world, ScheduledTurn turn)
     {
-        if (turn.SpeakerLastingId == 0 || turn.ListenerLastingId == 0 || turn.SpeakerLastingId == turn.ListenerLastingId) return;
+        if (TryGetOrCreateBond(world, turn.SpeakerLastingId, turn.ListenerLastingId) is not { } b1
+            || TryGetOrCreateBond(world, turn.ListenerLastingId, turn.SpeakerLastingId) is not { } b2)
+            return;
         string detail = turn.Topic.ToString();
-        GetOrCreateBond(turn.SpeakerLastingId, turn.ListenerLastingId).AddMemory(MemoryKind.UnresolvedExchange, world.GameHours, detail, strength: 5);
-        GetOrCreateBond(turn.ListenerLastingId, turn.SpeakerLastingId).AddMemory(MemoryKind.UnresolvedExchange, world.GameHours, detail, strength: 5);
+        b1.AddMemory(MemoryKind.UnresolvedExchange, world.GameHours, detail, strength: 5);
+        b2.AddMemory(MemoryKind.UnresolvedExchange, world.GameHours, detail, strength: 5);
         _dirty = true;
         Log($"Recorded UnresolvedExchange ({detail}, tension {turn.Tension}) between {turn.SpeakerName} and {turn.ListenerName}.");
     }
@@ -607,6 +757,8 @@ public sealed partial class LivingVoicesSystem :
         }
 
         // Ensure player-faction humanoids have persistent profiles and watch for shared road arrivals.
+        if (!_migrationScanned)
+            ScanPresetMigration(world);
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (!table.Next[i].Alive || table.Cold(i) is not { } cold || SquadRegistry.IsAnimal(cold)) continue;
@@ -614,6 +766,9 @@ public sealed partial class LivingVoicesSystem :
 
             var cid = table.IdOf(i);
             ulong lid = world.LastingIds.GetOrGive(cid).Value;
+            int pickedBase = CharacterEditorHooks.PickedBasePersonality(cold);
+            if (pickedBase > 0 && cold.Personality != pickedBase)
+                cold.Personality = pickedBase;
             EnsureProfile(world, lid, cold);
 
             // An enslavement hardens the friends who know of it. The first sight of a character only records its state.
@@ -757,7 +912,7 @@ public sealed partial class LivingVoicesSystem :
             ulong aLid = world.LastingIds.GetOrGive(table.IdOf(i)).Value;
             if (aLid == lid) continue;
             EnsureProfile(world, aLid, ally);
-            GetOrCreateBond(aLid, lid).AddMemory(kind, world.GameHours, "", strength: 5);
+            TryGetOrCreateBond(world, aLid, lid)?.AddMemory(kind, world.GameHours, "", strength: 5);
             seen++;
         }
         string name = table.Cold(slot) is { } who ? DialogueName(who, lid) : lid.ToString();
@@ -796,13 +951,17 @@ public sealed partial class LivingVoicesSystem :
             if (olid == arrivalLid) continue;
             EnsureProfile(world, olid, other);
 
-            var b1 = GetOrCreateBond(arrivalLid, olid);
-            b1.ApplySignal(SignalClass.Cheap, dWarmth: 2, dTrust: 1, dRespect: 0, world.GameHours, signalTag: 2, mods: ModsFor(world, arrivalLid, olid));
-            b1.AddMemory(MemoryKind.SharedRoads, world.GameHours, "", strength: 2);
+            if (TryGetOrCreateBond(world, arrivalLid, olid) is { } b1)
+            {
+                b1.ApplySignal(SignalClass.Cheap, dWarmth: 2, dTrust: 1, dRespect: 0, world.GameHours, signalTag: 2, mods: ModsFor(world, arrivalLid, olid));
+                b1.AddMemory(MemoryKind.SharedRoads, world.GameHours, "", strength: 2);
+            }
 
-            var b2 = GetOrCreateBond(olid, arrivalLid);
-            b2.ApplySignal(SignalClass.Cheap, dWarmth: 2, dTrust: 1, dRespect: 0, world.GameHours, signalTag: 2, mods: ModsFor(world, olid, arrivalLid));
-            b2.AddMemory(MemoryKind.SharedRoads, world.GameHours, "", strength: 2);
+            if (TryGetOrCreateBond(world, olid, arrivalLid) is { } b2)
+            {
+                b2.ApplySignal(SignalClass.Cheap, dWarmth: 2, dTrust: 1, dRespect: 0, world.GameHours, signalTag: 2, mods: ModsFor(world, olid, arrivalLid));
+                b2.AddMemory(MemoryKind.SharedRoads, world.GameHours, "", strength: 2);
+            }
             companionLid = olid;
             _dirty = true;
         }
@@ -1064,7 +1223,8 @@ public sealed partial class LivingVoicesSystem :
             ActiveHunterName: twr.ActiveHunterName ?? "",
             ActiveRivalName: twr.ActiveRivalName ?? "",
             ActiveRivalPhase: twr.ActiveRivalPhase ?? "",
-            TownName: spokenTownName);
+            TownName: spokenTownName,
+            SpeakerRecordId: cold.RecordId ?? "");
     }
 
     /// <summary>The region pool key (<c>situation.biome.&lt;key&gt;</c>) the packs give the region at <paramref name="at"/>; empty for none.</summary>
@@ -1256,10 +1416,11 @@ public sealed partial class LivingVoicesSystem :
             previousStance: TurnStance.Neutral, turnIndex: 0, budget, RecentOf(starterLid), _globalRecentLines, starterCtx);
         if (turn0.ConsumedUnresolvedMemory && starterBond is not null)
             starterBond.RemoveMemory(MemoryKind.UnresolvedExchange);
-        if (turn0.IntroducedSelf && starterNamed && firstListenerNamed && firstListenerLid != 0)
+        if (turn0.IntroducedSelf && TryGetOrCreateBond(world, starterLid, firstListenerLid) is { } ib1
+            && TryGetOrCreateBond(world, firstListenerLid, starterLid) is { } ib2)
         {
-            GetOrCreateBond(starterLid, firstListenerLid).Acquainted = true;
-            GetOrCreateBond(firstListenerLid, starterLid).Acquainted = true;
+            ib1.Acquainted = true;
+            ib2.Acquainted = true;
             _dirty = true;
         }
         if (!string.IsNullOrEmpty(turn0.ActedTraitId))
@@ -1373,10 +1534,11 @@ public sealed partial class LivingVoicesSystem :
                 previousStance: currentStance, turnIndex: r + 1, budget, RecentOf(peer.LastingId), _globalRecentLines, peerCtx);
             if (reply.ConsumedUnresolvedMemory && peerBond is not null)
                 peerBond.RemoveMemory(MemoryKind.UnresolvedExchange);
-            if (reply.IntroducedSelf && namedPair)
+            if (reply.IntroducedSelf && TryGetOrCreateBond(world, peer.LastingId, targetLid) is { } rb1
+                && TryGetOrCreateBond(world, targetLid, peer.LastingId) is { } rb2)
             {
-                GetOrCreateBond(peer.LastingId, targetLid).Acquainted = true;
-                GetOrCreateBond(targetLid, peer.LastingId).Acquainted = true;
+                rb1.Acquainted = true;
+                rb2.Acquainted = true;
                 _dirty = true;
             }
             if (!string.IsNullOrEmpty(reply.ActedTraitId))
@@ -1388,10 +1550,10 @@ public sealed partial class LivingVoicesSystem :
                 targetId, targetLid, targetName, topic, reply.Text, adjTension, reply.Trace));
             _lastSpokeTick[peer.LastingId] = tick + TurnSpacingTicks * (r + 1);
 
-            // Cheap-talk social ripple from the exchange (named individuals only; nameless generic NPCs never form persistent bonds).
-            if (namedPair && reply.Stance == TurnStance.Reassuring)
+            // Cheap-talk social ripple from the exchange (gated by TryGetOrCreateBond so nameless generic NPCs never form bonds).
+            if (reply.Stance == TurnStance.Reassuring && TryGetOrCreateBond(world, targetLid, peer.LastingId) is { } posBond)
             {
-                GetOrCreateBond(targetLid, peer.LastingId).ApplySignal(SignalClass.Cheap, 1, 1, 0, world.GameHours, signalTag: 3, mods: ModsFor(world, targetLid, peer.LastingId));
+                posBond.ApplySignal(SignalClass.Cheap, 1, 1, 0, world.GameHours, signalTag: 3, mods: ModsFor(world, targetLid, peer.LastingId));
                 if (peerProfile.HasTrait(TraitCatalog.WellLiked)) NoteTraitActed(peer.LastingId, TraitCatalog.WellLiked, steps: 1);
                 if (peerProfile.HasTrait(TraitCatalog.SilverTongue)) NoteTraitActed(peer.LastingId, TraitCatalog.SilverTongue, steps: 1);
                 if (_profiles.TryGetValue(targetLid, out var tProf))
@@ -1400,10 +1562,10 @@ public sealed partial class LivingVoicesSystem :
                     if (tProf.HasTrait(TraitCatalog.Gullible)) NoteTraitActed(targetLid, TraitCatalog.Gullible, steps: 1);
                 }
             }
-            else if (namedPair && reply.Stance == TurnStance.Accusing)
+            else if (reply.Stance == TurnStance.Accusing && TryGetOrCreateBond(world, targetLid, peer.LastingId) is { } negBond)
             {
                 int wDrop = peerProfile.HasTrait(TraitCatalog.Troublemaker) ? -2 : -1;
-                GetOrCreateBond(targetLid, peer.LastingId).ApplySignal(SignalClass.Cheap, wDrop, -1, 0, world.GameHours, signalTag: 4, mods: ModsFor(world, targetLid, peer.LastingId));
+                negBond.ApplySignal(SignalClass.Cheap, wDrop, -1, 0, world.GameHours, signalTag: 4, mods: ModsFor(world, targetLid, peer.LastingId));
                 if (peerProfile.HasTrait(TraitCatalog.Troublemaker))
                     NoteTraitActed(peer.LastingId, TraitCatalog.Troublemaker, steps: 1);
                 if (_profiles.TryGetValue(targetLid, out var tProf) && tProf.HasTrait(TraitCatalog.GrudgeHolder))
@@ -1502,6 +1664,8 @@ public sealed partial class LivingVoicesSystem :
 
     internal PersonalityProfile EnsureProfile(World world, ulong lid, CharacterCold cold)
     {
+        if (IsNamedIndividual(cold) && !string.IsNullOrWhiteSpace(cold.Name))
+            _knownNames[lid] = cold.Name;
         bool isRobot = cold.Race?.IsRobot ?? false;
         if (_profiles.TryGetValue(lid, out var existing))
         {
@@ -1529,11 +1693,13 @@ public sealed partial class LivingVoicesSystem :
         var cid = world.LastingIds.Find(new LastingId(lid));
         string? factionId = cold.Faction >= 0 && cold.Faction < _data.Factions.Count ? _data.Factions[cold.Faction].Id : null;
         string? factionName = cold.Faction >= 0 && cold.Faction < _data.Factions.Count ? _data.Factions[cold.Faction].Name : null;
-        int basePers = !cid.IsNone ? Personality.Of(world, _data.Db, cid, cold, factionId) : -1;
+        int pickedBase = CharacterEditorHooks.PickedBasePersonality(cold);
+        int basePers = pickedBase > 0 ? pickedBase : (!cid.IsNone ? Personality.Of(world, _data.Db, cid, cold, factionId) : -1);
         var culture = PersonalityProfile.DetectCulture(cold.Race, factionName);
         var rec = !string.IsNullOrEmpty(cold.RecordId) ? _data.Db.Find(cold.RecordId) : null;
         bool isUnique = rec?.GetBool("unique") == true;
-        var rolled = PersonalityProfile.RollForCharacter(world.Seed, lid, RollPurpose, basePers, culture, isRobot, rec?.StringId, rec?.Name ?? cold.Name, isUnique);
+        bool isSilentRace = VoiceRegistry.IsSilentRace(cold.Race);
+        var rolled = PersonalityProfile.RollForCharacter(world.Seed, lid, RollPurpose, basePers, culture, isRobot, rec?.StringId, rec?.Name ?? cold.Name, isUnique, isSilentRace);
         CharacterEditorHooks.ApplyOverrides(rolled, cold);
         _profiles[lid] = rolled;
         _lastLookHash[lid] = CharacterEditorHooks.ComputeLookHash(cold);
@@ -1541,7 +1707,31 @@ public sealed partial class LivingVoicesSystem :
         return rolled;
     }
 
-    BondRecord GetOrCreateBond(ulong observerId, ulong targetId)
+    /// <summary>
+    /// The single shared gate for gameplay bond creation: requires two distinct, named individuals (never animals or unnamed
+    /// generic NPCs) and caches both last-known names. Never call <see cref="GetOrCreateBondUnchecked"/> from gameplay code.
+    /// </summary>
+    internal BondRecord? TryGetOrCreateBond(World world, ulong observerId, ulong targetId)
+    {
+        if (observerId == 0 || targetId == 0 || observerId == targetId) return null;
+        if (!IsNamedById(world, observerId) || !IsNamedById(world, targetId)) return null;
+        return GetOrCreateBondUnchecked(observerId, targetId);
+    }
+
+    bool IsNamedById(World world, ulong lid)
+    {
+        var cid = world.LastingIds.Find(new LastingId(lid));
+        if (!cid.IsNone && world.Characters.TryResolveNext(cid, out int slot) && world.Characters.Cold(slot) is { } cold)
+        {
+            if (SquadRegistry.IsAnimal(cold) || !IsNamedIndividual(cold) || string.IsNullOrWhiteSpace(cold.Name))
+                return false;
+            _knownNames[lid] = cold.Name;
+            return true;
+        }
+        return _knownNames.ContainsKey(lid);
+    }
+
+    BondRecord GetOrCreateBondUnchecked(ulong observerId, ulong targetId)
     {
         var key = (observerId, targetId);
         if (!_bonds.TryGetValue(key, out var bond))
@@ -1610,16 +1800,19 @@ public sealed partial class LivingVoicesSystem :
 
         for (int i = 0; i < table.Next.Length; i++)
         {
-            if (!table.Next[i].Alive || table.Cold(i) is not { LastingId.IsNone: false } c) continue;
+            if (table.Cold(i) is not { LastingId.IsNone: false } c || string.IsNullOrWhiteSpace(c.Name)) continue;
             names[c.LastingId.Value] = c.Name;
+            if (IsNamedIndividual(c)) _knownNames[c.LastingId.Value] = c.Name;
         }
 
-        // Index bonds per observer for fast view construction.
+        // Index bonds per observer for fast view construction, omitting unnamed/despawned ghosts with no known name.
         var bondsByObserver = new Dictionary<ulong, List<BondView>>();
         foreach (var ((obs, tgt), bond) in _bonds)
         {
+            string? tgtName = names.TryGetValue(tgt, out var n) ? n
+                : (_knownNames.TryGetValue(tgt, out var kn) ? kn : null);
+            if (string.IsNullOrWhiteSpace(tgtName)) continue;
             if (!bondsByObserver.TryGetValue(obs, out var list)) bondsByObserver[obs] = list = [];
-            string tgtName = names.TryGetValue(tgt, out var n) ? n : $"Character #{tgt}";
             var mems = new List<string>(bond.Memories.Count);
             foreach (var m in bond.Memories)
                 mems.Add(string.IsNullOrEmpty(m.Detail) ? SharedMemory.Label(m.Kind) : $"{SharedMemory.Label(m.Kind)} ({m.Detail})");
@@ -1631,7 +1824,10 @@ public sealed partial class LivingVoicesSystem :
             var cid = world.LastingIds.Find(new LastingId(lid));
             int slot = -1;
             CharacterCold? cold = !cid.IsNone && table.TryResolveNext(cid, out slot) && table.Next[slot].Alive ? table.Cold(slot) : null;
-            string name = cold?.Name ?? (names.TryGetValue(lid, out var cached) ? cached : $"Character #{lid}");
+            string? name = cold?.Name
+                ?? (names.TryGetValue(lid, out var cached) ? cached
+                : (_knownNames.TryGetValue(lid, out var kn) ? kn : null));
+            if (string.IsNullOrWhiteSpace(name)) continue;
             MoodKind mood = cold is not null ? EffectiveMood(lid, cold) : GetMood(lid);
             IReadOnlyList<BondView> bonds = bondsByObserver.TryGetValue(lid, out var bl) ? bl : [];
             var traitViews = new List<TraitView>(profile.Traits.Count);
@@ -1658,7 +1854,7 @@ public sealed partial class LivingVoicesSystem :
             if (!cid.IsNone) byChar[cid] = pv;
         }
 
-        return new LivingVoicesView(byChar, byLid, [.. _speech.LogEntries], _profiles.Count, _bonds.Count);
+        return new LivingVoicesView(byChar, byLid, [.. _speech.LogEntries], _profiles.Count, _bonds.Count, _pendingMigration);
     }
 
     #endregion
@@ -1690,6 +1886,16 @@ public sealed partial class LivingVoicesSystem :
         _lastAmbientExchange.Clear();
         _lastAfterBattleExchange.Clear();
         _lastTraitActDay.Clear();
+        _pendingMigration = null;
+        if (!fromSave)
+        {
+            _presetRevision = CurrentPresetRevision;
+            _migrationScanned = true;
+        }
+        else
+        {
+            _migrationScanned = false;
+        }
         _dirty = true;
         View = BuildView(world);
     }
@@ -1728,11 +1934,19 @@ public sealed partial class LivingVoicesSystem :
             w.Write(lid);
             w.Write(t);
         }
+        w.Write(_presetRevision);
+        w.Write(_knownNames.Count);
+        foreach (var (lid, kn) in _knownNames)
+        {
+            w.Write(lid);
+            w.Write(kn);
+        }
     }
 
     public void Read(Stream stream)
     {
         _profiles.Clear();
+        _knownNames.Clear();
         _lastLookHash.Clear();
         _bonds.Clear();
         _transientMoods.Clear();
@@ -1767,6 +1981,17 @@ public sealed partial class LivingVoicesSystem :
             ulong lid = r.ReadUInt64();
             _lastSpokeTick[lid] = r.ReadInt64();
         }
+        _presetRevision = version >= 7 ? r.ReadInt32() : 0;
+        if (version >= 7 && r.BaseStream.Position < r.BaseStream.Length)
+        {
+            for (int n = r.ReadInt32(); n > 0; n--)
+            {
+                ulong lid = r.ReadUInt64();
+                _knownNames[lid] = r.ReadString();
+            }
+        }
+        _migrationScanned = false;
+        _pendingMigration = null;
         _dirty = true;
     }
 
@@ -1797,6 +2022,13 @@ public sealed partial class LivingVoicesSystem :
         {
             hasher.Add(lid);
             hasher.Add(t);
+        }
+        hasher.Add(_presetRevision);
+        hasher.Add(_knownNames.Count);
+        foreach (var (lid, kn) in _knownNames)
+        {
+            hasher.Add(lid);
+            hasher.Add(Rng.StableHash(kn));
         }
     }
 

@@ -1,0 +1,931 @@
+{
+  "packId": "lv_unique_headshot",
+  "version": "0.8.0",
+  "properStarts": [
+    "Eyesocket",
+    "Headshot",
+    "I",
+    "Kral",
+    "Shek",
+    "Slave",
+    "Traders"
+  ],
+  "characterSets": [
+    {
+      "id": "headshot",
+      "recordIds": [
+        "53598-Dialogue.mod"
+      ],
+      "names": [
+        "Headshot"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.headshot.tavern.open": [
+      {
+        "id": "uniq_headshot_tav_o_01",
+        "text": "Seven thousand five hundred cats bought fifty-five turret skill. Put me on a harpoon.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_tav_o_02",
+        "text": "Spare me bleeding-heart lectures. Targets pay coin; I pull triggers. Simple job.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_tav_o_03",
+        "text": "Eyesocket's slaver bar smelled like sweat and cheap rum, yet work paid steady.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_headshot_tav_o_04",
+        "text": "Look at {town}'s wall mounts. Put me on one harpoon and I'd clear the whole gate.",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_headshot_tav_o_05",
+        "text": "Shek whining about melee honour die face-down full of bolts. I prefer collecting pay.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_tav_o_06",
+        "text": "Wide open flats mean runners drop fifty yards before reaching us. Love open ground.",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_headshot_tav_o_07",
+        "text": "Call me a lunatic all you like, {listener}; my headshots keep brawlers off your ribs.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_tav_o_08",
+        "text": "Keep melee meatshields between me and anything swinging steel. I shoot; I don't wrestle.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_tav_o_09",
+        "text": "Barkeep pours slow in here. Good thing my trigger finger moves faster.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_headshot_tav_o_10",
+        "text": "Dust cuts visibility annoying short. Let targets walk closer before wasting good bolts.",
+        "stance": "Grumbling",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_headshot_tav_o_11",
+        "text": "Night watch behind sights is fine; runners silhouette themselves stupidly against stars.",
+        "stance": "Bragging",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_headshot_tav_o_12",
+        "text": "Guards in {town} couldn't hit a chained bull at twenty paces.",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_headshot_tav_o_13",
+        "text": "Buy heavy bolts next market stop, {listener}. Cheap toothpicks insult my aim.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_tav_o_14",
+        "text": "Long as the cats and bolts keep flowing, my sights point wherever you pay 'em.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.headshot.tavern.reply": [
+      {
+        "id": "uniq_headshot_tav_r_01",
+        "text": "Heh. Ruthless enough, {listener}. Now you're talking sense.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_tav_r_02",
+        "text": "Save the moralizing for priests; just tell me which skulls are billable.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_tav_r_03",
+        "text": "Keep drinks flowing indoors and heavy quivers stocked outside.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_headshot_tav_r_04",
+        "text": "Put brawlers up front to soak iron while I punch holes through helmets.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_tav_r_05",
+        "text": "Let something charge out of that brush. Free target practice.",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_headshot_tav_r_06",
+        "text": "Don't expect sweet bedside pep talks from Headshot, {listener}. Expect dead targets.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_tav_r_07",
+        "text": "Eyesocket taught one lesson: hesitation misses moving heads.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_tav_r_08",
+        "text": "Watch your spacing downrange. Step into my lane and that's your problem.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_tav_r_09",
+        "text": "Seven-five in cats was cheap for what my bolts save you, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_tav_r_10",
+        "text": "Scanning that ridge gap already. Easy lead angle.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_headshot_tav_r_11",
+        "text": "String's spanned. Point me at something worth shooting.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_tav_r_12",
+        "text": "Whatever pays, {listener}. Let's move.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.headshot.road.open": [
+      {
+        "id": "uniq_headshot_rd_o_01",
+        "text": "Walls of {town}. First order of business: bolt cases and decent drink.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_rd_o_02",
+        "text": "Check those harpoon mounts above {town}'s gate. Respectable hardware.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_rd_o_03",
+        "text": "If bleeding-hearts in {town} recognize me from Eyesocket, their loss.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_rd_o_04",
+        "text": "Keep formation out of my sightline entering {town}, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_rd_o_05",
+        "text": "Too much walking, zero harpoon turrets to mount. Build us walls soon, {listener}.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_rd_o_06",
+        "text": "High boulder right there gives clean elevation over the whole trail.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_rd_o_07",
+        "text": "Runners never zigzag wide enough on flat dirt. Easy mathematics.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_rd_o_08",
+        "text": "Keep the swordsmen screening ten yards out while we halt.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_rd_o_09",
+        "text": "Dark halt. Light a small bait fire and shoot whatever creeps into the glow.",
+        "stance": "Bragging",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_headshot_rd_o_10",
+        "text": "Check quiver counts before sitting down. Empty clips get gunners killed.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_rd_o_11",
+        "text": "Sandals ache from marching; turret gunners belong perched high, not hiking.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_rd_o_12",
+        "text": "Clear killing ground all round this halt. Let 'em try us.",
+        "stance": "Bragging"
+      }
+    ],
+    "character.headshot.road.reply": [
+      {
+        "id": "uniq_headshot_rd_r_01",
+        "text": "Taking high ground behind the line, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_rd_r_02",
+        "text": "Crossbow spanned on that ridge approach, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_headshot_rd_r_03",
+        "text": "Haul your own heavy scrap; gunners carry bolts and crossbows.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_rd_r_04",
+        "text": "Clean sightlines from here. Acceptable halt.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_rd_r_05",
+        "text": "Holler target direction and duck flat if trouble starts, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_rd_r_06",
+        "text": "Moving when you move.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.headshot.afterbattle.open": [
+      {
+        "id": "uniq_headshot_ab_o_01",
+        "text": "Hah! Right between the eyes! Guess how Headshot earned the name!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_ab_o_02",
+        "text": "{enemy} sprinted across open dirt like panicked camp runners. Dropped identical.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_ab_o_03",
+        "text": "Count the shafts sticking out of {enemy} and tell me I'm overpaid!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_ab_o_04",
+        "text": "Keep {enemy} further off my sandals next skirmish! I'm a marksman, not a club-swinger!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_ab_o_05",
+        "text": "Pull my intact bolts out of {enemy} before leaving; steel costs cats.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_ab_o_06",
+        "text": "Not bad up front, {listener}. Held {enemy} nice and stationary for clean headshots.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_headshot_ab_o_07",
+        "text": "Watch any twitchers among {enemy}. One extra bolt settles crawlers cheap.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_ab_o_08",
+        "text": "Imagine what I'd have done to {enemy} behind a mounted double-harpoon!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_ab_o_09",
+        "text": "Patch whoever soaked hits up front; I need my blockers reusable.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_ab_o_10",
+        "text": "{enemy} brought loud battlecries against fifty-grade crossbow aim. Hilarious.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_ab_o_11",
+        "text": "Loot coin pouches off {enemy} first before scavengers smell blood.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_ab_o_12",
+        "text": "Zero wasted shots worth mentioning. Good payday scrap.",
+        "stance": "Bragging"
+      }
+    ],
+    "character.headshot.afterbattle.reply": [
+      {
+        "id": "uniq_headshot_ab_r_01",
+        "text": "Clean kills at range beat sweaty sword duels every single fight, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_ab_r_02",
+        "text": "Tch! Letting {enemy} reach your gunner is sloppy frontline work, {listener}!",
+        "stance": "Accusing",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_headshot_ab_r_03",
+        "text": "Sights held on the ridge while you strip {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_headshot_ab_r_04",
+        "text": "Kept 'em pinned right in my kill zone, {listener}. Solid.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_headshot_ab_r_05",
+        "text": "{enemy} dropped before figuring out which ridge spat steel.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_ab_r_06",
+        "text": "Toss me any straight bolts you pull off the corpses.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_ab_r_07",
+        "text": "Target practice concluded.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_ab_r_08",
+        "text": "Reloaded and ready to roll.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.headshot.patching.open": [
+      {
+        "id": "uniq_headshot_pat_o_01",
+        "text": "Ow! Watch the trigger arm, clumsy! Seven-five in cats lives in that elbow!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_pat_o_02",
+        "text": "This happens when your frontline lets brawlers reach the sniper!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_headshot_pat_o_03",
+        "text": "Wrap it tight and quit lecturing me, {listener}.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_pat_o_04",
+        "text": "Shek hide holds together fine once you stop the stupid bleeding.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_pat_o_05",
+        "text": "Decent knot, {listener}. At least somebody here knows medkits.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_pat_o_06",
+        "text": "Next fight, park two heavy shields directly in front of my perch!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_pat_o_07",
+        "text": "Hurts, yeah, so finish tying it before I lose patience!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_pat_o_08",
+        "text": "Keep someone watching the approach while I'm stuck sitting!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_pat_o_09",
+        "text": "Fingers still squeeze clean. Good enough.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_pat_o_10",
+        "text": "Done. Hand me my crossbow.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.headshot.patching.reply": [
+      {
+        "id": "uniq_headshot_pat_r_01",
+        "text": "Hold still and quit whining, {listener}. Wrapping you so my frontline blocker survives.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_headshot_pat_r_02",
+        "text": "Bolting your busted chassis back together, {listener}. Similar enough to turret gears.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_headshot_pat_r_03",
+        "text": "Quit thrashing, {listener}! Bleeding dry leaves one less shield in front of me!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_headshot_pat_r_04",
+        "text": "Clamping that cracked plate shut, {listener}. Hold zero motion.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_headshot_pat_r_05",
+        "text": "Tight gauze, zero sympathy, {listener}. Keeps you breathing anyway.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_headshot_pat_r_06",
+        "text": "Turret grease and repair paste sealed it fine, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_headshot_pat_r_07",
+        "text": "Don't die owing me frontline cover, {listener}.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_pat_r_08",
+        "text": "Knot's locked solid. Stand up slow.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_headshot_pat_r_09",
+        "text": "Good enough to hold a shield again, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_pat_r_10",
+        "text": "Patched. Get back between me and the enemy.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.headshot.grief.open": [
+      {
+        "id": "uniq_headshot_grf_o_01",
+        "text": "Tch... {dead} actually held the front without preaching morals at me. Rare loss.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_headshot_grf_o_02",
+        "text": "Had my sights tracking the flank and still couldn't drop the bastard before {dead} fell.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_headshot_grf_o_03",
+        "text": "Don't do sentimental speeches, yet camp's weaker and uglier without {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_headshot_grf_o_04",
+        "text": "{dead} paid full blood keeping this outfit upright.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_headshot_grf_o_05",
+        "text": "Whoever dropped {dead} catches a heavy bolt through the eye socket next.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_headshot_grf_o_06",
+        "text": "Hard ground claims everyone eventually. Rest tough, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.headshot.grief.reply": [
+      {
+        "id": "uniq_headshot_grf_r_01",
+        "text": "Save soft words, {listener}; put iron through whoever cost us {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_headshot_grf_r_02",
+        "text": "{dead} pulled real weight out front. Respected that.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_headshot_grf_r_03",
+        "text": "Keep inside my cover arc, {listener}. Losing blockers after {dead} gets expensive.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_headshot_grf_r_04",
+        "text": "Best tribute for {dead} is making the next pack bleed double.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_headshot_grf_r_05",
+        "text": "Cover {dead} deep so carrion beasts stay off 'em.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_headshot_grf_r_06",
+        "text": "Reloading heavy bolts for {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.headshot.crime.open": [
+      {
+        "id": "uniq_headshot_crm_o_01",
+        "text": "Slaver work? Seen plenty back in Eyesocket, long as nobody slaps irons on our paymaster.",
+        "stance": "Neutral",
+        "when": {
+          "crime": "Enslaving",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_o_02",
+        "text": "Back off with those shackles! Nobody chains Headshot's employer for free!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_o_03",
+        "text": "Watch {town}'s wall harpoons, idiot! Drawing turret fire over {crime} shreds whole squads!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_o_04",
+        "text": "Hold right there! Bring trouble over {crime} near my gear and eat a bolt!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_o_05",
+        "text": "If {crime} pays fat coin, fine; if not, why draw garrison crossbows, {listener}?",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_o_06",
+        "text": "Popping cages?! Hope those runaways pay better than Eyesocket guards shoot!",
+        "stance": "Wary",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_o_07",
+        "text": "Wall gunners in {town} just cranked harpoons round over {crime}! Move smart!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_o_08",
+        "text": "Guard whistles blowing over {crime}, {listener}. Don't leave me holding your bag!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.headshot.crime.reply": [
+      {
+        "id": "uniq_headshot_crm_r_01",
+        "text": "Stay under the wall dead-zone! I manned turrets like {town}'s before {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_r_02",
+        "text": "If guards charge over {crime}, keep 'em off me while I drop the pursuit!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_r_03",
+        "text": "Clear off with your clumsy heat over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_r_04",
+        "text": "Bounties cut into drinking coin, {listener}. Slip down the blind lane!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_headshot_crm_r_05",
+        "text": "Crossbow loaded if talking fails over {crime}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_crm_r_06",
+        "text": "Move fast and zig past the gate arc!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "character.headshot.combat.taunt": [
+      {
+        "id": "uniq_headshot_taunt_01",
+        "text": "Boom! Right through the skull! Next runner step up!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_taunt_02",
+        "text": "Run faster! Moving targets make fifty-grade aim fun!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_taunt_03",
+        "text": "{enemy} dropped cleaner than chain-gang runners at Eyesocket!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_taunt_04",
+        "text": "Keep running straight! Saves adjusting windage!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_taunt_05",
+        "text": "Hey! Blockers up front! Get this brawler off the gunner!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_headshot_taunt_06",
+        "text": "Helmet or bare forehead, heavy bolts punch straight through!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_taunt_07",
+        "text": "{enemy} brought clubs to a shooting gallery!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_taunt_08",
+        "text": "Call me a lunatic from the dirt, dead meat!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_taunt_09",
+        "text": "One bolt, one corpse! Line 'em up!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_taunt_10",
+        "text": "{enemy} will bleed out forty paces short of my sandals!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_taunt_11",
+        "text": "Hold still half a heartbeat!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_taunt_12",
+        "text": "Headshot collects again!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.headshot.combat.ally_down": [
+      {
+        "id": "uniq_headshot_ad_01",
+        "text": "{subject} dropped! Screen {subject} before my frontline collapses!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_ad_02",
+        "text": "Step near {subject} and take steel between the eyes!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_headshot_ad_03",
+        "text": "{subject} lost a limb! Patch {subject} fast before we lose a blocker!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_headshot_ad_04",
+        "text": "{subject}'s metal frame went down! Pinning anyone rushing {subject}!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_headshot_ad_05",
+        "text": "Putting bolts into every bastard crowding {subject}! Grab 'em!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_ad_06",
+        "text": "Medics drag {subject} back! My sights cover that gap!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_headshot_ad_07",
+        "text": "Touch {subject} and catch iron through your jaw!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_headshot_ad_08",
+        "text": "Haul {subject} behind cover while I reload!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_ad_09",
+        "text": "Keep {subject} alive up there! Gunners need shields!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_headshot_ad_10",
+        "text": "Clear lane round {subject}! Move!",
+        "stance": "Wary"
+      }
+    ],
+    "character.headshot.intro.give": [
+      {
+        "id": "uniq_headshot_int_g_01",
+        "text": "Headshot. Fifty-five on turrets, fifty on crossbows, zero interest in sad stories.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_int_g_02",
+        "text": "Name's Headshot. Put me behind a harpoon or heavy bow and count bodies.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_int_g_03",
+        "text": "I'm Headshot. Don't like ruthlessness? Your loss.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_int_g_04",
+        "text": "Headshot, late of Eyesocket's bar. Paid marksman, emphasis on paid.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_int_g_05",
+        "text": "Call me Headshot. Guess twice where my bolts land.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_int_g_06",
+        "text": "Headshot here. Keep brawlers off my back and targets drop clean.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.headshot.intro.reply": [
+      {
+        "id": "uniq_headshot_int_r_01",
+        "text": "Headshot. Stay behind my firing line and you'll live longer, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_int_r_02",
+        "text": "Heh. Keep your helmet buckled tight on open flats, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_int_r_03",
+        "text": "Long as you aren't blocking my sightline, we're fine, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_int_r_04",
+        "text": "Money talks, bolts answer, {listener}. Safe enough road.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_int_r_05",
+        "text": "Remember the name Headshot if you ever build wall turrets, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_int_r_06",
+        "text": "Watch the high ridges out there, {listener}.",
+        "stance": "Wary"
+      }
+    ],
+    "character.headshot.any": [
+      {
+        "id": "uniq_headshot_any_01",
+        "text": "Still waiting on a double-barrel harpoon mount worthy of fifty-five turret skill.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_headshot_any_02",
+        "text": "Open ground, full quiver, clean windage. Almost relaxing.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_any_03",
+        "text": "Honor doesn't stop an iron bolt at eighty paces.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_headshot_any_04",
+        "text": "Checking sight alignment and string wear.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_any_05",
+        "text": "Eyesocket paid steady, yet roving targets carry shinier loot.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_headshot_any_06",
+        "text": "Keep melee brawlers twenty yards out and watch the math work.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

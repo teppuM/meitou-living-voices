@@ -1,0 +1,945 @@
+{
+  "packId": "lv_unique_flying_bull",
+  "version": "0.8.0",
+  "properStarts": [
+    "Admag",
+    "Bayan",
+    "Bull",
+    "Chosen",
+    "Esata",
+    "Flying",
+    "I",
+    "Ida",
+    "Kral",
+    "Kralia",
+    "New",
+    "Okranites",
+    "Shager",
+    "Shek"
+  ],
+  "characterSets": [
+    {
+      "id": "flying_bull",
+      "recordIds": [
+        "56727-Dialogue.mod"
+      ],
+      "names": [
+        "Flying Bull",
+        "Ida the Flying Bull"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.flying_bull.tavern.open": [
+      {
+        "id": "uniq_flying_bull_tav_o_01",
+        "text": "King Shager gifted me this Bull Horn Axe! For him, I fight a thousand men!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_02",
+        "text": "Peace is dull and rots Shek bone hollow! Bring me blood and worthy foes!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_03",
+        "text": "Esata traded Kral's hundred-cut glory for Bayan's cowardly merchant peace!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_04",
+        "text": "Look at {town} hiding behind quiet tax gates instead of conquering!",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_05",
+        "text": "Sitting under soft tavern roofs insults warriors meant to die in battle!",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_06",
+        "text": "Out across Spider Plains and Stenn rock, Kral's Chosen still live unchained!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_07",
+        "text": "Kral took a hundred cuts standing against ambush! We honour him only in blood!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_08",
+        "text": "New Kralia answers zero foreign treaties and begs zero flatskin favours!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_09",
+        "text": "Pour strong drink and sharpen heavy edges! Comfort breeds weak retainers!",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_10",
+        "text": "Let patrols hunt us across open scrub! More skulls for the Bull Horn!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_11",
+        "text": "Guards in {town} flinch seeing real Chosen horns walk past!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_12",
+        "text": "Night raids keep weaklings awake trembling in their beds!",
+        "stance": "Bragging",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_13",
+        "text": "Dust storms just hide our charge until axes crash home!",
+        "stance": "Bragging",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_o_14",
+        "text": "Fight beside Ida the Flying Bull, {listener}, and earn true warrior immortality!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.flying_bull.tavern.reply": [
+      {
+        "id": "uniq_flying_bull_tav_r_01",
+        "text": "Hah! Spoken with real fire in your gut, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_02",
+        "text": "Save Bayan's cautious arithmetic for cowards! Charge and conquer!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_03",
+        "text": "Smash the mug and grab steel whenever you tire of indoor talk, {listener}!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_04",
+        "text": "For Shager and Kral, a thousand deaths beat one season kneeling!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_05",
+        "text": "Let enemies gather on that ridge! Saves tracking 'em down!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_06",
+        "text": "Only steel proves truth; everything else is flatskin wind, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_07",
+        "text": "You swing fierce enough to march with Kral's Chosen, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_08",
+        "text": "Keep blades loose in leather; ambushers earn swift slaughter.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_09",
+        "text": "Let tavern bystanders stare. Warriors answer to Kral alone.",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_10",
+        "text": "Point toward the thickest garrison and turn me loose!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_11",
+        "text": "Blood calls to blood, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_tav_r_12",
+        "text": "Lead straight into the storm!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.flying_bull.road.open": [
+      {
+        "id": "uniq_flying_bull_rd_o_01",
+        "text": "Walls of {town}! Let every guard inside see Kral's Chosen walk unbowed!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_02",
+        "text": "One day banners like New Kralia's fly over every soft town like {town}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_03",
+        "text": "Watch {town}'s garrison closely, {listener}. Treaty dogs fear Shager's loyalists.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_04",
+        "text": "Too quiet marching into {town}. Hoped a patrol would dare block the gate!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_05",
+        "text": "Strong fast march! Weak lungs drop behind where vultures belong!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_06",
+        "text": "Bull Horn Axe hungers on peaceful roads. Find us real battle soon!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_07",
+        "text": "High open ridge! Stand visible and dare any warband within miles to charge!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_08",
+        "text": "I take front watch. Let raiders crash straight onto my horns!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_09",
+        "text": "Dark halt. Listen for cowardly night stalkers creeping upwind.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_10",
+        "text": "Check blade edges first; bandages come second to sharp iron!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_11",
+        "text": "New Kralia's trails breed harder bone than Admag's tame streets.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_rd_o_12",
+        "text": "Camp set! Rest light and wake ready for slaughter!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.flying_bull.road.reply": [
+      {
+        "id": "uniq_flying_bull_rd_r_01",
+        "text": "Charging point right beside you, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_rd_r_02",
+        "text": "Ears cocked for war cries along the ridge, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_rd_r_03",
+        "text": "Heavy iron weighs nothing to Shager's Invincible!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_rd_r_04",
+        "text": "Open ground with room to swing wide. Good halt.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_flying_bull_rd_r_05",
+        "text": "Call the charge whenever breath returns, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_rd_r_06",
+        "text": "Onward to blood and glory!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.flying_bull.afterbattle.open": [
+      {
+        "id": "uniq_flying_bull_ab_o_01",
+        "text": "ROAR! {enemy} broke beneath the Bull Horn Axe!! Glorious carnage!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_02",
+        "text": "For King Shager, I fight a thousand men, and {enemy} barely counted as ten!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_03",
+        "text": "Look how {enemy} bled! Tell Esata THAT is how Shek reclaim honour!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_04",
+        "text": "Kral took a hundred cuts standing; {enemy} folded after three!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_05",
+        "text": "Anyone still standing wants another round?! Hope {enemy} brings reinforcements!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_06",
+        "text": "Fierce bloody work beside me against {enemy}, {listener}! True warrior spirit!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_07",
+        "text": "Bind deep arterial spurts fast so nobody misses the next clash!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_08",
+        "text": "Take weapons and supplies by right of conquest off {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_09",
+        "text": "Watch the dirt! Gutless survivors from {enemy} stab backs when scared!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_10",
+        "text": "My horns and axe drip victory! Peace never tasted half this sweet!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_11",
+        "text": "{enemy} learned what happens when you cross Shager's loyal Invincible!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_o_12",
+        "text": "Raise blades high for Kral!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.flying_bull.afterbattle.reply": [
+      {
+        "id": "uniq_flying_bull_ab_r_01",
+        "text": "Blood hot and enemies crushed, {listener}! Purest joy alive!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_r_02",
+        "text": "Hah! Fresh cuts just bring me closer to Kral's hundred wounds!",
+        "stance": "Bragging",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_ab_r_03",
+        "text": "Scanning for a second wave from {enemy} with axe raised, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_ab_r_04",
+        "text": "You carved through {enemy} like a true Chosen champion, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_flying_bull_ab_r_05",
+        "text": "{enemy} lacked the stomach for real death-match iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_r_06",
+        "text": "Wrap wounds briskly and hunt the next pack!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_flying_bull_ab_r_07",
+        "text": "Shager's spirit roars approval!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_ab_r_08",
+        "text": "Onward before our blades cool!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.flying_bull.patching.open": [
+      {
+        "id": "uniq_flying_bull_pat_o_01",
+        "text": "Wrap it fast and rough, {listener}! Kral fought through a hundred deeper cuts!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_pat_o_02",
+        "text": "Do not coddle me like a tame Admag merchant! Tie the bleed and stand back!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_flying_bull_pat_o_03",
+        "text": "Good tight pull, {listener}! Leaves full swing reach in my shoulders!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_flying_bull_pat_o_04",
+        "text": "Every red scar honours King Shager's memory!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_pat_o_05",
+        "text": "Keep eyes on the field while tying this; cowards rush wounded bulls!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_flying_bull_pat_o_06",
+        "text": "Save soft fuss for flatskins; just stop the blood slicking my grip!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_flying_bull_pat_o_07",
+        "text": "Pain proves you stood where the iron flew thickest!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_pat_o_08",
+        "text": "Strong hands, {listener}. Worthy battlefield comrade.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_flying_bull_pat_o_09",
+        "text": "Enough linen! Bull Horn Axe lifts clean!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_pat_o_10",
+        "text": "Back into the fray!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.flying_bull.patching.reply": [
+      {
+        "id": "uniq_flying_bull_pat_r_01",
+        "text": "Hold still, {listener}! Patching you fast so you fight beside me next charge!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_pat_r_02",
+        "text": "Hammering and clamping your iron frame shut, {listener}! Tough war machine!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_pat_r_03",
+        "text": "Grit your teeth, warrior! Dying quietly in dirt cheats you of glorious battle!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_pat_r_04",
+        "text": "Bolts locked tight on your chassis, {listener}! Swing again!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_pat_r_05",
+        "text": "Kral's Chosen bind fierce comrades back onto their feet, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_pat_r_06",
+        "text": "Plating braced solid, {listener}! Unbreakable metal!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_pat_r_07",
+        "text": "Roar through the sting and stand tall, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_pat_r_08",
+        "text": "Tight warrior wrap locked firm!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_pat_r_09",
+        "text": "Test your weapon grip and rise, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_flying_bull_pat_r_10",
+        "text": "Back on your feet for blood and glory!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.flying_bull.grief.open": [
+      {
+        "id": "uniq_flying_bull_grf_o_01",
+        "text": "Hail {dead}! Fallen in combat as Kral intended, never rotting old in shame!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_flying_bull_grf_o_02",
+        "text": "King Shager went ahead into blood and fire; now {dead} marches beside him!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_flying_bull_grf_o_03",
+        "text": "No weeping like flatskins! Roar {dead}'s name so the heavens hear!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_flying_bull_grf_o_04",
+        "text": "Fierce hole left in our vanguard where {dead} swung steel.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_flying_bull_grf_o_05",
+        "text": "A hundred enemy skulls will pay blood tribute for {dead}!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_flying_bull_grf_o_06",
+        "text": "Feast in Kral's eternal warband, {dead}!",
+        "stance": "Somber"
+      }
+    ],
+    "character.flying_bull.grief.reply": [
+      {
+        "id": "uniq_flying_bull_grf_r_01",
+        "text": "Envy a warrior's clean end, {listener}, and avenge {dead} in red iron!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_flying_bull_grf_r_02",
+        "text": "{dead} earned full glory across the other side!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_flying_bull_grf_r_03",
+        "text": "Fight twice as savage beside me now, {listener}, for {dead}'s honour!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_flying_bull_grf_r_04",
+        "text": "Cowards die forgotten; {dead} lives in battle cries!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_flying_bull_grf_r_05",
+        "text": "Leave {dead}'s blade resting proud upon their chest, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_flying_bull_grf_r_06",
+        "text": "Glory to {dead}!",
+        "stance": "Somber"
+      }
+    ],
+    "character.flying_bull.crime.open": [
+      {
+        "id": "uniq_flying_bull_crm_o_01",
+        "text": "Pickpocketing?! Dishonourable rat tricks! Take prizes by open axe or starve!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_o_02",
+        "text": "Slaver shackles! Cowards caging warriors instead of fighting! Split their skulls!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_o_03",
+        "text": "Hah! {town}'s soft guards finally drawing blades over {crime}? Let 'em charge!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_o_04",
+        "text": "Stand and draw iron, dog! Answer to Flying Bull over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_o_05",
+        "text": "Sneaking around for {crime} reeks of flatskin cowardice, {listener}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_o_06",
+        "text": "Smashing cages open?! Good! Arm the captives and burn the guardhouse!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_o_07",
+        "text": "Garrison alarms over {crime}, {listener}! Prepare for open battle!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_o_08",
+        "text": "Win spoils through blood, {listener}, never skulking over {crime}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.flying_bull.crime.reply": [
+      {
+        "id": "uniq_flying_bull_crm_r_01",
+        "text": "Running from {town}'s watch over {crime} tastes foul, yet orders hold for now!",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_r_02",
+        "text": "Next time skip {crime} and challenge their captain at the gate, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_r_03",
+        "text": "Begone with your gutless trouble over {crime} or get cut in half!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_r_04",
+        "text": "Bull Horn Axe stays ready if patrols dare block our road over {crime}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_crm_r_05",
+        "text": "No crouching in alleys for Ida the Flying Bull! Walk bold!",
+        "stance": "Bragging",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_flying_bull_crm_r_06",
+        "text": "Steel out if guards press closer!",
+        "stance": "Wary"
+      }
+    ],
+    "character.flying_bull.combat.taunt": [
+      {
+        "id": "uniq_flying_bull_taunt_01",
+        "text": "I am Ida the Flying Bull! For Shager and Kral, taste death!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_02",
+        "text": "Peace is dull! Bring me your blood!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_03",
+        "text": "{enemy} faced Kral's Chosen! Die standing!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_04",
+        "text": "A thousand men cannot halt the Bull Horn Axe!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_05",
+        "text": "Come deal me Kral's hundred cuts if you have the spine!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_06",
+        "text": "{enemy} squealed like gutless treaty-makers!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_07",
+        "text": "Horns lowered, heavy iron swinging! Scatter or break!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_08",
+        "text": "No truce! No mercy! Only steel!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_09",
+        "text": "{enemy} crumbled before real Invincible fury!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_10",
+        "text": "Bleed glory onto the sand!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_11",
+        "text": "Weaklings! Witness New Kralia's wrath!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_taunt_12",
+        "text": "For Kral!!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.flying_bull.combat.ally_down": [
+      {
+        "id": "uniq_flying_bull_ad_01",
+        "text": "{subject} fell fighting! Rally over {subject} and slaughter them!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_flying_bull_ad_02",
+        "text": "Face the Flying Bull before touching {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_flying_bull_ad_03",
+        "text": "{subject} lost a limb! Glorious scar! Bind {subject} while I cleave 'em!",
+        "stance": "Bragging",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_ad_04",
+        "text": "{subject}'s iron body dropped! Shield {subject} and bring tools!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_flying_bull_ad_05",
+        "text": "Nobody strips honour or life from {subject} while I roar!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_flying_bull_ad_06",
+        "text": "Wrap {subject} quick! Bull Horn Axe clears this whole circle!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_ad_07",
+        "text": "Step near {subject} and meet Shager's steel!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_flying_bull_ad_08",
+        "text": "Haul {subject} clear so they live for another war!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_flying_bull_ad_09",
+        "text": "Staunch {subject}'s blood fast!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_flying_bull_ad_10",
+        "text": "Rise again in fury, {subject}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.flying_bull.intro.give": [
+      {
+        "id": "uniq_flying_bull_int_g_01",
+        "text": "Ida the Flying Bull! Leader of Kral's Chosen and Shager's true Invincible!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_int_g_02",
+        "text": "I am Flying Bull of New Kralia! Peace disgusts me; strength earns my nod!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_int_g_03",
+        "text": "Flying Bull! Bearer of the Bull Horn Axe! Test your nerve carefully!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_int_g_04",
+        "text": "You stand before Ida the Flying Bull! Do you live by steel or cowardly treaties?!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_flying_bull_int_g_05",
+        "text": "Flying Bull! Keeping Kral's true fire burning across the plains!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_int_g_06",
+        "text": "Name's Flying Bull! Show warrior spine or clear my path!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.flying_bull.intro.reply": [
+      {
+        "id": "uniq_flying_bull_int_r_01",
+        "text": "Hmph! Bold eyes on you, {listener}! May battle find you worthy!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_int_r_02",
+        "text": "Flying Bull! Never kneel to soft rulers or flatskin laws, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_int_r_03",
+        "text": "Keep your blade wet and your honour fierce out there, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_flying_bull_int_r_04",
+        "text": "If you ever crave real war without truces, {listener}, remember New Kralia!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_int_r_05",
+        "text": "Die standing when your hour comes, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_flying_bull_int_r_06",
+        "text": "Walk fierce, {listener}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.flying_bull.any": [
+      {
+        "id": "uniq_flying_bull_any_01",
+        "text": "For Shager I fight a thousand men; for Kral I die a thousand deaths!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_any_02",
+        "text": "Peace dulls every horn in Admag; blood keeps Kral's Chosen sharp!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_any_03",
+        "text": "Bull Horn Axe feels restless strapped quiet on my back.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_flying_bull_any_04",
+        "text": "Scanning the plains for worthy steel to smash.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_flying_bull_any_05",
+        "text": "One glorious last stand outweighs centuries of tame tax-collecting.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_flying_bull_any_06",
+        "text": "Wind smells like iron and coming war.",
+        "stance": "Reassuring"
+      }
+    ]
+  }
+}

@@ -1,0 +1,945 @@
+{
+  "packId": "lv_unique_mukai_the_mountain",
+  "version": "0.8.0",
+  "properStarts": [
+    "Cross",
+    "Esata",
+    "Holy",
+    "I",
+    "Kral",
+    "Mountain",
+    "Mukai",
+    "Okranite",
+    "Okranites",
+    "Phoenix",
+    "Shek",
+    "Squin",
+    "Stenn"
+  ],
+  "characterSets": [
+    {
+      "id": "mukai_the_mountain",
+      "recordIds": [
+        "1533326-__world reactions Shek.mod"
+      ],
+      "names": [
+        "Mukai The Mountain",
+        "Mukai the Mountain",
+        "Mukai"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.mukai_the_mountain.tavern.open": [
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_01",
+        "text": "Cross forged this heavy axe in ages past. Only mountain shoulders swing it true.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_02",
+        "text": "Stalemates rot warrior spirit slow. Sooner or later, iron must face the Holy Nation.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_03",
+        "text": "Mountains do not step aside for storms or armies. Stand rooted.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_04",
+        "text": "Walls of {town} hold only while resolute warriors refuse to yield the gate.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_05",
+        "text": "Low tavern beams barely clear heavy steel. Give me open battlefields.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_06",
+        "text": "Out across Stenn's dry rock, weakness blows away like loose sand.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_07",
+        "text": "Let the Phoenix dread Shek succession; drop one leader and a heavier peak rises.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_08",
+        "text": "Masterwork plate and ancient iron demand relentless daily conditioning.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_09",
+        "text": "Quiet halls suit resting arms, never hiding from necessary war.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_10",
+        "text": "Watch the northern horizon, {listener}. Okranite banners never sleep forever.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_11",
+        "text": "Garrisons in {town} respect mass and iron before treaties.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_12",
+        "text": "Night cold settles deep into heavy plate. Keep moving on sentry shifts.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_13",
+        "text": "Dust storms batter the cliff face and leave the rock unchanged.",
+        "stance": "Neutral",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_o_14",
+        "text": "Stand beside the Mountain, {listener}, and zero charges break our front.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.mukai_the_mountain.tavern.reply": [
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_01",
+        "text": "Solid words, {listener}. Back them with unyielding stance.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_02",
+        "text": "Confront danger head-on rather than waiting behind crumbling truce lines.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_03",
+        "text": "Keep tavern talk brief indoors; save breath for swinging heavy steel.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_04",
+        "text": "Place me dead centre when enemy lines advance, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_05",
+        "text": "Out on open stone, hesitation invites encirclement. Strike first.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_06",
+        "text": "If Esata's truce ever shatters, Squin's warriors will not kneel.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_07",
+        "text": "Heavy iron settles arguments cleaner than diplomats.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_08",
+        "text": "Your resolve holds steady weight, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_09",
+        "text": "Scanning the ridge silently. Let challengers come test us.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_10",
+        "text": "Armour strapped, Meitou edge gleaming. Ready.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_11",
+        "text": "Hold tight discipline until blades meet.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_tav_r_12",
+        "text": "March forward, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.mukai_the_mountain.road.open": [
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_01",
+        "text": "Gates of {town}. Heavy vanguard leads so nobody doubts our strength.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_02",
+        "text": "Inspect {town}'s approaches, {listener}. Fortresses fall when outer roads go soft.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_03",
+        "text": "We enter {town} standing immovable as bedrock.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_04",
+        "text": "Restock supplies in {town} swiftly; garrisons grow sluggish sitting still.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_05",
+        "text": "Long march in full heavy plate barely slows conditioned bone.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_06",
+        "text": "Set watch on high stone where charges break uphill against us.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_07",
+        "text": "Stenn Desert taught one law: endure heat, carry iron, never retreat.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_08",
+        "text": "I anchor first watch. Rest behind solid steel, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_09",
+        "text": "Dark halt. Heavy footsteps give warning long before torches arrive.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_10",
+        "text": "Check weapon bindings and legplates now before dawn contact.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_11",
+        "text": "Another league crossed without yielding an inch.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_o_12",
+        "text": "Halt grounded firm. Stand ready.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.mukai_the_mountain.road.reply": [
+      {
+        "id": "uniq_mukai_the_mountain_rd_r_01",
+        "text": "Anchoring the vanguard beside you, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_r_02",
+        "text": "Watching the ridge pass closely, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_r_03",
+        "text": "Give heaviest loads to strongest shoulders. Simple order.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_r_04",
+        "text": "Bedrock footing here makes a sound camp.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_r_05",
+        "text": "Signal whenever the column pushes forward, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_rd_r_06",
+        "text": "Unmovable and ready.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.mukai_the_mountain.afterbattle.open": [
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_01",
+        "text": "{enemy} crashed against the Mountain and shattered!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_02",
+        "text": "One clean sweep of Cross-forged steel split {enemy} wide open!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_03",
+        "text": "Head-on confrontation breaks cowards faster than ten seasons of waiting.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_04",
+        "text": "Check every warrior's wounds first. Strong lines protect their own.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_05",
+        "text": "{enemy} lacked the mass and courage to move our centre one step.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_06",
+        "text": "You stood unshaken beside heavy iron against {enemy}, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_07",
+        "text": "Hold perimeter guard! Stragglers from {enemy} may test our flanks.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_08",
+        "text": "Let word reach Blister Hill how swiftly {enemy} fell here.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_09",
+        "text": "Masterwork plate shrugged off {enemy} while ancient steel finished them.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_10",
+        "text": "Gather usable weapons and medkits before marching onward.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_11",
+        "text": "Kral's children were forged for decisive clashes just like that.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_o_12",
+        "text": "Clean the axe blade and reform vanguard order.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.mukai_the_mountain.afterbattle.reply": [
+      {
+        "id": "uniq_mukai_the_mountain_ab_r_01",
+        "text": "Immovable front, broken foe, {listener}. Proper Shek war.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_r_02",
+        "text": "Heavy armour absorbed the worst; minor bleeding changes nothing.",
+        "stance": "Neutral",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_r_03",
+        "text": "Standing watch over the pass while you clear {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_r_04",
+        "text": "Unyielding strikes out there, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_r_05",
+        "text": "{enemy} broke like dry shale under a boulder.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_r_06",
+        "text": "Bind wounds promptly so momentum holds.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_r_07",
+        "text": "The Mountain stands undefeated.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ab_r_08",
+        "text": "Ready to advance, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.mukai_the_mountain.patching.open": [
+      {
+        "id": "uniq_mukai_the_mountain_pat_o_01",
+        "text": "Bind it tight around the plate seam, {listener}. Heavy swings pull loose knots.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_o_02",
+        "text": "Takes far deeper cuts than this to topple Mukai the Mountain.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_o_03",
+        "text": "Steady hands, {listener}. Clean warrior triage.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_o_04",
+        "text": "Pull firm pressure over the gash and tie off briskly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_o_05",
+        "text": "Watch the approaches while I unbuckle this pauldron, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_o_06",
+        "text": "Tend lighter-armoured comrades next once bleeding halts.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_o_07",
+        "text": "Scars under Masterwork plate mark battles faced squarely.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_o_08",
+        "text": "Conserve bandages cleanly. Campaigns run long.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_o_09",
+        "text": "Dressing holds. Hand me the Fragment Axe.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_o_10",
+        "text": "My thanks, {listener}. Vanguard resumes.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.mukai_the_mountain.patching.reply": [
+      {
+        "id": "uniq_mukai_the_mountain_pat_r_01",
+        "text": "Hold still, {listener}. No warrior falls untended behind the Mountain.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_r_02",
+        "text": "Bracing your damaged chassis plate firm, {listener}. Solid iron endures.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_r_03",
+        "text": "Endure the pressure, {listener}! Closing that deep wound right now!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_r_04",
+        "text": "Bolts clamped tight again, {listener}. Frame holds steady.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_r_05",
+        "text": "Breathe deep and steady, {listener}. Our shield wall covers you.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_r_06",
+        "text": "Plating locked true, {listener}. Back to full strength.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_r_07",
+        "text": "Live to swing iron again, {listener}. Knot holds solid.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_r_08",
+        "text": "Strong dressing tied firm.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_r_09",
+        "text": "Steady your footing before lifting weapons.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_pat_r_10",
+        "text": "Stand firm again, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.mukai_the_mountain.grief.open": [
+      {
+        "id": "uniq_mukai_the_mountain_grf_o_01",
+        "text": "Even mountains lose sheer rock to time and iron... {dead} stood tall.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_grf_o_02",
+        "text": "{dead} faced the enemy square without turning one inch.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_grf_o_03",
+        "text": "Heavy silence where {dead} anchored our flank.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_grf_o_04",
+        "text": "Kral's hall welcomes warriors who fell immovable like {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_grf_o_05",
+        "text": "My axe carries {dead}'s weight into the next enemy line.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_grf_o_06",
+        "text": "Rest unbowed in stone and honour, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.mukai_the_mountain.grief.reply": [
+      {
+        "id": "uniq_mukai_the_mountain_grf_r_01",
+        "text": "{dead} died facing forward as true kin, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_grf_r_02",
+        "text": "Root your feet deeper for {dead}, {listener}. Never yield.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_grf_r_03",
+        "text": "Stay beside my guard, {listener}. None else falls after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_grf_r_04",
+        "text": "We answer {dead}'s loss with crushing resolve.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_grf_r_05",
+        "text": "Lay {dead} beneath clean stone before marching.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_grf_r_06",
+        "text": "Honour endures for {dead}, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.mukai_the_mountain.crime.open": [
+      {
+        "id": "uniq_mukai_the_mountain_crm_o_01",
+        "text": "Cutpurse cowardice! Warriors confront foes face-to-face, never in pockets!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_o_02",
+        "text": "Slaver chains! Abominable cowards caging the weak! Crush their irons!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_o_03",
+        "text": "Drawing {town}'s garrison over {crime} wastes iron meant for real enemies, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_o_04",
+        "text": "Halt! Answer to Mukai the Mountain over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_o_05",
+        "text": "Dishonourable trouble over {crime} stains warrior bearing, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_o_06",
+        "text": "Smashing prison cages open? Stand firm and meet the guards head-on!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_o_07",
+        "text": "Watch horns sounding over {crime}, {listener}! Form ranks!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_o_08",
+        "text": "Sneaking around with {crime} insults honest Shek confrontation, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.mukai_the_mountain.crime.reply": [
+      {
+        "id": "uniq_mukai_the_mountain_crm_r_01",
+        "text": "March clear of {town} in tight formation before {crime} turns into senseless siege!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_r_02",
+        "text": "Distasteful business over {crime}, yet I shield my column regardless.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_r_03",
+        "text": "Carry your dishonourable trouble over {crime} away from this ground!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_r_04",
+        "text": "Heavy steel ready if patrols bar our exit over {crime}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_r_05",
+        "text": "Hold steady stride past the gatehouse, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_crm_r_06",
+        "text": "Face real battlefields next time, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.mukai_the_mountain.combat.taunt": [
+      {
+        "id": "uniq_mukai_the_mountain_taunt_01",
+        "text": "Face Mukai the Mountain! Break yourselves upon stone and Cross steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_02",
+        "text": "Confront me head-on if your spine holds!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_03",
+        "text": "{enemy} struck bedrock with brittle twigs!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_04",
+        "text": "Zero retreat! Not half a step!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_05",
+        "text": "Feel the full arc of ancient Meitou iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_06",
+        "text": "{enemy} will be crushed flat beneath Squin's vanguard!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_07",
+        "text": "Okranites and raiders alike shatter against the Mountain!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_08",
+        "text": "Bring your heaviest champion forward!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_09",
+        "text": "Feeble blows bounce off Masterwork plate!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_10",
+        "text": "{enemy} cannot move what refuses to yield!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_11",
+        "text": "Stand and take total war!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_taunt_12",
+        "text": "The Mountain crushes all!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.mukai_the_mountain.combat.ally_down": [
+      {
+        "id": "uniq_mukai_the_mountain_ad_01",
+        "text": "{subject} fell! Plant shields like bedrock around {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ad_02",
+        "text": "Step away from {subject} and face the Mountain!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ad_03",
+        "text": "{subject} lost a limb! Bind {subject} fast behind my plate!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ad_04",
+        "text": "{subject}'s chassis dropped! Cover {subject} for repairs!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ad_05",
+        "text": "None pass my reach to strike {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ad_06",
+        "text": "Medics tend {subject}! My axe holds this entire front!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ad_07",
+        "text": "Approach {subject} and get cleaved through armour and bone!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ad_08",
+        "text": "Pull {subject} behind my heels now!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ad_09",
+        "text": "Staunch {subject}'s bleeding swiftly!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_mukai_the_mountain_ad_10",
+        "text": "Endure, {subject}! The Mountain shields you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.mukai_the_mountain.intro.give": [
+      {
+        "id": "uniq_mukai_the_mountain_int_g_01",
+        "text": "I am Mukai the Mountain. My axe faces enemies head-on.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_int_g_02",
+        "text": "Mukai the Mountain. Masterwork plate, Cross-forged steel, zero retreat.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_int_g_03",
+        "text": "You stand before Mukai the Mountain of the Shek.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_int_g_04",
+        "text": "Call me Mukai. Speak plainly and stand tall.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_int_g_05",
+        "text": "Mukai the Mountain. Built to hold when storms break.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_int_g_06",
+        "text": "I am Mukai. Respect goes to warriors who confront danger square.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.mukai_the_mountain.intro.reply": [
+      {
+        "id": "uniq_mukai_the_mountain_int_r_01",
+        "text": "Mukai. Hold your ground firm on harsh roads, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_int_r_02",
+        "text": "Solid stance on you, {listener}. Walk unbowed.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_int_r_03",
+        "text": "May your steel never flinch from head-on trials, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_int_r_04",
+        "text": "The Mountain remembers steadfast warriors, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_int_r_05",
+        "text": "Stand immovable out there, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_int_r_06",
+        "text": "Honour on your road, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.mukai_the_mountain.any": [
+      {
+        "id": "uniq_mukai_the_mountain_any_01",
+        "text": "Cross-forged weight on my back and bedrock resolve underneath.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_any_02",
+        "text": "Mountains neither boast nor bend; they simply outlast the storm.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_any_03",
+        "text": "Cold truces crack eventually; heavy steel must stay ready.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_any_04",
+        "text": "Scanning the northern passes with unblinking patience.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_any_05",
+        "text": "Confront hardship square and watch lesser threats scatter.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_mukai_the_mountain_any_06",
+        "text": "Squin and Kral's blood endure while one peak stands upright.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

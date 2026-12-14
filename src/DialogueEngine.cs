@@ -72,7 +72,8 @@ public readonly record struct DialogueContext(
     SpokenCrime Crime = SpokenCrime.None,
     string Region = "",
     string WealthTier = "",
-    CarryKind Carry = CarryKind.None)
+    CarryKind Carry = CarryKind.None,
+    string SpeakerRecordId = "")
 {
     public static readonly DialogueContext Default = new();
 
@@ -325,7 +326,8 @@ public static class DialogueEngine
         var candidates = new List<DialogueLineDef>(32);
         var (sourceTag, consumedUnresolved) = BuildCandidates(
             candidates, speaker, mood, warmth, effectiveTrust, effectiveRespect,
-            roomFormal, roomGuarded, kindToSlave, memory, topic, isReply, previousStance, ctx, out var marks);
+            roomFormal, roomGuarded, kindToSlave, memory, topic, isReply, previousStance, ctx, out var marks,
+            seed, speakerId, purpose, turnIndex);
 
         // Layered pick: the topic's own lines carry most turns; culture sayings, trait lines and situation lines each get a
         // fixed share however many lines their pools hold, so a large overlay pool never crowds out the topic.
@@ -501,7 +503,11 @@ public static class DialogueEngine
         bool isReply,
         TurnStance previousStance,
         DialogueContext ctx,
-        out LayerMarks marks)
+        out LayerMarks marks,
+        ulong seed = 0,
+        ulong speakerId = 0,
+        Meitou.Simulation.RngPurpose purpose = default,
+        int turnIndex = 0)
     {
         marks = default;
         var voice = VoiceRegistry.Get(speaker.Voice);
@@ -511,6 +517,42 @@ public static class DialogueEngine
         void Collect(string poolKey) => DialogueLibrary.AppendMatching(
             poolKey, dest, speaker, mood, warmth, trust, respect,
             roomFormal, roomGuarded, topic, isReply, previousStance, ctx);
+
+        // -1. Modular unique character dialogue set (added/removed freely via JSON packs without touching saves).
+        if (DialogueLibrary.FindCharacterSet(ctx.SpeakerRecordId, ctx.SpeakerName) is { } charSet)
+        {
+            string prefix = $"character.{charSet.Id}";
+            if (topic == DialogueTopic.CombatTaunt)
+                Collect($"{prefix}.combat.taunt");
+            else if (topic == DialogueTopic.AllyDown)
+                Collect($"{prefix}.combat.ally_down");
+            else if (!ctx.Acquainted && !string.IsNullOrEmpty(ctx.SpeakerName)
+                && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle or DialogueTopic.PatchingUp)
+                Collect(isReply ? $"{prefix}.intro.reply" : $"{prefix}.intro.give");
+            else
+            {
+                string topicKey = topic switch
+                {
+                    DialogueTopic.TavernChatter => "tavern",
+                    DialogueTopic.RoadArrival => "road",
+                    DialogueTopic.AfterBattle => "afterbattle",
+                    DialogueTopic.PatchingUp => "patching",
+                    DialogueTopic.Grief => "grief",
+                    DialogueTopic.CrimeReaction => "crime",
+                    _ => "tavern",
+                };
+                Collect(isReply ? $"{prefix}.{topicKey}.reply" : $"{prefix}.{topicKey}.open");
+                Collect($"{prefix}.any");
+            }
+
+            if (dest.Count > 0)
+            {
+                if (charSet.Exclusive
+                    || Meitou.Simulation.Rng.Hash(seed, speakerId, purpose, 0x43484152534554UL ^ (ulong)turnIndex) % 100UL < 70UL)
+                    return ($"character:{charSet.Id}", false);
+                dest.Clear();
+            }
+        }
 
         // 0. Mid-combat barks (enemy taunts and ally-down reactions).
         if (topic == DialogueTopic.CombatTaunt)

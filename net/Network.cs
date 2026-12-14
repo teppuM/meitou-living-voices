@@ -28,6 +28,8 @@ internal static class LivingVoicesNet
             (w, c) => TraitCatalog.Find(c.TraitId ?? "") is not null && MayTouch(w, c, c.Character));
         context.RegisterCommand("set-rank", new SetRankCodec(),
             (w, c) => Enum.IsDefined(c.Rank) && (c.LastingId != 0 ? MayTouch(w, c, c.LastingId) : MayTouch(w, c, c.Character)));
+        context.RegisterCommand("apply-preset-migration", new ApplyPresetMigrationCodec(),
+            (w, c) => SeatOf(w, c) is { Id: 0 });
         context.RegisterSnapshotExtra("view", new ViewCodec());
     }
 
@@ -231,6 +233,13 @@ internal static class LivingVoicesNet
         }
 
         public SetRankCommand Read(BinaryReader r, long tick) => new(ReadId(r), (RankTier)r.ReadByte(), r.ReadUInt64()) { Tick = tick };
+    }
+
+    internal sealed class ApplyPresetMigrationCodec : ICommandCodec<ApplyPresetMigrationCommand>
+    {
+        public void Write(BinaryWriter w, ApplyPresetMigrationCommand c) => w.Write(c.Apply);
+
+        public ApplyPresetMigrationCommand Read(BinaryReader r, long tick) => new(r.ReadBoolean()) { Tick = tick };
     }
 
     /// <summary>

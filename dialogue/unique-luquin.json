@@ -1,0 +1,942 @@
+{
+  "packId": "lv_unique_luquin",
+  "version": "0.8.0",
+  "properStarts": [
+    "Bast",
+    "Catun",
+    "Crumblejon",
+    "Empire",
+    "I",
+    "Kurusaga",
+    "Lord",
+    "Luquin",
+    "Samurai",
+    "Tengu",
+    "United",
+    "Vault"
+  ],
+  "characterSets": [
+    {
+      "id": "luquin",
+      "recordIds": [
+        "62403-Dialogue.mod"
+      ],
+      "names": [
+        "Luquin"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.luquin.tavern.open": [
+      {
+        "id": "uniq_luquin_tav_o_01",
+        "text": "Fifteen years of Vault Warden slop makes stale tavern food taste royal.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_o_02",
+        "text": "Funny knowing Empire nobles keep books about me on their shelves while fearing the dark.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_tav_o_03",
+        "text": "Fifteen years locked inside Tengu's Vault, and the Empire rotted even worse outside.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_luquin_tav_o_04",
+        "text": "Samurai in {town} wear shinier plate than my era, yet leave the exact same neck gaps.",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_o_05",
+        "text": "Open sky without Vault stone pressing down still feels faintly unreal.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_o_06",
+        "text": "Lord Kurusaga thought High Noble guards made him immortal too. Once.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_tav_o_07",
+        "text": "My mother bought my first escape outside Catun with her life. Never wasted a breath since.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_tav_o_08",
+        "text": "Sit facing the tavern door, {listener}. Fifteen years in a cell cures blind trust.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_o_09",
+        "text": "Desert ninjas taught me patience outlasts every prison wall eventually.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_o_10",
+        "text": "Poverty remains a crime in {town}, while noble cruelty stays state policy.",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_o_11",
+        "text": "Darkness was my whole trade at twenty-two, and my cellmate for fifteen years after.",
+        "stance": "Neutral",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_o_12",
+        "text": "Even old legends like Crumblejon went grey while I sat counting Vault bricks.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_tav_o_13",
+        "text": "Sandstorms erase footprints cleaner than any brush, {listener}.",
+        "stance": "Neutral",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_o_14",
+        "text": "Breaking my Vault lock earned you a very dedicated blade, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.luquin.tavern.reply": [
+      {
+        "id": "uniq_luquin_tav_r_01",
+        "text": "Dry truth, {listener}. Fifteen years of silence sharpens an ear for nonsense.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_tav_r_02",
+        "text": "Point me toward any Inner Circle silk and watch old habits wake right up.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_tav_r_03",
+        "text": "Keep voices measured indoors. Samurai captains still recognize my Vault dossier.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_r_04",
+        "text": "Endured the Vault Warden's worst; wasteland hardship barely registers beside that.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_tav_r_05",
+        "text": "Out in open dunes, patience and stealth outlive brute strength.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_r_06",
+        "text": "You unlocked Tengu's deepest cage, {listener}. My steel backs your call.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_tav_r_07",
+        "text": "Watch the shadow line past those rocks while we talk.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_r_08",
+        "text": "Years haven't been kinder to this land, so we make our own justice.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_tav_r_09",
+        "text": "Let 'em hang ten more posters. Paper never stopped a quiet knife.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_tav_r_10",
+        "text": "Rest while roofs cover us; roads ahead stay unforgiving.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_luquin_tav_r_11",
+        "text": "Ready whenever you signal the move, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_tav_r_12",
+        "text": "Agreed. Clean and quiet.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.luquin.road.open": [
+      {
+        "id": "uniq_luquin_rd_o_01",
+        "text": "Walls of {town}. Keep hoods tilted; old wanted sketches linger in guardhouses.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_rd_o_02",
+        "text": "Walking into {town} unchained beats getting paraded through streets in irons.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_rd_o_03",
+        "text": "Beggars outside {town}. Same Empire sickness that enslaved my folks in Catun.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_luquin_rd_o_04",
+        "text": "Check {town}'s rooftops and alley exits first. Ninja habit never dies.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_rd_o_05",
+        "text": "Fifteen years in cramped stone didn't dull my road stride long.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_rd_o_06",
+        "text": "Good dry ridge ahead. Desert ninjas camped spots just like that.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_rd_o_07",
+        "text": "Night road suits me best. Samurai eyes turn useless past torch range.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_luquin_rd_o_08",
+        "text": "Check behind us for bounty trackers before lighting anything.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_rd_o_09",
+        "text": "Every free mile under open stars spites Tengu's Warden personally.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_rd_o_10",
+        "text": "Inspect straps and bandages calmly. Rushed camps invite ambushes.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_rd_o_11",
+        "text": "Years changed the border patrols, yet desert wind smells identical.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_rd_o_12",
+        "text": "I'll take silent outer watch, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.luquin.road.reply": [
+      {
+        "id": "uniq_luquin_rd_r_01",
+        "text": "Moving silent off your shoulder, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_rd_r_02",
+        "text": "Scanning ridge shadows for pursuit, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_luquin_rd_r_03",
+        "text": "Travel light and keep blades accessible.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_rd_r_04",
+        "text": "Clean ground for a brief halt.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_rd_r_05",
+        "text": "Fifteen years waiting taught me tireless sentry shifts, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_rd_r_06",
+        "text": "Lead on when ready.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.luquin.afterbattle.open": [
+      {
+        "id": "uniq_luquin_ab_o_01",
+        "text": "Fifteen years in Tengu's Vault and the killing stroke still lands on instinct.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_ab_o_02",
+        "text": "{enemy} fought louder than Kurusaga's household samurai and dropped twice as fast.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_ab_o_03",
+        "text": "Still breathing across the squad? Good. Free blood stays precious.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_ab_o_04",
+        "text": "{enemy} learned cage rust shakes off remarkably quick.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_ab_o_05",
+        "text": "Wipe blades and move off the bodies. Noise draws garrisons.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_ab_o_06",
+        "text": "Clean footwork under pressure against {enemy}, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_ab_o_07",
+        "text": "Prefer silent night work, yet dropping {enemy} face-to-face satisfies plenty.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_ab_o_08",
+        "text": "Check {enemy} for supplies and keys, then fade into cover.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_ab_o_09",
+        "text": "Nobody parades this squad in chains. {enemy} paid for trying.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_luquin_ab_o_10",
+        "text": "Post a lookout while medics bind cuts. Stragglers from {enemy} circle back.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_ab_o_11",
+        "text": "Desert ninja training still holds sharp after all those years.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_ab_o_12",
+        "text": "Tend the bleeding and break contact cleanly.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.luquin.afterbattle.reply": [
+      {
+        "id": "uniq_luquin_ab_r_01",
+        "text": "Efficient work, {listener}. Warden couldn't beat that out of me.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_ab_r_02",
+        "text": "Survived Vault torture chambers; a blade nick barely stings.",
+        "stance": "Neutral",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_luquin_ab_r_03",
+        "text": "Watching the dark approach while you search {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_luquin_ab_r_04",
+        "text": "Sharp decisive fighting out there, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_ab_r_05",
+        "text": "{enemy} left every vital gap wide open.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_ab_r_06",
+        "text": "Bind wounds swiftly so our pace holds.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_ab_r_07",
+        "text": "One more clean survival outside stone walls.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_ab_r_08",
+        "text": "Ready when the column moves.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.luquin.patching.open": [
+      {
+        "id": "uniq_luquin_pat_o_01",
+        "text": "Tie it firm, {listener}. Vault guards left worse marks for sport.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_pat_o_02",
+        "text": "Thanks. Fifteen years without honest medical care makes clean gauze a luxury.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_pat_o_03",
+        "text": "Steady hands, {listener}. Appreciate the quiet competence.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_pat_o_04",
+        "text": "Rust in my reflexes let that swing connect. Won't repeat the error.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_luquin_pat_o_05",
+        "text": "Pull the wrap tight and low-profile under my sleeve.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_pat_o_06",
+        "text": "Pain fades quick when you're bleeding as a free man.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_pat_o_07",
+        "text": "Save spare linen for anyone bleeding heavier, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_pat_o_08",
+        "text": "Keep watching the approach while your hands are busy.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_pat_o_09",
+        "text": "Clean knot. Ninja teachers couldn't fault it.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_pat_o_10",
+        "text": "Obliged, {listener}. Blade's ready.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.luquin.patching.reply": [
+      {
+        "id": "uniq_luquin_pat_r_01",
+        "text": "Hold still, {listener}. Outlaw ninjas learn fast field sutures early.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_luquin_pat_r_02",
+        "text": "Sealing your damaged chassis plate quietly, {listener}. Hold steady.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_luquin_pat_r_03",
+        "text": "Breathe slow and silent, {listener}. Clamping that bleed shut now.",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_luquin_pat_r_04",
+        "text": "Tightening your joint bolts firm, {listener}. Solid metal endures.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_luquin_pat_r_05",
+        "text": "You broke me out of Tengu's stone grave; I keep you upright out here.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_luquin_pat_r_06",
+        "text": "Plating locked sound again, {listener}. Zero rattle.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_luquin_pat_r_07",
+        "text": "Grit your teeth quietly, {listener}. Nearly bound.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_pat_r_08",
+        "text": "Dressing holds tight without restricting your draw.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_luquin_pat_r_09",
+        "text": "Rest ten heartbeats before standing full weight.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_pat_r_10",
+        "text": "Mended clean, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.luquin.grief.open": [
+      {
+        "id": "uniq_luquin_grf_o_01",
+        "text": "Watched my mother fall outside Catun at fourteen... losing {dead} cuts just as cold.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_grf_o_02",
+        "text": "{dead} fought to keep comrades free. Highest honour this rotten world allows.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_grf_o_03",
+        "text": "Fifteen years in stone taught endurance, never how to make losing {dead} hurt less.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_grf_o_04",
+        "text": "{dead} unlocked more than cages marching beside us.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_grf_o_05",
+        "text": "Whoever cut {dead} down just earned patient, permanent vengeance.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_grf_o_06",
+        "text": "Rest free beyond every wall and warden, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.luquin.grief.reply": [
+      {
+        "id": "uniq_luquin_grf_r_01",
+        "text": "Carry {dead} quietly inside and keep your blade razor-sharp, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_grf_r_02",
+        "text": "{dead} died unchained beside loyal company. Remember that clearly.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_grf_r_03",
+        "text": "Stay near my flank hereafter, {listener}. No further losses after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_grf_r_04",
+        "text": "Vengeance waits cold until the exact opening arrives. For {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_grf_r_05",
+        "text": "Bury {dead} deep where Empire dogs never disturb them.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_grf_r_06",
+        "text": "Silent respect for {dead}, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.luquin.crime.open": [
+      {
+        "id": "uniq_luquin_crm_o_01",
+        "text": "Slaver scum! My parents were sold for being poor! Drop those chains or die!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_o_02",
+        "text": "Cut that pampered noble down! Let Tengu's Inner Circle shiver again!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "AttackingNoble"
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_o_03",
+        "text": "Pick every cell lock clean! Nobody rots inside Empire cages while I watch!",
+        "stance": "Reassuring",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_o_04",
+        "text": "Jailbreak takes cold nerve, {listener}! Silence the watch before horns blow!",
+        "stance": "Reassuring",
+        "when": {
+          "crime": "Jailbreak"
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_o_05",
+        "text": "Careful, {listener}! Getting pinned in {town} over {crime} leads to Tengu's Vault!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_o_06",
+        "text": "Step off! Keep amateur heat over {crime} away from professionals!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_o_07",
+        "text": "Assassins strike unseen, {listener}; drawing loud heat over {crime} wastes stealth.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_o_08",
+        "text": "Samurai eyes locked onto {crime}, {listener}! Break line of sight now!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.luquin.crime.reply": [
+      {
+        "id": "uniq_luquin_crm_r_01",
+        "text": "Fade into shadow calmly, {listener}. Running panicked after {crime} betrays amateurs.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_r_02",
+        "text": "I refuse to smell Tengu's Vault twice over {crime}. Cut down the dark alley!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_r_03",
+        "text": "Carry your clumsy trouble over {crime} elsewhere!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_r_04",
+        "text": "Fifty-grade stealth keeps us invisible if everyone shuts up right now.",
+        "stance": "Wary",
+        "when": {
+          "sneaking": true
+        }
+      },
+      {
+        "id": "uniq_luquin_crm_r_05",
+        "text": "Blades ready only if samurai block the exit over {crime}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_crm_r_06",
+        "text": "Melt through the back shadow line, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "character.luquin.combat.taunt": [
+      {
+        "id": "uniq_luquin_taunt_01",
+        "text": "Tell Emperor Tengu that Luquin walks free again!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_taunt_02",
+        "text": "Lord Kurusaga's guards died wearing that exact surprised look!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_taunt_03",
+        "text": "{enemy} swung too wide to touch ninja steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_taunt_04",
+        "text": "Fifteen years of Vault rage behind every cut!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_luquin_taunt_05",
+        "text": "Never sending me back into stone cells alive!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_luquin_taunt_06",
+        "text": "{enemy} bled just as fast as High Nobles!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_taunt_07",
+        "text": "Step into reach and lose your throat!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_luquin_taunt_08",
+        "text": "Desert ninja technique doesn't rust in prison!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_taunt_09",
+        "text": "{enemy} brought loud iron against a shadow!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_taunt_10",
+        "text": "For Catun's poor and every soul you chained!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_luquin_taunt_11",
+        "text": "One opening is all Luquin ever needed!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_taunt_12",
+        "text": "Drop silent!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.luquin.combat.ally_down": [
+      {
+        "id": "uniq_luquin_ad_01",
+        "text": "{subject} fell! Nobody puts {subject} in irons! Form up!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_luquin_ad_02",
+        "text": "Step off {subject} or join Kurusaga in hell!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_luquin_ad_03",
+        "text": "{subject} lost a limb! Bind {subject} fast while I cut their front down!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_luquin_ad_04",
+        "text": "{subject}'s chassis dropped! Screen {subject} for urgent repairs!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_luquin_ad_05",
+        "text": "Not watching another comrade killed in front of me! Cover {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_luquin_ad_06",
+        "text": "Hold on, {subject}! Moving in with bandages now!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_luquin_ad_07",
+        "text": "Touch {subject} and die before your blade lifts!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_luquin_ad_08",
+        "text": "Pull {subject} into shadow behind our line!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_ad_09",
+        "text": "Staunch {subject}'s bleed! I have this attacker pinned!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_luquin_ad_10",
+        "text": "Stay conscious, {subject}!",
+        "stance": "Wary"
+      }
+    ],
+    "character.luquin.intro.give": [
+      {
+        "id": "uniq_luquin_int_g_01",
+        "text": "Luquin. Yes, the one from the Empire storybooks and Tengu's deepest cell.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_int_g_02",
+        "text": "I'm Luquin. Former Vault resident, permanent problem for High Nobles.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_int_g_03",
+        "text": "Call me Luquin. Keep samurai and slavers off our trail and we'll get along.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_int_g_04",
+        "text": "Luquin, originally outside Catun. Fifteen years overdue for fresh air.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_int_g_05",
+        "text": "Name's Luquin. Quiet steel and long memory.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_int_g_06",
+        "text": "I'm Luquin. Prefer shadows to introductions, yet well met.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.luquin.intro.reply": [
+      {
+        "id": "uniq_luquin_int_r_01",
+        "text": "Luquin. Watch your back around Empire magistracies, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_int_r_02",
+        "text": "Decent meeting free folk under open sky, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_int_r_03",
+        "text": "Never trust a noble's mercy or a warden's promise, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_luquin_int_r_04",
+        "text": "Walk quiet and free out there, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_int_r_05",
+        "text": "I'll remember your face, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_int_r_06",
+        "text": "Clear roads ahead, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.luquin.any": [
+      {
+        "id": "uniq_luquin_any_01",
+        "text": "Fifteen years in Tengu's Vault, and desert air still tastes sharp and clean.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_luquin_any_02",
+        "text": "Wonder which High Noble wakes sweating when word spreads my cell sits empty.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_luquin_any_03",
+        "text": "Years haven't been kinder to this Empire, nor softened my grudge.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_any_04",
+        "text": "Moving along shadow edges without even thinking about it.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_luquin_any_05",
+        "text": "Every unlocked horizon pays back my mother's sacrifice outside Catun.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_luquin_any_06",
+        "text": "Listening twice before stepping once.",
+        "stance": "Wary"
+      }
+    ]
+  }
+}

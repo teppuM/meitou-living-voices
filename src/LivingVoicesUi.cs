@@ -192,15 +192,78 @@ public sealed class LivingVoicesUi : IUiExtension
                     Send(new SetRankCommand(rpv.Id, nextRank, rlid) { Tick = 0 });
                 }
                 break;
+            case "migrate":
+                Send(new ApplyPresetMigrationCommand(value == "apply") { Tick = 0 });
+                break;
         }
+    }
+
+    static UiNode BuildMigrationPrompt(UiFrameContext frame, Keys keys, MigrationPromptView mig)
+    {
+        const float winW = 520f, winH = 260f;
+        float vw = frame.Viewport.Width / G, vh = frame.Viewport.Height / G;
+        float left = Math.Max(8f, (vw - winW) * 0.5f);
+        float top = Math.Max(8f, (vh - winH) * 0.5f);
+
+        var root = new UiNode(keys.Node("mig-root")) { Placement = P(vw, vh, 0f, 0f), Pickable = false };
+        var panel = new UiNode(keys.Node("mig-panel")) { Placement = P(winW, winH, left, top), Style = keys.Panel };
+
+        var header = new UiNode(keys.Node("mig-header")) { Placement = P(winW - 16f, 34f, 8f, 8f), Style = keys.HeaderBar };
+        header.Children.Add(new UiNode(keys.Node("mig-title"), UiNodeKind.Label)
+        {
+            Placement = P(winW - 36f, 26f, 10f, 4f), Style = keys.TitleLeft,
+            Text = $"{HexGold}Living Voices - Update Saved Characters?",
+        });
+        panel.Children.Add(header);
+
+        var parts = new List<string>(2);
+        if (mig.SilentRaceCount > 0)
+            parts.Add($"{mig.SilentRaceCount} non-speaking character(s) (Fogmen, Fishmen, or Hive Queens) will be silenced.");
+        if (mig.PresetNames.Count > 0)
+        {
+            string sample = mig.PresetNames.Count <= 6
+                ? string.Join(", ", mig.PresetNames)
+                : $"{string.Join(", ", mig.PresetNames.Take(6))}, and {mig.PresetNames.Count - 6} more";
+            parts.Add($"{mig.PresetNames.Count} unique character(s) have updated in-character presets ({sample}).");
+        }
+
+        string bodyText = string.Join(" ", parts)
+            + " Previous manual voice or trait edits on these characters will be reset to match. Patch these characters now?";
+        var lines = WrapWords(bodyText, 64, 64);
+        float y = 54f;
+        for (int i = 0; i < lines.Count && i < 6; i++)
+        {
+            panel.Children.Add(new UiNode(keys.Node($"mig-line-{i}"), UiNodeKind.Label)
+            {
+                Placement = P(winW - 32f, 20f, 16f, y), Style = keys.Text, Text = lines[i],
+            });
+            y += 22f;
+        }
+
+        int total = mig.SilentRaceCount + mig.PresetNames.Count;
+        panel.Children.Add(new UiNode(keys.Node("mig-apply"), UiNodeKind.Button)
+        {
+            Placement = P(220f, 32f, 28f, winH - 48f), Style = keys.SmallChosen,
+            Text = $"Patch characters ({total})", Action = keys.Do, Argument = "migrate:apply",
+        });
+        panel.Children.Add(new UiNode(keys.Node("mig-keep"), UiNodeKind.Button)
+        {
+            Placement = P(220f, 32f, Right: 28f, Top: winH - 48f), Style = keys.Small,
+            Text = "Keep existing profiles", Action = keys.Do, Argument = "migrate:keep",
+        });
+
+        root.Children.Add(panel);
+        return root;
     }
 
     static UiNode BuildWindow(UiFrameContext frame, Keys keys)
     {
+        var view = LivingVoicesSystem.View;
+        if (!view.Remote && view.PendingMigration is { } mig)
+            return BuildMigrationPrompt(frame, keys, mig);
+
         if (!s_open)
             return new UiNode(keys.Node("root")) { Visible = false, Pickable = false };
-
-        var view = LivingVoicesSystem.View;
         CharacterProfileView? focus = s_focusLastingId != 0 && view.ByLastingId.TryGetValue(s_focusLastingId, out var found)
             ? found
             : view.ByLastingId.Values.FirstOrDefault();

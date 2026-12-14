@@ -1,0 +1,966 @@
+{
+  "packId": "lv_unique_high_inquisitor_seta",
+  "version": "0.8.0",
+  "properStarts": [
+    "Bad",
+    "Blister",
+    "Esata",
+    "Flotsam",
+    "High",
+    "Holy",
+    "I",
+    "Inquisitor",
+    "Lord",
+    "Narko",
+    "Okran",
+    "Paladin",
+    "Paladins",
+    "Phoenix",
+    "Radiance",
+    "Rebirth",
+    "Scripture",
+    "Seta",
+    "Shek",
+    "Stack",
+    "Valtena"
+  ],
+  "characterSets": [
+    {
+      "id": "high_inquisitor_seta",
+      "recordIds": [
+        "59164-Dialogue.mod"
+      ],
+      "names": [
+        "High Inquisitor Seta",
+        "Inquisitor Seta",
+        "Seta"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.high_inquisitor_seta.tavern.open": [
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_01",
+        "text": "Okran, I am your sword and your executor. Vigilance never rests along the southern border.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_02",
+        "text": "Reflect on Radiance Volume Five: earthly greed deceives men off the holy path.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_03",
+        "text": "Stack stands like an iron bulwark keeping horned Shek devils out of Okran's Pride.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_04",
+        "text": "Look around {town} carefully; heresy festers wherever garrison discipline grows lax.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_05",
+        "text": "Idle tavern indulgence weakens resolve. Drink plain water and recite your prayers.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_06",
+        "text": "Out beyond blessed farmland, Narko's shadow tests every soldier's purity.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_07",
+        "text": "Forty thousand cats our enemies offer for Seta! Earthly coin cannot buy Okran's executor!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_08",
+        "text": "Carry the Holy Flame close against your chestplate, {listener}. Faith outlasts steel.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_09",
+        "text": "Simple bread and roof shelter suffice for any servant carrying out Okran's Will.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_10",
+        "text": "Horned barbarians south of Stack mistake patience for weakness. Retribution awaits them.",
+        "stance": "Accusing",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_11",
+        "text": "Citizens in {town} require firm inquisitorial guidance lest vice corrupt them.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_12",
+        "text": "Night belongs to Narko's creeping brood. Double the Paladin watch posts!",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_13",
+        "text": "Choking dust tests mortal endurance, yet righteous purpose marches straight through.",
+        "stance": "Neutral",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_o_14",
+        "text": "You walk upright in service to the Light, {listener}. Do not lose your way.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.high_inquisitor_seta.tavern.reply": [
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_01",
+        "text": "Wholesome duty requires zero earthly applause, {listener}. Carry it out.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_02",
+        "text": "Guard your tongue against prideful boasting; Okran alone grants victory.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_03",
+        "text": "Keep solemn conduct under this roof while resting between marches.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_04",
+        "text": "Where Narko's agents gather, my holy sword brings swift purification!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_05",
+        "text": "Scan that dark scrub closely, {listener}. Heretics and horned raiders skulk low.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_06",
+        "text": "Material rewards rot away; serving our beloved Holy Lord Phoenix endures forever.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_07",
+        "text": "Your devotion stands tested and sound, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_08",
+        "text": "Show zero mercy toward apostates who raise iron against Okran's apostles!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_09",
+        "text": "Maintain strict formation across unblessed ground.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_10",
+        "text": "Prayer concluded. Check weapon straps and prepare to march.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_11",
+        "text": "Eyes vigilant against corruption, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_tav_r_12",
+        "text": "March forth in Okran's name!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.high_inquisitor_seta.road.open": [
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_01",
+        "text": "Gates of {town}. Inspect whether proper reverence and order prevail inside.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_02",
+        "text": "Procure plain rations and medkits in {town}; shun decadent trinkets.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_03",
+        "text": "Stay alert entering {town}, {listener}. Flotsam apostates and Shek spies watch borders.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_04",
+        "text": "Okran's light guided our column cleanly to {town}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_05",
+        "text": "Relentless marching builds the iron discipline Stack's garrisons demand.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_06",
+        "text": "Post High Paladin watches on every flank before unstrapping packs.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_07",
+        "text": "Borderlands south and west crawl with unpurged wickedness. Grip your hilts.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_08",
+        "text": "I take vanguard watch personally. An Inquisitor leads from the sharpest point.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_09",
+        "text": "Night falls dark across the waste. Light prayer fires and guard every shadow!",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_10",
+        "text": "Inspect every comrade's bindings; sloth on campaign invites Narko's ruin.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_11",
+        "text": "Another league secured beneath righteous iron.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_o_12",
+        "text": "Halt ordered. Keep faith and steel ready.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.high_inquisitor_seta.road.reply": [
+      {
+        "id": "uniq_high_inquisitor_seta_rd_r_01",
+        "text": "Advancing at the head of the column, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_r_02",
+        "text": "Watching the border ridge for devil patrols, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_r_03",
+        "text": "Bear campaign burdens without complaint; hardship tempers the soul.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_r_04",
+        "text": "Defensible ground for prayer and brief rest.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_r_05",
+        "text": "Sound the march whenever ranks align, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_rd_r_06",
+        "text": "Okran guides our stride.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.high_inquisitor_seta.afterbattle.open": [
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_01",
+        "text": "Retribution has been served! {enemy} fell before Okran's sword!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_02",
+        "text": "Spawn of Narko! {enemy} raised wicked iron and met righteous purification!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_03",
+        "text": "Check our faithful soldiers immediately! Leave zero brother bleeding untended!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_04",
+        "text": "Not for coin or glory did we crush {enemy}, solely for Okran's holy order!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_05",
+        "text": "Any broken captives from {enemy} belong labouring toward redemption in Rebirth!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_06",
+        "text": "Steadfast, righteous combat beside me against {enemy}, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_07",
+        "text": "Maintain perimeter vigilance! Surviving heretics from {enemy} strike treacherously!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_08",
+        "text": "Stack's southern line holds through iron resolve exactly like that!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_09",
+        "text": "Take only needful field supplies off {enemy}; spurn greedy looting!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_10",
+        "text": "Wipe unholy blood clean from your crosses before sheathing!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_11",
+        "text": "Our beloved Holy Lord Phoenix's borders stand firmer for this victory!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_o_12",
+        "text": "Offer brief thanks to the Light, then reform ranks.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.high_inquisitor_seta.afterbattle.reply": [
+      {
+        "id": "uniq_high_inquisitor_seta_ab_r_01",
+        "text": "Okran's wrath shattered {enemy} utterly, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_r_02",
+        "text": "Flesh wounds endured in holy war purify the spirit!",
+        "stance": "Bragging",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_r_03",
+        "text": "Standing watch over the field while {enemy} gets cleared, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_r_04",
+        "text": "Unswerving courage in the line, {listener}. Blessed work.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_r_05",
+        "text": "{enemy} withered once confronted by true conviction.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_r_06",
+        "text": "Dress every injury swiftly and resume the crusade.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_r_07",
+        "text": "Peace comes only after wickedness breaks.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ab_r_08",
+        "text": "Ranks aligned and ready.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.high_inquisitor_seta.patching.open": [
+      {
+        "id": "uniq_high_inquisitor_seta_pat_o_01",
+        "text": "Bind it tightly, {listener}. Okran's executor does not falter over spilled blood.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_o_02",
+        "text": "Basic linen suffices; luxury physics dull a warrior's endurance.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_o_03",
+        "text": "My thanks, {listener}. Steadfast service to a wounded commander honours Okran.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_o_04",
+        "text": "Pull the knot severe and firm so my sword swing loses zero force.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_o_05",
+        "text": "Keep Paladins watching the scrub while my plate sits unbuckled, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_o_06",
+        "text": "Attend injured soldiers down the line once this bleeding stops.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_o_07",
+        "text": "Every scar borne defending the Holy Lands shines cleanly on Enlightenment day.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_o_08",
+        "text": "Waste zero bandage cloth. Discipline governs supplies too.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_o_09",
+        "text": "Dressing holds firm. Hand me my heavy cross.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_o_10",
+        "text": "Back to the front rank, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.high_inquisitor_seta.patching.reply": [
+      {
+        "id": "uniq_high_inquisitor_seta_pat_r_01",
+        "text": "Hold still, {listener}. Preserving Okran's faithful soldiers is sacred duty.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_r_02",
+        "text": "Unholy machine frame!! Keep your cursed metal away from inquisitorial hands!",
+        "stance": "Accusing",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_r_03",
+        "text": "Endure the pain with prayer, {listener}! Closing that deep gash now!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_r_04",
+        "text": "Abominable iron skeleton! Okran commands destruction, never repair, for machines!",
+        "stance": "Accusing",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_r_05",
+        "text": "Breathe steady in the Light, {listener}. You have duties left unfinished.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_r_06",
+        "text": "Stand clear, mechanical blight! Seek wrenches from apostates, never Seta!",
+        "stance": "Accusing",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_r_07",
+        "text": "No faithful warrior bleeds out abandoned under my banner, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_r_08",
+        "text": "Firm clean dressing tied secure.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_r_09",
+        "text": "Steady your stance in prayer before lifting steel, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_pat_r_10",
+        "text": "Restored for holy duty, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      }
+    ],
+    "character.high_inquisitor_seta.grief.open": [
+      {
+        "id": "uniq_high_inquisitor_seta_grf_o_01",
+        "text": "Okran receive {dead}'s soul into the everlasting Golden Plains.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_grf_o_02",
+        "text": "Retribution shall burn tenfold upon the wicked hands that slew {dead}!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_grf_o_03",
+        "text": "{dead} fell upright in duty, undefiled by cowardice or greed.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_grf_o_04",
+        "text": "Heavy trial losing a soldier as steadfast as {dead} along dark borders.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_grf_o_05",
+        "text": "Until the day of Enlightenment reunites the faithful, {dead}'s watch passes to us.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_grf_o_06",
+        "text": "Rest in pure eternal Light, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.high_inquisitor_seta.grief.reply": [
+      {
+        "id": "uniq_high_inquisitor_seta_grf_r_01",
+        "text": "{dead} completed their earthly duty faithfully, {listener}. Mourn with dignity.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_grf_r_02",
+        "text": "Channel sorrow into righteous steel against Narko's spawn for {dead}, {listener}!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_grf_r_03",
+        "text": "Hold tight formation beside me, {listener}. None else shall fall after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_grf_r_04",
+        "text": "Okran's flame remembers every martyr like {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_grf_r_05",
+        "text": "See {dead} committed cleanly with proper scripture rites, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_grf_r_06",
+        "text": "Blessed memory to {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.high_inquisitor_seta.crime.open": [
+      {
+        "id": "uniq_high_inquisitor_seta_crm_o_01",
+        "text": "Covetous thief!! Volume Five warns earthly greed leads straight to Rebirth's cages!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_o_02",
+        "text": "Freeing condemned prisoners?! Heresy! Those souls require Rebirth's purification!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "FreeingPrisoners",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_o_03",
+        "text": "Smuggling forbidden intoxicants?! Narko's poison! Burn the contraband and arrest them!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Smuggling"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_o_04",
+        "text": "Beware, {listener}! Trouble in {town} over {crime} brings garrison judgment down!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_o_05",
+        "text": "Halt, heretic! Okran's Inquisitor passes immediate sentence over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_o_06",
+        "text": "Dishonouring our march with {crime} stains every oath we carry, {listener}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_o_07",
+        "text": "Watch horns sounding over {crime}, {listener}! Restore discipline immediately!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_o_08",
+        "text": "Lawless transgression over {crime} walks straight into Narko's snare, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.high_inquisitor_seta.crime.reply": [
+      {
+        "id": "uniq_high_inquisitor_seta_crm_r_01",
+        "text": "Withdraw from {town} in strict order before {crime} sparks fratricidal bloodshed!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_r_02",
+        "text": "Grievous lapse into {crime}, {listener}! Reflect upon Scripture once clear!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_r_03",
+        "text": "Kneel for judgment or perish by holy steel over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_r_04",
+        "text": "Weapons ready if hostile garrisons bar our crusade over {crime}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_r_05",
+        "text": "March calmly past the gatehouse without panic, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_crm_r_06",
+        "text": "Walk cleaner paths hereafter, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.high_inquisitor_seta.combat.taunt": [
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_01",
+        "text": "Okran, I am your sword! Retribution falls upon the wicked!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_02",
+        "text": "Spawn of Narko! Be purged to ash before holy iron!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_03",
+        "text": "{enemy} stood condemned before High Inquisitor Seta!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_04",
+        "text": "For our beloved Holy Lord Phoenix, blessed be his name!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_05",
+        "text": "Darkness shatters where Stack's executor strikes!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_06",
+        "text": "{enemy} brought heresy against incorruptible flame!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_07",
+        "text": "Rebirth's chains or shallow graves! Choose swiftly!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_08",
+        "text": "Not one pace of holy ground yields to devils!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_09",
+        "text": "{enemy} will burn in Okran's wrath!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_10",
+        "text": "Repent beneath heavy steel, apostates!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_11",
+        "text": "Holy retribution strikes!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_taunt_12",
+        "text": "Light conquers all!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.high_inquisitor_seta.combat.ally_down": [
+      {
+        "id": "uniq_high_inquisitor_seta_ad_01",
+        "text": "{subject} has fallen! Paladins, form shield wall over {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ad_02",
+        "text": "Back away from {subject}, Narko's filth! Face Seta!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ad_03",
+        "text": "{subject} lost a limb! Staunch {subject}'s blood before they perish!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ad_04",
+        "text": "{subject} went down! Hold the battle line unbroken!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ad_05",
+        "text": "Never surrender a faithful comrade! Rally around {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ad_06",
+        "text": "Medkits to {subject} swiftly! My cross holds their front!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ad_07",
+        "text": "Strike {subject} again and meet divine execution!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ad_08",
+        "text": "Pull {subject} behind our heavy shields!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ad_09",
+        "text": "Bind {subject}'s wounds immediately!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_ad_10",
+        "text": "Endure in Okran's light, {subject}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.high_inquisitor_seta.intro.give": [
+      {
+        "id": "uniq_high_inquisitor_seta_int_g_01",
+        "text": "I am High Inquisitor Seta, commander of Stack and executor of Okran's Will.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_int_g_02",
+        "text": "High Inquisitor Seta. Carry the Holy Flame honestly and walk without fear.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_int_g_03",
+        "text": "You stand before Seta of the Inquisition. State your faith and purpose plainly.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_int_g_04",
+        "text": "High Inquisitor Seta. Guardian of the southern marches against horned devils.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_int_g_05",
+        "text": "I am Seta. Earthly bribes mean nothing here; righteous conduct means everything.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_int_g_06",
+        "text": "Inquisitor Seta greets upright travellers in Okran's light.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.high_inquisitor_seta.intro.reply": [
+      {
+        "id": "uniq_high_inquisitor_seta_int_r_01",
+        "text": "Walk within the Light and spurn earthly greed, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_int_r_02",
+        "text": "High Inquisitor Seta notes respectful bearing, {listener}. Keep your path pure.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_int_r_03",
+        "text": "Study Scripture of Radiance Volume Five on your travels, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_int_r_04",
+        "text": "Report any Flotsam heretics or Shek raiders to Stack's garrison, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_int_r_05",
+        "text": "May Okran's flame shield upright steps, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_int_r_06",
+        "text": "Go in disciplined peace, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.high_inquisitor_seta.any": [
+      {
+        "id": "uniq_high_inquisitor_seta_any_01",
+        "text": "Okran's sword stays unsheathed while devils and apostates prowl our borders.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_any_02",
+        "text": "Earthly coin corrupts; duty to the Holy Flame purifies.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_any_03",
+        "text": "Stack holds the southern gate so Okran's Pride harvests in peace.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_any_04",
+        "text": "Scanning the horizon for Narko's agents.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_any_05",
+        "text": "Holy Lord Phoenix guides the faith; my blade enforces the perimeter.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_high_inquisitor_seta_any_06",
+        "text": "Discipline, scripture, and unyielding iron.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

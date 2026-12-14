@@ -1,0 +1,975 @@
+{
+  "packId": "lv_unique_ruka",
+  "version": "0.8.0",
+  "properStarts": [
+    "Admag",
+    "Esata",
+    "I",
+    "Kral",
+    "Ruka",
+    "Shek",
+    "Squin"
+  ],
+  "characterSets": [
+    {
+      "id": "ruka",
+      "recordIds": [
+        "19576-Dialogue.mod"
+      ],
+      "names": [
+        "Ruka"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.ruka.tavern.open": [
+      {
+        "id": "uniq_ruka_tav_o_01",
+        "text": "Shorn horns draw stares in Shek halls, yet my blade answers plain enough.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_tav_o_02",
+        "text": "Sat idle in Squin long enough as a servant. Glad carrying real steel again.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_tav_o_03",
+        "text": "True honour isn't dying loud for pride. It's keeping your warband standing.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_tav_o_04",
+        "text": "Quiet bench, clean weapon oil. Ready whenever you call the march, {listener}.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_o_05",
+        "text": "Let horned braggarts sneer in {town}. Deeds on the field outlast tavern talk.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_o_06",
+        "text": "Checking my edge twice. Never giving anyone cause to strip my blade again.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_tav_o_07",
+        "text": "Open wastes judge fighters cleaner than Admag elders ever did.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_o_08",
+        "text": "You gave a disgraced warrior a frontline post, {listener}. Won't forget that.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_o_09",
+        "text": "Watch that ridge line. Surviving taught me patience beats blind charges.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_o_10",
+        "text": "Night watch suits me fine. Sleep slow while I hold perimeter.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_o_11",
+        "text": "Dawn light. Good hour for heavy weapon drills before marching.",
+        "stance": "Neutral",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_o_12",
+        "text": "Crowded room. Keeping my hilt clear and back toward stone.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_o_13",
+        "text": "Dust wind tests discipline. Hold formation tight.",
+        "stance": "Wary",
+        "when": {
+          "weather": "Dust",
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_o_14",
+        "text": "Respect how you run this crew, {listener}. Strength with sense.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      }
+    ],
+    "character.ruka.tavern.reply": [
+      {
+        "id": "uniq_ruka_tav_r_01",
+        "text": "Agreed. Clean deeds speak louder than boasts.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_tav_r_02",
+        "text": "My blade's ready whenever you give the order, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_tav_r_03",
+        "text": "Sound tactics. Reckless pride buried my old warband; won't bury this one.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_tav_r_04",
+        "text": "Count on my flank holding firm.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_tav_r_05",
+        "text": "Rest while the roof holds, push hard once we step out.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_r_06",
+        "text": "Eyes on the scrub. Nothing takes this line off guard.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_r_07",
+        "text": "Good fighting under a leader who values living warriors, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_r_08",
+        "text": "No complaints from me. Hard work restores real standing.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_tav_r_09",
+        "text": "Fair call. Checking straps and rations now.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_tav_r_10",
+        "text": "Side by side, {listener}. Nobody gets left behind.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "uniq_ruka_tav_r_11",
+        "text": "Steady pace wins long campaigns.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_tav_r_12",
+        "text": "Understood. Standing ready.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.ruka.road.open": [
+      {
+        "id": "uniq_ruka_rd_o_01",
+        "text": "Gates of {town} ahead. Walk tall, horns or no horns.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_rd_o_02",
+        "text": "Reached {town}. Resupply our medkits and whetstones first.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_rd_o_03",
+        "text": "Watch {town}'s sentries. Steady hands keep checkpoint peace.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ruka_rd_o_04",
+        "text": "Night arrival at {town}. Hold tight ranks through the gatehouse.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_ruka_rd_o_05",
+        "text": "Made the halt with every warrior accounted for. That's real honour.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_rd_o_06",
+        "text": "End of the march. Post lookouts before anyone drops heavy gear.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ruka_rd_o_07",
+        "text": "Solid pace whole trail. Nobody lagged behind.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_rd_o_08",
+        "text": "Tend our wounded before unstrapping salvage packs.",
+        "stance": "Reassuring",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_ruka_rd_o_09",
+        "text": "Share rations out first. Strong swings need fed fighters.",
+        "stance": "Neutral",
+        "when": {
+          "hungry": true
+        }
+      },
+      {
+        "id": "uniq_ruka_rd_o_10",
+        "text": "Keep low if bounty posters hang nearby. No needless garrison brawls.",
+        "stance": "Wary",
+        "when": {
+          "wanted": true
+        }
+      },
+      {
+        "id": "uniq_ruka_rd_o_11",
+        "text": "Proud marching this road beside you, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "uniq_ruka_rd_o_12",
+        "text": "Halt secured. Checking perimeter sightlines.",
+        "stance": "Wary"
+      }
+    ],
+    "character.ruka.road.reply": [
+      {
+        "id": "uniq_ruka_rd_r_01",
+        "text": "Right. Supplies and weapon checks first.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "uniq_ruka_rd_r_02",
+        "text": "Sheathing steel clean past the guards. Eyes forward.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_ruka_rd_r_03",
+        "text": "Good march. Whole warband arrived standing.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_rd_r_04",
+        "text": "Covering rear rank till we're settled inside.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_ruka_rd_r_05",
+        "text": "Glad walking beside steady fighters, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_rd_r_06",
+        "text": "Taking first watch while packs come down.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.ruka.afterbattle.open": [
+      {
+        "id": "uniq_ruka_ab_o_01",
+        "text": "Stood our ground and broke {enemy} clean. Nobody left in the dirt.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_ab_o_02",
+        "text": "Shorn horns didn't slow this blade against {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ruka_ab_o_03",
+        "text": "Survived AND won. Better lesson than dying stubbornly for pride.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_ab_o_04",
+        "text": "Check every comrade right now! Nobody gets abandoned unconscious like I was!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_ab_o_05",
+        "text": "Disarm downed fighters from {enemy} before turning backs.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ruka_ab_o_06",
+        "text": "{enemy} mistook restraint for weakness and paid in blood.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_ab_o_07",
+        "text": "Scan the high ground in case {enemy} had second-rank runners.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ruka_ab_o_08",
+        "text": "Fierce, disciplined work beside me, {listener}. True warrior craft.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_ruka_ab_o_09",
+        "text": "Blood's warm and the line held unbroken. Good scrap.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_ab_o_10",
+        "text": "Strip usable steel and kits off {enemy}, leave trash weight behind.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_ab_o_11",
+        "text": "{enemy} hit hard, and our shield wall hit harder.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ruka_ab_o_12",
+        "text": "Bind cuts fast so we march off ready for another test.",
+        "stance": "Wary"
+      }
+    ],
+    "character.ruka.afterbattle.reply": [
+      {
+        "id": "uniq_ruka_ab_r_01",
+        "text": "Clean victory, and every one of ours still breathes.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "uniq_ruka_ab_r_02",
+        "text": "Watching the ridge line while medics wrap cuts.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_ruka_ab_r_03",
+        "text": "Earned every inch of that ground against {enemy}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_ab_r_04",
+        "text": "Clearing weapons off {enemy} so nobody crawls up armed.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_ruka_ab_r_05",
+        "text": "Honoured holding flank beside you, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_ruka_ab_r_06",
+        "text": "No reckless chasing broke our ranks. Solid discipline.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_ab_r_07",
+        "text": "Wiping my blade clean and checking straps.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_ab_r_08",
+        "text": "Perimeter's quiet. Finish patching.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ruka_ab_r_09",
+        "text": "Every victory here builds honour nobody can saw off.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_ab_r_10",
+        "text": "Ready to march once wounds are bound.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.ruka.patching.open": [
+      {
+        "id": "uniq_ruka_pat_o_01",
+        "text": "Wrap it firm, {listener}. Shek hide takes stitches without complaint.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_pat_o_02",
+        "text": "Waking up patched beats waking up shorn and disgraced. Thank you, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_pat_o_03",
+        "text": "Deep cut, clean parry trade. Tie it tight and hand back my hilt.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_pat_o_04",
+        "text": "No fuss needed. Bind the bleeding so I hold my post.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_pat_o_05",
+        "text": "Glad fighting with comrades who mend their fallen instead of shaming 'em.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_pat_o_06",
+        "text": "Pull the knot snug, {listener}. Won't flinch.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_pat_o_07",
+        "text": "Scars earned keeping our line intact are scars worn proud.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_pat_o_08",
+        "text": "Appreciate steady care, {listener}. Ready to stand.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_pat_o_09",
+        "text": "Barely slowed my reach. Good wrapping.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_pat_o_10",
+        "text": "Standing back in formation now.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.ruka.patching.reply": [
+      {
+        "id": "uniq_ruka_pat_r_01",
+        "text": "Hold steady, {listener}. Nobody in this warband bleeds out abandoned.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ruka_pat_r_02",
+        "text": "Clamping your cracked plating firm, {listener}. Iron comrades get full care too.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_ruka_pat_r_03",
+        "text": "Binding that cut tight, {listener}. Living to fight again carries no shame.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ruka_pat_r_04",
+        "text": "Sealing your oil line clean, {listener}. Strong frame.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_ruka_pat_r_05",
+        "text": "Fought fiercely out there, {listener}. Rest while I tie this off.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_pat_r_06",
+        "text": "Pulling gauze snug over the gash. Breathe steady.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ruka_pat_r_07",
+        "text": "Torque locked on your shoulder plate, {listener}. Test it slow.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_ruka_pat_r_08",
+        "text": "As long as I stand, injured squadmates come home whole, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_pat_r_09",
+        "text": "Clean field wrap. Keep weight off it a stretch.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ruka_pat_r_10",
+        "text": "Mended. Rise when steady, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.ruka.grief.open": [
+      {
+        "id": "uniq_ruka_grf_o_01",
+        "text": "Walked away once when comrades died, and losing {dead} wakes that whole weight.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ruka_grf_o_02",
+        "text": "{dead} fell fighting beside us with unbroken honour.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ruka_grf_o_03",
+        "text": "No elder's song matches what {dead} proved on bloodied ground.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ruka_grf_o_04",
+        "text": "Wish my blade had reached {dead}'s flank one heartbeat sooner.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ruka_grf_o_05",
+        "text": "We don't throw our lives away grieving {dead}; we live and conquer for them.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ruka_grf_o_06",
+        "text": "{dead}'s name stays carved into this warband's spine.",
+        "stance": "Somber"
+      }
+    ],
+    "character.ruka.grief.reply": [
+      {
+        "id": "uniq_ruka_grf_r_01",
+        "text": "Stand firm beside me, {listener}. {dead} earned warriors who endure.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ruka_grf_r_02",
+        "text": "Every strike we land ahead carries {dead}'s honour forward.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ruka_grf_r_03",
+        "text": "Heavy loss losing {dead}, {listener}. Close ranks tight.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ruka_grf_r_04",
+        "text": "{dead} never yielded an inch for this crew. Neither will we.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ruka_grf_r_05",
+        "text": "Grieve for {dead} honest, then check your steel, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ruka_grf_r_06",
+        "text": "Carrying {dead}'s memory cleanly down every road.",
+        "stance": "Somber"
+      }
+    ],
+    "character.ruka.crime.open": [
+      {
+        "id": "uniq_ruka_crm_o_01",
+        "text": "Put that back! Skulking theft stains a warrior's hands!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_o_02",
+        "text": "Hold your blade! Striking innocents holds zero Shek honour!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Violence"
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_o_03",
+        "text": "Step back outside! Sneaking behind closed doors is coward's work!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Trespassing"
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_o_04",
+        "text": "Drop those slaver irons or lose the arms holding 'em!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_o_05",
+        "text": "Enough! That's {crime} in plain sight!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ruka_crm_o_06",
+        "text": "Don't drag our hard-earned name into mud over {crime}, {listener}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_o_07",
+        "text": "Hundred Guardians in {town} cleave skulls open for {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_o_08",
+        "text": "Stand still and answer for {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      }
+    ],
+    "character.ruka.crime.reply": [
+      {
+        "id": "uniq_ruka_crm_r_01",
+        "text": "Zero honour in getting netted like thieves over {crime}. Move clean, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_r_02",
+        "text": "Keep weapons sheathed unless guards force our hand!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_r_03",
+        "text": "Take disgrace over {crime} far away from my path!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_r_04",
+        "text": "Sentries already turned this way. Clear {town}'s square steady.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_r_05",
+        "text": "Settle mistakes later; get the squad clear of harpoons first.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_ruka_crm_r_06",
+        "text": "Walk straight and hold discipline.",
+        "stance": "Wary"
+      }
+    ],
+    "character.ruka.combat.taunt": [
+      {
+        "id": "uniq_ruka_taunt_01",
+        "text": "Shorn horns, unbroken steel! Come test me!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ruka_taunt_02",
+        "text": "My honour lives in this edge, not bone crowns!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ruka_taunt_03",
+        "text": "{enemy} brought soft spines against Shek iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ruka_taunt_04",
+        "text": "Not yielding this ground while breath remains!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_taunt_05",
+        "text": "Stand and face a real warrior!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ruka_taunt_06",
+        "text": "{enemy} misjudged a hornless fighter badly!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ruka_taunt_07",
+        "text": "Clean cut! Next swing cleaves deeper!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ruka_taunt_08",
+        "text": "You won't touch a single comrade behind my guard!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_taunt_09",
+        "text": "Did {enemy} think shorn horns meant a dull blade?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ruka_taunt_10",
+        "text": "Break against this line!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ruka_taunt_11",
+        "text": "Every strike reclaims my standing!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ruka_taunt_12",
+        "text": "Weak guard! Down you go!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.ruka.combat.ally_down": [
+      {
+        "id": "uniq_ruka_ad_01",
+        "text": "{subject} fell! Never leaving a comrade unconscious on the field!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ruka_ad_02",
+        "text": "Get back from {subject} or taste Shek steel!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ruka_ad_03",
+        "text": "{subject} lost a limb! Bind that bleeding right now!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ruka_ad_04",
+        "text": "{subject}'s metal limb sheared clean! Guard their frame!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_ruka_ad_05",
+        "text": "Planting my guard directly over {subject}! Medic, move!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ruka_ad_06",
+        "text": "Repair kit to {subject}! I've got the front!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_ruka_ad_07",
+        "text": "Nobody dies abandoned while Ruka stands! Cover {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ruka_ad_08",
+        "text": "Close shield wall round {subject} immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ruka_ad_09",
+        "text": "Strike me before laying another blade on {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ruka_ad_10",
+        "text": "Hold firm over {subject}!",
+        "stance": "Wary"
+      }
+    ],
+    "character.ruka.intro.give": [
+      {
+        "id": "uniq_ruka_int_g_01",
+        "text": "I'm Ruka. Shorn of horns in Squin, never shorn of steel.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_int_g_02",
+        "text": "Name's Ruka. Judge me by my blade, not Shek custom.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_int_g_03",
+        "text": "Call me Ruka. Peaceful road if you walk straight.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_int_g_04",
+        "text": "Ruka. Warrior of an outsider crew that fights with honour.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_int_g_05",
+        "text": "I'm Ruka. Keep weapons rested and pass safe.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_int_g_06",
+        "text": "Ruka here. Fair meeting on rough ground.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.ruka.intro.reply": [
+      {
+        "id": "uniq_ruka_int_r_01",
+        "text": "Ruka. Well met, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_int_r_02",
+        "text": "I'm Ruka, {listener}. Respect to anyone surviving these roads clean.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_int_r_03",
+        "text": "Call me Ruka, {listener}. Watch the low passes ahead for raiders.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ruka_int_r_04",
+        "text": "Name's Ruka. Walk with honour, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_int_r_05",
+        "text": "Fair travels to your warband, {listener}. I'm Ruka.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_int_r_06",
+        "text": "Ruka here, {listener}. Safe miles.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.ruka.any": [
+      {
+        "id": "uniq_ruka_any_01",
+        "text": "Honour earned beside loyal comrades outweighs empty titles.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ruka_any_02",
+        "text": "Heavy steel stays light when discipline holds.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_any_03",
+        "text": "Watching flanks steady. Survival and victory walk together.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ruka_any_04",
+        "text": "Left Squin's shame behind; only forward road counts now.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_any_05",
+        "text": "Clean footing, balanced guard, clear eyes.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ruka_any_06",
+        "text": "This warband fights smarter than old elders ever taught.",
+        "stance": "Reassuring"
+      }
+    ]
+  }
+}

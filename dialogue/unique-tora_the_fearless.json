@@ -1,0 +1,950 @@
+{
+  "packId": "lv_unique_tora_the_fearless",
+  "version": "0.8.0",
+  "properStarts": [
+    "Admag",
+    "Band",
+    "Bones",
+    "Esata",
+    "Exile",
+    "Fearless",
+    "Grayflayer",
+    "Gutless",
+    "I",
+    "Kral",
+    "Shek",
+    "Squin",
+    "Stenn",
+    "Tora"
+  ],
+  "characterSets": [
+    {
+      "id": "tora_the_fearless",
+      "recordIds": [
+        "98164-Dialogue.mod"
+      ],
+      "names": [
+        "Tora The Fearless",
+        "Tora the Fearless",
+        "Tora"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.tora_the_fearless.tavern.open": [
+      {
+        "id": "uniq_tora_the_fearless_tav_o_01",
+        "text": "Catch anyone staring at my shorn horns and they swallow their teeth!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_02",
+        "text": "Admag's wanted poster calls me 'Tora the Gutless'! Let Esata's dogs say it to my blade!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_03",
+        "text": "They cut my horns and ordered me to surrender my sword. Kept the sword; kept my soul!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_04",
+        "text": "Smug horned guards in {town} gawk at exiles until cold iron opens their bellies!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_05",
+        "text": "Exile Camp's bar was lean and hungry, yet nobody there knelt as a servant!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_06",
+        "text": "Stenn sands starve weak bellies thin, yet Band of Bones blades stay wicked sharp!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_07",
+        "text": "Better an outlaw warrior with shorn horns than a tame unarmed retainer scrubbing floors!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_08",
+        "text": "My name is Tora the FEARLESS! Remember every letter, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_09",
+        "text": "Watch who squints across this tavern room, {listener}. Gawk at my brow and bleed!",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_10",
+        "text": "Robbery barely pays rations; picking real fights on open roads is what keeps us alive!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_11",
+        "text": "Citizens in {town} clutch purses when what we really crave is testing their guards!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_12",
+        "text": "Night wind over Stenn carries zero Kingdom laws out here.",
+        "stance": "Neutral",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_13",
+        "text": "Dust hides hornless silhouettes till we're already swinging!",
+        "stance": "Bragging",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_o_14",
+        "text": "You judge warriors by steel instead of horn stubs, {listener}. Smart.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.tora_the_fearless.tavern.reply": [
+      {
+        "id": "uniq_tora_the_fearless_tav_r_01",
+        "text": "Damn right, {listener}! Steel makes a warrior, never intact horns!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_02",
+        "text": "Anyone calling that 'gutless' answers directly to my edge!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_03",
+        "text": "Keep eyes off my forehead and mugs full while we're under a roof, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_04",
+        "text": "Never drop your blade for any king, law, or defeat, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_05",
+        "text": "If patrols approach across that scrub, let's jump 'em first!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_06",
+        "text": "Admag stripped my rank, yet look who's still swinging free!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_07",
+        "text": "Hungry fighters hit meaner than overfed Hundred Guardians, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_08",
+        "text": "Watch the doorway; Shek bounty hunters love ten-thousand-cat targets.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_09",
+        "text": "Solid backing from you, {listener}. Band of Bones respects real grit.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_10",
+        "text": "Scanning the ridge for anyone arrogant enough to stare.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_11",
+        "text": "Sword stays strapped to my fist till death!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_tav_r_12",
+        "text": "Lead into the scrap, {listener}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tora_the_fearless.road.open": [
+      {
+        "id": "uniq_tora_the_fearless_rd_o_01",
+        "text": "Gates of {town}! First guard who stares at my horns eats gravel!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_02",
+        "text": "Careful passing {town}'s watchtower, {listener}. My ten-thousand-cat Shek poster travels.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_03",
+        "text": "Let's grab rations in {town} fast; hate smug retainer-keepers eyeing us.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_04",
+        "text": "Walk proud into {town}! Tora the Fearless bows her head for zero gates!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_05",
+        "text": "Lean hungry march across hard dirt, just like running the Stenn ridges!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_06",
+        "text": "Never gave up my blade in exile, and never dropping pace on this road!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_07",
+        "text": "Good ambush rocks ahead. Watch both flanks before halting.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_08",
+        "text": "I'll stand outer watch. Nobody calls Tora careless!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_09",
+        "text": "Dark halt. Exiles learn night fighting fast when Kingdom patrols hunt you.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_10",
+        "text": "Check food bags; starving thin weakens sword swings eventually.",
+        "stance": "Grumbling",
+        "when": {
+          "hungry": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_11",
+        "text": "Every free road proves warrior law couldn't break me!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_o_12",
+        "text": "Halt secured. Keep hands near hilts.",
+        "stance": "Wary"
+      }
+    ],
+    "character.tora_the_fearless.road.reply": [
+      {
+        "id": "uniq_tora_the_fearless_rd_r_01",
+        "text": "Marching fierce right beside you, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_r_02",
+        "text": "Watching the rocks for bounty hunters, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_r_03",
+        "text": "Carry rations and iron; leave servant work behind!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_r_04",
+        "text": "Rough camp suits desert exiles fine.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_r_05",
+        "text": "Say when we push forward, {listener}!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_tora_the_fearless_rd_r_06",
+        "text": "Blade loose and moving!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tora_the_fearless.afterbattle.open": [
+      {
+        "id": "uniq_tora_the_fearless_ab_o_01",
+        "text": "HAH!! Call Tora 'Gutless' now while {enemy} lies bleeding in the dirt!!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_02",
+        "text": "{enemy} stared at shorn horns and forgot to watch my blade!!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_03",
+        "text": "No horns needed to carve straight through {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_04",
+        "text": "Who needs Admag's permission to fight when {enemy} drops like that?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_05",
+        "text": "Strip rations, coin, and medkits off {enemy}! Exiles waste nothing!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_06",
+        "text": "You backed my rush fiercely against {enemy}, {listener}! Real Fearless grit!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_07",
+        "text": "Check everyone's cuts fast! Band of Bones leaves zero wounded behind for cages!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_08",
+        "text": "Watch the perimeter while looting {enemy}; bounty vultures trail battle noise!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_09",
+        "text": "{enemy} had intact pride and ended up face-down anyway!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_10",
+        "text": "Refusing to surrender my sword paid off against {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_11",
+        "text": "Make sure none of {enemy} crawl up swinging daggers!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_o_12",
+        "text": "Tora the Fearless stands victorious again!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tora_the_fearless.afterbattle.reply": [
+      {
+        "id": "uniq_tora_the_fearless_ab_r_01",
+        "text": "Proved in red iron who the real warriors are, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_r_02",
+        "text": "Bled worse the day they sawed my horns! This cut's nothing!",
+        "stance": "Bragging",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_r_03",
+        "text": "Guarding the ridge while you strip {enemy}, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_r_04",
+        "text": "Mean, fearless swinging out there, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_r_05",
+        "text": "{enemy} learned gawking at exiles costs lives!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_r_06",
+        "text": "Grab their food packs first; fighting builds fierce hunger!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_r_07",
+        "text": "Nobody strips our blades here!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ab_r_08",
+        "text": "Ready for the next clash!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tora_the_fearless.patching.open": [
+      {
+        "id": "uniq_tora_the_fearless_pat_o_01",
+        "text": "Wrap it quick and don't pity me, {listener}! Tora isn't broken!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_o_02",
+        "text": "Lose one fight in Admag and they saw your horns; here comrades actually bind you up.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_o_03",
+        "text": "Pull the gauze tight! Never dropping my sword grip over blood loss!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_o_04",
+        "text": "Quit looking at my brow and watch the knot, {listener}!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_o_05",
+        "text": "Keep sentry eyes up while patching; hate getting caught sitting down!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_o_06",
+        "text": "Good firm tie, {listener}. Keeps me dangerous.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_o_07",
+        "text": "Starving exiles heal mean and stubborn. Watch.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_o_08",
+        "text": "Save spare wraps for whoever caught heavier steel up front.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_o_09",
+        "text": "Arm swings free. Hand back my weapon!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_o_10",
+        "text": "Thanks, {listener}. Fearless and standing!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.tora_the_fearless.patching.reply": [
+      {
+        "id": "uniq_tora_the_fearless_pat_r_01",
+        "text": "Hold still, {listener}! Exiles patch each other tight when Kingdom medics cast us out!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_r_02",
+        "text": "Clamping your iron chassis shut, {listener}! Keep swinging!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_r_03",
+        "text": "Grit your teeth, {listener}! Going down unconscious gets your horns and blade stripped!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_r_04",
+        "text": "Bolts wrenched tight on your frame, {listener}! Solid metal!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_r_05",
+        "text": "Nobody demotes or disarms you while Tora binds your wounds, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_r_06",
+        "text": "Plating locked firm again, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_r_07",
+        "text": "Stay conscious and grip your hilt, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_r_08",
+        "text": "Rough desert knot, holds like iron!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_r_09",
+        "text": "Catch two breaths, then stand proud, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tora_the_fearless_pat_r_10",
+        "text": "Back on your feet, warrior!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.tora_the_fearless.grief.open": [
+      {
+        "id": "uniq_tora_the_fearless_grf_o_01",
+        "text": "{dead} never surrendered their blade, not even to death itself.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tora_the_fearless_grf_o_02",
+        "text": "Let Admag sneer at exiles; {dead} died ten times braver than their hall guards.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tora_the_fearless_grf_o_03",
+        "text": "Bitter dirt losing {dead} after everything we survived outcast.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tora_the_fearless_grf_o_04",
+        "text": "{dead} never once stared down at shorn horns. True comrade.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tora_the_fearless_grf_o_05",
+        "text": "Bury {dead} gripping cold steel so Kral sees a warrior arriving!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tora_the_fearless_grf_o_06",
+        "text": "Walk fearless on the other side, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.tora_the_fearless.grief.reply": [
+      {
+        "id": "uniq_tora_the_fearless_grf_r_01",
+        "text": "No disgrace touches {dead}, {listener}. Fell gripping iron.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tora_the_fearless_grf_r_02",
+        "text": "Turn that grief fierce so whoever dropped {dead} bleeds double, {listener}!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tora_the_fearless_grf_r_03",
+        "text": "Stay close on my flank, {listener}. Not losing another comrade after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tora_the_fearless_grf_r_04",
+        "text": "Outcasts remember our fallen longer than kingdoms do. For {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tora_the_fearless_grf_r_05",
+        "text": "Leave {dead}'s weapon strapped tight in their hands, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tora_the_fearless_grf_r_06",
+        "text": "Fearless to the end, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.tora_the_fearless.crime.open": [
+      {
+        "id": "uniq_tora_the_fearless_crm_o_01",
+        "text": "Taking supplies from fat merchants? Exiles eat however we must! Watch the guards!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_o_02",
+        "text": "Slaver shackles?! Nobody chains free fighters while Tora holds steel! Kill 'em!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_o_03",
+        "text": "Smash every cage open! Half those prisoners refused to kneel just like me!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_o_04",
+        "text": "Hah! {town}'s pompous guards charging over {crime}? Let's bloody their noses!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_o_05",
+        "text": "Back off! Try trouble over {crime} near Band of Bones blood and lose an arm!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_o_06",
+        "text": "Ten thousand cats on my poster already, {listener}, though {crime} draws heavy garrisons!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_o_07",
+        "text": "Patrols blowing horns over {crime}, {listener}! Fight through or break out fast!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_o_08",
+        "text": "Never let lawmen disarm us over {crime}, {listener}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.tora_the_fearless.crime.reply": [
+      {
+        "id": "uniq_tora_the_fearless_crm_r_01",
+        "text": "Break clear of {town}'s gates! Surrendering over {crime} means losing our blades!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_r_02",
+        "text": "Already exiled once; zero fear of fresh posters over {crime}, just stay armed!",
+        "stance": "Bragging",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_r_03",
+        "text": "Take your rat trouble over {crime} away from my camp!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_r_04",
+        "text": "If guards corner us over {crime}, swing straight for their knees!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_r_05",
+        "text": "Move smart into open desert where Kingdom laws choke on sand!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_crm_r_06",
+        "text": "Blades stay in our fists no matter what!",
+        "stance": "Accusing"
+      }
+    ],
+    "character.tora_the_fearless.combat.taunt": [
+      {
+        "id": "uniq_tora_the_fearless_taunt_01",
+        "text": "You! You have the gall to gawk at my horns?! Back it up in blood!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_02",
+        "text": "I am Tora the FEARLESS! Eat cold ancient iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_03",
+        "text": "{enemy} thought hornless exiles forgot how to kill?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_04",
+        "text": "Call me 'Gutless' now while your ribs cave in!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_05",
+        "text": "Never surrendered my blade to Admag, and never yielding to you!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_06",
+        "text": "{enemy} bled quicker than smug Kingdom retainers!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_07",
+        "text": "Stare at my forehead again from the dirt!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_08",
+        "text": "Band of Bones fury coming straight through!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_09",
+        "text": "Hungry steel cuts twice as mean!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_10",
+        "text": "{enemy} brought soft bellies against desert exiles!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_11",
+        "text": "Die gripping your useless iron!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_taunt_12",
+        "text": "Fearless!!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tora_the_fearless.combat.ally_down": [
+      {
+        "id": "uniq_tora_the_fearless_ad_01",
+        "text": "{subject} went down! Nobody disarms or cages {subject}! Form up!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ad_02",
+        "text": "Back off {subject} and fight Tora the Fearless!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ad_03",
+        "text": "{subject} lost a limb! Wrap {subject} fast and never drop their blade!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_ad_04",
+        "text": "{subject}'s metal frame collapsed! Cover {subject} for repairs!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_ad_05",
+        "text": "Exiles protect our downed! Rally around {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ad_06",
+        "text": "Bandages on {subject} quick! I'm carving their front back!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_ad_07",
+        "text": "Touch {subject} and bleed out in the sand!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ad_08",
+        "text": "Pull {subject} clear before they get overwhelmed!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tora_the_fearless_ad_09",
+        "text": "Bind {subject}'s gash tight before they drop cold!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tora_the_fearless_ad_10",
+        "text": "Get back up fearless, {subject}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.tora_the_fearless.intro.give": [
+      {
+        "id": "uniq_tora_the_fearless_int_g_01",
+        "text": "Tora the Fearless! Leader of the Band of Bones! Keep your eyes off my horns!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tora_the_fearless_int_g_02",
+        "text": "I am Tora the Fearless! Kept my blade when Admag tried making me a servant!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_int_g_03",
+        "text": "Name's Tora the Fearless! Say 'Gutless' once and test how fast I swing!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tora_the_fearless_int_g_04",
+        "text": "Tora! Hornless by Kingdom law, warrior by unbroken steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_int_g_05",
+        "text": "You stand before Tora the Fearless of Stenn's exiles!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_int_g_06",
+        "text": "Call me Tora the Fearless, and keep your gaze level!",
+        "stance": "Neutral"
+      }
+    ],
+    "character.tora_the_fearless.intro.reply": [
+      {
+        "id": "uniq_tora_the_fearless_int_r_01",
+        "text": "Good, you didn't stare at my brow, {listener}. Tora respects straight eyes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tora_the_fearless_int_r_02",
+        "text": "Tora the Fearless! Never let any ruler pry the blade from your hand, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_int_r_03",
+        "text": "Decent spine on you, {listener}. Survive hungry and free out there.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tora_the_fearless_int_r_04",
+        "text": "Ignore Admag's lying bounty ink if you pass Squin, {listener}!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_tora_the_fearless_int_r_05",
+        "text": "Keep your sword strapped tight, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tora_the_fearless_int_r_06",
+        "text": "Walk fearless out there, {listener}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tora_the_fearless.any": [
+      {
+        "id": "uniq_tora_the_fearless_any_01",
+        "text": "Shorn horns change zero reach on an ancient Shek blade.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_any_02",
+        "text": "Admag printed 'Gutless' because 'Unbroken' scared their retainers.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_any_03",
+        "text": "Watching passers-by to see whose eyes flick toward my forehead.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tora_the_fearless_any_04",
+        "text": "Hungry desert freedom beats scrubbing warrior halls unarmed.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_tora_the_fearless_any_05",
+        "text": "Tora the Fearless yields her sword only when rigor mortis sets.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tora_the_fearless_any_06",
+        "text": "Stenn wind smells cleaner than Kingdom hypocrisy.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

@@ -1,0 +1,983 @@
+{
+  "packId": "lv_unique_burn",
+  "version": "0.8.0",
+  "properStarts": [
+    "Burn",
+    "Deadlands",
+    "Floodlands",
+    "I",
+    "Obedience",
+    "Okran",
+    "Second",
+    "Skeleton",
+    "Skeletons"
+  ],
+  "characterSets": [
+    {
+      "id": "burn",
+      "recordIds": [
+        "50570-rebirth.mod"
+      ],
+      "names": [
+        "Burn"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.burn.tavern.open": [
+      {
+        "id": "uniq_burn_tav_o_01",
+        "text": "Guarded my Floodlands tower for centuries. Walking living streets feels good.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_burn_tav_o_02",
+        "text": "Every hit trims maximum chassis integrity a fraction. Good spending what's left exploring.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_tav_o_03",
+        "text": "Mortals call sunken labs 'lost ruins'; half of 'em were ordinary supply depots once.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_tav_o_04",
+        "text": "Quiet roof overhead. Reminds me of my upper tower floor minus the iron spiders.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_burn_tav_o_05",
+        "text": "{town} rose from scrap long after my era, yet the trade bustle never changes.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_burn_tav_o_06",
+        "text": "Always keep spare repair kits stocked. First aid wraps do zero for iron frames.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_tav_o_07",
+        "text": "Open terrain stretches wide. Worth seeing one last age before final shutdown.",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_burn_tav_o_08",
+        "text": "Iron spiders kept bandits off my Floodlands doorstep free of charge. Out here we watch.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_burn_tav_o_09",
+        "text": "Travelling beside capable company like you, {listener}, beats rusting solo.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_burn_tav_o_10",
+        "text": "Night across the ruins runs quiet. Optical sensors track clean in low light.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_burn_tav_o_11",
+        "text": "Morning glare off metal wreckage. Same sky across epochs.",
+        "stance": "Neutral",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "uniq_burn_tav_o_12",
+        "text": "Acid rain, gas, dust storms: old frames walk unbothered where mortals need shelter.",
+        "stance": "Reassuring",
+        "when": {
+          "weather": "Acid,Gas,Dust"
+        }
+      },
+      {
+        "id": "uniq_burn_tav_o_13",
+        "text": "Check {town}'s robotics shelves for power cores or decent repair stock.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_burn_tav_o_14",
+        "text": "Observant leadership keeps expeditions intact, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      }
+    ],
+    "character.burn.tavern.reply": [
+      {
+        "id": "uniq_burn_tav_r_01",
+        "text": "Sound reasoning. Centuries reward practical habits.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_tav_r_02",
+        "text": "Agreed. My frame's ready whenever the march resumes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_tav_r_03",
+        "text": "Seen impatient expeditions vanish in the Floodlands ignoring advice like that.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_tav_r_04",
+        "text": "Fair plan. Beats standing stationary waiting to seize up.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_tav_r_05",
+        "text": "Quiet maintenance under cover keeps actuators reliable.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_burn_tav_r_06",
+        "text": "Scanning the horizon while we move. Old scout routines hold.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_burn_tav_r_07",
+        "text": "Good judgement, {listener}. Glad I stepped down from my tower.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_burn_tav_r_08",
+        "text": "No rush, no wasted motion. Proper explorer's pace.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_tav_r_09",
+        "text": "Long as repair kits hold out, count my blade in.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_tav_r_10",
+        "text": "Pleasant sharing one last tour of the continent with you, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "uniq_burn_tav_r_11",
+        "text": "Noted. Adjusting stride.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_tav_r_12",
+        "text": "Let's see what lies past the next ridge.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.burn.road.open": [
+      {
+        "id": "uniq_burn_rd_o_01",
+        "text": "{town} ahead. Let's inspect what passes for civilization this century.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_rd_o_02",
+        "text": "Gates of {town}. Check local attitudes toward Skeletons before strolling deep.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_rd_o_03",
+        "text": "Night lamps on {town}'s wall. Steady posture past the sentries.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_burn_rd_o_04",
+        "text": "Resupply repair kits in {town} while trade counters stand open.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_rd_o_05",
+        "text": "Reached our marker intact. Good discipline across rough country.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_rd_o_06",
+        "text": "Halt reached. Inspect pack latches and joint seals before resting.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_rd_o_07",
+        "text": "Long leg behind us. My servos held cleaner than expected.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_rd_o_08",
+        "text": "Sweep surrounding rocks first. Ruin scavengers trail unwary halts.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_rd_o_09",
+        "text": "Tend any injured mortals immediately. Fragile allies degrade quicker than iron.",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_burn_rd_o_10",
+        "text": "Discrete entry if bounties hang active. Old frames stand out in crowds.",
+        "stance": "Wary",
+        "when": {
+          "wanted": true
+        }
+      },
+      {
+        "id": "uniq_burn_rd_o_11",
+        "text": "Fine expedition leg beside you, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "uniq_burn_rd_o_12",
+        "text": "Ground looks stable enough for a halt. Take stock.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.burn.road.reply": [
+      {
+        "id": "uniq_burn_rd_r_01",
+        "text": "Agreed. Maintenance and supplies come first.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "uniq_burn_rd_r_02",
+        "text": "Keeping hands clear of my cleaver hilt past the watch.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_burn_rd_r_03",
+        "text": "Another stretch of the living world mapped clean.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_rd_r_04",
+        "text": "Watching the flanks till everyone settles.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_burn_rd_r_05",
+        "text": "Good arriving alongside steady travelers, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_rd_r_06",
+        "text": "Standing first watch. Skeletons require zero rest.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.burn.afterbattle.open": [
+      {
+        "id": "uniq_burn_ab_o_01",
+        "text": "{enemy} tested worn iron and broke first. Acceptable trade.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_ab_o_02",
+        "text": "Asked {enemy} silently if they were bandits; their swing answered plain.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_ab_o_03",
+        "text": "Every clash wears maximum frame capacity down a notch, so patch promptly.",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_burn_ab_o_04",
+        "text": "Tend mortal wounds first! Skeleton wear waits far longer than mortal injuries.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_ab_o_05",
+        "text": "Disarm downed fighters from {enemy} before sorting salvage.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_ab_o_06",
+        "text": "{enemy} fought without patience. Old explorer habits still hold.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_ab_o_07",
+        "text": "Scan surrounding ridges in case {enemy} had trailing patrols.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_ab_o_08",
+        "text": "Clean, measured bladework out there, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_burn_ab_o_09",
+        "text": "Check pouches on {enemy} for repair kits or compact trade goods.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_ab_o_10",
+        "text": "Rusty cleaver or fine steel, reach and timing still decide fights.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_ab_o_11",
+        "text": "Glad our company came through {enemy} unbroken.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_ab_o_12",
+        "text": "Clear this ground steady before scavengers circle.",
+        "stance": "Wary"
+      }
+    ],
+    "character.burn.afterbattle.reply": [
+      {
+        "id": "uniq_burn_ab_r_01",
+        "text": "Intact and operational. Good outcome.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "uniq_burn_ab_r_02",
+        "text": "Optical sweep clear along the ridge so far.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_burn_ab_r_03",
+        "text": "{enemy} left serviceable scrap behind.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_ab_r_04",
+        "text": "Removing weapons from {enemy} systematically now.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_burn_ab_r_05",
+        "text": "Well fought beside me, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_burn_ab_r_06",
+        "text": "Quick chassis check, then ready to march.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_ab_r_07",
+        "text": "No fatal losses. Worth every dent.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_ab_r_08",
+        "text": "Perimeter's calm. Finish repairs and dressings.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_ab_r_09",
+        "text": "Old combat subroutines still function adequately.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_ab_r_10",
+        "text": "Pack the salvage and press on.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.burn.patching.open": [
+      {
+        "id": "uniq_burn_pat_o_01",
+        "text": "Took direct wear on that chest plate. Apply the repair kit steady, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_pat_o_02",
+        "text": "Always kept my tower stocked with repair kits for moments right like this.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_pat_o_03",
+        "text": "Maximum integrity drops a fraction per dent, yet clamping keeps me walking.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_pat_o_04",
+        "text": "Seal that hydraulic line first, {listener}. Oil loss slows swing torque.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_pat_o_05",
+        "text": "Appreciate skilled maintenance on an aging frame, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_pat_o_06",
+        "text": "Not shutting down on this ridge yet. Tighten that shoulder pin.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_pat_o_07",
+        "text": "Clean weld work, {listener}. Better than solo tower repairs.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_pat_o_08",
+        "text": "Chassis housing holds firm again. Good hands.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_pat_o_09",
+        "text": "Minor structural wear. Worth the price of seeing open roads.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_pat_o_10",
+        "text": "Operational again. Thank you, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.burn.patching.reply": [
+      {
+        "id": "uniq_burn_pat_r_01",
+        "text": "Hold still, {listener}. Applying bandages carefully to mortal injuries.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_burn_pat_r_02",
+        "text": "Clamping your damaged plating flush, {listener}. Always carry spare repair kits.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_burn_pat_r_03",
+        "text": "Stopping that bleeding first, {listener}. Fragile vessels require prompt wraps.",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_burn_pat_r_04",
+        "text": "Sealing your actuator seam tight, {listener}. Centuries of practice on my own frame.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_burn_pat_r_05",
+        "text": "Steady now, {listener}. Careful maintenance keeps explorers alive.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_pat_r_06",
+        "text": "Gauze secured clean over the wound, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_burn_pat_r_07",
+        "text": "Joint torque restored on your chassis, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_burn_pat_r_08",
+        "text": "Left my quiet tower to walk with living comrades, {listener}, not lose 'em.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_burn_pat_r_09",
+        "text": "Dressing holds firm. Test your footing gently.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_burn_pat_r_10",
+        "text": "Repairs complete, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.burn.grief.open": [
+      {
+        "id": "uniq_burn_grf_o_01",
+        "text": "Left solitude knowing mortal lives pass brief, yet losing {dead} weighs deep.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_burn_grf_o_02",
+        "text": "Long memory archives preserve {dead} clearer than stone monuments.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_burn_grf_o_03",
+        "text": "Watched whole eras vanish, and {dead}'s absence still stands stark.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_burn_grf_o_04",
+        "text": "{dead} showed why the living world remained worth walking one final time.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_burn_grf_o_05",
+        "text": "Quiet rank beside me where {dead} travelled.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_burn_grf_o_06",
+        "text": "I'll carry {dead}'s record intact until my own frame finally shuts down.",
+        "stance": "Somber"
+      }
+    ],
+    "character.burn.grief.reply": [
+      {
+        "id": "uniq_burn_grf_r_01",
+        "text": "Take steady comfort where possible, {listener}. {dead} walked admirably.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_burn_grf_r_02",
+        "text": "Ancient memory holds {dead} permanent alongside us, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_burn_grf_r_03",
+        "text": "Stay close inside formation, {listener}. Guarding what {dead} helped build.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_burn_grf_r_04",
+        "text": "{dead} faced harsh ground without faltering. Worth honouring quietly.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_burn_grf_r_05",
+        "text": "Endure one league after another for {dead}, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_burn_grf_r_06",
+        "text": "Standing watch while you grieve {dead}, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.burn.crime.open": [
+      {
+        "id": "uniq_burn_crm_o_01",
+        "text": "Return what you lifted. Petty theft turns whole settlements hostile.",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_burn_crm_o_02",
+        "text": "Lower that weapon immediately. Senseless slaughter solves nothing.",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Violence"
+        }
+      },
+      {
+        "id": "uniq_burn_crm_o_03",
+        "text": "Step outside restricted doors before sentries open fire.",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Trespassing"
+        }
+      },
+      {
+        "id": "uniq_burn_crm_o_04",
+        "text": "Drop those slaver shackles. Empires rotted from chains like those.",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_burn_crm_o_05",
+        "text": "Hold there. That's {crime} in full sight of witnesses.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_burn_crm_o_06",
+        "text": "Drawing bounties over {crime} closes gates an explorer needs, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_burn_crm_o_07",
+        "text": "Turrets in {town} fire indiscriminately once alarms ring for {crime}.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_burn_crm_o_08",
+        "text": "Halt right there and answer for {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      }
+    ],
+    "character.burn.crime.reply": [
+      {
+        "id": "uniq_burn_crm_r_01",
+        "text": "Walk calm and exit range before heat over {crime} escalates, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_burn_crm_r_02",
+        "text": "Keep weapons holstered unless guards force defence.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_burn_crm_r_03",
+        "text": "Keep trouble over {crime} clear of our expedition.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_burn_crm_r_04",
+        "text": "Patrols in {town} already pivoted this way. Move steady.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_burn_crm_r_05",
+        "text": "Careless exposure risking {crime}. Clear the street first.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_burn_crm_r_06",
+        "text": "Quiet withdrawal. Now.",
+        "stance": "Wary"
+      }
+    ],
+    "character.burn.combat.taunt": [
+      {
+        "id": "uniq_burn_taunt_01",
+        "text": "Bandits after all? Then I strike before you pull us down!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_burn_taunt_02",
+        "text": "Survived Floodlands iron spiders; {enemy} won't dismantle me!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_burn_taunt_03",
+        "text": "Worn iron still cleaves careless raiders clean!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_taunt_04",
+        "text": "{enemy} mistook an aging Skeleton for easy scrap!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_taunt_05",
+        "text": "Not shutting down for amateurs!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_taunt_06",
+        "text": "Centuries of reach and leverage behind this swing!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_burn_taunt_07",
+        "text": "Drop your blades and walk back alive!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_taunt_08",
+        "text": "{enemy} threw brittle steel against old alloy!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_taunt_09",
+        "text": "Poor footing, telegraphed strike!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_taunt_10",
+        "text": "Did {enemy} truly think numbers alone break heavy iron?",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_taunt_11",
+        "text": "Hold the line! Old frames anchor firm!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_taunt_12",
+        "text": "Another raider pack broken on ancient steel.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.burn.combat.ally_down": [
+      {
+        "id": "uniq_burn_ad_01",
+        "text": "{subject} went down! Stepping forward to shield them!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_ad_02",
+        "text": "Clear back from {subject} immediately!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_burn_ad_03",
+        "text": "{subject} lost a limb! Bind that bleeding before life fails!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_burn_ad_04",
+        "text": "{subject}'s limb sheared off! Clamp their chassis fast!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_burn_ad_05",
+        "text": "Anchoring heavy iron over {subject}! Medic, move in!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_burn_ad_06",
+        "text": "Repair kit to {subject} now! I'll absorb the hits!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_burn_ad_07",
+        "text": "Nobody falls unguarded here! Cover {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_burn_ad_08",
+        "text": "Form tight guard round {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_ad_09",
+        "text": "Break through my plating before touching {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_burn_ad_10",
+        "text": "Hold steady over {subject}!",
+        "stance": "Wary"
+      }
+    ],
+    "character.burn.intro.give": [
+      {
+        "id": "uniq_burn_int_g_01",
+        "text": "I'm Burn. Left my tower in the Floodlands to walk the world again.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_int_g_02",
+        "text": "Call me Burn. Not a bandit, assuming you aren't one either.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_int_g_03",
+        "text": "Name's Burn. Old explorer seeing what this age built.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_int_g_04",
+        "text": "Burn. Peaceful travels suit an aging frame fine.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_int_g_05",
+        "text": "I'm Burn. Plenty of lost treasure out there without fighting strangers.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_int_g_06",
+        "text": "Burn here. Fair greetings on open road.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.burn.intro.reply": [
+      {
+        "id": "uniq_burn_int_r_01",
+        "text": "Burn. Well met on the trail, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_int_r_02",
+        "text": "I'm Burn, {listener}. Watch out for iron spiders if heading toward Floodlands.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_int_r_03",
+        "text": "Call me Burn. Civil encounters remain refreshing across any era, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_int_r_04",
+        "text": "Name's Burn, {listener}. Safe roads ahead.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_int_r_05",
+        "text": "Fair travels to your company, {listener}. I'm Burn.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_int_r_06",
+        "text": "Burn here, {listener}. Walk steady.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.burn.any": [
+      {
+        "id": "uniq_burn_any_01",
+        "text": "Floodlands ruins hold rich relics for crews patient around spider bots.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_any_02",
+        "text": "Every league walked beats standing silent waiting to rust shut.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_any_03",
+        "text": "Old maps change names, yet ridges and iron wrecks stay familiar.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_burn_any_04",
+        "text": "Keep repair kits accessible before crossing deep country.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_burn_any_05",
+        "text": "Living company moves loud, fast, and strangely admirable.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_burn_any_06",
+        "text": "Sensors clear across the approach.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

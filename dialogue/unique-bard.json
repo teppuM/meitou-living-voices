@@ -1,0 +1,976 @@
+{
+  "packId": "lv_unique_bard",
+  "version": "0.8.0",
+  "properStarts": [
+    "Ahem",
+    "Bard",
+    "I",
+    "Okran",
+    "Rebirth",
+    "Squin",
+    "World"
+  ],
+  "characterSets": [
+    {
+      "id": "bard",
+      "recordIds": [
+        "41325-Dialogue.mod"
+      ],
+      "names": [
+        "Bard"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.bard.tavern.open": [
+      {
+        "id": "uniq_bard_tav_o_01",
+        "text": "Ahem! Hmm-hmm! 'Oh the dust blew sideways, and our rations tasted grey...'",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_tav_o_02",
+        "text": "Fine acoustics under this roof! Ready for my seven-verse ballad of {town}?!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_bard_tav_o_03",
+        "text": "Paid three thousand cats off my bar tab and got priceless art in return!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_bard_tav_o_04",
+        "text": "Hmm-hmm! 'Beware the long-neck beak thing, it dines on traveler toes...'",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_bard_tav_o_05",
+        "text": "Why are you glaring at me, {listener}? I haven't even hit the high chorus!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bard_tav_o_06",
+        "text": "Every great wasteland tragedy deserves rhyme! Preferably composed from safety!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_tav_o_07",
+        "text": "Ahem! 'She ground an iron prison spike in Rebirth's darkest cell...'",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_tav_o_08",
+        "text": "Throat's dusty as gravel! True vocal artistry requires regular grog lubrication!",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_bard_tav_o_09",
+        "text": "You march with genuine poetic rhythm, {listener}! Worthy of verse two!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_bard_tav_o_10",
+        "text": "Stars overhead beg for a midnight serenade! ...Put that rock down, {listener}!",
+        "stance": "Neutral",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_bard_tav_o_11",
+        "text": "Dawn chorus! 'Up rose the sun like a blistered thumb...'",
+        "stance": "Reassuring",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "uniq_bard_tav_o_12",
+        "text": "Crowds in {town} clearly starve for culture and melodic storytelling!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_bard_tav_o_13",
+        "text": "Sandstorms ruin vocal pitch terribly, yet the Bard endures for art!",
+        "stance": "Grumbling",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_bard_tav_o_14",
+        "text": "Quiet trail? Allow me to fill the silence with an improvised epic!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      }
+    ],
+    "character.bard.tavern.reply": [
+      {
+        "id": "uniq_bard_tav_r_01",
+        "text": "Poetically spoken, {listener}! Rhymes nicely with 'impending doom'!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bard_tav_r_02",
+        "text": "Ahem! Allow me to set your exact remark to melody!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_tav_r_03",
+        "text": "Harsh critics everywhere, yet I agree with your practical point!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bard_tav_r_04",
+        "text": "Fine, fine, no singing for five paces! Just humming quietly!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_bard_tav_r_05",
+        "text": "Writing that line straight into the ballad of our glorious company!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_tav_r_06",
+        "text": "Even unsung prose sounds wise coming from you, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_bard_tav_r_07",
+        "text": "Long as nobody runs up another three-thousand-cat tab without me!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_bard_tav_r_08",
+        "text": "Quiet vocals out in the brush, understood! Whispered verses only!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_bard_tav_r_09",
+        "text": "Applause later, survival first! Sensible arrangement!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_tav_r_10",
+        "text": "Bravo! Crisp delivery, solid pacing!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_tav_r_11",
+        "text": "My muse nods in solemn agreement!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bard_tav_r_12",
+        "text": "Onward! Next verse writes itself ahead!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.bard.road.open": [
+      {
+        "id": "uniq_bard_rd_o_01",
+        "text": "Ahem! 'Behold the walls of {town}, where weary drifters spend their coin!'",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_rd_o_02",
+        "text": "{town} at last! Fresh tavern audiences who haven't thrown mugs at me yet!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_rd_o_03",
+        "text": "Lanterns of {town} gleam through the dark! Dramatic final stanza!",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_bard_rd_o_04",
+        "text": "Discrete hoods at {town}'s gate, unless you want a prison-blues ballad!",
+        "stance": "Wary",
+        "when": {
+          "wanted": true
+        }
+      },
+      {
+        "id": "uniq_bard_rd_o_05",
+        "text": "Halt achieved! 'Ten leagues of sand behind our heels, and zero eaten feet!'",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_rd_o_06",
+        "text": "End of the march! Let the chronicler rest his priceless ankles!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_bard_rd_o_07",
+        "text": "Scan the wings before taking bows! Ambushes hate good curtain calls!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_rd_o_08",
+        "text": "Rations first! Empty bellies produce dreadfully flat singing!",
+        "stance": "Grumbling",
+        "when": {
+          "hungry": true
+        }
+      },
+      {
+        "id": "uniq_bard_rd_o_09",
+        "text": "Mend our wounded heroes before I compose the victory chorus!",
+        "stance": "Reassuring",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_bard_rd_o_10",
+        "text": "Glorious pacing beside you, {listener}! Pure heroic meter!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "uniq_bard_rd_o_11",
+        "text": "Reached the stop intact! Another chapter sealed in song!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_rd_o_12",
+        "text": "Drop the packs gently! Creative temperaments bruise easy!",
+        "stance": "Neutral"
+      }
+    ],
+    "character.bard.road.reply": [
+      {
+        "id": "uniq_bard_rd_r_01",
+        "text": "Encore later, supplies first! Right behind you!",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "uniq_bard_rd_r_02",
+        "text": "Hushing the vocals past the sentries. Pure theatrical stealth!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_bard_rd_r_03",
+        "text": "Fine march! Barely lost my breath for singing!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_rd_r_04",
+        "text": "Watching the corners so no critic ambushes our entrance!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_bard_rd_r_05",
+        "text": "Pleasure sharing the stage and trail with you, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_rd_r_06",
+        "text": "Resting my throat and checking pack straps!",
+        "stance": "Neutral"
+      }
+    ],
+    "character.bard.afterbattle.open": [
+      {
+        "id": "uniq_bard_ab_o_01",
+        "text": "Ahem! 'Boldly charged {enemy}, and flat upon their noses fell!'",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_ab_o_02",
+        "text": "Did you catch my battle cry?! Struck pure terror into {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_ab_o_03",
+        "text": "Magnificent choreography! {enemy} provided splendid dramatic contrast!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_ab_o_04",
+        "text": "Check every hero's pulse! Tragic ballads sell well, yet I prefer comedies!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_ab_o_05",
+        "text": "Disarm {enemy} swiftly! Second-act reversals ruin happy endings!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_ab_o_06",
+        "text": "My swordarm nearly matches my baritone! {enemy} stood zero chance!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_ab_o_07",
+        "text": "Scan the hills! {enemy} might bring an uninvited encore!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_ab_o_08",
+        "text": "Heroic parry back there, {listener}! Giving you two solo verses!",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_bard_ab_o_09",
+        "text": "Collect coin off {enemy}! Artistic patronage takes many forms!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bard_ab_o_10",
+        "text": "Not a scratch on my singing throat! Miraculous!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_ab_o_11",
+        "text": "{enemy} lacked rhythm, grace, and basic survival sense!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_ab_o_12",
+        "text": "Bandage the red ink before composing the anthem!",
+        "stance": "Wary"
+      }
+    ],
+    "character.bard.afterbattle.reply": [
+      {
+        "id": "uniq_bard_ab_r_01",
+        "text": "Triumphant finale! Nobody upstages this squad!",
+        "stance": "Bragging",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "uniq_bard_ab_r_02",
+        "text": "Eyes on the backdrop in case {enemy} left stragglers!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_bard_ab_r_03",
+        "text": "Alive and vocal! Best review any fighter asks for!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_ab_r_04",
+        "text": "{enemy} funded our next tavern performance generously!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_ab_r_05",
+        "text": "Clearing loose props and blades off {enemy} now!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_bard_ab_r_06",
+        "text": "Inspired bladework beside you, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_bard_ab_r_07",
+        "text": "Wait till Waystation crowds hear this stanza!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_ab_r_08",
+        "text": "Patch briskly and exit stage left!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_ab_r_09",
+        "text": "Even my critics must applaud that clash!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_ab_r_10",
+        "text": "Curtain down on {enemy}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.bard.patching.open": [
+      {
+        "id": "uniq_bard_pat_o_01",
+        "text": "Careful near the collarbone, {listener}! Resonant singing chest underneath!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_pat_o_02",
+        "text": "Ow! 'Red flows the poet's noble blood...' Wrap it tighter, please!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_pat_o_03",
+        "text": "Dramatic wound, valiant recovery! Gentle on the knot, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_pat_o_04",
+        "text": "Suffering for one's art is figurative! I dislike literal stabbing!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_bard_pat_o_05",
+        "text": "Thank goodness my vocal cords escaped unharmed!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_pat_o_06",
+        "text": "Deft hands, {listener}! Worthy of a healing hymn!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_pat_o_07",
+        "text": "Tie that gauze neat so my silhouette stays dashing!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_pat_o_08",
+        "text": "Stings sharp enough to hit high C without warming up!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_bard_pat_o_09",
+        "text": "Owe you a flattering ballad for that stitchwork, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_pat_o_10",
+        "text": "Patched and poised for act two!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.bard.patching.reply": [
+      {
+        "id": "uniq_bard_pat_r_01",
+        "text": "Hold steady, {listener}! Wrapping wounds takes gentler rhythm than lutes!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bard_pat_r_02",
+        "text": "Clamping your iron chassis smooth, {listener}! Zero clanking off-beat!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_bard_pat_r_03",
+        "text": "Humming a soothing tune while tying off your bleeding, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bard_pat_r_04",
+        "text": "Sealing your oil line tight, {listener}! Ancient metal keeps fine percussion!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_bard_pat_r_05",
+        "text": "Can't lose my favourite audience member yet, {listener}! Stay still!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_pat_r_06",
+        "text": "Neat bandage work! Critics never credit my practical talents!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bard_pat_r_07",
+        "text": "Bolted solid, {listener}! Good for another hundred verses!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_bard_pat_r_08",
+        "text": "Breathe even, {listener}. Almost tied clean!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bard_pat_r_09",
+        "text": "Heroic scars look splendid once healed, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bard_pat_r_10",
+        "text": "Mended! Take your mark gently!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.bard.grief.open": [
+      {
+        "id": "uniq_bard_grf_o_01",
+        "text": "No rhyme sounds clever enough for losing {dead}. Throat's gone dry.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_grf_o_02",
+        "text": "Tried composing a verse for {dead}, and every word fell short.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_grf_o_03",
+        "text": "Silence honours {dead} cleaner than any loud tavern song right now.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_grf_o_04",
+        "text": "One day I'll sing {dead}'s name across every hall so nobody forgets.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_grf_o_05",
+        "text": "Stage feels cold and empty without {dead} walking beside us.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_grf_o_06",
+        "text": "{dead} lived braver than every painted hero in old ballads.",
+        "stance": "Somber"
+      }
+    ],
+    "character.bard.grief.reply": [
+      {
+        "id": "uniq_bard_grf_r_01",
+        "text": "Keeping quiet company beside you for {dead}, {listener}. No jokes.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_grf_r_02",
+        "text": "Long after kingdoms rot, good songs keep {dead}'s truth breathing.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_grf_r_03",
+        "text": "Heavy curtain falling over {dead}, {listener}. Lean on the rest of us.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_grf_r_04",
+        "text": "{dead} earned an honest elegy and our sharpest resolve.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_grf_r_05",
+        "text": "Walk close, {listener}. Can't bear losing another voice after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_bard_grf_r_06",
+        "text": "Carrying {dead}'s story forward every mile.",
+        "stance": "Somber"
+      }
+    ],
+    "character.bard.crime.open": [
+      {
+        "id": "uniq_bard_crm_o_01",
+        "text": "Put that back! 'Sticky fingers earn iron cuffs' makes a dismal chorus!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_bard_crm_o_02",
+        "text": "Sheathe your steel! Unprovoked slaughter ruins every tavern welcome!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Violence"
+        }
+      },
+      {
+        "id": "uniq_bard_crm_o_03",
+        "text": "Step outside that doorway! Trespassers rarely enjoy the jailhouse acoustics!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Trespassing"
+        }
+      },
+      {
+        "id": "uniq_bard_crm_o_04",
+        "text": "Drop those slaver chains! Vile trade unfit for song or daylight!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_bard_crm_o_05",
+        "text": "Halt! Even from back row, that's {crime} in plain view!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_bard_crm_o_06",
+        "text": "Bringing {town}'s guards down on our ensemble over {crime}, {listener}?!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_bard_crm_o_07",
+        "text": "Watch patrol! Somebody's staging {crime} right in the street!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_bard_crm_o_08",
+        "text": "Bounties for {crime} get my face sketched horribly on posters!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.bard.crime.reply": [
+      {
+        "id": "uniq_bard_crm_r_01",
+        "text": "Exit stage right briskly before {crime} summons the whole garrison!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_bard_crm_r_02",
+        "text": "Pure theatrical rehearsal, officer! Zero actual lawbreaking!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_crm_r_03",
+        "text": "Lower voices! Prison cages in {town} have dreadful catering!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_bard_crm_r_04",
+        "text": "Keep your ugly business over {crime} clear of my cloak!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_bard_crm_r_05",
+        "text": "Smile calm and stroll casually toward the gatehouse!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_bard_crm_r_06",
+        "text": "Not getting silenced in irons over {crime}! Move!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.bard.combat.taunt": [
+      {
+        "id": "uniq_bard_taunt_01",
+        "text": "Ahem! 'Here falls another bandit fool beneath our shining steel!'",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_taunt_02",
+        "text": "Critics swing harder than {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_taunt_03",
+        "text": "Off-beat, flat-footed, terrible form!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_taunt_04",
+        "text": "{enemy} stepped onstage against true virtuosos!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_taunt_05",
+        "text": "Your defeat rhymes wonderfully with 'dirt'!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_taunt_06",
+        "text": "Did {enemy} rehearse falling down before charging us?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_taunt_07",
+        "text": "Witness martial poetry in motion!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_taunt_08",
+        "text": "Drop your iron and applaud from the ground!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_taunt_09",
+        "text": "{enemy} brought dull prose to an epic!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_taunt_10",
+        "text": "Mind the face! Audiences pay good cats for this profile!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_taunt_11",
+        "text": "Final curtain for your ambush!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_bard_taunt_12",
+        "text": "Sharp steel, sharper cadence!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.bard.combat.ally_down": [
+      {
+        "id": "uniq_bard_ad_01",
+        "text": "{subject} fell! Rally round our fallen star immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_ad_02",
+        "text": "Back off {subject}, philistines!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_bard_ad_03",
+        "text": "{subject} lost a limb! Bind that bleeding before the song ends!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bard_ad_04",
+        "text": "{subject}'s metal limb sheared off! Guard their chassis!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_bard_ad_05",
+        "text": "Hold steel over {subject}! Not writing a tragedy here!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_bard_ad_06",
+        "text": "Bandages to {subject}, double-time!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_bard_ad_07",
+        "text": "Wrench and repair kit to {subject}, double-time!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_bard_ad_08",
+        "text": "Shield {subject} till medics close the wound!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_ad_09",
+        "text": "{subject} hit the dirt! Close the circle tight!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_ad_10",
+        "text": "Nobody finishes {subject} while the Bard still swings!",
+        "stance": "Accusing"
+      }
+    ],
+    "character.bard.intro.give": [
+      {
+        "id": "uniq_bard_int_g_01",
+        "text": "Ahem! They call me Bard, chronicler of wasteland legends!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_int_g_02",
+        "text": "I'm Bard! Balladeer, swordsman-adjacent, connoisseur of peaceful halts!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_int_g_03",
+        "text": "Call me Bard! Worth every single cat of a three-thousand-cat tab!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_int_g_04",
+        "text": "Bard at your service! Fear not, I only sing when inspired! ...Which is often!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_int_g_05",
+        "text": "Name's Bard! Glad meeting travelers with appreciative ears!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_int_g_06",
+        "text": "I'm Bard! Peaceful roads and memorable verses to you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.bard.intro.reply": [
+      {
+        "id": "uniq_bard_int_r_01",
+        "text": "Delighted, {listener}! Call me Bard! Already testing rhymes for your name!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_int_r_02",
+        "text": "Bard here, {listener}! May your travels inspire comedies, never dirges!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_int_r_03",
+        "text": "Pleasure meeting civil company, {listener}! I'm Bard!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_int_r_04",
+        "text": "Call me Bard, {listener}! Mind the raiders two hills back!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_int_r_05",
+        "text": "I'm Bard! Fine ring to the name {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_bard_int_r_06",
+        "text": "Safe travels and full mugs, {listener}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.bard.any": [
+      {
+        "id": "uniq_bard_any_01",
+        "text": "Ahem! Hmm-hmm... testing rhymes for 'alkali gravel'...",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bard_any_02",
+        "text": "Wait till taverns from Stack to World's End sing this journey!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_any_03",
+        "text": "Fine dramatic tension on this stretch of road!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_bard_any_04",
+        "text": "Even my harshest squadmates secretly hum my choruses!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_bard_any_05",
+        "text": "Keeping eyes sharp for ambushes and fresh lyrical material!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_bard_any_06",
+        "text": "Artistry and survival walk hand in hand out here!",
+        "stance": "Reassuring"
+      }
+    ]
+  }
+}

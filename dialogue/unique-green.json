@@ -1,0 +1,938 @@
+{
+  "packId": "lv_unique_green",
+  "version": "0.8.0",
+  "properStarts": [
+    "Green",
+    "Hive",
+    "Hiver",
+    "I",
+    "Mud",
+    "Shark",
+    "Swamp"
+  ],
+  "characterSets": [
+    {
+      "id": "green",
+      "recordIds": [
+        "53482-Dialogue.mod"
+      ],
+      "names": [
+        "Green"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.green.tavern.open": [
+      {
+        "id": "uniq_green_tav_o_01",
+        "text": "Thank you again for paying me out of the Swamp. Dry air lets bolts fly straight.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_tav_o_02",
+        "text": "Two thousand three hundred cats bought you sixty-five-grade marksmanship. Bargain.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_tav_o_03",
+        "text": "Shark's tavern tables always smelled like wet rot and bad dice.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_green_tav_o_04",
+        "text": "Look at that open sightline. Zero swamp trees blocking my crossbow arc.",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_green_tav_o_05",
+        "text": "Keep me twenty paces behind the swords and count the dropped targets.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_tav_o_06",
+        "text": "Walls of {town} could use better turret angles on the corners.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_green_tav_o_07",
+        "text": "Checking bowstring tension. Damp air warps careless lathes.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_tav_o_08",
+        "text": "Acid rain barely bothers Hiver hide, though it rusts iron bolts quick.",
+        "stance": "Grumbling",
+        "when": {
+          "weather": "Acid"
+        }
+      },
+      {
+        "id": "uniq_green_tav_o_09",
+        "text": "Dust cuts range in half. Call targets loud if they rush.",
+        "stance": "Wary",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_green_tav_o_10",
+        "text": "Quiet roof, dry bench, zero Blood Spiders under the boards. Luxury.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_green_tav_o_11",
+        "text": "My melee swing couldn't bruise a chewstick. Keep brawlers off my perch.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_tav_o_12",
+        "text": "Night shooting comes down to silhouette discipline, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_green_tav_o_13",
+        "text": "At least {town} doesn't sink ankle-deep into green muck every step.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_green_tav_o_14",
+        "text": "Count your bolt quivers twice before leaving cover. Empty quivers get awkward.",
+        "stance": "Wary"
+      }
+    ],
+    "character.green.tavern.reply": [
+      {
+        "id": "uniq_green_tav_r_01",
+        "text": "Long as nobody marches us back into Shark's mire, agreed.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_tav_r_02",
+        "text": "Point out the target, hold the front line, and let my bolts handle the math.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_tav_r_03",
+        "text": "Better odds than any dice table back in Mud Town, {listener}.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_green_tav_r_04",
+        "text": "Keep your head low if crossbows start snapping, {listener}. Friendly bolts don't curve.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_tav_r_05",
+        "text": "Sensible plan. Clear sightlines make every plan smarter.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_tav_r_06",
+        "text": "Watch that low brush, {listener}. Range closes quick in broken ground.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_green_tav_r_07",
+        "text": "A dry camp beats every boardwalk dive in the Swamp combined.",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_green_tav_r_08",
+        "text": "Give me high ground or a wall turret and consider that flank locked.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_tav_r_09",
+        "text": "Hiveless life grows much healthier once somebody buys out your swamp tab.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_green_tav_r_10",
+        "text": "Save the dice games for somebody luckier than me, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_green_tav_r_11",
+        "text": "Quiver's full and string's waxed. Ready whenever.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_tav_r_12",
+        "text": "Fair enough, {listener}. Eyes on the horizon.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.green.road.open": [
+      {
+        "id": "uniq_green_rd_o_01",
+        "text": "Approaching {town}. Check those gate turrets before anyone acts rowdy.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_rd_o_02",
+        "text": "Dry streets in {town} and bolt shops open. Good stop.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_rd_o_03",
+        "text": "Made it to {town} without wading through a single leech bog. Bliss.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_rd_o_04",
+        "text": "Restock heavy bolts in {town} first, {listener}. Quivers empty fast.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_rd_o_05",
+        "text": "Good elevated ridge right there. Clean firing lane across our whole halt.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_rd_o_06",
+        "text": "Hiver legs handle long marches fine long as mud isn't sucking at them.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_rd_o_07",
+        "text": "Keep melee fighters between my perch and the gully, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_rd_o_08",
+        "text": "Zero swamp haze on this horizon. You can spot patrols a mile off.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_rd_o_09",
+        "text": "Dark halt. Silhouettes against campfires make easy marks, so sit low.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_green_rd_o_10",
+        "text": "Checking bolt fletching before resting. Bent shafts drift left.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_rd_o_11",
+        "text": "Another dry league farther from Shark's creditors and spiders.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_rd_o_12",
+        "text": "Set watch on that boulder. Elevation wins skirmishes before swords clear.",
+        "stance": "Wary"
+      }
+    ],
+    "character.green.road.reply": [
+      {
+        "id": "uniq_green_rd_r_01",
+        "text": "Taking high overwatch on your flank, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_rd_r_02",
+        "text": "Crossbow spanned and scanning the scrub, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_green_rd_r_03",
+        "text": "Light packs on the marksman keeps reload sprints quick.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_rd_r_04",
+        "text": "Dry trail, clear wind. Couldn't ask for cleaner shooting weather.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_rd_r_05",
+        "text": "Call targets early if anything crests that rise.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_rd_r_06",
+        "text": "Moving right behind the vanguard, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.green.afterbattle.open": [
+      {
+        "id": "uniq_green_ab_o_01",
+        "text": "Three bolts, three staggered rushes. Distance solves plenty of problems.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_ab_o_02",
+        "text": "{enemy} charged straight down an open firing lane. Generous of them.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_ab_o_03",
+        "text": "Thanks for keeping {enemy} off my collar so I could reload clean, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_ab_o_04",
+        "text": "Let me pull unbroken bolts back out before we march on.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_ab_o_05",
+        "text": "Notice how {enemy} slowed down once steel shafts pinned their lead runner?",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_ab_o_06",
+        "text": "Watch your step crossing my lane next time, {listener}. Nearly clipped your ear.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_ab_o_07",
+        "text": "Beats shooting swamp spiders in knee-deep water by a wide margin.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_ab_o_08",
+        "text": "{enemy} brought melee bravado to a crossbow clinic.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_ab_o_09",
+        "text": "Reloaded and covering the ridge while medics work. Take your time.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_ab_o_10",
+        "text": "Two thousand three hundred cats paying steady dividends against {enemy}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_ab_o_11",
+        "text": "Check quiver counts before moving. Half a case went into {enemy}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_ab_o_12",
+        "text": "Everyone whole up front? Good frontline screening.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.green.afterbattle.reply": [
+      {
+        "id": "uniq_green_ab_r_01",
+        "text": "Front rank held 'em still, back rank punctured 'em. Clean division of labour.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_ab_r_02",
+        "text": "Took a grazing hit when {enemy} closed range. Remind me to backpedal sooner.",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_green_ab_r_03",
+        "text": "Crossbow stayed spanned on the tree line, {listener}. Loot quick.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_green_ab_r_04",
+        "text": "Solid screening out there, {listener}. Made every shot clean.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_ab_r_05",
+        "text": "{enemy} never reached proper striking range on my perch.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_ab_r_06",
+        "text": "Salvage any straight bolts you spot on 'em, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_ab_r_07",
+        "text": "Clean shooting, zero wasted shafts.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_ab_r_08",
+        "text": "Ready to move once quivers are topped up.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.green.patching.open": [
+      {
+        "id": "uniq_green_pat_o_01",
+        "text": "Easy on the trigger claw, {listener}. Need steady fingers to span a bow.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_pat_o_02",
+        "text": "See? This happens whenever brawlers slip past the melee wall.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_green_pat_o_03",
+        "text": "Thanks, {listener}. Worker drone frames weren't built for trading axe swings.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_pat_o_04",
+        "text": "Wrap it snug without stiffening my elbow joint, if you can.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_pat_o_05",
+        "text": "Still beats bleeding into Shark's swamp water.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_green_pat_o_06",
+        "text": "Steady medkit work, {listener}. Sight's clearing up already.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_pat_o_07",
+        "text": "Next clash, put twenty extra yards between me and their clubs.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_green_pat_o_08",
+        "text": "Appreciate the gauze, {listener}. Hiver blood pools run thin.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_pat_o_09",
+        "text": "If a limb goes, robotic arms steady crossbow sway nicely. Silver lining.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_pat_o_10",
+        "text": "Patched clean. Hand me my quiver.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.green.patching.reply": [
+      {
+        "id": "uniq_green_pat_r_01",
+        "text": "Hold still, {listener}. Trigger-steady hands tie neat bandages too.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_green_pat_r_02",
+        "text": "Tightening your damaged turret joint, {listener}. Same mechanics as a heavy lathe.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_green_pat_r_03",
+        "text": "Don't bleed out on me, {listener}! I need my front-line blockers upright!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_green_pat_r_04",
+        "text": "Sealing that cracked chassis plate, {listener}. Hold zero motion.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_green_pat_r_05",
+        "text": "Clean wrap locked down, {listener}. Thanks for eating that charge for me.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_green_pat_r_06",
+        "text": "Ratchet bolts torqued snug, {listener}. Good solid metal.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_green_pat_r_07",
+        "text": "Stay low until your breathing steadies, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_green_pat_r_08",
+        "text": "Precision work, bolts or bandages alike.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_pat_r_09",
+        "text": "All mended, {listener}. Keep your shield high next wave.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_pat_r_10",
+        "text": "Back on your feet, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.green.grief.open": [
+      {
+        "id": "uniq_green_grf_o_01",
+        "text": "Saw the rush closing on {dead} through my sights and couldn't reload fast enough.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_green_grf_o_02",
+        "text": "{dead} pulled me out of swamp rot into real company. Ugly debt to owe.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_green_grf_o_03",
+        "text": "One bolt short when {dead} needed cover most. Won't forgive myself quick.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_green_grf_o_04",
+        "text": "Quiet camp without {dead} holding the front.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_green_grf_o_05",
+        "text": "Next enemy that charges our line takes {dead}'s bolt between the eyes.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_green_grf_o_06",
+        "text": "Clear skies ahead, {dead}. No more mud or iron.",
+        "stance": "Somber"
+      }
+    ],
+    "character.green.grief.reply": [
+      {
+        "id": "uniq_green_grf_r_01",
+        "text": "My aim stays steady, {listener}, even when losing {dead} stings cold.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_green_grf_r_02",
+        "text": "{dead} screened the rest of us right to the end.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_green_grf_r_03",
+        "text": "Stay inside my firing arc, {listener}. Not losing another after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_green_grf_r_04",
+        "text": "We keep {dead}'s memory sharp by bringing everyone else home.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_green_grf_r_05",
+        "text": "Let's see {dead} laid to rest on dry ground, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_green_grf_r_06",
+        "text": "Quiet watch for {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.green.crime.open": [
+      {
+        "id": "uniq_green_crm_o_01",
+        "text": "Careful, {listener}! Wall harpoons in {town} track way faster than footpads over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_green_crm_o_02",
+        "text": "Drop those shackles! Nobody runs slaver irons inside my crossbow range!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_green_crm_o_03",
+        "text": "Freeze right there! One twitch over {crime} puts a bolt through your knee!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_green_crm_o_04",
+        "text": "Shady enough back in Shark without inviting bounties over {crime}, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_green_crm_o_05",
+        "text": "Gate turret gunners just swung around over {crime}! Zigzag if they fire!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_green_crm_o_06",
+        "text": "Popping prison locks? Fine, just watch the wall crossbows!",
+        "stance": "Wary",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_green_crm_o_07",
+        "text": "Trouble over {crime} draws louder heat than twenty-three hundred cats of swamp debt.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_green_crm_o_08",
+        "text": "Keep out of turret sightlines, {listener}! Alarms went up over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.green.crime.reply": [
+      {
+        "id": "uniq_green_crm_r_01",
+        "text": "Hug the blind wall! Turret gunners can't depress barrels straight down over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_green_crm_r_02",
+        "text": "I know turret reload timings, {listener}. Move between shots if {crime} turns hot!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_green_crm_r_03",
+        "text": "Step away from our camp with trouble over {crime}, or catch iron!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_green_crm_r_04",
+        "text": "Left Shark to stop dodging collectors, yet here we sprint over {crime}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_green_crm_r_05",
+        "text": "Covering our rear alley with a loaded shaft. Keep moving!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_crm_r_06",
+        "text": "Break line of sight past the next corner, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "character.green.combat.taunt": [
+      {
+        "id": "uniq_green_taunt_01",
+        "text": "Hold that pace! Lead calculated and bolt incoming!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_taunt_02",
+        "text": "Drop before you close half the distance!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_taunt_03",
+        "text": "{enemy} ran straight down my sight groove!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_taunt_04",
+        "text": "Sixty-five marksmanship says that knee belongs to me!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_taunt_05",
+        "text": "Keep charging open ground! Makes reloading worthwhile!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_taunt_06",
+        "text": "Pinned clean! Next target!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_taunt_07",
+        "text": "{enemy} forgot crossbows punch straight through cheap plate!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_taunt_08",
+        "text": "Back up! Give Green five paces of breathing room!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_green_taunt_09",
+        "text": "One breath, one squeeze, one fewer brawler!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_taunt_10",
+        "text": "Clear my firing lane and watch {enemy} fold!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_taunt_11",
+        "text": "Swamp spider reflexes couldn't dodge this shaft!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_taunt_12",
+        "text": "Dead centre!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.green.combat.ally_down": [
+      {
+        "id": "uniq_green_ad_01",
+        "text": "{subject} dropped! Pinning anyone who steps near {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_ad_02",
+        "text": "Step toward {subject} and eat a heavy bolt!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_green_ad_03",
+        "text": "{subject} lost a limb! Medics run in while I cover {subject}!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_green_ad_04",
+        "text": "{subject}'s chassis went down! Suppressing fire around {subject}!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_green_ad_05",
+        "text": "Keep 'em off {subject}! Putting shafts into their lead swings!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_ad_06",
+        "text": "Bandages to {subject} fast! My bolts hold this lane!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_green_ad_07",
+        "text": "Touch {subject} and take steel through the throat!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_green_ad_08",
+        "text": "Drag {subject} behind cover while I reload!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_ad_09",
+        "text": "Covering {subject} from overwatch! Move!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_green_ad_10",
+        "text": "Hold on, {subject}! Clear lane around you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.green.intro.give": [
+      {
+        "id": "uniq_green_int_g_01",
+        "text": "Name's Green. Crossbows, wall turrets, and staying far outside axe reach.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_int_g_02",
+        "text": "Green. Former Shark bar fixture, current long-range problem solver.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_int_g_03",
+        "text": "I'm Green. Give me dry air, straight bolts, and clear sightlines.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_int_g_04",
+        "text": "Call me Green. Best Hiver marksman ever bought out of the Swamp.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_green_int_g_05",
+        "text": "Green here. Don't stand directly in front of my lathe and we'll get along.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_int_g_06",
+        "text": "I'm Green. Happy anywhere dry and spider-free.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.green.intro.reply": [
+      {
+        "id": "uniq_green_int_r_01",
+        "text": "Green. Keep your head clear of crossfire out there, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_int_r_02",
+        "text": "Pleasure meeting somebody outside swamp mud, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_int_r_03",
+        "text": "Good clear sightlines on your road, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_int_r_04",
+        "text": "Stay upwind of Shark's dice tables, {listener}. Trust me.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_int_r_05",
+        "text": "Green remembers friendly faces downrange, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_int_r_06",
+        "text": "Safe dry roads, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.green.any": [
+      {
+        "id": "uniq_green_any_01",
+        "text": "Dry horizon, tight bowstring, zero swamp leeches. Life improved.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_any_02",
+        "text": "Already mentally siting turret arcs along that ridgeline.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_any_03",
+        "text": "Wind's two fingers left at hundred-yard range. Noted.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_any_04",
+        "text": "Getting out of Shark remains the smartest deal I ever signed.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_green_any_05",
+        "text": "Keep brawlers occupied up front and leave the rest to bolts.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_green_any_06",
+        "text": "Scanning high ground for enemy marksmen.",
+        "stance": "Wary"
+      }
+    ]
+  }
+}

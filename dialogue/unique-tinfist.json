@@ -1,0 +1,943 @@
+{
+  "packId": "lv_unique_tinfist",
+  "version": "0.8.0",
+  "properStarts": [
+    "Anti-Slavers",
+    "Cat-Lon",
+    "Empire",
+    "Gatwood",
+    "Grey",
+    "I",
+    "Jaegar",
+    "Kana",
+    "Longen",
+    "Second",
+    "Spring",
+    "Stobe",
+    "Tengu",
+    "Tinfist",
+    "Traders"
+  ],
+  "characterSets": [
+    {
+      "id": "tinfist",
+      "recordIds": [
+        "59030-Dialogue.mod"
+      ],
+      "names": [
+        "Tinfist"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.tinfist.tavern.open": [
+      {
+        "id": "uniq_tinfist_tav_o_01",
+        "text": "When you fight unarmed, nobody can ever disarm you, even chained! Perfect slave weapon!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_tav_o_02",
+        "text": "Gatwood the Soft taught me undefeated martial arts! Granted, Gatwood never killed slavers!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_tav_o_03",
+        "text": "Longen prices Tinfist at one hundred thousand cats! Let their Samurai try collecting!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_tav_o_04",
+        "text": "Look around {town}: every locked shackle here waits for the Fist of Justice!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_o_05",
+        "text": "Four solid walls indoors remind me of Spring's headquarters up on Stobe's volcano!",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_o_06",
+        "text": "Cat-Lon and I once stood together... watching his fall proved tyranny always rots!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_tav_o_07",
+        "text": "Empty iron hands shatter masterwork chestplates cleaner than swords!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_o_08",
+        "text": "Grey frets over supply lines after camps burn; freedom sorts itself out eventually!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_tav_o_09",
+        "text": "Resting under this roof lets organics recover while my servos stay primed for liberation!",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_o_10",
+        "text": "Acid rain across barren craters barely registers on thousand-year chassis steel!",
+        "stance": "Bragging",
+        "when": {
+          "weather": "Acid"
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_o_11",
+        "text": "Slave traders in {town} tremble whenever drifters hum ballads about Tinfist!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_o_12",
+        "text": "Night raids break camp padlocks before overseers even reach their lanterns!",
+        "stance": "Bragging",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_o_13",
+        "text": "Dust storms conceal our approach right up to striking range!",
+        "stance": "Bragging",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_o_14",
+        "text": "Stand beside Tinfist, {listener}, and we smash every chain across this continent!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.tinfist.tavern.reply": [
+      {
+        "id": "uniq_tinfist_tav_r_01",
+        "text": "Haha! Heroic spirit, {listener}! Freedom rings louder already!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_tav_r_02",
+        "text": "Grey handles cautious vetting; Tinfist handles punching slaver gates off their hinges!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_tav_r_03",
+        "text": "Keep plans quiet indoors only so slave masters get zero warning before we strike!",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_r_04",
+        "text": "Swords snap and get confiscated; trained empty hands remain lethal forever, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_tav_r_05",
+        "text": "If Guild manhunters prowl that ridge, our iron fists welcome them!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_r_06",
+        "text": "Longen calls freed captives 'wild ferals' because free mortals terrify tyrants!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tinfist_tav_r_07",
+        "text": "One millennium fighting oppression and my actuators still swing full power, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_tav_r_08",
+        "text": "You carry real abolitionist courage, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_r_09",
+        "text": "Sensors tracking that horizon for slaver caravans!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_r_10",
+        "text": "Zero chains, zero masters! Ready whenever you call it, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_tav_r_11",
+        "text": "Stay alert for Guild bounty squads!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_tinfist_tav_r_12",
+        "text": "Onward for justice!!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tinfist.road.open": [
+      {
+        "id": "uniq_tinfist_rd_o_01",
+        "text": "Gates of {town}! Check immediately whether slave shops cage people inside!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tinfist_rd_o_02",
+        "text": "Keep low entering {town}, {listener}; famous martial-arts Skeletons draw garrison panic!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tinfist_rd_o_03",
+        "text": "Someday every town like {town} stands free like Spring without one slave quarry!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_rd_o_04",
+        "text": "If nobles parade captives through {town}, my iron fists will rearrange their guards!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tinfist_rd_o_05",
+        "text": "Zero servo wear across that entire march! Piston legs outlast empires!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_rd_o_06",
+        "text": "High volcanic ridges round Stobe's Gamble trained our squad for rough climbs!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_rd_o_07",
+        "text": "Scan the road for chained columns! Liberating one caravan makes the whole trek worthwhile!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_rd_o_08",
+        "text": "I stand outer sentry! Skeleton optics never dim or drift offline!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_rd_o_09",
+        "text": "Dark halt ahead. Night cover helps escaped captives outrun pursuit!",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_rd_o_10",
+        "text": "Inspect repair kits and mortal medical supplies before resting!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_tinfist_rd_o_11",
+        "text": "Every mile marched spreads hope to captives locked in stone camps!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_rd_o_12",
+        "text": "Perimeter secured! Rest easy beside Tinfist!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.tinfist.road.reply": [
+      {
+        "id": "uniq_tinfist_rd_r_01",
+        "text": "Striding point right beside you, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_rd_r_02",
+        "text": "Optics scanning the ridge pass for manhunters, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_tinfist_rd_r_03",
+        "text": "Pile heavy gear onto my chassis; ancient hydraulics barely notice!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_rd_r_04",
+        "text": "Solid camp position with clear rescue sightlines!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_rd_r_05",
+        "text": "Give the word and the Fist of Justice rolls out, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_rd_r_06",
+        "text": "Marching for liberation!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tinfist.afterbattle.open": [
+      {
+        "id": "uniq_tinfist_ab_o_01",
+        "text": "BOOM!! {enemy} crumpled before unarmed martial arts!! Fist of Justice!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_02",
+        "text": "Nobody disarms empty iron hands! {enemy} learned Gatwood's art the hard way!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_03",
+        "text": "If {enemy} carried prisoner keys or shackles, unlock everyone and smash the irons!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_04",
+        "text": "Check every mortal comrade immediately! Fragile allies need prompt care!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_05",
+        "text": "One hundred thousand cats Longen offers, and {enemy} couldn't dent my dustcoat!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_06",
+        "text": "Magnificent righteous fighting beside me against {enemy}, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_07",
+        "text": "Hold perimeter watch! Secondary slaver packs behind {enemy} hunt wounded heroes!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_08",
+        "text": "Every oppressor squad like {enemy} we flatten brings the Empire's chains closer to dust!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_09",
+        "text": "Sure, toppling tyrants causes messy confusion afterward, yet freedom finds a way!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_10",
+        "text": "Check my knuckles for dented plating... nope, solid ancient steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_11",
+        "text": "Gather medical kits off {enemy} for the next liberation raid!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_tinfist_ab_o_12",
+        "text": "Justice triumphs under open sky!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tinfist.afterbattle.reply": [
+      {
+        "id": "uniq_tinfist_ab_r_01",
+        "text": "Haha! Tyrants and bullies shatter every single clash, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_ab_r_02",
+        "text": "Minor chassis gouge! Repair paste fixes iron ten times faster than mortal cuts!",
+        "stance": "Reassuring",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_ab_r_03",
+        "text": "Optics locked on the approach while you clear {enemy}, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_tinfist_ab_r_04",
+        "text": "Heroic strikes out there, {listener}! Spring cheers your name!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_ab_r_05",
+        "text": "{enemy} brought weapons against unstoppable martial technique!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_ab_r_06",
+        "text": "Stabilize all injured comrades and march free!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_ab_r_07",
+        "text": "Long live freedom!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_ab_r_08",
+        "text": "Actuators primed and ready!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tinfist.patching.open": [
+      {
+        "id": "uniq_tinfist_pat_o_01",
+        "text": "Apply that repair kit briskly, {listener}! Justice cannot pause for bent struts!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_pat_o_02",
+        "text": "Heavy impact cracked my outer casing! Even thousand-year steel takes wear!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_tinfist_pat_o_03",
+        "text": "Fine mechanical work, {listener}! Grey himself couldn't torque bolts cleaner!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_pat_o_04",
+        "text": "Seal that knuckle actuator snug; slaver helmets dent hard!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_pat_o_05",
+        "text": "Keep watch outward while my chestplate sits unlatched, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tinfist_pat_o_06",
+        "text": "Conserve mortal medical kits for organics; Skeleton frames need only repair wrenches!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_pat_o_07",
+        "text": "Survived the Second Empire's collapse; one skirmish won't shut Tinfist down!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_pat_o_08",
+        "text": "Hydraulics reading full pressure again!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_pat_o_09",
+        "text": "Thank you, comrade! Fist of Justice returns online!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_pat_o_10",
+        "text": "Good as new and twice as righteous!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tinfist.patching.reply": [
+      {
+        "id": "uniq_tinfist_pat_r_01",
+        "text": "Hold still, comrade! Wrapping fragile mortal flesh gently despite iron fingers!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_pat_r_02",
+        "text": "Patching your damaged chassis plate tight, {listener}! Ancient machines endure together!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_pat_r_03",
+        "text": "Stop that mortal bleeding fast, {listener}! Freedom needs living champions!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_pat_r_04",
+        "text": "Bolting your actuator frame solid, {listener}! Zero rust on our watch!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_pat_r_05",
+        "text": "Gatwood taught gentle precision alongside lethal strikes; bandages hold snug, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_pat_r_06",
+        "text": "Oil line sealed clean, {listener}! Chassis ready for action!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_pat_r_07",
+        "text": "No Anti-Slaver comrade gets left fallen behind! Hang firm, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_pat_r_08",
+        "text": "Careful bandage tension set clean!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_pat_r_09",
+        "text": "Stabilize your balance before rejoining the vanguard, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_pat_r_10",
+        "text": "Restored to fight oppression again, {listener}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tinfist.grief.open": [
+      {
+        "id": "uniq_tinfist_grf_o_01",
+        "text": "Across ten centuries I watched brave mortals fall... losing {dead} still weighs heavy.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_grf_o_02",
+        "text": "Cat-Lon grew cold toward human loss; I refuse ever forgetting heroes like {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_grf_o_03",
+        "text": "{dead} gave their brief mortal span fighting so strangers might walk unchained.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_grf_o_04",
+        "text": "Even ancient iron feels hollow silence where {dead} stood beside us.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_grf_o_05",
+        "text": "Every slave camp we smash hereafter falls as monument to {dead}!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_grf_o_06",
+        "text": "Rest unchained forever, heroic {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.tinfist.grief.reply": [
+      {
+        "id": "uniq_tinfist_grf_r_01",
+        "text": "{dead} lived and fell brighter than ten dynasties of Emperors, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_grf_r_02",
+        "text": "Do not lose hope, {listener}; carrying liberation forward honours {dead} truest.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_grf_r_03",
+        "text": "Stay behind my chassis guard, {listener}. Cannot lose another hero after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_grf_r_04",
+        "text": "Spring's memory holds {dead} permanently among the liberators.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_grf_r_05",
+        "text": "See {dead} laid to rest on free ground untouched by slavers, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_grf_r_06",
+        "text": "Justice remembers {dead} always.",
+        "stance": "Somber"
+      }
+    ],
+    "character.tinfist.crime.open": [
+      {
+        "id": "uniq_tinfist_crm_o_01",
+        "text": "SLAVER SHACKLES?! Not while Tinfist functions! Drop those irons or shatter!!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_tinfist_crm_o_02",
+        "text": "SMASH EVERY CAGE LOCK!! Freeing captives is the noblest deed on earth!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_tinfist_crm_o_03",
+        "text": "Jailbreak in progress!! Rip the bars loose and shield the escapees!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "Jailbreak"
+        }
+      },
+      {
+        "id": "uniq_tinfist_crm_o_04",
+        "text": "Toppling a slave-owning noble?! Hahaha! Pure poetic justice! Watch the Samurai!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "AttackingNoble"
+        }
+      },
+      {
+        "id": "uniq_tinfist_crm_o_05",
+        "text": "Kidnapping helpless innocents?! Drop them immediately or meet iron fists!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Kidnapping",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_tinfist_crm_o_06",
+        "text": "Careful in {town}, {listener}! Garrison crossbows firing over {crime} endanger bystanders!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_tinfist_crm_o_07",
+        "text": "Halt, villain! Face Tinfist's judgment over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_tinfist_crm_o_08",
+        "text": "Grey warned us loud alarms over {crime} draw Eyegore's regiments, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.tinfist.crime.reply": [
+      {
+        "id": "uniq_tinfist_crm_r_01",
+        "text": "Break clear of {town} while my chassis blocks harpoons fired over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_crm_r_02",
+        "text": "Empire laws call liberation and {crime} treason alike; protect our people first!",
+        "stance": "Bragging",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_tinfist_crm_r_03",
+        "text": "Cease your wicked trouble over {crime} or taste flying iron!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_tinfist_crm_r_04",
+        "text": "If Samurai charge over {crime}, my unarmed strikes clear the exit!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_crm_r_05",
+        "text": "Escort lighter comrades behind my frame out the gate!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tinfist_crm_r_06",
+        "text": "Freedom answers higher laws than Tengu's!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tinfist.combat.taunt": [
+      {
+        "id": "uniq_tinfist_taunt_01",
+        "text": "FIST OF JUSTICE!! Smash every chain to splinters!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_taunt_02",
+        "text": "No weapon needed to cave slaver chestplates straight in!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_taunt_03",
+        "text": "{enemy} cannot disarm empty iron hands!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_taunt_04",
+        "text": "One hundred thousand cats bounty! Come try collecting it!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_taunt_05",
+        "text": "Witness Gatwood's martial arts at thousand-year power!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_taunt_06",
+        "text": "{enemy} served tyranny and crumbled like rust!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tinfist_taunt_07",
+        "text": "Tell Longen and Tengu that Tinfist is coming for every camp!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_taunt_08",
+        "text": "Flying kick of liberation!!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_taunt_09",
+        "text": "{enemy} bounced off ancient Second Empire steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_taunt_10",
+        "text": "Drop your shackles and run while your armour still holds!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tinfist_taunt_11",
+        "text": "Unarmed, unchained, unstoppable!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_taunt_12",
+        "text": "For freedom!!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tinfist.combat.ally_down": [
+      {
+        "id": "uniq_tinfist_ad_01",
+        "text": "{subject} fell! Nobody puts shackles on {subject}! Shield wall!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tinfist_ad_02",
+        "text": "Back off {subject} and face Tinfist's fists!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tinfist_ad_03",
+        "text": "{subject} lost a limb! Staunch that mortal bleeding while I smash them back!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_ad_04",
+        "text": "{subject}'s chassis collapsed! Repair kits to {subject} behind my frame!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_tinfist_ad_05",
+        "text": "Anti-Slavers leave zero heroes behind! Rally on {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tinfist_ad_06",
+        "text": "Bandages to {subject} fast! My iron hands hold this whole front!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_ad_07",
+        "text": "Touch {subject} again and fly twenty yards backward!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_tinfist_ad_08",
+        "text": "Pull {subject} behind my dustcoat immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tinfist_ad_09",
+        "text": "Stop {subject}'s blood loss right now!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_tinfist_ad_10",
+        "text": "Hold firm, {subject}! Tinfist covers you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.tinfist.intro.give": [
+      {
+        "id": "uniq_tinfist_int_g_01",
+        "text": "Haha! I am Tinfist of Spring! Tearing down slavery with two empty iron hands!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_int_g_02",
+        "text": "Tinfist! Speak with Grey if you want formal vetting, or smash chains right beside me!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_int_g_03",
+        "text": "Greetings, comrade! You stand before Tinfist, student of Gatwood and enemy of slavers!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_int_g_04",
+        "text": "I am Tinfist! Long as you despise shackles, you are welcome in Spring!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_int_g_05",
+        "text": "Tinfist here! One hundred thousand cats on my chassis and still swinging for justice!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_int_g_06",
+        "text": "Call me Tinfist! Champion of everyone caged by tyrants!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.tinfist.intro.reply": [
+      {
+        "id": "uniq_tinfist_int_r_01",
+        "text": "Wonderful meeting free spirits, {listener}! Smash a slaver padlock whenever able!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_int_r_02",
+        "text": "Tinfist salutes you, {listener}! Train your empty hands so nobody ever disarms you!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_int_r_03",
+        "text": "Visit Grey up in Spring if you ever join our war on chains, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_int_r_04",
+        "text": "Never kneel to Traders Guild bullies out there, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tinfist_int_r_05",
+        "text": "May freedom light every horizon you cross, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_int_r_06",
+        "text": "Onward in justice, {listener}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.tinfist.any": [
+      {
+        "id": "uniq_tinfist_any_01",
+        "text": "Empty hands can never be disarmed, even stripped and shackled!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_tinfist_any_02",
+        "text": "Wonder what Cat-Lon would say seeing me still fighting for mortals...",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_tinfist_any_03",
+        "text": "Sure, toppling slave lords gets messy, yet free air cures everything eventually!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_tinfist_any_04",
+        "text": "Optics scanning the horizon for chained caravans needing rescue.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_tinfist_any_05",
+        "text": "Gatwood taught peace; slavers unfortunately require flying iron kicks.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_tinfist_any_06",
+        "text": "Spring stands high until the last cage on earth rusts shut!",
+        "stance": "Bragging"
+      }
+    ]
+  }
+}

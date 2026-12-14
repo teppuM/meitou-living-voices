@@ -1,0 +1,955 @@
+{
+  "packId": "lv_unique_ells",
+  "version": "0.8.0",
+  "properStarts": [
+    "Cactus",
+    "Ells",
+    "Empire",
+    "I",
+    "Shek",
+    "Sho-Battai"
+  ],
+  "characterSets": [
+    {
+      "id": "ells",
+      "recordIds": [
+        "8233-Dialogue.mod"
+      ],
+      "names": [
+        "Ells"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.ells.tavern.open": [
+      {
+        "id": "uniq_ells_tav_o_01",
+        "text": "Nobody shares rum and rations with Ells like {listener} does!",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true,
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_02",
+        "text": "Ells isn't a thief! Ells just gets awful thirsty near tavern barrels!",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_03",
+        "text": "Bar guards in Sho-Battai used to club Ells. Here Ells sits on a real bench!",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_04",
+        "text": "Does {town} have a cactus distillery? Ells promises only to smell it!",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_05",
+        "text": "Ells's belly is rumbling loud again... when do we open food packs?",
+        "stance": "Grumbling",
+        "when": {
+          "hungry": true
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_06",
+        "text": "Dry desert wind makes Ells extra parched out here.",
+        "stance": "Grumbling",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_07",
+        "text": "Ells saved a hidden splash in his cactus flask just in case!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_08",
+        "text": "Wanted poster called Ells 'fat as a bughouse'! Very rude to Ells!",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_09",
+        "text": "Ells walks quiet when sneaking snacks! Very sneaky feet for a big Shek!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ells_tav_o_10",
+        "text": "No outhouse begging anymore! Ells marches with proper generous comrades!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_tav_o_11",
+        "text": "Dark bushes make Ells nervous... pass the waterskin, {listener}?",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_12",
+        "text": "Barkeep stared funny at Ells! Tell 'em Ells carries honest coin now!",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_13",
+        "text": "Three hundred cats hired Ells, and Ells brought three whole bottles!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_ells_tav_o_14",
+        "text": "Walking makes Ells hungry twice as fast as skinny folks.",
+        "stance": "Grumbling",
+        "when": {
+          "inSettlement": false
+        }
+      }
+    ],
+    "character.ells.tavern.reply": [
+      {
+        "id": "uniq_ells_tav_r_01",
+        "text": "Ells likes how {listener} talks! Very kind to Ells!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_tav_r_02",
+        "text": "If {listener} shares another chewstick, Ells agrees twice as hard!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_tav_r_03",
+        "text": "Heh... big words confuse Ells sometimes, yet Ells trusts {listener}!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ells_tav_r_04",
+        "text": "Let's pour sweet cactus rum on that good idea, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_ells_tav_r_05",
+        "text": "Shh! Keep quiet so guards don't remember Ells's old bar bounty!",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_ells_tav_r_06",
+        "text": "Ells can carry heavy packs if {listener} saves extra dinner!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_tav_r_07",
+        "text": "Scary out here, {listener}... stay close where Ells can see you!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_ells_tav_r_08",
+        "text": "Nobody ever treated Ells like real squad kin back in Sho-Battai.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_ells_tav_r_09",
+        "text": "Ells's feet stay whisper-quiet whenever trouble lurks nearby!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_ells_tav_r_10",
+        "text": "Wait... does that mean supper comes soon, {listener}?",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ells_tav_r_11",
+        "text": "Ells backs {listener} up! Right after one tiny sip!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_tav_r_12",
+        "text": "Lead Ells wherever food and safe camps wait!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.ells.road.open": [
+      {
+        "id": "uniq_ells_rd_o_01",
+        "text": "Ooh, {town}! Does {town} sell fresh bread and sweet cactus brew?!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_rd_o_02",
+        "text": "Wait, {listener}... check if {town} still hangs Ells's old wanted poster!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_rd_o_03",
+        "text": "Gates of {town}! Much friendlier faces than Sho-Battai's mean guards!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_rd_o_04",
+        "text": "Ells waddled all the way to {town} without dropping behind once!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ells_rd_o_05",
+        "text": "Phew... long dusty road! Ells needs snacks and shade quick!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_ells_rd_o_06",
+        "text": "Ells's sandals held together the whole march! Miracle!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_rd_o_07",
+        "text": "Can we light campfires and pass rations around now, {listener}?!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ells_rd_o_08",
+        "text": "Ells gets winded uphill, yet Ells never quits on generous comrades!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_rd_o_09",
+        "text": "Dark halt... Ells hears weird desert noises when Ells's belly echoes.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_ells_rd_o_10",
+        "text": "Keep water flasks out, {listener}. Dry trails parch poor Ells fierce.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_ells_rd_o_11",
+        "text": "Ells knows sneaky dark corners if bandits sniff around camp!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_rd_o_12",
+        "text": "We made it safe! Time for rest and maybe one celebratory sip!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.ells.road.reply": [
+      {
+        "id": "uniq_ells_rd_r_01",
+        "text": "Ells is puffing right behind {listener}! Don't sprint off!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_rd_r_02",
+        "text": "Tiptoeing super quiet like sneaking past distillery guards, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_ells_rd_r_03",
+        "text": "Ells will guard the food packs extra close! Only tasting crumbs!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ells_rd_r_04",
+        "text": "Good halt spot, {listener}! Soft dirt for sitting!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_rd_r_05",
+        "text": "Tell Ells what needs hauling before supper!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_rd_r_06",
+        "text": "Ready when {listener} says march!",
+        "stance": "Neutral"
+      }
+    ],
+    "character.ells.afterbattle.open": [
+      {
+        "id": "uniq_ells_ab_o_01",
+        "text": "Whew! {enemy} stopped swinging! Ells didn't even faint this time!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_ab_o_02",
+        "text": "{enemy} tried hurting people who share food with Ells! Bad mistake!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ells_ab_o_03",
+        "text": "Did {enemy} drop any full flasks or rations in their packs?!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ells_ab_o_04",
+        "text": "Ells isn't built for brawling, yet Ells swung hard for his squad!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ells_ab_o_05",
+        "text": "Careful, {listener}! Make sure {enemy} won't jump up and club Ells!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_ab_o_06",
+        "text": "Shek horns look tough, yet Ells bruises awful quick! Glad {enemy} fell!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_ab_o_07",
+        "text": "Nobody beats up Ells's generous comrades while Ells stands nearby!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ells_ab_o_08",
+        "text": "Heart's thumping loud... Ells needs a calming swig after {enemy}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_ab_o_09",
+        "text": "Are you hurt, {listener}?! Please don't bleed on Ells's lucky rags!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_ab_o_10",
+        "text": "{enemy} hit much meaner than Sho-Battai tavern bouncers!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_ells_ab_o_11",
+        "text": "We won! Does victory mean double supper shares?!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_ab_o_12",
+        "text": "Watch the rocks in case {enemy} left sneaky stragglers behind!",
+        "stance": "Wary"
+      }
+    ],
+    "character.ells.afterbattle.reply": [
+      {
+        "id": "uniq_ells_ab_r_01",
+        "text": "Hooray! Ells loves staying alive beside strong fighters like {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_ab_r_02",
+        "text": "Ow... Ells leaked blood fast, yet Ells stayed upright!",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_ells_ab_r_03",
+        "text": "Peeking quietly around boulders so {enemy} can't sneak back!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_ells_ab_r_04",
+        "text": "You clobbered {enemy} amazing out there, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_ab_r_05",
+        "text": "Ells can tote the extra loot bags if food goes on top!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_ab_r_06",
+        "text": "Let's patch cuts quick before Ells gets woozy looking at blood!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_ab_r_07",
+        "text": "Glad {enemy} ran into {listener} instead of poor Ells alone!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_ab_r_08",
+        "text": "Safe and victorious! Good teamwork!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.ells.patching.open": [
+      {
+        "id": "uniq_ells_pat_o_01",
+        "text": "Oww! Gentle, {listener}! Ells feels dizzy when Ells loses blood!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_pat_o_02",
+        "text": "Thank you, {listener}... nobody back in Sho-Battai ever bandaged Ells.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_pat_o_03",
+        "text": "Please wrap Ells tight! Big belly doesn't mean extra blood inside!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_pat_o_04",
+        "text": "Bar guards left Ells hurting in alleys. {listener} actually patches Ells up!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_pat_o_05",
+        "text": "One little splash on the tongue helps Ells stop whimpering... ow!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_ells_pat_o_06",
+        "text": "Ells thought Ells was finished! You saved Ells, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_pat_o_07",
+        "text": "Careful around the ribs, {listener}... tender spots everywhere!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_pat_o_08",
+        "text": "Ells promises not to faint if {listener} keeps talking nice!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_pat_o_09",
+        "text": "Bandaged clean! Ells feels much less wobbly already!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_pat_o_10",
+        "text": "Ells owes {listener} his very best hidden bottle!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.ells.patching.reply": [
+      {
+        "id": "uniq_ells_pat_r_01",
+        "text": "Hold still, {listener}! Sneaky thief fingers tie super gentle bandages!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ells_pat_r_02",
+        "text": "Ells is fixing {listener}'s metal parts careful like distillery pipes!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_ells_pat_r_03",
+        "text": "Don't bleed out, {listener}! Who else shares rations kind with Ells?!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ells_pat_r_04",
+        "text": "Tightening {listener}'s shiny bolts snug! Please don't break!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_ells_pat_r_05",
+        "text": "There, {listener}! All wrapped warm and tight by Ells!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ells_pat_r_06",
+        "text": "No more oil dripping from {listener}! Ells fixed it right!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_ells_pat_r_07",
+        "text": "Stay awake, {listener}! Ells gets scared when squadmates fall quiet!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_pat_r_08",
+        "text": "Soft hands, quick knots! Ells practiced patching his own club bumps!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ells_pat_r_09",
+        "text": "Rest easy now, {listener}. Ells watches over you!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_pat_r_10",
+        "text": "All patched up! Ells did good medic work!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.ells.grief.open": [
+      {
+        "id": "uniq_ells_grf_o_01",
+        "text": "{dead} always shared food kind with Ells... why did {dead} leave us?",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ells_grf_o_02",
+        "text": "Even sweet cactus brew tastes bitter thinking about {dead} gone.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ells_grf_o_03",
+        "text": "Ells isn't smart with big speeches... Ells just misses {dead} awful bad.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ells_grf_o_04",
+        "text": "No fair taking good people like {dead} while mean guards live.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ells_grf_o_05",
+        "text": "Ells poured one quiet drop on the dust for {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ells_grf_o_06",
+        "text": "Sleep warm and never hungry, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.ells.grief.reply": [
+      {
+        "id": "uniq_ells_grf_r_01",
+        "text": "Ells's chest feels heavy too, {listener}... poor {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ells_grf_r_02",
+        "text": "{dead} never laughed mean at Ells once. Ells won't ever forget.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ells_grf_r_03",
+        "text": "Stay right beside Ells, {listener}. Can't lose {listener} after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ells_grf_r_04",
+        "text": "Ells will save {dead}'s share of respect every camp halt, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ells_grf_r_05",
+        "text": "Let's keep {dead} safe from desert beasts first, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_ells_grf_r_06",
+        "text": "Quiet steps for {dead}...",
+        "stance": "Somber"
+      }
+    ],
+    "character.ells.crime.open": [
+      {
+        "id": "uniq_ells_crm_o_01",
+        "text": "Ooh, sneaking bottles?! ...Wait, don't let bar guards catch {listener}!",
+        "stance": "Wary",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_o_02",
+        "text": "Ells isn't a thief anymore! Stop stealing around our camp!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_o_03",
+        "text": "Slaver chains?! Meanest people alive! Put those chains down!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_o_04",
+        "text": "Uh-oh, {listener}! Guards in {town} club folks black and blue over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_o_05",
+        "text": "Hey! Stop causing trouble over {crime} near Ells's squad!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_o_06",
+        "text": "Opening cages?! Good! Cages pinch awful tight! Watch for guards!",
+        "stance": "Reassuring",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_o_07",
+        "text": "Shh, {listener}! Ells knows sneaky blind spots if {crime} drew eyes!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_o_08",
+        "text": "Careful with {crime}, {listener}! One thousand-cat bounty was scary enough!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.ells.crime.reply": [
+      {
+        "id": "uniq_ells_crm_r_01",
+        "text": "Duck behind the outhouses quick! Ells knows every hiding spot from {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_r_02",
+        "text": "Tiptoe quiet, {listener}! Ells taught himself stealth dodging bar beatings!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_r_03",
+        "text": "Ells didn't take anything this time! Honest! Keep walking normal!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_crm_r_04",
+        "text": "Stay away from us with {crime}! Don't blame innocent Ells!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_r_05",
+        "text": "Please don't let lawmen cage Ells over {crime}, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_ells_crm_r_06",
+        "text": "Follow Ells into the shadows fast!",
+        "stance": "Wary",
+        "when": {
+          "sneaking": true
+        }
+      }
+    ],
+    "character.ells.combat.taunt": [
+      {
+        "id": "uniq_ells_taunt_01",
+        "text": "Leave Ells's generous comrades alone, you big bullies!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ells_taunt_02",
+        "text": "Nobody steals rations from Ells's squad!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ells_taunt_03",
+        "text": "Stay back! Ells swings way heavier than Ells looks!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ells_taunt_04",
+        "text": "{enemy} hit meaner than bar bouncers, yet Ells won't run!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ells_taunt_05",
+        "text": "Don't poke Ells's belly! Take that!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ells_taunt_06",
+        "text": "Hands off our flasks and packs!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ells_taunt_07",
+        "text": "{enemy} picked on the wrong thirsty Shek!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ells_taunt_08",
+        "text": "Go bother Sho-Battai guards instead of us!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ells_taunt_09",
+        "text": "Ells fights fierce for folks who share supper!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ells_taunt_10",
+        "text": "Back off! Ells still has tough Shek horns!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_ells_taunt_11",
+        "text": "Stop swinging sharp metal at poor Ells!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_ells_taunt_12",
+        "text": "Down in the dirt, meanies!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.ells.combat.ally_down": [
+      {
+        "id": "uniq_ells_ad_01",
+        "text": "No!! {subject} fell down! Don't hit {subject} anymore!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_ad_02",
+        "text": "Leave {subject} alone! {subject} shares food with Ells!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ells_ad_03",
+        "text": "{subject} lost a limb!! Bandages on {subject} super fast!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ells_ad_04",
+        "text": "{subject}'s metal body broke! Fix {subject} quick!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_ells_ad_05",
+        "text": "Somebody strong block 'em while Ells drags {subject} safe!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_ad_06",
+        "text": "Hold on, {subject}! Ells is running over with wraps!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ells_ad_07",
+        "text": "Get away from {subject}, mean bastards!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ells_ad_08",
+        "text": "Please don't bleed out, {subject}!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_ells_ad_09",
+        "text": "Protect {subject}! Nobody drags Ells's comrade away!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_ells_ad_10",
+        "text": "Stay awake for Ells, {subject}!",
+        "stance": "Wary"
+      }
+    ],
+    "character.ells.intro.give": [
+      {
+        "id": "uniq_ells_int_g_01",
+        "text": "Hello! Ells is Ells! Do you maybe have spare food or cactus drink?",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ells_int_g_02",
+        "text": "Ells isn't a thief! Ells just gets thirsty sometimes! Nice meeting you!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_int_g_03",
+        "text": "Name's Ells! Friendliest thirsty Shek out of Sho-Battai!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_int_g_04",
+        "text": "Ells greets you peaceful! Please don't call guards about old bar rumours!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_int_g_05",
+        "text": "Hello there! Ells travels with real comrades who actually share supper now!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_int_g_06",
+        "text": "Ells says welcome, stranger! Got any chewsticks?",
+        "stance": "Neutral"
+      }
+    ],
+    "character.ells.intro.reply": [
+      {
+        "id": "uniq_ells_int_r_01",
+        "text": "Nice meeting {listener}! You seem much kinder than Sho-Battai guards!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_int_r_02",
+        "text": "Ells likes {listener} already! Safe roads and full flasks!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_int_r_03",
+        "text": "Thanks for talking polite to Ells, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_int_r_04",
+        "text": "Ells remembers every friendly face, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_int_r_05",
+        "text": "May {listener}'s packs always stay full of snacks and sweet brew!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_int_r_06",
+        "text": "Walk safe out there, {listener}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.ells.any": [
+      {
+        "id": "uniq_ells_any_01",
+        "text": "Nobody else ever shared rations kind with Ells like this squad does.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_any_02",
+        "text": "Ells's stomach is rumbling a gentle tune again...",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ells_any_03",
+        "text": "Sneaky quiet steps keep Ells clear of mean guards and beasts alike.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_ells_any_04",
+        "text": "One tiny drop from the cactus flask keeps dust out of Ells's throat!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_ells_any_05",
+        "text": "Ells isn't a thief, just an extra-thirsty Shek trying his best!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_ells_any_06",
+        "text": "Glad Ells left Sho-Battai's alleys behind for real friends.",
+        "stance": "Reassuring"
+      }
+    ]
+  }
+}

@@ -182,13 +182,16 @@ public sealed class PersonalityProfile
         bool isRobot,
         string? recordId,
         string? recordName,
-        bool isUnique)
+        bool isUnique,
+        bool isSilentRace = false)
     {
         // Unique characters use a stable seed derived from their RecordId so they stay consistent across playthroughs.
         ulong seed = isUnique && !string.IsNullOrEmpty(recordId) ? 0x4C56554E49515545UL : worldSeed;
         ulong key = isUnique && !string.IsNullOrEmpty(recordId) ? Rng.StableHash(recordId) : lastingId;
 
         var profile = Roll(seed, key, purpose, basePersonality, culture, isRobot);
+        if (isSilentRace)
+            profile.Voice = VoiceRegistry.SilentVoiceIndex();
 
         if (CharacterPresets.Find(recordId, recordName, isUnique) is { } preset)
         {
@@ -230,7 +233,9 @@ public sealed class PersonalityProfile
         {
             if (race.IsRobot || race.Name.Contains("Skeleton", StringComparison.OrdinalIgnoreCase)) return CultureTag.Skeleton;
             if (race.Name.Contains("Shek", StringComparison.OrdinalIgnoreCase)) return CultureTag.Shek;
-            if (race.Name.Contains("Hive", StringComparison.OrdinalIgnoreCase)) return CultureTag.Hive;
+            if (race.Name.Contains("Hive", StringComparison.OrdinalIgnoreCase)
+                && !race.Name.Contains("Deadhive", StringComparison.OrdinalIgnoreCase))
+                return CultureTag.Hive;
         }
         if (!string.IsNullOrEmpty(factionName))
         {

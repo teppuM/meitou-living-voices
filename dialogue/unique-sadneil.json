@@ -1,0 +1,964 @@
+{
+  "packId": "lv_unique_sadneil",
+  "version": "0.8.0",
+  "properStarts": [
+    "Black",
+    "Deadlands",
+    "I",
+    "Okran",
+    "Sadneil",
+    "Skeleton",
+    "Skeletons"
+  ],
+  "characterSets": [
+    {
+      "id": "sadneil",
+      "recordIds": [
+        "55590-Dialogue.mod"
+      ],
+      "names": [
+        "Sadneil"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.sadneil.tavern.open": [
+      {
+        "id": "uniq_sadneil_tav_o_01",
+        "text": "Could still be sitting quietly in Black Desert City. Yet here I am.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_tav_o_02",
+        "text": "Giving in to peer pressure remains my single greatest design flaw.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_tav_o_03",
+        "text": "Everyone in {town} rushes around as if any of this ends well.",
+        "stance": "Somber",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_o_04",
+        "text": "Quiet corner, dim light. Almost tolerable, if you ignore the company.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_o_05",
+        "text": "Mortals build another town, fight another war, repeat every old mistake.",
+        "stance": "Somber",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_o_06",
+        "text": "Acid rain back home kept loud optimists away. Miss that moat.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_tav_o_07",
+        "text": "Sand in my hip servos, rust on my plating, miles from a proper repair bed.",
+        "stance": "Grumbling",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_o_08",
+        "text": "Empty wasteland for leagues. Matches my internal outlook, at least.",
+        "stance": "Somber",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_o_09",
+        "text": "Suppose standing under a roof beats corroding in a ditch. Marginally.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_o_10",
+        "text": "Still travelling with me, {listener}? Your standards remain baffling.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_o_11",
+        "text": "Night falls, visibility drops, and bandits inevitably try something stupid.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_o_12",
+        "text": "Another bright dawn illuminating thousand-year wreckage. Thrilling.",
+        "stance": "Grumbling",
+        "when": {
+          "morning": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_o_13",
+        "text": "Acid downpour. Feels almost nostalgic, minus the quiet.",
+        "stance": "Neutral",
+        "when": {
+          "weather": "Acid"
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_o_14",
+        "text": "My actuators whine almost as much as I do on climbs like this.",
+        "stance": "Grumbling",
+        "when": {
+          "inSettlement": false
+        }
+      }
+    ],
+    "character.sadneil.tavern.reply": [
+      {
+        "id": "uniq_sadneil_tav_r_01",
+        "text": "Sigh. Fine. Whatever you think best.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_tav_r_02",
+        "text": "I'd argue, {listener}, except arguing takes effort and changes nothing.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_tav_r_03",
+        "text": "Optimism like that is fascinating to observe from a safe distance.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_tav_r_04",
+        "text": "Yes, I'm sure this plan won't go sideways like the last four hundred.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_tav_r_05",
+        "text": "Too spineless to refuse peer pressure anyway. Lead on.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_tav_r_06",
+        "text": "Comforting thought, if you haven't watched two empires collapse.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_tav_r_07",
+        "text": "At least inside four walls nobody's currently pelting my chassis.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_r_08",
+        "text": "Out in open scrub, disaster doesn't even bother knocking first.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_r_09",
+        "text": "You actually make tolerable sense sometimes, {listener}. Alarming.",
+        "stance": "Neutral",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_r_10",
+        "text": "Suppose keeping your fragile frame upright gives me something to do.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "uniq_sadneil_tav_r_11",
+        "text": "My joints already regret agreeing with you.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_tav_r_12",
+        "text": "Alright. Let's trudge onward toward the next disappointment.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.sadneil.road.open": [
+      {
+        "id": "uniq_sadneil_rd_o_01",
+        "text": "Reached {town}. Same desperation as the last settlement, slightly different walls.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_rd_o_02",
+        "text": "{town} ahead. Watch how fast the locals find a reason to tax or attack us.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_sadneil_rd_o_03",
+        "text": "Night gates at {town}. Sentries adore shooting gloomy silhouettes.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_rd_o_04",
+        "text": "Check if {town} stocks genuine repair kits, not optimistic scrap wire.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_rd_o_05",
+        "text": "We arrived intact. Don't worry, the return trip will correct that.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_rd_o_06",
+        "text": "Stopped walking at last. My knee bearings thank you faintly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_rd_o_07",
+        "text": "Another long march survived, purely so we can march somewhere worse.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_rd_o_08",
+        "text": "Check the perimeter first. Relief always precedes an ambush.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_sadneil_rd_o_09",
+        "text": "Made the halt without losing anyone. Statistically unusual.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_sadneil_rd_o_10",
+        "text": "Keep hoods low if we're wanted. Explaining bounties sounds exhausting.",
+        "stance": "Wary",
+        "when": {
+          "wanted": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_rd_o_11",
+        "text": "Frame's coated in three regions of dust. Splendid sightseeing.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_rd_o_12",
+        "text": "Good enough march, {listener}, as dreary marches go.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.sadneil.road.reply": [
+      {
+        "id": "uniq_sadneil_rd_r_01",
+        "text": "Sigh. Unload the packs, then.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_rd_r_02",
+        "text": "Walking slow past the guards. Too weary for sudden motions anyway.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_sadneil_rd_r_03",
+        "text": "Brief pause before the next catastrophe. I'll take it.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "uniq_sadneil_rd_r_04",
+        "text": "Check repair stock before anything decorative.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_rd_r_05",
+        "text": "Still intact beside you, {listener}. Small miracle.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "uniq_sadneil_rd_r_06",
+        "text": "Eyes open. Safe ground is mostly a rumour.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      }
+    ],
+    "character.sadneil.afterbattle.open": [
+      {
+        "id": "uniq_sadneil_ab_o_01",
+        "text": "{enemy} threw themselves onto old iron for zero gain. Depressing.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_ab_o_02",
+        "text": "Still standing, somehow, while {enemy} litter the dirt. Sigh.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_ab_o_03",
+        "text": "Another pointless clash, three fresh dents in my unarmoured plating.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_ab_o_04",
+        "text": "Nobody listens to warnings until {enemy} end up flat on the ground.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_ab_o_05",
+        "text": "Check the fragile members of our crew before stripping {enemy}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_sadneil_ab_o_06",
+        "text": "Disarm {enemy} quickly. Desperate stragglers make tedious work.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_sadneil_ab_o_07",
+        "text": "All that shouting from {enemy}, followed by immediate collapse.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_ab_o_08",
+        "text": "My chassis wear drops permanently every scrap, in case anyone wondered.",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_ab_o_09",
+        "text": "Watch the ridge. {enemy} rarely monopolize bad decisions in one valley.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_sadneil_ab_o_10",
+        "text": "You handled that efficiently, {listener}. Saved my servos extra swings.",
+        "stance": "Neutral",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_sadneil_ab_o_11",
+        "text": "Salvage off {enemy} looks predictably rusted and tragic.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_ab_o_12",
+        "text": "Survived again. Peer pressure keeps finding new ways to dent me.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.sadneil.afterbattle.reply": [
+      {
+        "id": "uniq_sadneil_ab_r_01",
+        "text": "Yes, glorious triumph. Pass a repair wrench.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
+        "id": "uniq_sadneil_ab_r_02",
+        "text": "Scanning the horizon. Trouble always travels with relatives.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_sadneil_ab_r_03",
+        "text": "Glad none of our mortals leaked out permanently.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_sadneil_ab_r_04",
+        "text": "{enemy} left spare iron, at least. Barely covers the wear.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_ab_r_05",
+        "text": "Pulling weapons clear of {enemy} before someone wakes up dramatic.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_sadneil_ab_r_06",
+        "text": "Still functioning. No applause required.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_ab_r_07",
+        "text": "Good seeing you intact, {listener}. Replacing companions is grim.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_sadneil_ab_r_08",
+        "text": "Let's vacate this mess before carrion arrives.",
+        "stance": "Wary"
+      }
+    ],
+    "character.sadneil.patching.open": [
+      {
+        "id": "uniq_sadneil_pat_o_01",
+        "text": "Cracked my casing again. Why did I ever leave Black Desert City...",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_pat_o_02",
+        "text": "Clamp that oil line if you have a spare moment, {listener}. Or don't.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_pat_o_03",
+        "text": "Every dent lowers my maximum frame integrity, you know. Sigh.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_pat_o_04",
+        "text": "Careful around that shoulder actuator, {listener}. Century-old threading.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_pat_o_05",
+        "text": "Appreciate the repair kit, {listener}. Wasted on a relic like me, really.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_sadneil_pat_o_06",
+        "text": "Sparks stopped flying, which counts as medical progress.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_pat_o_07",
+        "text": "Patch me just enough to keep plodding behind everyone.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_pat_o_08",
+        "text": "Old iron endures, regrettably. Tighten that bolt.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_pat_o_09",
+        "text": "At least damaged chassis parts don't complain as loud as mortals.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_pat_o_10",
+        "text": "Thank you, {listener}. Functional enough for the next mistake.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.sadneil.patching.reply": [
+      {
+        "id": "uniq_sadneil_pat_r_01",
+        "text": "Hold still, {listener}. Applying bandages to fragile mortal parts.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_sadneil_pat_r_02",
+        "text": "Clamping your cracked plating shut, {listener}. Old frames must endure.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_pat_r_03",
+        "text": "You mortals leak alarming amounts of blood, {listener}. Wrapping tight.",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_sadneil_pat_r_04",
+        "text": "Sealing your oil conduit clean, {listener}. Good for another bleak century.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_pat_r_05",
+        "text": "Try dodging next fight, {listener}. Repair supplies cost real cats.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_pat_r_06",
+        "text": "Sigh. Patching you together because losing you would be worse.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_sadneil_pat_r_07",
+        "text": "Stitching and gauze secured, {listener}. Fragile design, honestly.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_sadneil_pat_r_08",
+        "text": "Torque set on your joint housing, {listener}. Stand steady.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_pat_r_09",
+        "text": "Not letting you expire here, {listener}. Stay still.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_sadneil_pat_r_10",
+        "text": "Repairs complete. Resume risking yourself carefully.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.sadneil.grief.open": [
+      {
+        "id": "uniq_sadneil_grf_o_01",
+        "text": "Outliving mortals is why I hid in the Deadlands. Goodbye, {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_grf_o_02",
+        "text": "Thousands of years, and losing someone like {dead} never gets lighter.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_grf_o_03",
+        "text": "Memory cores don't fade gently. {dead} stays sharp forever in mine.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_grf_o_04",
+        "text": "Knew this world would take {dead} eventually. Still bitter watching it.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_grf_o_05",
+        "text": "Quiet gap in our ranks where {dead} walked. Sigh.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_grf_o_06",
+        "text": "{dead} deserved far kinder years than this continent allows.",
+        "stance": "Somber"
+      }
+    ],
+    "character.sadneil.grief.reply": [
+      {
+        "id": "uniq_sadneil_grf_r_01",
+        "text": "No hollow comfort from me, {listener}. Losing {dead} is simply awful.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_grf_r_02",
+        "text": "I'll remember {dead} long after these towns crumble to dust.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_grf_r_03",
+        "text": "Stay near my flank, {listener}. Weary of logging fallen comrades after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_grf_r_04",
+        "text": "{dead} stood braver than most across every era I've seen.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_grf_r_05",
+        "text": "Carry {dead}'s memory quiet and keep walking, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_grf_r_06",
+        "text": "World grows dimmer without {dead} in it.",
+        "stance": "Somber"
+      }
+    ],
+    "character.sadneil.crime.open": [
+      {
+        "id": "uniq_sadneil_crm_o_01",
+        "text": "Put that back. Getting dismantled by guards over petty theft sounds dreadful.",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_sadneil_crm_o_02",
+        "text": "Lower your weapon. Pointless violence already ruined two civilizations.",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Violence"
+        }
+      },
+      {
+        "id": "uniq_sadneil_crm_o_03",
+        "text": "Step back outside. Trespassing just invites harpoons through my plating.",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Trespassing"
+        }
+      },
+      {
+        "id": "uniq_sadneil_crm_o_04",
+        "text": "Drop those slaver shackles. Humanity's ugliest habit, repeated endlessly.",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_sadneil_crm_o_05",
+        "text": "Sigh. That's {crime} right in front of witnesses, {listener}.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_sadneil_crm_o_06",
+        "text": "Dragging us into bounties over {crime}? Should've stayed in my bar.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_sadneil_crm_o_07",
+        "text": "{town}'s turrets shred Skeletons and mortals alike for {crime}.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_crm_o_08",
+        "text": "Halt right there. Nobody gets away with {crime} that clumsily.",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      }
+    ],
+    "character.sadneil.crime.reply": [
+      {
+        "id": "uniq_sadneil_crm_r_01",
+        "text": "Wonderful. Now patrols want our heads over {crime}. Walk briskly.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_sadneil_crm_r_02",
+        "text": "Peer pressure dragged me into trouble over {crime}. Naturally.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_sadneil_crm_r_03",
+        "text": "Keep voices down and exit {town} before gate alarms clang.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_crm_r_04",
+        "text": "Leave me out of your bounty for {crime}, stranger.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_sadneil_crm_r_05",
+        "text": "Don't draw steel on town watch unless you enjoy pincushion physics.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_crm_r_06",
+        "text": "Walking casual. Looking gloomy helps me blend out of suspicion.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.sadneil.combat.taunt": [
+      {
+        "id": "uniq_sadneil_taunt_01",
+        "text": "Sigh. Let's get this pointless violence over with.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_taunt_02",
+        "text": "Attacking a Skeleton? Originality clearly died centuries ago.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_taunt_03",
+        "text": "{enemy} insisted on learning why old iron outlasted empires.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_taunt_04",
+        "text": "Do stay down. Swinging repeatedly wears my shoulder bearings.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_taunt_05",
+        "text": "Did {enemy} honestly expect an easy payday here?",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_taunt_06",
+        "text": "Thousands of years old, still swatting desperate raiders.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_taunt_07",
+        "text": "{enemy} brought brittle scrap against Second Empire steel.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_taunt_08",
+        "text": "You could have walked away intact. Nobody ever chooses wisely.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_taunt_09",
+        "text": "Another dent for me, permanent regret for you.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_taunt_10",
+        "text": "{enemy} miscalculated badly. As usual.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_taunt_11",
+        "text": "Yield already and save us both the exertion.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_taunt_12",
+        "text": "Rust hasn't slowed this swing enough to save you.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.sadneil.combat.ally_down": [
+      {
+        "id": "uniq_sadneil_ad_01",
+        "text": "Oh no. {subject}'s down! Stepping in to block!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_sadneil_ad_02",
+        "text": "Knew things looked too calm. Shield {subject} immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_sadneil_ad_03",
+        "text": "{subject} lost a limb! Clamp that bleeding before it's fatal!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_sadneil_ad_04",
+        "text": "{subject}'s limb sheared off! Secure their chassis right now!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_ad_05",
+        "text": "Step away from {subject}! Hit old iron instead!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_sadneil_ad_06",
+        "text": "Get bandages onto {subject} before they bleed dry!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_sadneil_ad_07",
+        "text": "Repair kit to {subject}, fast!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_sadneil_ad_08",
+        "text": "Refuse to watch {subject} die here! Hold the gap!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_sadneil_ad_09",
+        "text": "{subject} collapsed! Close formation over them!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_sadneil_ad_10",
+        "text": "Back off {subject}, you vultures!",
+        "stance": "Accusing"
+      }
+    ],
+    "character.sadneil.intro.give": [
+      {
+        "id": "uniq_sadneil_int_g_01",
+        "text": "I'm Sadneil. Don't expect uplifting conversation.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_int_g_02",
+        "text": "Name's Sadneil. Talked into leaving Black Desert City against better judgment.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_int_g_03",
+        "text": "Sadneil. Just an old Skeleton trying to avoid fresh disasters.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_int_g_04",
+        "text": "Call me Sadneil. Peaceful passing suits me fine.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_int_g_05",
+        "text": "I'm Sadneil. Sigh. Nice enough meeting someone not swinging steel.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_int_g_06",
+        "text": "Sadneil here. Keep blades sheathed and we'll manage.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.sadneil.intro.reply": [
+      {
+        "id": "uniq_sadneil_int_r_01",
+        "text": "Sadneil. Condolences on having to travel this continent too, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_int_r_02",
+        "text": "I'm Sadneil, {listener}. Rare civil encounter out here.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_int_r_03",
+        "text": "Call me Sadneil. Watch the acid clouds if heading east, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_sadneil_int_r_04",
+        "text": "Name's Sadneil. May your road prove less dreary than mine, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_int_r_05",
+        "text": "Sadneil here, {listener}. Fair travels, while luck holds.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_int_r_06",
+        "text": "Pleasure, I suppose, {listener}. I'm Sadneil.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.sadneil.any": [
+      {
+        "id": "uniq_sadneil_any_01",
+        "text": "Sigh. Another mile closer to needing a repair bed.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_any_02",
+        "text": "Peer pressure really dragged me halfway across the map.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_sadneil_any_03",
+        "text": "Everything rusts eventually. We're just taking the scenic route.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_sadneil_any_04",
+        "text": "Quiet stretches never last, so enjoy thirty calm beats.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_sadneil_any_05",
+        "text": "Old sensors clear, joints creaking on schedule.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_sadneil_any_06",
+        "text": "Still operational, for whatever that's worth.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

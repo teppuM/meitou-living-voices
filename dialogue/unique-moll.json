@@ -1,0 +1,948 @@
+{
+  "packId": "lv_unique_moll",
+  "version": "0.8.0",
+  "properStarts": [
+    "Blister",
+    "Flotsam",
+    "Hidden",
+    "Holy",
+    "I",
+    "Inquisitor",
+    "Inquisitors",
+    "Moll",
+    "Narko",
+    "Okran",
+    "Okranite",
+    "Okranites",
+    "Paladin",
+    "Paladins",
+    "Phoenix",
+    "Pia",
+    "Rebirth",
+    "Seta",
+    "Stack",
+    "Valtena"
+  ],
+  "characterSets": [
+    {
+      "id": "moll",
+      "recordIds": [
+        "50350-rebirth.mod"
+      ],
+      "names": [
+        "Moll"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.moll.tavern.open": [
+      {
+        "id": "uniq_moll_tav_o_01",
+        "text": "Phoenix, Seta, Valtena: crack two corners of that triangle and Blister Hill panics.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_tav_o_02",
+        "text": "Phoenix inherited his throne; Seta and Valtena rose by pure Okranite crazy and cunning.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_tav_o_03",
+        "text": "Hidden Forest shacks leak rain, yet beat bowing to priests who call half humanity demons.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_tav_o_04",
+        "text": "Free women walking {town} alone would give Blister Hill priests heart failure. *Snort*",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_moll_tav_o_05",
+        "text": "Quiet tavern bench beats midnight Rebirth rescues, though my instincts stay sharp.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_moll_tav_o_06",
+        "text": "Open trails expose small ninja cells; use every ridge shadow like Hidden Forest timber.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_moll_tav_o_07",
+        "text": "Fifty thousand cats Phoenix offers for me! Flattering how one village scares a god-lord.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_tav_o_08",
+        "text": "Some of my Sisters distrust every man alive after HN hell; me, I judge by deeds.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_tav_o_09",
+        "text": "Keep a sealed Flotsam note handy and half the northern scouts back your play.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_tav_o_10",
+        "text": "Watch for white chestplates along that horizon, {listener}. Paladins march heavy.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_moll_tav_o_11",
+        "text": "Garrisons in {town} look downright relaxed compared to Okran's Shield.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_moll_tav_o_12",
+        "text": "Night raids are Flotsam bread and butter. Let Paladins squint at shadows.",
+        "stance": "Bragging",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_moll_tav_o_13",
+        "text": "Dust hides small strike teams cleaner than forest fog.",
+        "stance": "Reassuring",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_moll_tav_o_14",
+        "text": "Toppling Blister Hill takes sharp allies like you, {listener}. And me, of course. *Snort*",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.moll.tavern.reply": [
+      {
+        "id": "uniq_moll_tav_r_01",
+        "text": "Smart tactical read, {listener}. That's how you topple 'invincible' regimes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_tav_r_02",
+        "text": "*Snort* Tell Phoenix that and watch him blame Narko inside three breaths.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_tav_r_03",
+        "text": "Keep voices down indoors. Inquisitor bounties draw desperate bounty hounds.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_moll_tav_r_04",
+        "text": "Never underestimate Seta or Valtena; fanatics with military brains bite hard.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_tav_r_05",
+        "text": "Out in open country, hit supply lines and vanish before High Paladins mass.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_moll_tav_r_06",
+        "text": "The Valleys of Okran belong to ordinary people, not hereditary tyrants, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_tav_r_07",
+        "text": "You pull real weight in this rebellion, {listener}. Respect.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_moll_tav_r_08",
+        "text": "Watch the ridge flank while we finish planning.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_moll_tav_r_09",
+        "text": "Save righteous speeches for priests; clean ambushes free actual captives.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_tav_r_10",
+        "text": "Gear's light, katana's sharp. Say when, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_tav_r_11",
+        "text": "Stay sharp past this door.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_moll_tav_r_12",
+        "text": "Let's go stir things up.",
+        "stance": "Bragging"
+      }
+    ],
+    "character.moll.road.open": [
+      {
+        "id": "uniq_moll_rd_o_01",
+        "text": "Gates of {town}. Check banners first; my fifty-thousand-cat portrait decorates HN posts.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_rd_o_02",
+        "text": "Nice entering {town} without Sentinels demanding a male escort or Holy Flame copy.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_rd_o_03",
+        "text": "Restock medkits and rations in {town} quick; guerrilla cells travel self-sufficient.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_rd_o_04",
+        "text": "Watch {town}'s tavern corners for spies watching northern trails, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_rd_o_05",
+        "text": "Clean brisk march. Flotsam scouts live or die by outpacing heavy Paladin plate.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_rd_o_06",
+        "text": "Good broken terrain ahead; cuts heavy-armour charges to pieces.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_rd_o_07",
+        "text": "Every runaway woman who reaches Hidden Forest alive walked harder miles than this.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_rd_o_08",
+        "text": "I'll take first watch on the rock lip. Rest your feet, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_rd_o_09",
+        "text": "Dark camp. Zero high flames where border patrols can triangulate us.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_moll_rd_o_10",
+        "text": "Check splint kits and bandages before sleeping; patrol clashes turn messy fast.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_rd_o_11",
+        "text": "Another stretch marched free of Phoenix's edicts.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_rd_o_12",
+        "text": "Halt's set. Keep ears open.",
+        "stance": "Wary"
+      }
+    ],
+    "character.moll.road.reply": [
+      {
+        "id": "uniq_moll_rd_r_01",
+        "text": "Moving light right off your flank, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_rd_r_02",
+        "text": "Scanning the ridge for patrol steel, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_moll_rd_r_03",
+        "text": "Travel lean so we outrun anything too heavy to outfight.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_rd_r_04",
+        "text": "Solid blind hollow for catching breath.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_rd_r_05",
+        "text": "Give the signal when we roll out, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_rd_r_06",
+        "text": "Flotsam pace holds steady.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.moll.afterbattle.open": [
+      {
+        "id": "uniq_moll_ab_o_01",
+        "text": "Whew! Really did a number on {enemy} right there!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_ab_o_02",
+        "text": "{enemy} learned 'helpless runaway ninjas' swing wicked steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_ab_o_03",
+        "text": "While {enemy} regroups and licks wounds, we patch up and move clear!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_ab_o_04",
+        "text": "Check every single comrade's cuts! Flotsam doesn't have spare Sisters to waste!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_ab_o_05",
+        "text": "Strip medkits, bolts, and rations off {enemy}; rebellions run on captured supplies.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_ab_o_06",
+        "text": "Gutsy fighting against {enemy}, {listener}! Thanks to you... and me, of course! *Snort*",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_ab_o_07",
+        "text": "Post two lookouts now! Patrol noise draws heavy backup fast!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_ab_o_08",
+        "text": "Every bully pack like {enemy} we break chips another crack into tyrants' walls.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_ab_o_09",
+        "text": "Make sure none of {enemy} crawl off to report our numbers.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_ab_o_10",
+        "text": "Clean hit, fast finish, unit standing. Textbook guerrilla work.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_ab_o_11",
+        "text": "Wipe blades clean and check splint straps.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_ab_o_12",
+        "text": "One fight closer to free valleys.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.moll.afterbattle.reply": [
+      {
+        "id": "uniq_moll_ab_r_01",
+        "text": "Cracked 'em wide open, {listener}. Clean work.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_ab_r_02",
+        "text": "Caught a slice, nothing Hidden Forest medics haven't stitched ten times.",
+        "stance": "Neutral",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_moll_ab_r_03",
+        "text": "Watching the approach while you strip {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_moll_ab_r_04",
+        "text": "Deadly timing on your strikes out there, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_ab_r_05",
+        "text": "{enemy} swung heavy and slow; speed carved 'em apart.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_ab_r_06",
+        "text": "Grab their bandage rolls first and let's fade.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_ab_r_07",
+        "text": "Everybody breathing and accounted for.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_ab_r_08",
+        "text": "Ready to slip down-trail.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.moll.patching.open": [
+      {
+        "id": "uniq_moll_pat_o_01",
+        "text": "Tie it snug and quick, {listener}. If Moll drops, Flotsam loses its anchor.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_pat_o_02",
+        "text": "*Snort* Getting slow in my reflexes letting that blade clip me.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_moll_pat_o_03",
+        "text": "Steady hands, {listener}. You'd fit right into Hidden Forest's infirmary.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_pat_o_04",
+        "text": "Pull the knot tight without locking my sword wrist.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_pat_o_05",
+        "text": "Keep eyes on the treeline while wrapping this, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_pat_o_06",
+        "text": "Patch anyone bleeding heavier down the line next.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_pat_o_07",
+        "text": "Every clean scar beats wearing Rebirth shackles ten times over.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_pat_o_08",
+        "text": "Conserve spare gauze; rebel stockpiles never stretch far enough.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_pat_o_09",
+        "text": "Wrap holds solid. Thanks, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_pat_o_10",
+        "text": "Back on my feet and sharp.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.moll.patching.reply": [
+      {
+        "id": "uniq_moll_pat_r_01",
+        "text": "Hold still, {listener}. Treated plenty of shredded Rebirth escapees worse than this.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_moll_pat_r_02",
+        "text": "Patching your iron frame up, {listener}. Funny how much Phoenix fears helpful machines.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_moll_pat_r_03",
+        "text": "Stay with me, {listener}! Pressing hard on that bleeder right now!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_moll_pat_r_04",
+        "text": "Clamping your damaged plating tight, {listener}. Solid metal ally.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_moll_pat_r_05",
+        "text": "Breathe slow, {listener}. Flotsam Ninjas keep our allies breathing.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_moll_pat_r_06",
+        "text": "Joint bolted sound again, {listener}. Zero rattle.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_moll_pat_r_07",
+        "text": "Don't you dare die before we watch Blister Hill crack, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_pat_r_08",
+        "text": "Neat light bandage so you keep full running speed.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_moll_pat_r_09",
+        "text": "Take five breaths before jumping up, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_pat_r_10",
+        "text": "Patched clean, {listener}. Watch that flank.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.moll.grief.open": [
+      {
+        "id": "uniq_moll_grf_o_01",
+        "text": "Lost good Sisters like Pia's Naevia to this war... losing {dead} hurts every bit as raw.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_grf_o_02",
+        "text": "{dead} fought so ordinary people wouldn't live on their knees.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_grf_o_03",
+        "text": "No dry jokes left right now. Camp feels cold without {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_grf_o_04",
+        "text": "Every tyrant's fortress we pull down next carries {dead}'s name.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_grf_o_05",
+        "text": "Freedom costs brutal blood, and {dead} paid our heaviest share.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_grf_o_06",
+        "text": "Rest free of every chain and fanatic, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.moll.grief.reply": [
+      {
+        "id": "uniq_moll_grf_r_01",
+        "text": "I know how deep losing rebel kin cuts, {listener}. Hold {dead}'s memory fierce.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_grf_r_02",
+        "text": "Don't throw your life away blind, {listener}; win the war smart for {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_grf_r_03",
+        "text": "Stay inside cover beside me, {listener}. Can't lose you after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_grf_r_04",
+        "text": "{dead} stood brave when odds looked ugliest.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_grf_r_05",
+        "text": "Bury {dead} somewhere free under open sky, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_moll_grf_r_06",
+        "text": "Rot in the abyss, whoever took {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.moll.crime.open": [
+      {
+        "id": "uniq_moll_crm_o_01",
+        "text": "Unlocking prison cages?! Purest righteous work alive! Watch the guardhouse crossbows!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_moll_crm_o_02",
+        "text": "Clean jailbreak! Grab the captives' shackles off and run 'em toward cover!",
+        "stance": "Reassuring",
+        "when": {
+          "crime": "Jailbreak"
+        }
+      },
+      {
+        "id": "uniq_moll_crm_o_03",
+        "text": "Slaver irons?! Same evil whether Empire guilders or Rebirth priests hold keys! Smash 'em!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_moll_crm_o_04",
+        "text": "Careful, {listener}! Blowing cover in {town} over {crime} brings whole garrisons down!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_moll_crm_o_05",
+        "text": "Hold it right there! Keep predatory trouble over {crime} away from Flotsam steel!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_moll_crm_o_06",
+        "text": "Stealing from ordinary working stalls makes rebels look like common bandits, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_moll_crm_o_07",
+        "text": "Guards raised alarms over {crime}, {listener}! Time for ninja footwork!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_moll_crm_o_08",
+        "text": "Fifty-thousand-cat bounty needs zero sloppy street heat over {crime}, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.moll.crime.reply": [
+      {
+        "id": "uniq_moll_crm_r_01",
+        "text": "Cut down blind alleys fast! Flotsam ninjas outrun {town}'s watch after {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_moll_crm_r_02",
+        "text": "Sloppy noise over {crime}, {listener}; fade into shadow lines before crossbows span!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_moll_crm_r_03",
+        "text": "Back off! Take your ugly trouble over {crime} far from us!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_moll_crm_r_04",
+        "text": "Smoke and speed beat standing slugging matches with town guards over {crime}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_crm_r_05",
+        "text": "Keep low profile past the outer wall, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_moll_crm_r_06",
+        "text": "Regroup clean once pursuit drops behind.",
+        "stance": "Wary"
+      }
+    ],
+    "character.moll.combat.taunt": [
+      {
+        "id": "uniq_moll_taunt_01",
+        "text": "Flotsam Ninjas send regards! Rot in the abyss, fanatics!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_taunt_02",
+        "text": "Come claim Phoenix's fifty thousand cats if you can catch my blade!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_taunt_03",
+        "text": "{enemy} swung clumsy enough to spot a mile off!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_taunt_04",
+        "text": "Free women with sharp steel: Blister Hill's worst nightmare!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_taunt_05",
+        "text": "Crack their perimeter and cut 'em apart!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_taunt_06",
+        "text": "{enemy} bled just like 'invincible' Paladins!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_taunt_07",
+        "text": "Nobody drags this crew into Rebirth!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_moll_taunt_08",
+        "text": "Too heavy, too slow, wide open!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_taunt_09",
+        "text": "{enemy} walked straight into Hidden Forest steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_taunt_10",
+        "text": "For every captive broken in chains!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_moll_taunt_11",
+        "text": "Fast strikes, zero quarter!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_taunt_12",
+        "text": "Down you go!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.moll.combat.ally_down": [
+      {
+        "id": "uniq_moll_ad_01",
+        "text": "{subject} dropped! Cover {subject} before anyone drags 'em off!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_ad_02",
+        "text": "Get away from {subject}, bastards! Face Moll!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_moll_ad_03",
+        "text": "{subject} lost a limb! Tourniquet on {subject} fast while I hold 'em!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_moll_ad_04",
+        "text": "{subject}'s metal frame collapsed! Screen {subject} for repairs!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_moll_ad_05",
+        "text": "Flotsam abandons zero comrades! Rally round {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_moll_ad_06",
+        "text": "Medkits on {subject} right now! Pinning their front!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_moll_ad_07",
+        "text": "Step near {subject} and taste ninja steel!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_moll_ad_08",
+        "text": "Pull {subject} behind cover quick!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_ad_09",
+        "text": "Close {subject}'s bleed before they fade!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_moll_ad_10",
+        "text": "Stay awake for us, {subject}!",
+        "stance": "Wary"
+      }
+    ],
+    "character.moll.intro.give": [
+      {
+        "id": "uniq_moll_int_g_01",
+        "text": "Moll, leader of the Flotsam Ninjas. Long as you aren't Phoenix's lackey, welcome.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_int_g_02",
+        "text": "I'm Moll out of Hidden Forest. Cracking Holy Nation tyranny one outpost at a time.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_int_g_03",
+        "text": "Name's Moll. Judge people by courage and actions, never Blister Hill dogma.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_int_g_04",
+        "text": "Moll. Carry a sealed note of mine if you ever fight Paladins up north.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_int_g_05",
+        "text": "Call me Moll. Practical guerrilla craft and zero patience for zealots.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_int_g_06",
+        "text": "I'm Moll. Always glad meeting allies willing to stir things up.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.moll.intro.reply": [
+      {
+        "id": "uniq_moll_int_r_01",
+        "text": "Moll. Watch out for Seta and Valtena's patrols along the plains, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_int_r_02",
+        "text": "Good meeting straight-minded company out here, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_int_r_03",
+        "text": "Hit the Inquisitors before charging Blister Hill blind, {listener}. Free tip.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_int_r_04",
+        "text": "Hidden Forest welcomes anyone fleeing Holy Nation chains, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_int_r_05",
+        "text": "Keep fast feet and sharp steel, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_int_r_06",
+        "text": "Safe trails ahead, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.moll.any": [
+      {
+        "id": "uniq_moll_any_01",
+        "text": "Crack Seta in Stack and Valtena in the east, and Phoenix's throne wobbles.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_any_02",
+        "text": "Hidden Forest taught patience; open war demands bold timing.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_moll_any_03",
+        "text": "Fifty thousand cats on my poster and Blister Hill still sleeps nervous. *Snort*",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_moll_any_04",
+        "text": "Checking sightlines for white Paladin plate.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_moll_any_05",
+        "text": "Someday Okran's valleys belong cleanly to free folk.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_moll_any_06",
+        "text": "Light gear, sharp edge, steady nerve.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

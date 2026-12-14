@@ -1,0 +1,947 @@
+{
+  "packId": "lv_unique_valamon",
+  "version": "0.8.0",
+  "properStarts": [
+    "Ark",
+    "Blooded",
+    "Empire",
+    "I",
+    "Ironclad",
+    "Ironclads",
+    "Neophytes",
+    "Outlands",
+    "Reaver",
+    "Reavers",
+    "Shek",
+    "Stobe",
+    "Tengu",
+    "United",
+    "Valamon",
+    "Whelps"
+  ],
+  "characterSets": [
+    {
+      "id": "valamon",
+      "recordIds": [
+        "95756-__december17.mod"
+      ],
+      "names": [
+        "Valamon",
+        "Lord Valamon"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.valamon.tavern.open": [
+      {
+        "id": "uniq_valamon_tav_o_01",
+        "text": "Pampered Empire nobles inherit thrones by birth; Reavers earn dominion through iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_o_02",
+        "text": "Fifty thousand cats Tengu offers for Valamon! Proof his silk court fears our revolution!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_o_03",
+        "text": "Captives call Ark cruel until battle burns off softness and forges Blooded fighters!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_o_04",
+        "text": "Look around {town}: weak citizens waiting to be broken and remade into Reavers!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_o_05",
+        "text": "In Ark's mess hall, Ironclads feast while Neophytes drill until bone hardens!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_o_06",
+        "text": "Stobe's Garden and the Outlands belong to Valamon's patrols!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_o_07",
+        "text": "United Cities slavers breed broken farm cattle; my collars forge front-line soldiers!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_o_08",
+        "text": "Every revolution demands blood on the vanguard before weaklings grasp true freedom!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_o_09",
+        "text": "Rest briefly under this roof; comfort rots warriors into fat noblemen.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_o_10",
+        "text": "Scan the hills for collapsed drifters, {listener}. Fresh recruits for the revolution!",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_o_11",
+        "text": "Garrisons in {town} serve coin-counters instead of proven warlords. Pathetic!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_o_12",
+        "text": "Night raids break outpost gates before settlers even reach their boots!",
+        "stance": "Bragging",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_o_13",
+        "text": "Ash and dust across the sky temper Ironclads harder than sun!",
+        "stance": "Bragging",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_o_14",
+        "text": "Prove your might beside Valamon, {listener}, and rise above every whelp!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.valamon.tavern.reply": [
+      {
+        "id": "uniq_valamon_tav_r_01",
+        "text": "Spoken with Ironclad conviction, {listener}! Might alone confers rank!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_r_02",
+        "text": "Weaklings whine about collars; survivors thank Valamon once steel makes them strong!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_r_03",
+        "text": "Silence tavern softness indoors; revolution marches on discipline and iron!",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_r_04",
+        "text": "When Empire cities burn, warriors forged in Ark shall sit where nobles cowered!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_r_05",
+        "text": "Anything moving across that ridge either joins our ranks or feeds the dirt!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_r_06",
+        "text": "Sentimental mercy leaves men weak; trial by vanguard sets them free, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_tav_r_07",
+        "text": "Fifty thousand cats couldn't buy one warrior worthy of my throne at Ark!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_r_08",
+        "text": "Watch the perimeter like a Blooded captain, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_r_09",
+        "text": "You understand power cleaner than most neophytes, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_valamon_tav_r_10",
+        "text": "Let Tengu's hounds hunt; Ark swallows bounty packs whole!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_r_11",
+        "text": "Prepare cleavers and shackles for the march!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_tav_r_12",
+        "text": "For the revolution! Advance!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.valamon.road.open": [
+      {
+        "id": "uniq_valamon_rd_o_01",
+        "text": "Gates of {town}! Soon Reaver banners replace every decadent noble crest!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_rd_o_02",
+        "text": "Watch {town}'s samurai closely, {listener}. Fifty thousand cats tempts desperate captains.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_valamon_rd_o_03",
+        "text": "Every soft citizen inside {town} is merely an untested conscript awaiting new beginnings!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_rd_o_04",
+        "text": "March through {town} like conquerors sizing up future barracks!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_rd_o_05",
+        "text": "Strong relentless pace! Overloaded stragglers in the Outlands end up in cages!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_rd_o_06",
+        "text": "High plateau ahead commands the trade route just like our hills south of Black Scratch.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_rd_o_07",
+        "text": "Send vanguard scouts ahead first; senior ranks conserve strength until steel clashes.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_rd_o_08",
+        "text": "Ark's patrols hold the southern Hive back through sheer iron dominance!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_rd_o_09",
+        "text": "Dark halt. Post Blooded watches so zero captives or raiders slip the perimeter.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_valamon_rd_o_10",
+        "text": "Inspect cleavers and Basic medkits; broken tools stall the revolution.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_rd_o_11",
+        "text": "Every league marched spreads Valamon's new order wider!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_rd_o_12",
+        "text": "Halt established. Strength holds the hill.",
+        "stance": "Bragging"
+      }
+    ],
+    "character.valamon.road.reply": [
+      {
+        "id": "uniq_valamon_rd_r_01",
+        "text": "Commanding the column beside you, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_rd_r_02",
+        "text": "Eyes on the trade road approaches, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_valamon_rd_r_03",
+        "text": "Let lower ranks haul heavy gear; warlords keep sword arms fresh!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_rd_r_04",
+        "text": "Strong high ground for an Ironclad halt.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_valamon_rd_r_05",
+        "text": "Sound the advance whenever ranks form, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_rd_r_06",
+        "text": "Marching for conquest!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.valamon.afterbattle.open": [
+      {
+        "id": "uniq_valamon_ab_o_01",
+        "text": "Behold new beginnings! Any of {enemy} left breathing belong in Reaver irons!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_ab_o_02",
+        "text": "{enemy} collapsed before Valamon's might! Only the strong deserve command!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_ab_o_03",
+        "text": "Throw surviving whelps from {enemy} onto the front rank until battle remakes them!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_ab_o_04",
+        "text": "Tengu prices my head at fifty thousand cats while {enemy} cannot even dent my guard!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_ab_o_05",
+        "text": "Strip every weapon into our gear chests! Reavers waste zero captured iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_ab_o_06",
+        "text": "Worthy Ironclad savagery out there against {enemy}, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_valamon_ab_o_07",
+        "text": "Stabilize our wounded Blooded fast; proven fighters outrank fresh meat!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_valamon_ab_o_08",
+        "text": "Post guards around the field! Secondary patrols from {enemy} may interfere!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_valamon_ab_o_09",
+        "text": "{enemy} fought without revolutionary purpose and broke like rotten timber!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_ab_o_10",
+        "text": "Notice how swiftly trial by combat sorts rulers from subjects!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_ab_o_11",
+        "text": "Secure the fallen and count what remains usable!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_ab_o_12",
+        "text": "Victory for Ark! Victory for Valamon!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.valamon.afterbattle.reply": [
+      {
+        "id": "uniq_valamon_ab_r_01",
+        "text": "Might makes right, {listener}, proven in blood once again!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_ab_r_02",
+        "text": "A scratch on Valamon merely proves the vanguard failed its screening!",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_valamon_ab_r_03",
+        "text": "Holding command watch while you strip {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_valamon_ab_r_04",
+        "text": "Fierce execution worthy of senior Ironclad rank, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_valamon_ab_r_05",
+        "text": "{enemy} lacked the iron spine to survive our crucible!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_ab_r_06",
+        "text": "Bind our fighters and haul every prize clear!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_ab_r_07",
+        "text": "The revolution grows stronger on defeated bones!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_ab_r_08",
+        "text": "Reform the patrol and push forward!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.valamon.patching.open": [
+      {
+        "id": "uniq_valamon_pat_o_01",
+        "text": "Dress it swiftly, {listener}! Valamon never shows weakness before the ranks!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_valamon_pat_o_02",
+        "text": "Unconscious leaders in Reaver camps lose horns and thrones alike! Tie it fast!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_valamon_pat_o_03",
+        "text": "Firm clean binding, {listener}. You earn high standing around Ark.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_valamon_pat_o_04",
+        "text": "Vanguard screening should have absorbed that blow before it reached me!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_valamon_pat_o_05",
+        "text": "Watch every approach closely while I sit unbuckled, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_valamon_pat_o_06",
+        "text": "Shek bone endures heavy cleavers when tempered by conquest.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_pat_o_07",
+        "text": "Finish the knot taut so my longsword swing stays lethal.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_pat_o_08",
+        "text": "Adequate medkit work. Return to your post.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_pat_o_09",
+        "text": "Bleeding halted. Valamon stands supreme!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_pat_o_10",
+        "text": "Good service, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.valamon.patching.reply": [
+      {
+        "id": "uniq_valamon_pat_r_01",
+        "text": "Hold still, {listener}! Proven Ironclad warriors merit Valamon's own medkit!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_valamon_pat_r_02",
+        "text": "Clamping your iron chassis shut, {listener}! Even Skeleton frames serve the revolution!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_valamon_pat_r_03",
+        "text": "Do not pass out here, {listener}! Collapsing in the Outlands ruins careless fighters!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_valamon_pat_r_04",
+        "text": "Bolting your damaged plating firm, {listener}! Strong machine!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_valamon_pat_r_05",
+        "text": "Endure the trial, {listener}! Pain burns away every remnant of weakness!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_valamon_pat_r_06",
+        "text": "Structural joint locked back online, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_valamon_pat_r_07",
+        "text": "Survive this wound and rise higher in the ranks, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_valamon_pat_r_08",
+        "text": "Tight binding secured. Waste zero strength groaning.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_valamon_pat_r_09",
+        "text": "Stand upright before the troops, {listener}!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_pat_r_10",
+        "text": "Restored for conquest, {listener}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.valamon.grief.open": [
+      {
+        "id": "uniq_valamon_grf_o_01",
+        "text": "{dead} passed the final crucible unbroken. No whelp, true Blooded iron.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_valamon_grf_o_02",
+        "text": "Ten neophytes cannot replace one hardened veteran like {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_valamon_grf_o_03",
+        "text": "The revolution spends blood heavily, yet losing {dead} costs Ark real strength.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_valamon_grf_o_04",
+        "text": "{dead} proved worthy of standing beside Valamon's throne.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_valamon_grf_o_05",
+        "text": "We replace our losses by breaking our enemies twice as brutally for {dead}!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_valamon_grf_o_06",
+        "text": "Salute fallen iron, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.valamon.grief.reply": [
+      {
+        "id": "uniq_valamon_grf_r_01",
+        "text": "{dead} died hardened and proven, never soft like Empire cattle, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_valamon_grf_r_02",
+        "text": "Harden your resolve around {dead}'s absence, {listener}. Weakness honours nobody.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_valamon_grf_r_03",
+        "text": "Hold tighter guard hereafter, {listener}. Veteran blood like {dead} runs scarce.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_valamon_grf_r_04",
+        "text": "Victory over the decadent cities pays {dead}'s debt in full.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_valamon_grf_r_05",
+        "text": "Recover {dead}'s weapons for the armoury and honour their rank.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_valamon_grf_r_06",
+        "text": "Iron remembers {dead}, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.valamon.crime.open": [
+      {
+        "id": "uniq_valamon_crm_o_01",
+        "text": "Shackling conscripts?! Good! Throw them up front to earn their Blooded rank!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "Enslaving",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_o_02",
+        "text": "Dare bring slaver irons near Valamon's own ranks?! I break you myself!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_o_03",
+        "text": "Hauling off captives?! Fresh recruits for the revolution! Watch for town guards!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "Kidnapping",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_o_04",
+        "text": "Striking down a bloated noble?! Magnificent! That is true revolutionary justice!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "AttackingNoble"
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_o_05",
+        "text": "Careful in {town}, {listener}! Heat over {crime} draws samurai before our raid forms!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_o_06",
+        "text": "Insolent whelp! Keep unauthorized trouble over {crime} away from Valamon!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_o_07",
+        "text": "Fifty thousand cats sits on my head already; clumsy noise over {crime} helps nobody!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_o_08",
+        "text": "Garrison whistles sounding over {crime}, {listener}! Form fighting wedge!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.valamon.crime.reply": [
+      {
+        "id": "uniq_valamon_crm_r_01",
+        "text": "Clear {town}'s streets! Valamon rules from Ark, never Empire cells over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_r_02",
+        "text": "Undisciplined mess over {crime}, {listener}! Whelps get whipped for sloppiness like that!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_r_03",
+        "text": "Kneel or vanish with your pathetic {crime} before I claim your gear!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_r_04",
+        "text": "If guards press us over {crime}, knock 'em flat and conscript the survivors!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_crm_r_05",
+        "text": "March out bold past the gatehouse, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_valamon_crm_r_06",
+        "text": "Cleavers ready for pursuit!",
+        "stance": "Wary"
+      }
+    ],
+    "character.valamon.combat.taunt": [
+      {
+        "id": "uniq_valamon_taunt_01",
+        "text": "New beginnings await! Kneel and become a Reaver, or die in the dirt!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_taunt_02",
+        "text": "For freedom! For the revolution! For Valamon!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_taunt_03",
+        "text": "{enemy} faced the warlord of Ark! Submit or perish!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_taunt_04",
+        "text": "Fifty-thousand-cat bounty and you brought whelps to claim it?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_taunt_05",
+        "text": "Break their gates, take their gear, collar the survivors!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_taunt_06",
+        "text": "{enemy} rotted soft like Empire nobility! Might rules here!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_valamon_taunt_07",
+        "text": "Survive my vanguard and perhaps you earn neophyte rags!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_taunt_08",
+        "text": "Valamon breaks every stubborn spine eventually!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_taunt_09",
+        "text": "Ironclads, crush {enemy} into dust!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_taunt_10",
+        "text": "Weaklings exist to serve stronger blades!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_valamon_taunt_11",
+        "text": "Join the revolution on your knees!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_taunt_12",
+        "text": "Bow before Ark's king!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.valamon.combat.ally_down": [
+      {
+        "id": "uniq_valamon_ad_01",
+        "text": "{subject} fell! Never leave a fallen Reaver to get stripped! Form up!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_valamon_ad_02",
+        "text": "Step away from {subject} or get collared and broken yourself!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_valamon_ad_03",
+        "text": "{subject} lost a limb! Bind {subject} fast; proven Blooded still fight!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_valamon_ad_04",
+        "text": "{subject}'s metal chassis collapsed! Shield {subject} for repairs!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_valamon_ad_05",
+        "text": "Hold the line over {subject}! Ironclads protect our strength!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_valamon_ad_06",
+        "text": "Basic kits on {subject} immediately! Push their front back!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_valamon_ad_07",
+        "text": "Touch {subject} and taste Valamon's steel!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_valamon_ad_08",
+        "text": "Drag {subject} behind the neophyte screen!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_valamon_ad_09",
+        "text": "Stop {subject}'s bleeding now!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_valamon_ad_10",
+        "text": "Rise and prove your iron, {subject}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.valamon.intro.give": [
+      {
+        "id": "uniq_valamon_int_g_01",
+        "text": "You stand before Valamon, warlord of Ark and leader of the Reaver revolution!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_int_g_02",
+        "text": "I am Valamon! The decadent United Cities shall fall, and strong iron shall replace them!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_int_g_03",
+        "text": "Valamon! Worth fifty thousand cats to trembling Empire nobles!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_int_g_04",
+        "text": "Behold Valamon! Prove your might beside us, or serve as front-line fodder!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_valamon_int_g_05",
+        "text": "I am Lord Valamon of Stobe's Garden, forger of Blooded and Ironclads!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_int_g_06",
+        "text": "Valamon greets you. Only strength earns free speech in my presence.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.valamon.intro.reply": [
+      {
+        "id": "uniq_valamon_int_r_01",
+        "text": "Valamon notes real strength in your stance, {listener}. Better ally than captive.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_valamon_int_r_02",
+        "text": "Remember, {listener}: when Empire walls crumble, Ark's revolution claims the throne!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_int_r_03",
+        "text": "Keep your encumbrance light in the Outlands, {listener}, unless you fancy my cages.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_valamon_int_r_04",
+        "text": "Might alone justifies survival out here, {listener}. Walk strong.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_int_r_05",
+        "text": "Perhaps battle will test your true rank someday, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_int_r_06",
+        "text": "For freedom and iron, {listener}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.valamon.any": [
+      {
+        "id": "uniq_valamon_any_01",
+        "text": "Empire nobles rule by soft birthright; Valamon rules by unbroken iron.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_any_02",
+        "text": "Every captive broken in Ark emerges harder than ten pampered samurai.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_any_03",
+        "text": "Fifty thousand cats on my head and zero bounty hunters leaving Stobe's Garden upright.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_valamon_any_04",
+        "text": "Scanning the hills for weak caravans and worthy recruits alike.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_valamon_any_05",
+        "text": "From Slave to Blooded to Ironclad: combat alone decides worth.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_valamon_any_06",
+        "text": "The revolution will never be civilized; it will be victorious.",
+        "stance": "Bragging"
+      }
+    ]
+  }
+}

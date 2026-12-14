@@ -1,0 +1,952 @@
+{
+  "packId": "lv_unique_big_grim",
+  "version": "0.8.0",
+  "properStarts": [
+    "Big",
+    "Blackshifters",
+    "Clownsteady",
+    "Ears",
+    "Grayflayers",
+    "Grim",
+    "Hash",
+    "Hound",
+    "Hounds",
+    "I",
+    "Rot",
+    "Shark",
+    "Stalker",
+    "Stone",
+    "Swamp",
+    "Twinblades"
+  ],
+  "characterSets": [
+    {
+      "id": "big_grim",
+      "recordIds": [
+        "48447-Dialogue.mod"
+      ],
+      "names": [
+        "Big Grim",
+        "Grim"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.big_grim.tavern.open": [
+      {
+        "id": "uniq_big_grim_tav_o_01",
+        "text": "Big Grim runs the Swamps. Ask Hash and the Stalker Clan what crossing me buys.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_tav_o_02",
+        "text": "Deliver hashish runs on time, pay your cut clean, and the Hounds back you to the bone.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_tav_o_03",
+        "text": "Shark's bars crawl with Stone Rat and Twinblade punk noise until Hounds walk inside.",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_o_04",
+        "text": "Look at {town}'s Shinobi fences: sixfold hashish markups waiting for smart runners!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_o_05",
+        "text": "Dry ground feels exposed after Rot's boardwalks, yet profit travels everywhere.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_o_06",
+        "text": "Miss a payment deadline with Big Grim and you end up feeding swamp mud like Hash.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_tav_o_07",
+        "text": "Grayflayers talk sleek business; Hounds own the muscle that keeps hemp farms standing.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_tav_o_08",
+        "text": "Pour top-shelf bloodrum, barkeep. Bosses don't sip stagnant marsh water.",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_o_09",
+        "text": "Watch the reed shadows, {listener}. Swamp spiders and rival gangs strike quiet.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_o_10",
+        "text": "Gate guards in {town} check packs sloppy if you grease palms or run fast.",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_o_11",
+        "text": "Night runs move contraband cleanest across border checkpoints.",
+        "stance": "Neutral",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_o_12",
+        "text": "Rain hides footsteps beautifully; grew up running rackets under constant downpour.",
+        "stance": "Reassuring",
+        "when": {
+          "weather": "Rain"
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_o_13",
+        "text": "Loyal clan earners get nineteen Hounds marching to defend their gates. Ask around.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_o_14",
+        "text": "Keep our pouches dry and our blades oiled, {listener}. Business never sleeps.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.big_grim.tavern.reply": [
+      {
+        "id": "uniq_big_grim_tav_r_01",
+        "text": "Sharp earner talk right there, {listener}. Ears would sign off on it.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_tav_r_02",
+        "text": "Cross my word and bleed; keep faith and prosper. Simple Hounds law, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_tav_r_03",
+        "text": "Keep shipment talk quiet at bar tables. Blackshifter snitches buy drinks cheap.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_r_04",
+        "text": "Nobody burns an outpost flying Big Grim's protection without catching hell.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_tav_r_05",
+        "text": "Eyes on that scrub line, {listener}. Rival hit squads love ambush country.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_r_06",
+        "text": "Hemp grows cheap in swamp mud and sells like gold bars in desert cities.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_tav_r_07",
+        "text": "Don't hand me excuses; hand me results and full cuts, {listener}.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_big_grim_tav_r_08",
+        "text": "You pull solid clan weight out here, {listener}. Respect earned.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_r_09",
+        "text": "Out away from Rot, stick tight together so nobody picks off runners.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_r_10",
+        "text": "Deal's set. Move the merchandise.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_tav_r_11",
+        "text": "Blades loose if anybody eyes our packs.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_big_grim_tav_r_12",
+        "text": "Roll out, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.big_grim.road.open": [
+      {
+        "id": "uniq_big_grim_rd_o_01",
+        "text": "Gates of {town}. Stash any hashish bricks off the main pack before bag checks!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_rd_o_02",
+        "text": "Find the Shinobi tower in {town} first if we're unloading swamp green.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_rd_o_03",
+        "text": "Walk into {town} like you own the boardwalk; timid runners draw gate searches.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_rd_o_04",
+        "text": "Made {town} right on schedule. Punctual runs keep Big Grim generous.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_rd_o_05",
+        "text": "Dry road beats swimming past Blood Spiders between Rot and Shark.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_rd_o_06",
+        "text": "Good smuggling trail here; wide blind gullies around the main road.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_rd_o_07",
+        "text": "Set perimeter muscle before resting packs. Cargo comes before naps.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_rd_o_08",
+        "text": "Hounds hold their own turf by hitting hard before rivals finish talking.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_rd_o_09",
+        "text": "Dark halt. Smugglers own nighttime trails provided sentries stay sharp.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_rd_o_10",
+        "text": "Check hemp wrap seals and medkits before kicking back.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_rd_o_11",
+        "text": "Another profitable stretch put behind us.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_rd_o_12",
+        "text": "Halt's quiet. Post two lookouts.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.big_grim.road.reply": [
+      {
+        "id": "uniq_big_grim_rd_r_01",
+        "text": "Pacing right beside you, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_rd_r_02",
+        "text": "Watching the brush like swamp water for ripples, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_big_grim_rd_r_03",
+        "text": "Pack high-margin bricks tight; ditch heavy worthless junk.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_rd_r_04",
+        "text": "Solid hidden spot off caravan eyes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_rd_r_05",
+        "text": "Call it when the crew's ready to push, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_rd_r_06",
+        "text": "Moving clean.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.big_grim.afterbattle.open": [
+      {
+        "id": "uniq_big_grim_ab_o_01",
+        "text": "Fed {enemy} straight to the dirt, just like I fed Hash to my Hounds!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_02",
+        "text": "Cross Big Grim's crew and pay in teeth! {enemy} learned swamp law fast!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_03",
+        "text": "Check our cargo and our earners first! Nobody bleeds out after winning!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_04",
+        "text": "{enemy} hit softer than Stone Rat street punks!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_05",
+        "text": "Strip every cat, weapon, and medkit off {enemy}. Turf pays tribute!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_06",
+        "text": "Mean, loyal fighting out there against {enemy}, {listener}. Proper Hound muscle!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_07",
+        "text": "Post lookouts now! Gunshots and screaming draw rival gangs and beasts!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_08",
+        "text": "Stalker Clan thought arrogance beat Hounds steel too; ended identical to {enemy}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_09",
+        "text": "Finish any twitching bastards from {enemy} reaching for dropped blades!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_10",
+        "text": "Zero shipment lost, attackers flattened. Clean syndicate work.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_11",
+        "text": "Bind cuts quick before swamp rot or dust sets in.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_ab_o_12",
+        "text": "Nobody messes with the Hounds and walks home whole!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.big_grim.afterbattle.reply": [
+      {
+        "id": "uniq_big_grim_ab_r_01",
+        "text": "That's how the Hounds settle accounts, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_ab_r_02",
+        "text": "Bloody scratch stings, yet whoever dealt it lies dead in the dirt.",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_ab_r_03",
+        "text": "Covering the trail while you shake down {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_big_grim_ab_r_04",
+        "text": "Vicious clean work up front, {listener}. Earned your share double.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_ab_r_05",
+        "text": "{enemy} picked the wrong syndicate boss to jump.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_ab_r_06",
+        "text": "Pocket their coin and clear the scene fast.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_ab_r_07",
+        "text": "Crew's standing and paid in full.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_ab_r_08",
+        "text": "Move out before patrols sniff around.",
+        "stance": "Wary"
+      }
+    ],
+    "character.big_grim.patching.open": [
+      {
+        "id": "uniq_big_grim_pat_o_01",
+        "text": "Tie it tight and fast, {listener}. Bosses bleed red, never weak.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_pat_o_02",
+        "text": "Bastard got lucky slipping past my guard. Won't live to brag about it.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_pat_o_03",
+        "text": "Steady hands, {listener}. Better doc work than Doctor Chung gave Twinblades.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_pat_o_04",
+        "text": "Pull the gauze firm over the cut; loose wraps snag mid-brawl.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_pat_o_05",
+        "text": "Keep blades facing outward while your boss gets stitched, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_pat_o_06",
+        "text": "Patch the rest of the crew next; Hounds protect their own pack.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_pat_o_07",
+        "text": "Survived Shark's gang wars; one gash won't slow Big Grim.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_pat_o_08",
+        "text": "Don't waste clean rolls once bleeding shuts off.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_pat_o_09",
+        "text": "Knot holds solid. Good work, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_pat_o_10",
+        "text": "Up and dangerous again.",
+        "stance": "Bragging"
+      }
+    ],
+    "character.big_grim.patching.reply": [
+      {
+        "id": "uniq_big_grim_pat_r_01",
+        "text": "Hold still, {listener}. Hounds take care of loyal family when blood spills.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_pat_r_02",
+        "text": "Clamping your busted metal frame tight, {listener}. Tough swamp iron.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_pat_r_03",
+        "text": "Grit your teeth, {listener}! Dying leaves your cut of the profits unclaimed!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_pat_r_04",
+        "text": "Bolts wrenched snug on your chassis, {listener}. Solid machine.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_pat_r_05",
+        "text": "Breathe steady, {listener}. Big Grim backs earners who bleed for the pack.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_pat_r_06",
+        "text": "Plating sealed firm again, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_pat_r_07",
+        "text": "Nobody leaves a Hound dying in mud. Hang tight, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_pat_r_08",
+        "text": "Clean tight wrap locked down.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_pat_r_09",
+        "text": "Take five seconds before lifting steel again.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_pat_r_10",
+        "text": "Patched up solid, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.big_grim.grief.open": [
+      {
+        "id": "uniq_big_grim_grf_o_01",
+        "text": "Damn it all... {dead} ran solid and loyal right down to the last breath.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_big_grim_grf_o_02",
+        "text": "Swamp gangs bury plenty of bodies, yet losing family like {dead} burns cold.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_big_grim_grf_o_03",
+        "text": "Nineteen Hounds marching vengeance still won't put {dead} back at our table.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_big_grim_grf_o_04",
+        "text": "{dead} never shorted a cut or backed off a scrap. Real iron.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_big_grim_grf_o_05",
+        "text": "Whoever dropped {dead} gets fed piece by piece to swamp spiders!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_big_grim_grf_o_06",
+        "text": "Rest easy, {dead}. The Hounds remember their own.",
+        "stance": "Somber"
+      }
+    ],
+    "character.big_grim.grief.reply": [
+      {
+        "id": "uniq_big_grim_grf_r_01",
+        "text": "Losing loyal pack like {dead} cuts deep, {listener}. Make it count.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_big_grim_grf_r_02",
+        "text": "Pay {dead} back by wiping out whoever crossed our line, {listener}!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_big_grim_grf_r_03",
+        "text": "Watch your flank tight, {listener}. Not losing another earner after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_big_grim_grf_r_04",
+        "text": "{dead}'s share goes straight toward arming our survivors heavier.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_big_grim_grf_r_05",
+        "text": "Bury {dead} clean where marsh rot and scavengers stay off 'em.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_big_grim_grf_r_06",
+        "text": "Blood debt logged for {dead}, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.big_grim.crime.open": [
+      {
+        "id": "uniq_big_grim_crm_o_01",
+        "text": "Moving hashish past gate snoops?! Smooth run, {listener}, just keep moving!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "Smuggling",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_o_02",
+        "text": "Running contraband across my turf without paying Hounds tribute?! Big mistake!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Smuggling",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_o_03",
+        "text": "Slaver shackles?! Keep Empire flesh-traders out of Hounds business! Smash 'em!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_o_04",
+        "text": "Busting loyal crew out of cages?! Good! Hounds never rot behind bars! Watch the guards!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_o_05",
+        "text": "Sloppy heat in {town} over {crime} burns our smuggling routes, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_o_06",
+        "text": "Hold it, punk! Pull trouble over {crime} near Big Grim and get fed to the bogs!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_o_07",
+        "text": "Unpaid street noise over {crime} draws police right onto the merchandise, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_o_08",
+        "text": "Gate whistles blowing over {crime}, {listener}! Stash the bricks and move!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.big_grim.crime.reply": [
+      {
+        "id": "uniq_big_grim_crm_r_01",
+        "text": "Cut down the back alley toward the Shinobi tower! Lose {town}'s watch after {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_r_02",
+        "text": "Messy work over {crime}, {listener}; smart runners stay ghost-quiet!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_r_03",
+        "text": "Step off our street with your amateur heat over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_r_04",
+        "text": "If guards block the lane over {crime}, hit hard and break straight out!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_crm_r_05",
+        "text": "Keep cargo packs shielded in the middle while we slip clear!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_big_grim_crm_r_06",
+        "text": "Out of sight before bounties stick!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "character.big_grim.combat.taunt": [
+      {
+        "id": "uniq_big_grim_taunt_01",
+        "text": "You crossed Big Grim! Time to feed you to the Hounds!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_taunt_02",
+        "text": "Ask Hash and the Stalker Clan what happens next!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_taunt_03",
+        "text": "{enemy} stepped onto Hounds turf and signed their death warrant!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_taunt_04",
+        "text": "Tear 'em apart, pack! Leave zero breath in 'em!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_taunt_05",
+        "text": "Nobody touches our merchandise or our crew!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_taunt_06",
+        "text": "{enemy} fought softer than Blackshifter card cheats!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_taunt_07",
+        "text": "Bleed out in the mud, bastards!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_taunt_08",
+        "text": "Big Grim runs this fight start to finish!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_taunt_09",
+        "text": "Try collecting off a Swamp boss and lose limbs!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_taunt_10",
+        "text": "{enemy} bit off way more Hound than they can chew!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_taunt_11",
+        "text": "Smash their guard and finish it!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_taunt_12",
+        "text": "Hounds rule here!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.big_grim.combat.ally_down": [
+      {
+        "id": "uniq_big_grim_ad_01",
+        "text": "{subject} dropped! Nobody finishes a Hound on the ground! Cover {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_ad_02",
+        "text": "Get off {subject} or get fed to Blood Spiders!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_ad_03",
+        "text": "{subject} lost a limb! Wrap {subject} tight while we gut these bastards!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_ad_04",
+        "text": "{subject}'s metal frame collapsed! Shield {subject} and grab tools!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_big_grim_ad_05",
+        "text": "Pack protects pack! Form wall over {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_ad_06",
+        "text": "Medkits on {subject} fast! Big Grim holds this front!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_ad_07",
+        "text": "Touch {subject} again and die ugly!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_big_grim_ad_08",
+        "text": "Haul {subject} behind cover right now!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_ad_09",
+        "text": "Stop {subject}'s bleeding quick!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_big_grim_ad_10",
+        "text": "Get back up fighting, {subject}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.big_grim.intro.give": [
+      {
+        "id": "uniq_big_grim_int_g_01",
+        "text": "Big Grim. Boss of the Hounds, ruler of Rot, and owner of the Swamp's best routes.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_int_g_02",
+        "text": "I'm Big Grim. Pay on time and earn loyal backup; cross me and end up like Hash.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_int_g_03",
+        "text": "Name's Big Grim. Talk to Ears for small errands, or talk straight profit with me.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_int_g_04",
+        "text": "Big Grim of the Hounds. Only clan in the Swamp worth flying colours alongside.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_int_g_05",
+        "text": "Call me Big Grim. Respect and punctual cuts buy long life around here.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_int_g_06",
+        "text": "Big Grim. Keep rival gang colours off my roads and we'll get along fine.",
+        "stance": "Wary"
+      }
+    ],
+    "character.big_grim.intro.reply": [
+      {
+        "id": "uniq_big_grim_int_r_01",
+        "text": "Big Grim. Never run late on a Hounds hashish delivery, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_int_r_02",
+        "text": "Solid look on you, {listener}. Build near Rot and join forces smart.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_int_r_03",
+        "text": "Keep clear of Stone Rat and Grayflayer traps if you cross the Swamp, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_int_r_04",
+        "text": "Good earners always find work through Shark and Rot, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_int_r_05",
+        "text": "Big Grim remembers straight dealers, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_int_r_06",
+        "text": "Profitable roads ahead, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.big_grim.any": [
+      {
+        "id": "uniq_big_grim_any_01",
+        "text": "Hash is dead, Stalkers are gone, and the Hounds run the Swamp.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_any_02",
+        "text": "Hemp bricks packed dry fetch fortunes once runners clear desert gates.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_big_grim_any_03",
+        "text": "Loyalty backed by nineteen Hounds beats flimsy noble treaties.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_big_grim_any_04",
+        "text": "Watching the road with a syndicate boss's eye.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_big_grim_any_05",
+        "text": "Deadbeats get one warning; traitors get none.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_big_grim_any_06",
+        "text": "Dry air or swamp rain, profit moves on sharp steel.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

@@ -1,0 +1,950 @@
+{
+  "packId": "lv_unique_jaegar",
+  "version": "0.8.0",
+  "properStarts": [
+    "Anti-Slavers",
+    "Bo",
+    "Empire",
+    "Grey",
+    "I",
+    "Jaegar",
+    "Jonin",
+    "Mad",
+    "Samurai",
+    "Skeleton",
+    "Spring",
+    "Stobe",
+    "Tengu",
+    "Tinfist",
+    "Traders"
+  ],
+  "characterSets": [
+    {
+      "id": "jaegar",
+      "recordIds": [
+        "56890-Dialogue.mod"
+      ],
+      "names": [
+        "Jaegar",
+        "Jaegar the Mad"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.jaegar.tavern.open": [
+      {
+        "id": "uniq_jaegar_tav_o_01",
+        "text": "Empire posters call me 'Jaegar the Mad' for hating slave collars. Fine by me!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_tav_o_02",
+        "text": "Don't go dying on me out here, comrades; Spring needs every warm heart standing.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_tav_o_03",
+        "text": "Thirty thousand cats both Heft and Blister Hill offer for this scarred face!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_tav_o_04",
+        "text": "Guards in {town} tense up whenever decent fighters walk in smiling. Relax, boys.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_o_05",
+        "text": "Good roof and hot food indoors before the samurai show up needing faces broken.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_o_06",
+        "text": "Running reinforcement marches off Stobe's Gamble keeps old legs limber.",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_o_07",
+        "text": "Tinfist brings thunder, Grey brings brains, and Jaegar brings timely backup.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_tav_o_08",
+        "text": "Skeleton Smith steel balanced right feels lighter than wooden sticks.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_tav_o_09",
+        "text": "Share a cup quietly indoors, {listener}; open roads always bring real work.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_o_10",
+        "text": "Watch that ridge gap, {listener}. Manhunters travel bold until real fighters step out.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_o_11",
+        "text": "Working folks in {town} deserve restful nights without Guild press-gangs knocking.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_o_12",
+        "text": "Night patrol with steady comrades beats sleeping safe while camps burn.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_o_13",
+        "text": "Ash and dust sting this left-cheek scar, yet clear skies follow every storm.",
+        "stance": "Neutral",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_o_14",
+        "text": "Heard you might need a little help on this road, {listener}. Glad I came.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.jaegar.tavern.reply": [
+      {
+        "id": "uniq_jaegar_tav_r_01",
+        "text": "Right with you, comrade! Nobody stands alone while Jaegar's breathing, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_tav_r_02",
+        "text": "Heh. They call THAT 'outright lunacy' on Empire warrants too, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_tav_r_03",
+        "text": "Keep voices easy at the counter; thirty-thousand-cat bounties draw greedy ears.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_r_04",
+        "text": "When heavy samurai roll in, hold tight shoulders and break some faces together.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_tav_r_05",
+        "text": "Scanning that scrub line with you, {listener}. Jonin scouts never nap blind.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_r_06",
+        "text": "Grey worries himself stiff back in Spring; out here we look after each other direct.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_tav_r_07",
+        "text": "You've got genuine heart backing free folk, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_r_08",
+        "text": "Specialist armour and steady friends beat ten garrisons of paid thugs.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_tav_r_09",
+        "text": "Rest up while walls cover us; long relief marches burn stamina.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_r_10",
+        "text": "Count my blade right beside yours, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_tav_r_11",
+        "text": "Eyes sharp on the flank.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_jaegar_tav_r_12",
+        "text": "Let's roll, comrades!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.jaegar.road.open": [
+      {
+        "id": "uniq_jaegar_rd_o_01",
+        "text": "Gates of {town}. Tilt hats low; both Empire and Holy Nation clerks know this scar.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_jaegar_rd_o_02",
+        "text": "Stock up on heavy medkits in {town}; reinforcement squads patch allies as much as fight.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_rd_o_03",
+        "text": "Good bringing our whole crew into {town} upright and breathing.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_rd_o_04",
+        "text": "Watch {town}'s slave brokers closely, {listener}. Always counting future breakout routes.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_jaegar_rd_o_05",
+        "text": "Brisk march! Reminds me of sprinting Jonin squads down from Spring to relieve sieges!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_rd_o_06",
+        "text": "Check everyone's water and boots; veterans watch rookie feet before their own.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_rd_o_07",
+        "text": "High ground ahead gives clean warning if samurai columns march our way.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_jaegar_rd_o_08",
+        "text": "I'll take first watch by the fire. Catch your rest, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_rd_o_09",
+        "text": "Dark halt. Keep weapons within easy reach and spirits steady.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_rd_o_10",
+        "text": "Double-check splint rolls and bandages while packs sit open.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_jaegar_rd_o_11",
+        "text": "Every league covered together keeps free folk safer.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_rd_o_12",
+        "text": "Solid camp spot, comrades. Breathe easy.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.jaegar.road.reply": [
+      {
+        "id": "uniq_jaegar_rd_r_01",
+        "text": "Marching right off your shoulder, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_rd_r_02",
+        "text": "Watching the low ridge for samurai banners, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_jaegar_rd_r_03",
+        "text": "Toss extra weight onto my pack; still got plenty of leg left!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_rd_r_04",
+        "text": "Good sheltered ground for resting the unit.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_rd_r_05",
+        "text": "Wave us forward whenever everyone's caught wind, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_rd_r_06",
+        "text": "Steady steps together!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.jaegar.afterbattle.open": [
+      {
+        "id": "uniq_jaegar_ab_o_01",
+        "text": "Broke some faces clean! Nobody went dying on me, right, comrades?!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_02",
+        "text": "{enemy} hit hard, yet free fighters backing each other hit twice as hard!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_03",
+        "text": "Call me 'Jaegar the Mad' all they like; {enemy} couldn't crack our line!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_04",
+        "text": "Medkits out immediately! Check every comrade from front rank to rear!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_05",
+        "text": "If {enemy} carried cage keys or shackles, free captives first and smash the irons!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_06",
+        "text": "Shoulder-to-shoulder excellence against {enemy}, {listener}! Proud fighting beside you!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_07",
+        "text": "Keep two Jonin eyes on the ridge! Second waves behind {enemy} love catching medics!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_08",
+        "text": "Skeleton Smith steel sliced straight through {enemy} without notching!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_09",
+        "text": "Grab spare bandages and rations off {enemy} for the road ahead.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_10",
+        "text": "See? Timely backup turns ugly odds into clean victories!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_11",
+        "text": "Make sure none of {enemy} play dead near our wounded.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_jaegar_ab_o_12",
+        "text": "Everyone breathing! Best feeling in this world!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.jaegar.afterbattle.reply": [
+      {
+        "id": "uniq_jaegar_ab_r_01",
+        "text": "Kept the whole crew standing tall, {listener}! Top-shelf work!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_ab_r_02",
+        "text": "Hah, matching scar for the right cheek maybe! Nothing clean gauze won't fix!",
+        "stance": "Reassuring",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_ab_r_03",
+        "text": "Jonin watch on the ridge while you clear {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_jaegar_ab_r_04",
+        "text": "You anchored that fight like a Spring veteran, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_ab_r_05",
+        "text": "{enemy} folded once real camaraderie answered their charge.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_ab_r_06",
+        "text": "Let's get every scratch bound before moving out.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_ab_r_07",
+        "text": "Another good day for free folk!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_ab_r_08",
+        "text": "Ready whenever everyone's patched, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.jaegar.patching.open": [
+      {
+        "id": "uniq_jaegar_pat_o_01",
+        "text": "Wrap it firm, {listener}! Promised nobody dies here, and that includes me!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_pat_o_02",
+        "text": "Left cheek already carried a famous scar; figured my ribs got jealous!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_pat_o_03",
+        "text": "Steady warm hands, {listener}. Thanks for watching the old man's back.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_pat_o_04",
+        "text": "Specialist plate stopped three inches of steel; gauze handles the rest.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_pat_o_05",
+        "text": "Keep someone watching the trail while you tie that off, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_jaegar_pat_o_06",
+        "text": "Check the younger fighters next once this bleeding slows.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_pat_o_07",
+        "text": "Thirty-thousand-cat bounty stays uncollected thanks to you, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_pat_o_08",
+        "text": "Clean snug knot. Barely pulls when I swing.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_pat_o_09",
+        "text": "Good field doctoring, comrade.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_pat_o_10",
+        "text": "Up and ready to break more faces!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.jaegar.patching.reply": [
+      {
+        "id": "uniq_jaegar_pat_r_01",
+        "text": "Hold still, comrade! Jaegar didn't march out here to watch {listener} bleed out!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_pat_r_02",
+        "text": "Patching your iron frame tight, {listener}! Learned plenty maintaining Tinfist's crew!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_pat_r_03",
+        "text": "Don't go dying on me now, {listener}! Pressing this bandage firm!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_pat_r_04",
+        "text": "Bolting your cracked plating solid, {listener}! Tough metal comrade!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_pat_r_05",
+        "text": "Easy breaths, {listener}. Backup's right here and our line's holding.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_pat_r_06",
+        "text": "Hydraulics sealed clean again, {listener}! Back online!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_pat_r_07",
+        "text": "Anti-Slavers patch every friend back onto their feet. Hang tight, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_pat_r_08",
+        "text": "Strong clean wrap locked down snug.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_pat_r_09",
+        "text": "Rest five breaths on my shoulder before standing, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_pat_r_10",
+        "text": "Whole and standing with us again, {listener}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.jaegar.grief.open": [
+      {
+        "id": "uniq_jaegar_grf_o_01",
+        "text": "Ah, damn... told everyone don't go dying on me, and we lost {dead}...",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_jaegar_grf_o_02",
+        "text": "Marched twenty relief raids out of Spring, and losing comrades like {dead} never dulls.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_jaegar_grf_o_03",
+        "text": "{dead} stood between tyrants and helpless folk without flinching once.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_jaegar_grf_o_04",
+        "text": "Camp fire feels half as warm without {dead} sitting beside us.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_jaegar_grf_o_05",
+        "text": "We carry {dead}'s courage into every chain we break hereafter.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_jaegar_grf_o_06",
+        "text": "Rest free and proud, comrade {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.jaegar.grief.reply": [
+      {
+        "id": "uniq_jaegar_grf_r_01",
+        "text": "Lean on your comrades when losing {dead} hits heavy, {listener}. We share the weight.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_jaegar_grf_r_02",
+        "text": "{dead} gave everything keeping free people standing.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_jaegar_grf_r_03",
+        "text": "Stay right inside my guard next clash, {listener}. Not losing you after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_jaegar_grf_r_04",
+        "text": "Living free and protecting the rest honours {dead} best, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_jaegar_grf_r_05",
+        "text": "Let's lay {dead} down gently on high free ground.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_jaegar_grf_r_06",
+        "text": "Spring remembers {dead} forever, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.jaegar.crime.open": [
+      {
+        "id": "uniq_jaegar_crm_o_01",
+        "text": "Slaver shackles?! Drop those irons right now before 'Jaegar the Mad' earns the nickname!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_o_02",
+        "text": "Cracking prisoner cages open?! Now THAT is proper Anti-Slaver work! Cover the runners!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_o_03",
+        "text": "Busting jail locks?! Beautiful! Keep shields between guards and escapees!",
+        "stance": "Reassuring",
+        "when": {
+          "crime": "Jailbreak"
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_o_04",
+        "text": "Dropping an Empire noble?! Hah! Add another line to my thirty-thousand-cat warrant!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "AttackingNoble"
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_o_05",
+        "text": "Heads up in {town}, {listener}! Alarms over {crime} bring heavy samurai down fast!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_o_06",
+        "text": "Hold it! Keep predatory trouble over {crime} off decent people!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_o_07",
+        "text": "Stealing off poor folk hurts the wrong crowd, {listener}; aim higher!",
+        "stance": "Grumbling",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_o_08",
+        "text": "Patrol horns sounding over {crime}, {listener}! Stick tight together!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.jaegar.crime.reply": [
+      {
+        "id": "uniq_jaegar_crm_r_01",
+        "text": "Screen lighter comrades down side lanes while clearing {town} after {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_r_02",
+        "text": "What's one more charge beside 'outright lunacy'? Just get everyone clear of {crime}!",
+        "stance": "Reassuring",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_r_03",
+        "text": "Back away from our crew with ugly trouble over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_r_04",
+        "text": "If samurai block the gate over {crime}, I'll crack the gap open!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_crm_r_05",
+        "text": "Stay grouped tight until whistles fade behind us, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_jaegar_crm_r_06",
+        "text": "Watch the rooftops for harpoon gunners!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "character.jaegar.combat.taunt": [
+      {
+        "id": "uniq_jaegar_taunt_01",
+        "text": "Time to break some faces! Don't go dying on me, comrades!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_taunt_02",
+        "text": "Come meet 'Jaegar the Mad' up close, slaver dogs!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_taunt_03",
+        "text": "{enemy} picked on folks with Anti-Slaver backup!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_taunt_04",
+        "text": "Thirty thousand cats on this scar! Come earn it!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_taunt_05",
+        "text": "Skeleton Smith iron cuts straight through tyrant plate!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_taunt_06",
+        "text": "{enemy} folded once real free fighters pushed back!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_taunt_07",
+        "text": "Hands off my comrades, bastards!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_jaegar_taunt_08",
+        "text": "Spring's Jonin don't yield an inch!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_taunt_09",
+        "text": "{enemy} brought bullies to a hero's fight!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_taunt_10",
+        "text": "Call freedom lunacy from flat on your backs!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_jaegar_taunt_11",
+        "text": "Push forward together and break 'em!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_taunt_12",
+        "text": "Faces broken clean!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.jaegar.combat.ally_down": [
+      {
+        "id": "uniq_jaegar_ad_01",
+        "text": "{subject} dropped! Told you don't go dying on me! Shield {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_jaegar_ad_02",
+        "text": "Step off {subject} and fight Jaegar instead!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_jaegar_ad_03",
+        "text": "{subject} lost a limb! Tourniquet on {subject} fast while I block 'em!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_ad_04",
+        "text": "{subject}'s chassis buckled! Cover {subject} and pass repair tools!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_jaegar_ad_05",
+        "text": "Nobody leaves a comrade bleeding! Form wall round {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_jaegar_ad_06",
+        "text": "Coming in hot with bandages, {subject}! Hang tight!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_ad_07",
+        "text": "Touch {subject} again and get your face broken!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_jaegar_ad_08",
+        "text": "Haul {subject} behind my Specialist plate!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_jaegar_ad_09",
+        "text": "Close {subject}'s bleeding right now!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_jaegar_ad_10",
+        "text": "Stay with us, comrade {subject}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.jaegar.intro.give": [
+      {
+        "id": "uniq_jaegar_int_g_01",
+        "text": "Name's Jaegar, out of Spring. 'Jaegar the Mad' if you read Empire wanted boards! Hah!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_int_g_02",
+        "text": "Jaegar! Anti-Slaver field captain, reinforcement runner, breaker of slaver faces.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_int_g_03",
+        "text": "I'm Jaegar. Long as you stand by free folk, consider me backup whenever trouble hits.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_int_g_04",
+        "text": "Call me Jaegar. Don't mind the scar; earned it keeping good people out of chains.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_int_g_05",
+        "text": "Jaegar here. Walking free roads alongside Tinfist's friends.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_int_g_06",
+        "text": "I'm Jaegar! Good meeting honest company under open sky!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.jaegar.intro.reply": [
+      {
+        "id": "uniq_jaegar_int_r_01",
+        "text": "Great meeting you, {listener}! Don't go dying out on these rough roads!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_int_r_02",
+        "text": "Jaegar! Holler toward Spring if Guild samurai ever surround your gates, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_int_r_03",
+        "text": "Good warm grit on you, {listener}. Walk free and proud.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_int_r_04",
+        "text": "Ignore the 'outright lunacy' ink on my posters, {listener}! Safe travels!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_int_r_05",
+        "text": "Always room round our fire for straight-hearted drifters, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_int_r_06",
+        "text": "Watch each other's backs out there, {listener}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.jaegar.any": [
+      {
+        "id": "uniq_jaegar_any_01",
+        "text": "Thirty thousand cats for 'outright lunacy' and still marching free with comrades.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_jaegar_any_02",
+        "text": "Timely backup and stocked medkits win wars solo heroes lose.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_any_03",
+        "text": "Skeleton Smith edge gleaming clean, ready whenever samurai crest the hill.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_jaegar_any_04",
+        "text": "Checking down the column so nobody lags hurt or winded.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_any_05",
+        "text": "Tinfist dreams big, Grey plans sharp, and field crews make it stick.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_jaegar_any_06",
+        "text": "Eyes up and shoulders steady, comrades.",
+        "stance": "Reassuring"
+      }
+    ]
+  }
+}

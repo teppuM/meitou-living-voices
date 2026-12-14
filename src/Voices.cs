@@ -81,6 +81,7 @@ public static class VoiceRegistry
 
     static readonly List<VoiceDef> s_all = [];
     static readonly Dictionary<string, VoiceDef> s_byId = new(StringComparer.OrdinalIgnoreCase);
+    static readonly List<string> s_silentRaces = [];
     static VoiceDef[]? s_active;
 
     /// <summary>Stands in when no pack has declared a voice, so the engine never fails for want of one.</summary>
@@ -99,7 +100,66 @@ public static class VoiceRegistry
     {
         s_all.Clear();
         s_byId.Clear();
+        s_silentRaces.Clear();
         Changed();
+    }
+
+    /// <summary>
+    /// Updates the pack-declared race exclusion list (<c>silentRaces</c> / <c>unmuteRaces</c> / <c>replaceSilentRaces</c>).
+    /// Every humanoid race speaks by default unless matched here (exact name/id or trailing <c>*</c> wildcard).
+    /// </summary>
+    internal static void ApplySilentRaces(List<string>? silent, List<string>? unmute, bool replace)
+    {
+        if (replace) s_silentRaces.Clear();
+        if (unmute is { Count: > 0 })
+        {
+            for (int i = 0; i < unmute.Count; i++)
+            {
+                string pat = unmute[i]?.Trim() ?? "";
+                if (pat.Length == 0) continue;
+                s_silentRaces.RemoveAll(s => string.Equals(s, pat, StringComparison.OrdinalIgnoreCase));
+            }
+        }
+        if (silent is { Count: > 0 })
+        {
+            for (int i = 0; i < silent.Count; i++)
+            {
+                string pat = silent[i]?.Trim() ?? "";
+                if (pat.Length == 0) continue;
+                if (!s_silentRaces.Exists(s => string.Equals(s, pat, StringComparison.OrdinalIgnoreCase)))
+                    s_silentRaces.Add(pat);
+            }
+        }
+    }
+
+    public static bool IsSilentRace(Meitou.Data.Gameplay.Bodies.RaceData? race) =>
+        race is not null && IsSilentRace(race.Name);
+
+    public static bool IsSilentRace(string? raceName, string? raceId = null)
+    {
+        if (s_silentRaces.Count == 0) return false;
+        for (int i = 0; i < s_silentRaces.Count; i++)
+        {
+            string pat = s_silentRaces[i];
+            if (MatchesRacePattern(pat, raceName) || MatchesRacePattern(pat, raceId))
+                return true;
+        }
+        return false;
+    }
+
+    static bool MatchesRacePattern(string pattern, string? candidate)
+    {
+        if (string.IsNullOrWhiteSpace(candidate)) return false;
+        if (pattern.EndsWith('*'))
+            return candidate.StartsWith(pattern.AsSpan(0, pattern.Length - 1), StringComparison.OrdinalIgnoreCase);
+        return string.Equals(pattern, candidate, StringComparison.OrdinalIgnoreCase);
+    }
+
+    public static VoiceArchetype SilentVoiceIndex()
+    {
+        foreach (var v in Active)
+            if (v.Silent) return (VoiceArchetype)v.Index;
+        return VoiceArchetype.Silent;
     }
 
     static void Changed()

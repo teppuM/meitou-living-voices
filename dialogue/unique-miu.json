@@ -1,0 +1,949 @@
+{
+  "packId": "lv_unique_miu",
+  "version": "0.8.0",
+  "properStarts": [
+    "Empire",
+    "Hamut",
+    "I",
+    "Miu",
+    "Ned",
+    "Okran",
+    "Okranites",
+    "Shark",
+    "Swamp"
+  ],
+  "characterSets": [
+    {
+      "id": "miu",
+      "recordIds": [
+        "49182-Dialogue.mod"
+      ],
+      "names": [
+        "Miu"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.miu.tavern.open": [
+      {
+        "id": "uniq_miu_tav_o_01",
+        "text": "Four solid walls and zero spiders crawling across the floorboards. Good.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_02",
+        "text": "Sorry if I grip this cup too tight. Old habit from Shark's bar.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_03",
+        "text": "Keep watching the reed line, {listener}. Swamp legs skitter without warning.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_04",
+        "text": "Honest crop rows beat marching through spider country any season.",
+        "stance": "Neutral",
+        "when": {
+          "activity": "Farming"
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_05",
+        "text": "Soil around here looks workable if nobody drags us back in chains.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_06",
+        "text": "Too many slaver eyes in busy streets. Keep your hood low, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_07",
+        "text": "Ned and I only ever wanted clean dirt to farm in peace.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_tav_o_08",
+        "text": "Did that bush twitch?! ...Just wind. Sorry, my pulse jumped.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_09",
+        "text": "You have steady eyes, {listener}. Makes dark nights easier to stomach.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true,
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_10",
+        "text": "Give me a hoe and a fenced field over open marshland any time.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_miu_tav_o_11",
+        "text": "At least nobody in {town} is checking our necks for old slave brands.",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_12",
+        "text": "Rain drums sound too much like eight legs tapping wet mud.",
+        "stance": "Wary",
+        "when": {
+          "weather": "Rain"
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_13",
+        "text": "Quiet corners suit me fine. Less chance of manhunters or worse.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_miu_tav_o_14",
+        "text": "Still breathing free air. Ned never got this far out.",
+        "stance": "Somber"
+      }
+    ],
+    "character.miu.tavern.reply": [
+      {
+        "id": "uniq_miu_tav_r_01",
+        "text": "Long as there aren't spiders waiting outside, I'm listening.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_tav_r_02",
+        "text": "Beats drowning my nerves alone back in Shark, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_miu_tav_r_03",
+        "text": "Keep your voice low. Manhunters listen around tavern corners.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_miu_tav_r_04",
+        "text": "If we settle down someday, leave the crop beds to me.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_tav_r_05",
+        "text": "Don't joke about things creeping up behind us, {listener}. Please.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_miu_tav_r_06",
+        "text": "I hear you, {listener}. Just watching the shadows by the brush.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_miu_tav_r_07",
+        "text": "Free rations shared with decent company beat slave gruel tenfold.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_tav_r_08",
+        "text": "Hamut understands what slavers take from people. Never forget it.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_tav_r_09",
+        "text": "Let's finish up before anything eight-legged catches our scent.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_miu_tav_r_10",
+        "text": "Count on my hands for hauling or planting whenever we halt.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_tav_r_11",
+        "text": "Careful talk keeps brands hidden and collars off our necks.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_miu_tav_r_12",
+        "text": "Glad I walked out of Shark with your lot, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.miu.road.open": [
+      {
+        "id": "uniq_miu_rd_o_01",
+        "text": "Gates of {town}. Check for slaver caravans before we step inside.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_rd_o_02",
+        "text": "High walls around {town} mean no Blood Spiders sneaking into camp.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_rd_o_03",
+        "text": "Walk close through {town}, {listener}. Old slave brands draw bad stares.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_rd_o_04",
+        "text": "Made it to {town} without hearing skittering in the grass. Thank goodness.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_rd_o_05",
+        "text": "Solid dry road under our boots beats wading through Shark's mire.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_rd_o_06",
+        "text": "Keep watches tight at this halt. Spiders hunt low along gullies.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_rd_o_07",
+        "text": "My legs aren't quick, {listener}, yet I kept pace the whole trail.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_rd_o_08",
+        "text": "Check the ditch weeds before unrolling packs. Eight legs hide flat.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_rd_o_09",
+        "text": "Dark halt. Light nothing bright enough to draw slavers or beasts.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_miu_rd_o_10",
+        "text": "Good soil along that last ridge. Could grow healthy greenfruit there.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_miu_rd_o_11",
+        "text": "Another stretch marched as free people, not chained Empire stock.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_rd_o_12",
+        "text": "Let me catch my breath by the packs while scouts check ahead.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.miu.road.reply": [
+      {
+        "id": "uniq_miu_rd_r_01",
+        "text": "Right behind you, {listener}. Just checking the tall grass.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_rd_r_02",
+        "text": "Dry ground and clear sightlines. Best halt I could ask for.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_rd_r_03",
+        "text": "Eyes peeled for manhunters and swamp crawlers alike.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_miu_rd_r_04",
+        "text": "Tell me where to stack the supplies, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_miu_rd_r_05",
+        "text": "Free boots on open dirt still feels unreal sometimes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_rd_r_06",
+        "text": "Stay within earshot if you scout the perimeter.",
+        "stance": "Wary"
+      }
+    ],
+    "character.miu.afterbattle.open": [
+      {
+        "id": "uniq_miu_ab_o_01",
+        "text": "Hands won't stop shaking, yet we're alive and standing.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ab_o_02",
+        "text": "{enemy} went down! Nobody's slapping chains on us here!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_ab_o_03",
+        "text": "At least {enemy} only walked on two legs instead of eight.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_miu_ab_o_04",
+        "text": "That strike was for Ned, and for everyone left behind in the mud.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_ab_o_05",
+        "text": "Check the tall grass! Make sure nothing smelled the fresh blood!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ab_o_06",
+        "text": "I'm no front-line warrior, {listener}, yet I didn't run.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_ab_o_07",
+        "text": "{enemy} underestimated what cornered runaways do to stay free.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_miu_ab_o_08",
+        "text": "Patch the bleeding fast before carrion crawlers track the scent!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ab_o_09",
+        "text": "My rusted stick actually connected! Still breathing!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_ab_o_10",
+        "text": "Clear out quick before {enemy} or worse answers that noise.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ab_o_11",
+        "text": "Are you whole, {listener}? Don't scare me collapsing late.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ab_o_12",
+        "text": "Never going back into a cage. {enemy} learned that hard.",
+        "stance": "Accusing"
+      }
+    ],
+    "character.miu.afterbattle.reply": [
+      {
+        "id": "uniq_miu_ab_r_01",
+        "text": "Breathing steady now, {listener}. Just glad it's finished.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_ab_r_02",
+        "text": "Let's bind every cut and move off this blood-soaked patch.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ab_r_03",
+        "text": "Watching the scrub line while you strip {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_miu_ab_r_04",
+        "text": "You held the front so the rest of us lived, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_ab_r_05",
+        "text": "Hurts plenty, yet beats waking up in slave shackles.",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_miu_ab_r_06",
+        "text": "Don't linger here. Scavengers and spiders follow fresh fights.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ab_r_07",
+        "text": "Ned couldn't outrun the swamp. Glad we stood together here.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_ab_r_08",
+        "text": "Help me haul the wounded clear first, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.miu.patching.open": [
+      {
+        "id": "uniq_miu_pat_o_01",
+        "text": "Ow... easy, {listener}, I bruise quick and bleed quicker.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_pat_o_02",
+        "text": "Thank you. Thought my luck had finally run dry like Ned's.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_pat_o_03",
+        "text": "Wrap it snug, {listener}. Can't afford slowing the march.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_pat_o_04",
+        "text": "At least a blade left this cut, not spider mandibles.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_miu_pat_o_05",
+        "text": "Steady hands, {listener}. You're keeping me out of the dirt.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_pat_o_06",
+        "text": "Hurts bad, yet free pain beats a slaver's whip.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_miu_pat_o_07",
+        "text": "Don't waste extra gauze on me if front-liners need it worse.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_pat_o_08",
+        "text": "Keep listening behind you while you wrap this, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_pat_o_09",
+        "text": "Still breathing. That's more than the swamp gave Ned.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_pat_o_10",
+        "text": "Thanks for pulling me through, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.miu.patching.reply": [
+      {
+        "id": "uniq_miu_pat_r_01",
+        "text": "Hold still, {listener}. Farm hands know how to knot clean wraps.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_miu_pat_r_02",
+        "text": "Careful with this repair kit, {listener}. Let me seal that plate.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_miu_pat_r_03",
+        "text": "Press hard on the bleed! I'm not losing another comrade!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_miu_pat_r_04",
+        "text": "Tightening your damaged joint fast, {listener}. Hang on.",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_miu_pat_r_05",
+        "text": "Breathe slow, {listener}. Bandage is holding tight now.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_miu_pat_r_06",
+        "text": "Oil line sealed clean, {listener}. Chassis looks steadier.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_miu_pat_r_07",
+        "text": "Nobody bleeds out in the mud while I still carry medkits.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_miu_pat_r_08",
+        "text": "Stay with me, {listener}! Nearly finished wrapping!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_pat_r_09",
+        "text": "There. Rest a second before standing up too quick.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_pat_r_10",
+        "text": "Kept you whole, {listener}. Watch yourself next clash.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.miu.grief.open": [
+      {
+        "id": "uniq_miu_grf_o_01",
+        "text": "Not again... First Ned in the swamp, now {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_grf_o_02",
+        "text": "{dead} stood between us and this awful world. It isn't fair.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_grf_o_03",
+        "text": "Hands are cold. Can't bear leaving {dead} out here alone.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_grf_o_04",
+        "text": "Hell truly is real, and it keeps taking people like {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_grf_o_05",
+        "text": "If I eventually plant a quiet farm, I'll remember {dead} every harvest.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_grf_o_06",
+        "text": "Rest free of chains and fangs, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.miu.grief.reply": [
+      {
+        "id": "uniq_miu_grf_r_01",
+        "text": "Hurts just like losing Ned outside Shark, {listener}...",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_grf_r_02",
+        "text": "Don't try drinking {dead} away like I did. Stay with us, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_grf_r_03",
+        "text": "Stay close to me, {listener}. Can't stomach losing you after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_grf_r_04",
+        "text": "{dead} kept us free. Carrying on is how we repay that.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_grf_r_05",
+        "text": "Let's move {dead} clear of scavengers first, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_grf_r_06",
+        "text": "Quiet steps for {dead}, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.miu.crime.open": [
+      {
+        "id": "uniq_miu_crm_o_01",
+        "text": "Drop those shackles! Nobody puts chains on living souls near me!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_o_02",
+        "text": "Put them down! Kidnapping smells way too much like slaver work!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Kidnapping"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_o_03",
+        "text": "Good! Break every slaver lock! Nobody belongs inside a cage!",
+        "stance": "Reassuring",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_o_04",
+        "text": "Wait, {listener}! Getting caught for {crime} puts us straight back in chains!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_o_05",
+        "text": "Guards in {town} throw runaways into slave pens over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_o_06",
+        "text": "Stop right there! We want no part of {crime} near our camp!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_o_07",
+        "text": "Leave the crops be! Honest farmers broke their backs growing those!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "CropTheft"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_o_08",
+        "text": "Careful with {crime}, {listener}! Manhunters swarm whenever whistles blow!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.miu.crime.reply": [
+      {
+        "id": "uniq_miu_crm_r_01",
+        "text": "Slip into the alley quick! I'm not wearing slave irons over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_r_02",
+        "text": "Keep your head down, {listener}! Gate watch already turned our way!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_r_03",
+        "text": "No cages! Run if patrols press us over {crime}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_crm_r_04",
+        "text": "Back off! Take trouble over {crime} far away from us!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_r_05",
+        "text": "My heart's pounding... let's vanish before bounties stick!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_miu_crm_r_06",
+        "text": "Free air is too precious to risk on sloppy trouble.",
+        "stance": "Grumbling"
+      }
+    ],
+    "character.miu.combat.taunt": [
+      {
+        "id": "uniq_miu_taunt_01",
+        "text": "For Ned!! Die, you bastard!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_taunt_02",
+        "text": "Stay back! Nobody chains Miu ever again!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_taunt_03",
+        "text": "Get away from us! Back into hell where you belong!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_taunt_04",
+        "text": "{enemy} won't drag a single one of us down!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_taunt_05",
+        "text": "Keep your filthy hands off free people!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_taunt_06",
+        "text": "Think a farmer won't swing back when cornered?!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_taunt_07",
+        "text": "{enemy} picked the wrong runaway to corner!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_miu_taunt_08",
+        "text": "Crawl back into the mire and rot!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_taunt_09",
+        "text": "I'm done running! Choke on cold iron!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_taunt_10",
+        "text": "You won't take another comrade from me!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_taunt_11",
+        "text": "Drop dead before you touch my squad!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_taunt_12",
+        "text": "{enemy} bled like everything else!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.miu.combat.ally_down": [
+      {
+        "id": "uniq_miu_ad_01",
+        "text": "No! {subject} is down! Don't let 'em take {subject} like Ned!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ad_02",
+        "text": "Get away from {subject}, you bastards!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_ad_03",
+        "text": "{subject} lost a limb! Bandages on {subject} right now!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_miu_ad_04",
+        "text": "{subject}'s frame buckled! Cover {subject} with steel!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_miu_ad_05",
+        "text": "Hold the line around {subject}! No slaver or beast drags {subject} off!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_miu_ad_06",
+        "text": "Hang on, {subject}! I'm coming with gauze!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_miu_ad_07",
+        "text": "Shield {subject}! Not losing another comrade in the dirt!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ad_08",
+        "text": "{subject} dropped! Pull {subject} behind the front line!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ad_09",
+        "text": "Keep swinging over {subject} until medics reach 'em!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_ad_10",
+        "text": "Stay alive, {subject}! Please stay alive!",
+        "stance": "Wary"
+      }
+    ],
+    "character.miu.intro.give": [
+      {
+        "id": "uniq_miu_int_g_01",
+        "text": "I'm Miu. Former farmer, escaped slave, and allergic to swamp spiders.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_miu_int_g_02",
+        "text": "Miu. Long as you aren't a slaver or hauling spiders, we're fine.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_int_g_03",
+        "text": "Name's Miu. Walked out of Shark looking for drier, safer ground.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_miu_int_g_04",
+        "text": "Miu here. Need an extra pair of farm hands watching the tall grass?",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_int_g_05",
+        "text": "I'm Miu. You've got honest eyes, at least.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_int_g_06",
+        "text": "Call me Miu. Just trying to live free away from marsh crawlers.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.miu.intro.reply": [
+      {
+        "id": "uniq_miu_int_r_01",
+        "text": "Glad you aren't manhunter scum, {listener}. I'm Miu.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_int_r_02",
+        "text": "Miu. Watch the tall weeds out there, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_int_r_03",
+        "text": "Good meeting decent company on dry ground, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_int_r_04",
+        "text": "Stay clear of the Spider Plains and slavers, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_int_r_05",
+        "text": "Nice meeting you, {listener}. May your roads stay clear of eight legs.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_int_r_06",
+        "text": "I'll remember your face, {listener}. Safe travels.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.miu.any": [
+      {
+        "id": "uniq_miu_any_01",
+        "text": "Hell is real in this world, and eight legs crawl right out of it.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_any_02",
+        "text": "Quiet rows of greenfruit beat swamp fog any season.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_miu_any_03",
+        "text": "Checking our flank. Spiders and slavers never announce themselves.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_miu_any_04",
+        "text": "Still unchained, still breathing, still watching the grass.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_miu_any_05",
+        "text": "Ned would've liked marching beside honest people like these.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_miu_any_06",
+        "text": "Keep moving toward dry soil and open sky.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

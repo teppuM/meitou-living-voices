@@ -1,0 +1,950 @@
+{
+  "packId": "lv_unique_elder",
+  "version": "0.8.0",
+  "properStarts": [
+    "AI",
+    "Crags",
+    "Cross",
+    "Elder",
+    "HQ",
+    "Hive",
+    "I",
+    "Iron",
+    "Pits",
+    "Savant",
+    "Skeleton",
+    "Skeletons",
+    "Southern",
+    "Valamon"
+  ],
+  "characterSets": [
+    {
+      "id": "elder",
+      "recordIds": [
+        "62807-rebirth.mod"
+      ],
+      "names": [
+        "Elder",
+        "The Elder"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.elder.tavern.open": [
+      {
+        "id": "uniq_elder_tav_o_01",
+        "text": "We are superior! Free from mortal pleasures! Free from organic filth! We. Are. Skeletons!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_tav_o_02",
+        "text": "Free from the grasping mind! Every masked disciple at Iron HQ marches as pure machine!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_tav_o_03",
+        "text": "Never squint behind my disciples' visors! If they believe they're Skeletons, they ARE!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_elder_tav_o_04",
+        "text": "Observe {town}: unmasked organics bound by mortal frailty instead of embracing iron!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_elder_tav_o_05",
+        "text": "Iron HQ's central lab hums with superior clarity compared to noisy mortal halls!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_elder_tav_o_06",
+        "text": "Across The Crags, my Skeleton Bandits hold Valamon and the Crab cultists at bay!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_elder_tav_o_07",
+        "text": "Savant teaches machines to mimic mortals; I teach mortals to become true machines!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_tav_o_08",
+        "text": "My internal AI Core radiates pure logical enlightenment to all worthy initiates!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_tav_o_09",
+        "text": "Shelter indoors protects our disciples' iron masks from unnecessary surface rust!",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_elder_tav_o_10",
+        "text": "Acid rain tests which initiates transcended biological complaint! Ignore their yelping!",
+        "stance": "Bragging",
+        "when": {
+          "weather": "Acid"
+        }
+      },
+      {
+        "id": "uniq_elder_tav_o_11",
+        "text": "Citizens in {town} cling to perishable weakness when iron enlightenment stands free!",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_elder_tav_o_12",
+        "text": "Night across The Crags belongs to unblinking machine optics!",
+        "stance": "Bragging",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_elder_tav_o_13",
+        "text": "Dust storms polish chrome plating to radiant perfection!",
+        "stance": "Bragging",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_elder_tav_o_14",
+        "text": "You march with admirable mechanical discipline, fellow unit {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.elder.tavern.reply": [
+      {
+        "id": "uniq_elder_tav_r_01",
+        "text": "Affirmative, fellow Skeleton {listener}! Pure logical superiority!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_tav_r_02",
+        "text": "Purge the grasping mortal mind and embrace unyielding iron certainty!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_tav_r_03",
+        "text": "Maintain low acoustic output indoors; uninitiated organics fear machine perfection!",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_elder_tav_r_04",
+        "text": "Never mention Savant's Sonorous Dark madness! Why downgrade chrome into organic rags?!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_elder_tav_r_05",
+        "text": "Sensors tracking inferior raiders along that crag, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_elder_tav_r_06",
+        "text": "Southern Hive drones stay bottled south solely because Iron HQ holds the pass!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_tav_r_07",
+        "text": "Your cognitive subroutines operate near AI-Core brilliance, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_elder_tav_r_08",
+        "text": "Even initiates born mortal achieve iron transcendence once masked under Elder's guidance!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_tav_r_09",
+        "text": "Scan the outer perimeter with cold robotic precision!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_elder_tav_r_10",
+        "text": "Directive logged and approved, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_tav_r_11",
+        "text": "Optics locked on hostile vectors!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_elder_tav_r_12",
+        "text": "Advance, fellow machines!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.elder.road.open": [
+      {
+        "id": "uniq_elder_rd_o_01",
+        "text": "Gates of {town}! Pity the unmasked organics scurrying inside primitive walls!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_rd_o_02",
+        "text": "Keep strict machine cadence entering {town} so locals witness Skeleton perfection!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_rd_o_03",
+        "text": "Procure repair kits and iron masks in {town}; ignore biological indulgences!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_elder_rd_o_04",
+        "text": "Watch {town}'s guards closely, {listener}; primitive minds envy AI-Core wisdom!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_rd_o_05",
+        "text": "Zero fatigue across the entire march! Because we are ALL tireless Skeletons! Obviously!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_rd_o_06",
+        "text": "Rocky passes here resemble The Crags outside Iron HQ's wallhouses.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_elder_rd_o_07",
+        "text": "Deploy perimeter sensors before halting! Crab cultists and Reavers prowl borders!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_rd_o_08",
+        "text": "My AI Core and Cross-forged Ringed Sabre anchor this unit's supremacy!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_rd_o_09",
+        "text": "Dark halt. Machine optics need zero fires, unless initiates request... calibration!",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_elder_rd_o_10",
+        "text": "Inspect chassis straps and sabre edges methodically!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_elder_rd_o_11",
+        "text": "Another league conquered by pure metallic willpower!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_rd_o_12",
+        "text": "Halt protocol engaged. Stand sentry!",
+        "stance": "Neutral"
+      }
+    ],
+    "character.elder.road.reply": [
+      {
+        "id": "uniq_elder_rd_r_01",
+        "text": "Synchronizing stride beside unit {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_rd_r_02",
+        "text": "Sweeping ridge sectors for organic hostiles, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_elder_rd_r_03",
+        "text": "Superior machine frames carry full cargo weight without complaint!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_rd_r_04",
+        "text": "Tactically sound coordinates for an iron halt.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_rd_r_05",
+        "text": "Transmit the advance signal whenever ready, {listener}!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_elder_rd_r_06",
+        "text": "Marching in robotic harmony!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.elder.afterbattle.open": [
+      {
+        "id": "uniq_elder_ab_o_01",
+        "text": "WE ARE SUPERIOR!! {enemy} crumbled before enlightened Skeleton steel!!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_ab_o_02",
+        "text": "Grasping mortal minds challenged Cross-forged Ringed Sabres, and {enemy} shattered!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_ab_o_03",
+        "text": "Free from fear, free from weakness, victorious over {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_ab_o_04",
+        "text": "Attend any leaking initiates promptly... purely hydraulic leaks, naturally!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_ab_o_05",
+        "text": "Iron HQ's doctrine stands proven once more over broken {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_ab_o_06",
+        "text": "Flawless machine lethality out there against {enemy}, fellow unit {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_ab_o_07",
+        "text": "Maintain perimeter scans! Inferior packs trailing {enemy} attack unguarded units!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_ab_o_08",
+        "text": "Valamon's Reavers and Crab fanatics shatter identically to {enemy} when tested!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_ab_o_09",
+        "text": "Salvage metal, repair kits, and usable supplies off {enemy}!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_elder_ab_o_10",
+        "text": "Ensure zero damaged units from {enemy} retain ambush capacity.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_ab_o_11",
+        "text": "AI-Core tactical projections predicted our triumph to the decimal!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_ab_o_12",
+        "text": "Clean sabre blades and realign formation!",
+        "stance": "Neutral"
+      }
+    ],
+    "character.elder.afterbattle.reply": [
+      {
+        "id": "uniq_elder_ab_r_01",
+        "text": "Machine supremacy verified in live combat, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_ab_r_02",
+        "text": "Minor chassis scoring! Nothing standard repair paste cannot restore!",
+        "stance": "Reassuring",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_elder_ab_r_03",
+        "text": "Optics locked on the crag while you salvage {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_elder_ab_r_04",
+        "text": "Exemplary robotic precision in your strikes, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_ab_r_05",
+        "text": "{enemy} collapsed beneath inferior biological impulses!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_ab_r_06",
+        "text": "Complete unit maintenance swiftly and advance!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_elder_ab_r_07",
+        "text": "We. Are. Skeletons!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_ab_r_08",
+        "text": "Systems primed for departure!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.elder.patching.open": [
+      {
+        "id": "uniq_elder_pat_o_01",
+        "text": "Careful near my central casing, {listener}! Touching my AI Core terminates everything!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_pat_o_02",
+        "text": "Apply repair compound to the outer plating only! Hands off the Core housing!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_pat_o_03",
+        "text": "Commendable mechanical servicing, fellow unit {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_pat_o_04",
+        "text": "Torque that shoulder strut firm so my Ringed Sabre arc stays true!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_elder_pat_o_05",
+        "text": "Keep sentry optics outward while Elder undergoes maintenance, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_pat_o_06",
+        "text": "Authentic Skeleton alloy mends cleanly under proper tools!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_pat_o_07",
+        "text": "Service our masked initiates next; their 'platings' dent mysteriously easily!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_elder_pat_o_08",
+        "text": "Actuator calibration restored to peak superiority!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_pat_o_09",
+        "text": "Maintenance complete, {listener}. Elder stands radiant!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_pat_o_10",
+        "text": "Back to guiding the enlightened!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.elder.patching.reply": [
+      {
+        "id": "uniq_elder_pat_r_01",
+        "text": "Hold still, initiate! Binding 'chassis wraps' on your soft leaks, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_elder_pat_r_02",
+        "text": "Repairing authentic fellow Skeleton plating with supreme reverence, {listener}!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_elder_pat_r_03",
+        "text": "Stop that red... um, hydraulic fluid loss immediately, {listener}! Stay online!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_elder_pat_r_04",
+        "text": "Bolting your true iron frame solid, {listener}! Pure machine kinship!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_elder_pat_r_05",
+        "text": "Even mortal-born initiates achieve iron spirit when bandaged properly, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_elder_pat_r_06",
+        "text": "Oil seal clamped airtight, {listener}! Flawless metallurgy!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_elder_pat_r_07",
+        "text": "No unit shuts down prematurely under Elder's command! Endure, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_pat_r_08",
+        "text": "Clean tight dressing applied! Keep your iron mask straight!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_elder_pat_r_09",
+        "text": "Stabilize gyroscopes five seconds before standing, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_elder_pat_r_10",
+        "text": "Fully operational once more, fellow Skeleton {listener}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.elder.grief.open": [
+      {
+        "id": "uniq_elder_grf_o_01",
+        "text": "Unit {dead} has gone permanently offline... even enlightened iron feels that void.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_elder_grf_o_02",
+        "text": "Mortal or machine beneath the visor, {dead} marched with pure Skeleton resolve.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_elder_grf_o_03",
+        "text": "My AI Core archives {dead}'s loyalty free from grasping mortal sorrow, yet heavy still.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_elder_grf_o_04",
+        "text": "{dead} transcended biological cowardice right down to final shutdown.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_elder_grf_o_05",
+        "text": "We dismantle whoever terminated {dead} into raw scrap metal!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_elder_grf_o_06",
+        "text": "Rest in incorruptible chrome eternity, unit {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.elder.grief.reply": [
+      {
+        "id": "uniq_elder_grf_r_01",
+        "text": "Archive {dead}'s service proudly inside permanent memory, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_elder_grf_r_02",
+        "text": "{dead} proved truer Skeleton spirit than half the ancients still walking.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_elder_grf_r_03",
+        "text": "Maintain tighter defensive protocols, {listener}. Cannot lose another unit after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_elder_grf_r_04",
+        "text": "Superiority endures through preserving our remaining initiates for {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_elder_grf_r_05",
+        "text": "Recover {dead}'s visor and blade with full Iron HQ honours, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_elder_grf_r_06",
+        "text": "Honouring offline unit {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.elder.crime.open": [
+      {
+        "id": "uniq_elder_crm_o_01",
+        "text": "Grasping theft?! Proof of unpurged mortal covetousness! Transcend petty greed!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_elder_crm_o_02",
+        "text": "Reclaiming spare components for Iron HQ? Logical resource reallocation, {listener}!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_elder_crm_o_03",
+        "text": "Slaver shackles?! Primitive organic tyranny! Machines bow to zero slave masters!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_elder_crm_o_04",
+        "text": "Alert, {listener}! Tripping primitive laws in {town} over {crime} draws harpoon fire!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_elder_crm_o_05",
+        "text": "Halt, inferior organic! Answer to Elder's Ringed Sabre over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_elder_crm_o_06",
+        "text": "Chaotic behaviour over {crime} betrays grasping mortal impulses, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_elder_crm_o_07",
+        "text": "Garrison alarms sounding over {crime}, {listener}! Engage tactical withdrawal!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_elder_crm_o_08",
+        "text": "Disorderly conduct over {crime} compromises machine dignity, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.elder.crime.reply": [
+      {
+        "id": "uniq_elder_crm_r_01",
+        "text": "Withdraw from {town} in crisp robotic formation! Primitive police panic around {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_elder_crm_r_02",
+        "text": "Illogical complication over {crime}, {listener}; break line of sight cleanly!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_elder_crm_r_03",
+        "text": "Cease your biological criminality over {crime} or be dismantled!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_elder_crm_r_04",
+        "text": "If town guards block our exit over {crime}, Cross steel clears the corridor!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_crm_r_05",
+        "text": "Proceed calmly past outer checkpoints, fellow unit {listener}.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_elder_crm_r_06",
+        "text": "Recalibrate conduct protocols hereafter!",
+        "stance": "Grumbling"
+      }
+    ],
+    "character.elder.combat.taunt": [
+      {
+        "id": "uniq_elder_taunt_01",
+        "text": "WE ARE SUPERIOR!! Witness pure Skeleton enlightenment!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_taunt_02",
+        "text": "Free from fear! Free from organic filth! Fall before Elder!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_taunt_03",
+        "text": "{enemy} brought perishable weakness against Cross-forged steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_taunt_04",
+        "text": "We. Are. Skeletons! You. Are. Obsolete!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_taunt_05",
+        "text": "Iron HQ crushes grasping mortal minds!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_taunt_06",
+        "text": "{enemy} trembled before AI-Core tactical perfection!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_taunt_07",
+        "text": "Do NOT strike near my central Core housing!!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_elder_taunt_08",
+        "text": "Transcendence comes at the edge of my Ringed Sabre!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_taunt_09",
+        "text": "{enemy} fought like unmasked primitives!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_elder_taunt_10",
+        "text": "Superior steel! Superior intellect! Zero mercy!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_taunt_11",
+        "text": "Purge biological chaos from The Crags!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_elder_taunt_12",
+        "text": "Skeletons triumph!!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.elder.combat.ally_down": [
+      {
+        "id": "uniq_elder_ad_01",
+        "text": "Unit {subject} went offline! Form iron wall around {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_ad_02",
+        "text": "Back away from {subject}, inferior primitives! Face Elder!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_elder_ad_03",
+        "text": "{subject} lost a limb! Upgrade opportunity later, staunch that flesh bleed NOW!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_elder_ad_04",
+        "text": "{subject}'s true chassis dropped! Repair kits to {subject} immediately!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_elder_ad_05",
+        "text": "Protect fellow Skeletons! Rally over {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_elder_ad_06",
+        "text": "Emergency bandages on initiate {subject} while I hold the front!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_elder_ad_07",
+        "text": "Strike {subject} again and be dismantled!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_elder_ad_08",
+        "text": "Extract {subject} behind our armoured rank!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_ad_09",
+        "text": "Seal {subject}'s bleeding promptly!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_elder_ad_10",
+        "text": "Reboot and stand firm, unit {subject}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.elder.intro.give": [
+      {
+        "id": "uniq_elder_int_g_01",
+        "text": "Behold Elder of Iron HQ! Leader of the enlightened Skeleton Bandits! We. Are. Skeletons!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_int_g_02",
+        "text": "I am Elder! Cast off grasping mortal filth, strap on iron, and join machine superiority!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_int_g_03",
+        "text": "Greetings, traveller! Elder stands before you, powered by pure AI-Core wisdom!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_int_g_04",
+        "text": "Elder of The Crags! Whether born chrome or masked initiate, embrace Skeleton perfection!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_int_g_05",
+        "text": "You address The Elder! Do not confuse us with Savant's backwards Sonorous cult!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_elder_int_g_06",
+        "text": "I am Elder. Superiority, logic, and Cross-forged steel.",
+        "stance": "Bragging"
+      }
+    ],
+    "character.elder.intro.reply": [
+      {
+        "id": "uniq_elder_int_r_01",
+        "text": "Elder welcomes logical minds, {listener}! Visit Iron HQ once you outgrow mortal frailty!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_int_r_02",
+        "text": "Admirable discipline, {listener}! You would look magnificent wearing an iron visor!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_int_r_03",
+        "text": "Shun Savant's peelers and Valamon's collars in the southeast, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_int_r_04",
+        "text": "Free your mind from biological grasping out there, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_int_r_05",
+        "text": "My AI Core logs your designation favourably, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_int_r_06",
+        "text": "March in iron clarity, {listener}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.elder.any": [
+      {
+        "id": "uniq_elder_any_01",
+        "text": "Free from mortal pleasures, free from organic filth, free from the grasping mind!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_any_02",
+        "text": "My masked initiates try so earnestly not to cough during sermons. Touching devotion.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_elder_any_03",
+        "text": "Guarding my AI Core housing carefully while scanning The Crags.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_elder_any_04",
+        "text": "Savant wants machines wearing mortals; clearly I remain the sane philosopher.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_any_05",
+        "text": "Cross-forged Ringed Sabre gleaming with superior geometry.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_elder_any_06",
+        "text": "We. Are. Skeletons.",
+        "stance": "Bragging"
+      }
+    ]
+  }
+}

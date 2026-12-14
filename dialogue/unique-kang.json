@@ -1,0 +1,934 @@
+{
+  "packId": "lv_unique_kang",
+  "version": "0.8.0",
+  "properStarts": [
+    "Admag",
+    "I",
+    "Kang",
+    "Kral",
+    "Okranites",
+    "Shek",
+    "Squin"
+  ],
+  "characterSets": [
+    {
+      "id": "kang",
+      "recordIds": [
+        "19498-Dialogue.mod"
+      ],
+      "names": [
+        "Kang"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.kang.tavern.open": [
+      {
+        "id": "uniq_kang_tav_o_01",
+        "text": "Six thousand cats bought my blade, not bench-sitting. Find us a fight.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_kang_tav_o_02",
+        "text": "Keeping fragile outsiders breathing out here beats rotting idle in Squin.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_tav_o_03",
+        "text": "Drink up and check your straps. Soft bellies die quick past the gate.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_kang_tav_o_04",
+        "text": "Quiet streets in {town} make my sword arm itch.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_kang_tav_o_05",
+        "text": "Open scrub smells like ambush. Stay behind my shoulder, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_kang_tav_o_06",
+        "text": "You paid warrior coin for Kang. Put me on the front rank where steel meets bone.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_tav_o_07",
+        "text": "Flatskins drop fast without Shek horn and bone anchoring the vanguard.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_tav_o_08",
+        "text": "Sharpening my edge again. Dull iron insults Kral's blood.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_tav_o_09",
+        "text": "Night raids separate real fighters from loud braggarts.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_kang_tav_o_10",
+        "text": "Eat full rations, {listener}. Starving employers embarrass their bodyguard.",
+        "stance": "Grumbling",
+        "when": {
+          "hungry": true
+        }
+      },
+      {
+        "id": "uniq_kang_tav_o_11",
+        "text": "Benches in {town} grow softer every visit. March us somewhere dangerous.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_kang_tav_o_12",
+        "text": "Good weight to this weapon. Ready whenever trouble shows teeth.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_tav_o_13",
+        "text": "Dust storm hides cowards and stalkers alike. Grip your hilt.",
+        "stance": "Wary",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_kang_tav_o_14",
+        "text": "Still breathing, {listener}? Good. Means I'm earning my six thousand.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.kang.tavern.reply": [
+      {
+        "id": "uniq_kang_tav_r_01",
+        "text": "Talk less, swing harder next skirmish, {listener}.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_kang_tav_r_02",
+        "text": "Long as you stand firm when blades clear leather, we're solid.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_tav_r_03",
+        "text": "Save the tavern speeches for after we break an enemy line.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_kang_tav_r_04",
+        "text": "Stay two paces behind my flank and you'll live plenty long, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_tav_r_05",
+        "text": "Hmph. Fair point for an outsider, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_tav_r_06",
+        "text": "Point me at the heaviest target and watch six thousand cats pay off.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_tav_r_07",
+        "text": "Out here, alertness keeps your ribs unbroken. Keep scanning.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_kang_tav_r_08",
+        "text": "A real challenge beats easy guard duty in Admag any season.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_tav_r_09",
+        "text": "You've grown tougher than when we left Squin, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_kang_tav_r_10",
+        "text": "If bandits heard us talking, good. Saves hunting 'em down.",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_kang_tav_r_11",
+        "text": "Count on my blade holding the gap, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_tav_r_12",
+        "text": "Enough rest. Check packs and march.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.kang.road.open": [
+      {
+        "id": "uniq_kang_rd_o_01",
+        "text": "Walls of {town}. Restock medkits and find our next real battle.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_rd_o_02",
+        "text": "Kept the whole squad breathing all the way into {town}. Contract honoured.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_rd_o_03",
+        "text": "Watch {town}'s gate crowd, {listener}. Armed cowards still stab from behind.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_kang_rd_o_04",
+        "text": "Too peaceful reaching {town}. Hoped a raid would test us first.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_kang_rd_o_05",
+        "text": "Long march, zero dead comrades. Good vanguard work.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_rd_o_06",
+        "text": "Drop packs, check armour straps, set perimeter watch.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_rd_o_07",
+        "text": "Soft roads breed lazy footwork. Spar with me if you aren't winded.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_rd_o_08",
+        "text": "I'll take first watch on the ridge. Wake me only for blood.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_rd_o_09",
+        "text": "Dark country ahead. Let Kang walk point.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_kang_rd_o_10",
+        "text": "Even flatskin legs toughen up after marches like that.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_rd_o_11",
+        "text": "Check the gullies before sitting. Skirmishers trail tired columns.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_kang_rd_o_12",
+        "text": "Halt reached. Nobody embarrasses my watch by wandering off alone.",
+        "stance": "Grumbling"
+      }
+    ],
+    "character.kang.road.reply": [
+      {
+        "id": "uniq_kang_rd_r_01",
+        "text": "Vanguard's set, {listener}. Nobody pushes past me.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_rd_r_02",
+        "text": "Eyes on the ridgeline. Let 'em try rushing us.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_kang_rd_r_03",
+        "text": "Give the order when packs are strapped, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_rd_r_04",
+        "text": "Legs feel fine. Shek bone doesn't tire on dirt trails.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_rd_r_05",
+        "text": "Stay inside our perimeter while you rest, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_rd_r_06",
+        "text": "Ready to march whenever you call it.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.kang.afterbattle.open": [
+      {
+        "id": "uniq_kang_ab_o_01",
+        "text": "Hah! Now that scrap almost earned my six thousand cats!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_ab_o_02",
+        "text": "{enemy} hit like starving pups. Barely warmed my shoulders.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_ab_o_03",
+        "text": "Count heads! Everyone still breathing? Good. Kang keeps his word.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_ab_o_04",
+        "text": "{enemy} thought soft targets walked unguarded. Learned better in blood.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_ab_o_05",
+        "text": "Good carnage! Kral smiles on clean frontline work!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_ab_o_06",
+        "text": "You held your footing well against {enemy}, {listener}. Not bad.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_ab_o_07",
+        "text": "Bind the deep cuts quick before another pack of {enemy} tests us.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_kang_ab_o_08",
+        "text": "Absorbed every heavy swing {enemy} threw so our back rank stayed standing.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_ab_o_09",
+        "text": "Wipe your blade clean, {listener}. Rusted steel snaps mid-parry.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_ab_o_10",
+        "text": "More fights like {enemy} and even flatskins here might earn battle names.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_ab_o_11",
+        "text": "Watch the downed ones. Gutless dogs bite ankles from the dirt.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_kang_ab_o_12",
+        "text": "Solid victory. Nobody died under Kang's shield.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.kang.afterbattle.reply": [
+      {
+        "id": "uniq_kang_ab_r_01",
+        "text": "Blood hot, steel wet, squad standing. Proper Shek work.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_ab_r_02",
+        "text": "Bruises build bone thickness, {listener}. Wear 'em proud.",
+        "stance": "Reassuring",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_kang_ab_r_03",
+        "text": "Holding vanguard watch while you strip {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_kang_ab_r_04",
+        "text": "You swung without flinching out there, {listener}. Respect.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_ab_r_05",
+        "text": "{enemy} broke the second their front rank met real iron.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_ab_r_06",
+        "text": "Patch up fast. Always assume reinforcements trail behind.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_kang_ab_r_07",
+        "text": "Worth every cat of the contract, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_ab_r_08",
+        "text": "Pack what's useful and march on.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.kang.patching.open": [
+      {
+        "id": "uniq_kang_pat_o_01",
+        "text": "Tie it tight and quick, {listener}. Shek hide takes worse than this.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_pat_o_02",
+        "text": "Hmph. Took that blow meant for the back line. Fair trade.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_pat_o_03",
+        "text": "Don't fuss over scratches, {listener}. Just stop the heavy bleed.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_kang_pat_o_04",
+        "text": "Every scar proves I stood front rank where hired steel belongs.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_pat_o_05",
+        "text": "Firm hands, {listener}. Good battlefield medic work.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_pat_o_06",
+        "text": "Pull the knot harder. Loose gauze slips mid-swing.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_kang_pat_o_07",
+        "text": "Still upright. Takes far heavier iron than that to drop Kang.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_pat_o_08",
+        "text": "Save spare wraps for softer squadmates once this bleed closes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_pat_o_09",
+        "text": "Pain sharpens focus. Finish the knot so I can lift my weapon.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_pat_o_10",
+        "text": "Done? Good. Back to the front.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.kang.patching.reply": [
+      {
+        "id": "uniq_kang_pat_r_01",
+        "text": "Hold still, {listener}! I didn't charge six thousand cats to watch you bleed out!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_kang_pat_r_02",
+        "text": "Bracing your cracked plating, {listener}. Hold that frame steady.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_kang_pat_r_03",
+        "text": "Grit your teeth, {listener}. Wrapping this deep so it holds.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_kang_pat_r_04",
+        "text": "Bolts locked tight again, {listener}. Tough metal.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_kang_pat_r_05",
+        "text": "Stay awake, {listener}! Keeping you alive is my whole challenge!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_kang_pat_r_06",
+        "text": "Seal patched clean, {listener}. Get your weapon back up.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_kang_pat_r_07",
+        "text": "No dying on Kang's contract. Breathe through the sting.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_kang_pat_r_08",
+        "text": "Good tough grit, {listener}. Didn't even whine.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_pat_r_09",
+        "text": "Patch holds solid. Stay behind my guard until you steady.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_pat_r_10",
+        "text": "Up on your feet when ready, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.kang.grief.open": [
+      {
+        "id": "uniq_kang_grf_o_01",
+        "text": "Curse it! My job was keeping everyone standing, and {dead} fell.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_kang_grf_o_02",
+        "text": "{dead} went down swinging iron, never begging. Kral honours that.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_kang_grf_o_03",
+        "text": "Bitter weight losing {dead}. Should've stepped into that gap faster.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_kang_grf_o_04",
+        "text": "Outsider or Shek, {dead} earned warrior kinship in blood.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_kang_grf_o_05",
+        "text": "Whoever cut {dead} down owes an iron debt I intend to collect.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_kang_grf_o_06",
+        "text": "Walk strong on the other side, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.kang.grief.reply": [
+      {
+        "id": "uniq_kang_grf_r_01",
+        "text": "{dead} died facing forward, {listener}. Never doubt their courage.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_kang_grf_r_02",
+        "text": "Grief turns to steel in the next battle, {listener}. For {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_kang_grf_r_03",
+        "text": "Stay close behind my guard, {listener}. Not losing another after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_kang_grf_r_04",
+        "text": "We honour {dead} by surviving what killed 'em, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_kang_grf_r_05",
+        "text": "Grip your hilt tight for {dead}, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_kang_grf_r_06",
+        "text": "Kral remembers brave dead like {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.kang.crime.open": [
+      {
+        "id": "uniq_kang_crm_o_01",
+        "text": "Sneaking fingers into pockets? Coward's trade! Win loot with steel!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_o_02",
+        "text": "Slaver chains?! Gutless filth! Fight warriors instead of caging weaklings!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_o_03",
+        "text": "Draw blades against {town}'s guards over {crime} if you want war, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_o_04",
+        "text": "Halt! Drop that cowardly {crime} before I crack your skull!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_o_05",
+        "text": "Picking lock-work and {crime} wastes warrior daylight, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_o_06",
+        "text": "Smashing cages open? Bold! Ready weapons before guards charge!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_o_07",
+        "text": "Watch the gatehouse, {listener}! Patrols are forming up over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_o_08",
+        "text": "Skulking around for {crime} insults honest battle, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.kang.crime.reply": [
+      {
+        "id": "uniq_kang_crm_r_01",
+        "text": "If guards charge over {crime}, I hold the rear while you move!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_r_02",
+        "text": "Honourless mess over {crime}, yet I still guard this squad.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_r_03",
+        "text": "Clear the street or draw steel, {listener}! Guards raised alarms over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_kang_crm_r_04",
+        "text": "Bring trouble over {crime} near our camp again and taste heavy iron!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_r_05",
+        "text": "Hmph. Paying bounties burns fighting coin, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_kang_crm_r_06",
+        "text": "Weapons ready in case lawmen press this.",
+        "stance": "Wary"
+      }
+    ],
+    "character.kang.combat.taunt": [
+      {
+        "id": "uniq_kang_taunt_01",
+        "text": "Face Kang! Touch my squad and lose an arm!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_kang_taunt_02",
+        "text": "Come break yourselves on Shek bone!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_taunt_03",
+        "text": "{enemy} brought weak steel to a warrior's fight!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_taunt_04",
+        "text": "Through me first, cowards! Step up!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_taunt_05",
+        "text": "Six thousand cats of Shek fury coming through!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_taunt_06",
+        "text": "Is that the hardest swing {enemy} brought?! Pathetic!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_taunt_07",
+        "text": "Bleed on my blade, flatskin trash!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_kang_taunt_08",
+        "text": "Kral's blood laughs at weak hits like that!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_taunt_09",
+        "text": "{enemy} crumbled the moment real iron pushed back!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_taunt_10",
+        "text": "Stand still and take a warrior's strike!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_kang_taunt_11",
+        "text": "Nobody reaches my back rank alive!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_taunt_12",
+        "text": "Hit harder or drop dead!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.kang.combat.ally_down": [
+      {
+        "id": "uniq_kang_ad_01",
+        "text": "{subject} dropped! Over my corpse before you touch {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_kang_ad_02",
+        "text": "Get back from {subject}! Fight Kang!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_kang_ad_03",
+        "text": "{subject} lost a limb! Bind {subject} fast while I hold 'em off!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_kang_ad_04",
+        "text": "{subject}'s frame went down! Shield {subject} and grab repair kits!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_kang_ad_05",
+        "text": "I took this contract to keep {subject} breathing! Form on me!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_kang_ad_06",
+        "text": "Medics to {subject}! Nobody breaks this shield wall!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_kang_ad_07",
+        "text": "Step near {subject} again and get split in half!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_kang_ad_08",
+        "text": "Drag {subject} behind my heels! I'll hold the whole pack!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_ad_09",
+        "text": "{subject} is bleeding hard! Wrap 'em quick!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_kang_ad_10",
+        "text": "Hold fast, {subject}! Kang stands right above you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.kang.intro.give": [
+      {
+        "id": "uniq_kang_int_g_01",
+        "text": "Kang. Veteran Shek blade, worth every cat of six thousand.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_int_g_02",
+        "text": "I'm Kang. Looking for dangerous roads and fragile fools worth guarding.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_int_g_03",
+        "text": "Name's Kang. Front-rank steel from Squin.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_int_g_04",
+        "text": "Kang. Point me toward hard fights, not tavern gossip.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_int_g_05",
+        "text": "I'm Kang. If your road holds real battle, speak plainly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_int_g_06",
+        "text": "Kang of the Shek. Built for the vanguard.",
+        "stance": "Bragging"
+      }
+    ],
+    "character.kang.intro.reply": [
+      {
+        "id": "uniq_kang_int_r_01",
+        "text": "Kang. Keep your guard high on these roads, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_int_r_02",
+        "text": "Hmph. Let's see if you fight better than most outsiders, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_int_r_03",
+        "text": "Well met, {listener}. Call on Kang when iron starts clashing.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_int_r_04",
+        "text": "Kang remembers warriors who hold their ground, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_int_r_05",
+        "text": "Strong grip, {listener}. May your battles prove worthy.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_kang_int_r_06",
+        "text": "Walk sharp out there, {listener}.",
+        "stance": "Wary"
+      }
+    ],
+    "character.kang.any": [
+      {
+        "id": "uniq_kang_any_01",
+        "text": "Keeping soft allies alive through hell is the only challenge worth taking.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_any_02",
+        "text": "Steel oiled, straps tight, waiting on the next skirmish.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_kang_any_03",
+        "text": "Idle marches dull the edge. Hope trouble finds us soon.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_kang_any_04",
+        "text": "Six thousand cats bought you an unbreakable front rank.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_kang_any_05",
+        "text": "Scanning the ridgeline for anything bold enough to charge.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_kang_any_06",
+        "text": "Shek honour lives in the vanguard, never the rear.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

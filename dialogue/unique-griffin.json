@@ -1,0 +1,944 @@
+{
+  "packId": "lv_unique_griffin",
+  "version": "0.8.0",
+  "properStarts": [
+    "Bad",
+    "Blister",
+    "Griffin",
+    "Holy",
+    "I",
+    "Narko",
+    "Okran",
+    "Sentinel",
+    "Sentinels",
+    "Stack"
+  ],
+  "characterSets": [
+    {
+      "id": "griffin",
+      "recordIds": [
+        "19643-Dialogue.mod"
+      ],
+      "names": [
+        "Griffin"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.griffin.tavern.open": [
+      {
+        "id": "uniq_griffin_tav_o_01",
+        "text": "Strong drink is illegal back home, and rightly frowned upon. Water suffices.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_o_02",
+        "text": "I left Sentinel garrison duty to carry Okran's light where roads run darkest.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_tav_o_03",
+        "text": "Rowdy tavern noise tests a soldier's patience, yet roofs shelter weary limbs.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_o_04",
+        "text": "Citizens of {town} walk unguarded by proper patrols. Stay vigilant.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_o_05",
+        "text": "Open wastelands test faith far sterner than marching safe inside Stack.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_o_06",
+        "text": "Nine thousand cats matters less than marching beside comrades of real resolve.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_tav_o_07",
+        "text": "Keep weapons oiled and armour buckled cleanly. Sloth invites ambush.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_tav_o_08",
+        "text": "Darkness gathers heavy past town walls. Keep watch fires disciplined.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_o_09",
+        "text": "Strange lands challenge many things I was taught, {listener}, yet duty endures.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_o_10",
+        "text": "Acid rain feels like pure blight upon the soil. Seek cover wisely.",
+        "stance": "Wary",
+        "when": {
+          "weather": "Acid"
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_o_11",
+        "text": "A Sentinel's first oath is shielding his column from predation.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_tav_o_12",
+        "text": "Gambling tables and loud drunks breed careless blade draws in {town}.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_o_13",
+        "text": "Honest rations and disciplined marches keep a unit upright.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_tav_o_14",
+        "text": "May Okran's light steady our watch across these barren ridges.",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": false
+        }
+      }
+    ],
+    "character.griffin.tavern.reply": [
+      {
+        "id": "uniq_griffin_tav_r_01",
+        "text": "Sound counsel, {listener}. Discipline keeps us whole.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_tav_r_02",
+        "text": "Pass the bloodrum past me, {listener}. Clear sight serves our watch better.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_r_03",
+        "text": "Out beyond garrison walls, actions prove virtue plainer than sermons.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_tav_r_04",
+        "text": "I stand ready at the front whenever danger tests us, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_tav_r_05",
+        "text": "Watch the shadows along that ridge. Predators stalk careless talkers.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_r_06",
+        "text": "Even where customs differ starkly from Stack, honour remains recognisable.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_r_07",
+        "text": "Let drunkards boast at the bar. Soldiers conserve their strength.",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_r_08",
+        "text": "My blade guards everyone marching under this banner, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_tav_r_09",
+        "text": "Stay alert until dawn clears the scrub.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_griffin_tav_r_10",
+        "text": "Speak the order when it is time to march, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_tav_r_11",
+        "text": "Patience and clean steel carry columns through bleak country.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_tav_r_12",
+        "text": "Agreed, {listener}. Eyes forward.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.griffin.road.open": [
+      {
+        "id": "uniq_griffin_rd_o_01",
+        "text": "Walls of {town} ahead. Maintain orderly ranks past the gate watch.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_rd_o_02",
+        "text": "Let us procure honest provisions in {town} and avoid tavern brawls.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_rd_o_03",
+        "text": "Keep watch sharp entering {town}, {listener}. Not every garrison welcomes ex-Sentinels.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_griffin_rd_o_04",
+        "text": "Okran be thanked for bringing our column safely into {town}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_rd_o_05",
+        "text": "Long march completed in good order. Check every comrade's footing.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_rd_o_06",
+        "text": "Sentinel drill taught four-corner perimeter watches at every halt.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_rd_o_07",
+        "text": "I shall take first sentry post, {listener}. Rest your strength.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_rd_o_08",
+        "text": "Night falls across open waste. Guard your light discipline carefully.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_griffin_rd_o_09",
+        "text": "Inspect straps and medkits now before fatigue sets in.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_rd_o_10",
+        "text": "Barren miles test conviction better than comfortable barracks ever could.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_rd_o_11",
+        "text": "Check the low gullies for raiders trailing our dust.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_griffin_rd_o_12",
+        "text": "Stand steady. Another stage safely crossed.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.griffin.road.reply": [
+      {
+        "id": "uniq_griffin_rd_r_01",
+        "text": "Holding vanguard post beside you, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_rd_r_02",
+        "text": "Scanning the approaches carefully, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_griffin_rd_r_03",
+        "text": "Assign me the heavy watch shift. Sentinel training endures.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_rd_r_04",
+        "text": "Good defensible ground for a brief halt.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_rd_r_05",
+        "text": "Ready to resume march at your word, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_rd_r_06",
+        "text": "Light guide our next stretch.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.griffin.afterbattle.open": [
+      {
+        "id": "uniq_griffin_ab_o_01",
+        "text": "{enemy} broke against disciplined steel. Light preserve our wounded.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_ab_o_02",
+        "text": "Sentinel drill holds true even out in lawless wastes.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_griffin_ab_o_03",
+        "text": "Account for every comrade immediately! Leave nobody bleeding in the dust!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_griffin_ab_o_04",
+        "text": "{enemy} struck with wicked intent and met righteous iron.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_griffin_ab_o_05",
+        "text": "You stood firm under pressure against {enemy}, {listener}. Admirable courage.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_ab_o_06",
+        "text": "Keep perimeter guards posted while medkits open. {enemy} may rally.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_griffin_ab_o_07",
+        "text": "Clean parries and unbroken ranks carried us through {enemy}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_ab_o_08",
+        "text": "Wipe your blades clean and see our fallen foes pose zero further threat.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_ab_o_09",
+        "text": "That clash justified leaving garrison walls behind. Real lives were shielded here.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_ab_o_10",
+        "text": "Watch the wounded among {enemy}; desperate raiders still lunge from the dirt.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_griffin_ab_o_11",
+        "text": "Okran's light favoured steady hands over wild savagery.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_ab_o_12",
+        "text": "Tend every wound swiftly so we march whole.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.griffin.afterbattle.reply": [
+      {
+        "id": "uniq_griffin_ab_r_01",
+        "text": "Grateful everyone stood fast beside you, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_ab_r_02",
+        "text": "A clean wound endured in defence of comrades carries zero shame.",
+        "stance": "Reassuring",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_griffin_ab_r_03",
+        "text": "Holding outer guard while you clear {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_griffin_ab_r_04",
+        "text": "Your resolve anchored the whole line, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_ab_r_05",
+        "text": "{enemy} scattered once their first charge failed.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_ab_r_06",
+        "text": "Bind cuts promptly before moving off this ground.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_ab_r_07",
+        "text": "Good disciplined victory.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_ab_r_08",
+        "text": "Ranks ready whenever you give word.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.griffin.patching.open": [
+      {
+        "id": "uniq_griffin_pat_o_01",
+        "text": "Bind it firm, {listener}. A Sentinel endures far sterner trials.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_pat_o_02",
+        "text": "My thanks, {listener}. Honest care restores strength swiftly.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_pat_o_03",
+        "text": "Better my armour took that stroke than a lighter comrade behind me.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_pat_o_04",
+        "text": "Pull the dressing tight. Loose linen slips on long marches.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_pat_o_05",
+        "text": "Okran bless steady hands in rough country, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_pat_o_06",
+        "text": "Do not expend spare gauze on me if others bleed deeper.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_pat_o_07",
+        "text": "Pain reminds a soldier where his parry drifted.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_pat_o_08",
+        "text": "Keep watch over your shoulder while binding this, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_griffin_pat_o_09",
+        "text": "Sound field dressing. My arm answers cleanly.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_pat_o_10",
+        "text": "Thank you, {listener}. Back to my post.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.griffin.patching.reply": [
+      {
+        "id": "uniq_griffin_pat_r_01",
+        "text": "Hold still, {listener}. Every garrison Sentinel trains thoroughly in field triage.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_griffin_pat_r_02",
+        "text": "Strange mending iron limbs, {listener}, yet a comrade in battle will not be abandoned.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_griffin_pat_r_03",
+        "text": "Endure the pressure, {listener}! Closing that deep wound now!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_griffin_pat_r_04",
+        "text": "Securing your damaged plating firmly, {listener}. Hold steady.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_griffin_pat_r_05",
+        "text": "Breathe slow and steady, {listener}. Light keep you upright.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_griffin_pat_r_06",
+        "text": "Joint bolted sound again, {listener}. Travel changes an old soldier's habits.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_griffin_pat_r_07",
+        "text": "No comrade bleeds out untended under Griffin's watch.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_griffin_pat_r_08",
+        "text": "Brave endurance, {listener}. Bandage holds tight.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_pat_r_09",
+        "text": "Rest a moment before lifting your weapon again.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_pat_r_10",
+        "text": "Whole and steady once more, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.griffin.grief.open": [
+      {
+        "id": "uniq_griffin_grf_o_01",
+        "text": "May Okran receive {dead} gently beyond all dust and suffering.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_griffin_grf_o_02",
+        "text": "I failed to turn the blow that claimed {dead}. Heavy burden to carry.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_griffin_grf_o_03",
+        "text": "{dead} marched with true courage across cruel ground.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_griffin_grf_o_04",
+        "text": "Out here, shared blood binds deeper than old borders. Farewell, {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_griffin_grf_o_05",
+        "text": "Let us honour {dead} through steadfast protection of the living.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_griffin_grf_o_06",
+        "text": "Walk in eternal light, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.griffin.grief.reply": [
+      {
+        "id": "uniq_griffin_grf_r_01",
+        "text": "{dead} stood faithfully beside us to the end, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_griffin_grf_r_02",
+        "text": "Hold fast to your resolve, {listener}. Despair dishonours {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_griffin_grf_r_03",
+        "text": "Stay near my shield, {listener}. None else shall fall after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_griffin_grf_r_04",
+        "text": "May light watch over {dead}, and steady our steps onward.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_griffin_grf_r_05",
+        "text": "Let us lay {dead} to rest decently before marching.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_griffin_grf_r_06",
+        "text": "We remember {dead} in every vigil, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.griffin.crime.open": [
+      {
+        "id": "uniq_griffin_crm_o_01",
+        "text": "Unhand what is not yours! Thievery stains the soul and shames this unit!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_o_02",
+        "text": "Sheathe that blade! Unprovoked assault violates every code of honour!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Violence"
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_o_03",
+        "text": "Halt right there! Sentinel steel still answers {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_o_04",
+        "text": "Think twice, {listener}! Provoking {town}'s watch over {crime} courts bloodshed!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_o_05",
+        "text": "I did not leave Stack to watch my own comrades sink into {crime}, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_o_06",
+        "text": "Wicked chains! Mercenary slavers peddling misery disgust honest soldiers!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_o_07",
+        "text": "Breaking captives out draws heavy garrison steel, {listener}! Guard the flank!",
+        "stance": "Wary",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_o_08",
+        "text": "Patrols have sounded alarm over {crime}, {listener}! Hold discipline!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.griffin.crime.reply": [
+      {
+        "id": "uniq_griffin_crm_r_01",
+        "text": "Lawless business over {crime}, {listener}, yet I will not abandon this unit to slaughter.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_r_02",
+        "text": "Withdraw cleanly from {town}'s square before blood spills over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_r_03",
+        "text": "Stand back! Carry your wretched {crime} far from our march!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_r_04",
+        "text": "Walk with calm military bearing past the watch, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_griffin_crm_r_05",
+        "text": "Shields ready if guards force blades over {crime}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_griffin_crm_r_06",
+        "text": "Let us keep cleaner conduct hereafter, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.griffin.combat.taunt": [
+      {
+        "id": "uniq_griffin_taunt_01",
+        "text": "Stand back! Okran's light shields this column!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_griffin_taunt_02",
+        "text": "Face former Sentinel steel, marauders!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_griffin_taunt_03",
+        "text": "{enemy} broke against righteous discipline!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_griffin_taunt_04",
+        "text": "Wicked blades shatter on an upright guard!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_griffin_taunt_05",
+        "text": "Not one step closer to my comrades!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_griffin_taunt_06",
+        "text": "{enemy} mistook travellers for defenceless prey!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_griffin_taunt_07",
+        "text": "Yield or fall before clean iron!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_griffin_taunt_08",
+        "text": "Darkness scatters when true soldiers hold firm!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_griffin_taunt_09",
+        "text": "My oath guards this line to the last breath!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_griffin_taunt_10",
+        "text": "{enemy} will regret testing Sentinel training!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_griffin_taunt_11",
+        "text": "Repent in the dust, raiders!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_griffin_taunt_12",
+        "text": "Hold fast and strike true!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.griffin.combat.ally_down": [
+      {
+        "id": "uniq_griffin_ad_01",
+        "text": "{subject} has fallen! Form shield guard over {subject} immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_griffin_ad_02",
+        "text": "Step away from {subject} and face Griffin's blade!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_griffin_ad_03",
+        "text": "{subject} lost a limb! Bind {subject} swiftly while I hold them back!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_griffin_ad_04",
+        "text": "{subject}'s frame collapsed! Shield {subject} until repairs reach them!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_griffin_ad_05",
+        "text": "Light preserve {subject}! Medics forward behind my guard!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_griffin_ad_06",
+        "text": "None of you lay hands upon {subject} while I stand!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_griffin_ad_07",
+        "text": "Pull {subject} clear of the melee! I hold this gap!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_griffin_ad_08",
+        "text": "Courage, {subject}! Help is right beside you!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_ad_09",
+        "text": "Cross my reach toward {subject} and fall!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_griffin_ad_10",
+        "text": "Staunch that bleeding on {subject} fast!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      }
+    ],
+    "character.griffin.intro.give": [
+      {
+        "id": "uniq_griffin_int_g_01",
+        "text": "I am Griffin, once a Sentinel of Stack, now walking wider roads.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_int_g_02",
+        "text": "Griffin. Carrying disciplined steel and honest light into dark country.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_int_g_03",
+        "text": "Greetings, traveler. My name is Griffin.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_int_g_04",
+        "text": "Griffin, former garrison Sentinel. Judge me by my conduct out here.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_int_g_05",
+        "text": "I am Griffin. Standing watch beside steadfast companions.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_int_g_06",
+        "text": "Call me Griffin. Peace upon your road if you walk honestly.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.griffin.intro.reply": [
+      {
+        "id": "uniq_griffin_int_r_01",
+        "text": "Well met, {listener}. May light guide your travels safely.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_int_r_02",
+        "text": "Griffin. Walk vigilantly across these wastes, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_int_r_03",
+        "text": "Good meeting an upright traveler on rough ground, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_int_r_04",
+        "text": "Keep clean steel and clear conscience out there, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_griffin_int_r_05",
+        "text": "I shall remember your name, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_int_r_06",
+        "text": "Safe passage to you, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.griffin.any": [
+      {
+        "id": "uniq_griffin_any_01",
+        "text": "Out beyond Stack's walls, faith is proven by whom you protect.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_any_02",
+        "text": "Armour strapped clean, blade sharp, watch steady.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_any_03",
+        "text": "Wider travel teaches humility without dulling a soldier's oath.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_any_04",
+        "text": "Keeping sharp vigil against raiders along the rise.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_griffin_any_05",
+        "text": "Clear water and honest duty beat drunken vice every season.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_griffin_any_06",
+        "text": "Light endures wherever comrades refuse to abandon each other.",
+        "stance": "Reassuring"
+      }
+    ]
+  }
+}

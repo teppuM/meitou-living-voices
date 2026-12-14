@@ -1,0 +1,940 @@
+{
+  "packId": "lv_unique_izumi",
+  "version": "0.8.0",
+  "properStarts": [
+    "Empire",
+    "I",
+    "Izumi",
+    "Machinists",
+    "Tinfist",
+    "United"
+  ],
+  "characterSets": [
+    {
+      "id": "izumi",
+      "recordIds": [
+        "19939-Dialogue.mod"
+      ],
+      "names": [
+        "Izumi"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.izumi.tavern.open": [
+      {
+        "id": "uniq_izumi_tav_o_01",
+        "text": "Empire nobles lose interest faster than goldfish. Field patrons fund real science.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_tav_o_02",
+        "text": "Two thousand five hundred cats for forty-grade triage and research? You robbed me.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_izumi_tav_o_03",
+        "text": "This wakizashi at my hip is strictly decorative. Keep actual brawlers away.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_tav_o_04",
+        "text": "Set up a proper research bench in {town} and watch blueprint output climb.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_o_05",
+        "text": "Standard medkits match grade-forty skill cleanly. Zero wasted bandage efficiency.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_tav_o_06",
+        "text": "Field specimens out here teach faster than dusty noble libraries ever did.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_o_07",
+        "text": "At least indoor tables keep sand out of my surgical instruments.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_o_08",
+        "text": "Superstition kills half this continent; septic wounds handle the other half.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_izumi_tav_o_09",
+        "text": "Notice how {town}'s nobles treat scholars like parlour novelties until bored.",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_o_10",
+        "text": "Keep me twenty paces behind the melee, {listener}. Dead scientists publish nothing.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_o_11",
+        "text": "Checking splint alignment formulas over a quiet cup. Productive halt.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_o_12",
+        "text": "Acid precipitation corrodes cheap buckles fast. Documenting wear rates.",
+        "stance": "Neutral",
+        "when": {
+          "weather": "Acid"
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_o_13",
+        "text": "Night travel impairs depth perception; statistically poor time for heroics.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_o_14",
+        "text": "Steady patronage and intact specimens. All a young researcher asks, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.izumi.tavern.reply": [
+      {
+        "id": "uniq_izumi_tav_r_01",
+        "text": "Empirically sound reasoning, {listener}. Let's test it.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_tav_r_02",
+        "text": "Long as my research funding and rear-line cover hold, I concur.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_tav_r_03",
+        "text": "Refreshingly practical compared to Empire salon chatter, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_r_04",
+        "text": "Just remember: putting your medic on point lowers squad survival sharply.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_tav_r_05",
+        "text": "Fascinating hypothesis, {listener}, though check the brush line first.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_r_06",
+        "text": "Give me blueprints, power, and a quiet lab corner whenever we settle.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_tav_r_07",
+        "text": "Nobles forget every crisis inside a month; smart patrons plan ahead.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_tav_r_08",
+        "text": "I handle sutures and schematics; you handle anything swinging iron.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_tav_r_09",
+        "text": "Keep clean gauze stocked and I'll handle post-engagement cleanup.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_tav_r_10",
+        "text": "Quiet voices indoors prevent unwanted interruptions to serious work.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_izumi_tav_r_11",
+        "text": "Data logged and kits packed. Ready when you are, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_tav_r_12",
+        "text": "Sensible priority, {listener}. Proceed.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.izumi.road.open": [
+      {
+        "id": "uniq_izumi_rd_o_01",
+        "text": "Arrived at {town}. Let's check technical shops for blueprints and Advanced kits.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_rd_o_02",
+        "text": "Garrison politics in {town} look predictable enough. Mind your purses anyway.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_rd_o_03",
+        "text": "Clean march into {town} with minimal musculoskeletal strain across the unit.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_rd_o_04",
+        "text": "Power grid in {town} looks erratic. Note the turbine spacing.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_rd_o_05",
+        "text": "Adequate travel velocity, even wearing thin work clothes and wooden sandals.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_rd_o_06",
+        "text": "Position non-combatants inside the perimeter before scouting ahead, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_rd_o_07",
+        "text": "Interesting geological strata along that ridge. Worth cataloguing briefly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_rd_o_08",
+        "text": "Checking splint straps and Standard kits while the vanguard rests.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_rd_o_09",
+        "text": "Low-light halt. Conserve lantern glare unless inviting local fauna.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_izumi_rd_o_10",
+        "text": "Zero heatstroke or untreated lacerations on that leg. Competent leadership.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_rd_o_11",
+        "text": "Keep hydration disciplined; dehydration drops combat reflexes measurably.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_rd_o_12",
+        "text": "Halt logged. Ready for supply inventory.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.izumi.road.reply": [
+      {
+        "id": "uniq_izumi_rd_r_01",
+        "text": "Maintaining safe rear-column interval, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_rd_r_02",
+        "text": "Observing approaches from behind armored shoulders, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_izumi_rd_r_03",
+        "text": "Save pack weight on me for books, blueprints, and medical kits.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_rd_r_04",
+        "text": "Terrain offers clean sightlines for an orderly rest.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_rd_r_05",
+        "text": "Call triage immediately if scouts draw contact.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_rd_r_06",
+        "text": "Ready to resume travel, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.izumi.afterbattle.open": [
+      {
+        "id": "uniq_izumi_ab_o_01",
+        "text": "Hostilities concluded? Good. Step back and let qualified triage begin.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_ab_o_02",
+        "text": "{enemy} exhibited dismal tactical cohesion and worse anatomical defence.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_izumi_ab_o_03",
+        "text": "Hold perimeter security while I suture! Interruptions ruin clean stitches!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_ab_o_04",
+        "text": "Every treated wound sharpens my speed closer to Advanced kit thresholds.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_ab_o_05",
+        "text": "Thank you for intercepting {enemy} before they reached my paper-thin vest.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_ab_o_06",
+        "text": "Prioritizing arterial bleeds first, fractures second. Queue calmly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_ab_o_07",
+        "text": "{enemy} donated useful field trauma data and possibly spare bandages.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_ab_o_08",
+        "text": "Check whether {enemy} carried intact splints or technical salvage.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_ab_o_09",
+        "text": "Clean frontline containment, {listener}. Kept casualties purely recoverable.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_ab_o_10",
+        "text": "Do not yank embedded metal loose before I inspect the angle!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_ab_o_11",
+        "text": "Two thousand five hundred cats saved you three bled-out fighters against {enemy}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_izumi_ab_o_12",
+        "text": "Vital signs across the squad remain encouragingly stable.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.izumi.afterbattle.reply": [
+      {
+        "id": "uniq_izumi_ab_r_01",
+        "text": "Clinical efficiency up front and behind, {listener}. Satisfying work.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_ab_r_02",
+        "text": "Taking frontline hits violates my job description, {listener}. Tighten screening!",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_izumi_ab_r_03",
+        "text": "Watch the perimeter while I finish splint tension, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_izumi_ab_r_04",
+        "text": "Effective neutralization of {enemy}, {listener}. Minimal tissue loss.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_ab_r_05",
+        "text": "{enemy} lacked both armour grade and medical backup.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_izumi_ab_r_06",
+        "text": "Collect any medical or scientific items before departing.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_ab_r_07",
+        "text": "All patients stabilized and ambulatory.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_ab_r_08",
+        "text": "Instruments wiped and stowed. Ready.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.izumi.patching.open": [
+      {
+        "id": "uniq_izumi_pat_o_01",
+        "text": "Apply direct pressure two centimetres higher, {listener}. Anatomy matters.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_pat_o_02",
+        "text": "Shoddy vest offers near-zero resistance, as empirically demonstrated right here.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_izumi_pat_o_03",
+        "text": "Thank you, {listener}. Self-bandaging loses mechanical leverage quickly.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_pat_o_04",
+        "text": "Neater dressing than expected from non-medical personnel. Commendable.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_pat_o_05",
+        "text": "Tie the splint firm without occluding circulation, please.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_pat_o_06",
+        "text": "Remind the vanguard that injured researchers cannot operate benches.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_izumi_pat_o_07",
+        "text": "Conserve the sterile pad once capillary bleeding stops, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_pat_o_08",
+        "text": "Maintain sentry watch while two pairs of hands are occupied here.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_pat_o_09",
+        "text": "Pulse steadying nicely. Clean execution, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_pat_o_10",
+        "text": "Functional again. Much obliged, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.izumi.patching.reply": [
+      {
+        "id": "uniq_izumi_pat_r_01",
+        "text": "Hold still, {listener}. Standard kit plus grade-forty skill closes this in seconds.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_izumi_pat_r_02",
+        "text": "Fascinating actuator assembly, {listener}. Applying repair compound precisely.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_izumi_pat_r_03",
+        "text": "Suppress movement, {listener}! Sealing severe vascular damage right now!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_izumi_pat_r_04",
+        "text": "Realigning damaged chassis struts, {listener}. Engineering principles match splints.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_izumi_pat_r_05",
+        "text": "Clean suture complete, {listener}. Twenty times faster than bare-handed guesswork.",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_izumi_pat_r_06",
+        "text": "Hydraulic seal restored to tolerance, {listener}. Remarkable durability.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_izumi_pat_r_07",
+        "text": "Splint immobilized cleanly. Avoid torsional stress while it knits, {listener}.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_izumi_pat_r_08",
+        "text": "Good pain tolerance, {listener}. Dressing is secure.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_pat_r_09",
+        "text": "Wait five seconds before standing so blood pressure equalizes.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_pat_r_10",
+        "text": "Discharged back to active duty, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.izumi.grief.open": [
+      {
+        "id": "uniq_izumi_grf_o_01",
+        "text": "Medicine has hard physical limits, and {dead}'s trauma exceeded every one.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_izumi_grf_o_02",
+        "text": "Logged the time quietly, yet clinical detachment fails completely with {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_izumi_grf_o_03",
+        "text": "Empire nobles discard lives casually; losing {dead} actually leaves a void.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_izumi_grf_o_04",
+        "text": "{dead} shielded fragile scholars like me without hesitation.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_izumi_grf_o_05",
+        "text": "Every piece of research I finish out here owes {dead} survival time.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_izumi_grf_o_06",
+        "text": "Rest beyond pain and entropy, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.izumi.grief.reply": [
+      {
+        "id": "uniq_izumi_grf_r_01",
+        "text": "No faster kit could have reversed {dead}'s injuries, {listener}. I tried.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_izumi_grf_r_02",
+        "text": "{dead} valued real comrades over fickle status. Rare quality.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_izumi_grf_r_03",
+        "text": "Please respect defensive margins, {listener}. Cannot afford losing you after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_izumi_grf_r_04",
+        "text": "We honour {dead} through rational caution and keeping survivors whole.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_izumi_grf_r_05",
+        "text": "Let us see {dead} interred properly before resuming travel.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_izumi_grf_r_06",
+        "text": "Remembering {dead} clearly, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.izumi.crime.open": [
+      {
+        "id": "uniq_izumi_crm_o_01",
+        "text": "Slaving reduces human beings to chattel economics! Drop those shackles!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_o_02",
+        "text": "Ill-advised, {listener}! Garrison hostility in {town} over {crime} wrecks supply access!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_o_03",
+        "text": "Cease immediately! Bringing trouble over {crime} near us is unacceptable!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_o_04",
+        "text": "Risk-reward ratio on {crime} looks abysmal right now, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_o_05",
+        "text": "Stealing research or tools? Actually tempting, though watch the guards!",
+        "stance": "Wary",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_o_06",
+        "text": "Unlocking cages creates immediate tactical chaos, {listener}! Watch crossbows!",
+        "stance": "Wary",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_o_07",
+        "text": "Bounties over {crime} close every civilized research market to us, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_o_08",
+        "text": "Guards registered {crime}, {listener}! Calculate an exit vector fast!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.izumi.crime.reply": [
+      {
+        "id": "uniq_izumi_crm_r_01",
+        "text": "Brisk nonchalant withdrawal, {listener}! Running blind after {crime} draws bolts!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_r_02",
+        "text": "Prison cells contain zero research benches. Evade patrols over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_r_03",
+        "text": "Remove yourself and all trouble over {crime} from our proximity!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_r_04",
+        "text": "Keep my shoddy vest out of harpoon arcs if {crime} escalates!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_crm_r_05",
+        "text": "Unnecessary legal friction, {listener}. Stay out of sightlines.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_izumi_crm_r_06",
+        "text": "Break visual contact round that structure.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      }
+    ],
+    "character.izumi.combat.taunt": [
+      {
+        "id": "uniq_izumi_taunt_01",
+        "text": "Stay back! My fighters protect their doctor fiercely!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_taunt_02",
+        "text": "Zero tactical intelligence in {enemy} charging prepared lines!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_izumi_taunt_03",
+        "text": "This wakizashi is ornamental! Vanguard, intercept please!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_taunt_04",
+        "text": "{enemy} demonstrated textbook natural selection in real time!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_izumi_taunt_05",
+        "text": "Back off! You're interrupting legitimate scientific fieldwork!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_izumi_taunt_06",
+        "text": "Aim for joints and arteries, vanguard! End this efficiently!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_taunt_07",
+        "text": "{enemy} miscalculated our combat-to-medic ratio badly!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_izumi_taunt_08",
+        "text": "Hands off the medical supplies, savages!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_izumi_taunt_09",
+        "text": "Require immediate frontline screening over here!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_izumi_taunt_10",
+        "text": "Crude swings, predictable vectors! Counter them!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_izumi_taunt_11",
+        "text": "Nobody disrupts this expedition!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_izumi_taunt_12",
+        "text": "Drop and save everyone effort!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.izumi.combat.ally_down": [
+      {
+        "id": "uniq_izumi_ad_01",
+        "text": "{subject} collapsed! Establish defensive screen around {subject} for triage!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_ad_02",
+        "text": "Clear hostiles off {subject} immediately!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_izumi_ad_03",
+        "text": "{subject} suffered traumatic amputation! Tourniquet on {subject} right now!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_izumi_ad_04",
+        "text": "{subject}'s chassis went offline! Cover {subject} for urgent field repair!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_izumi_ad_05",
+        "text": "Pin their vanguard three seconds so I reach {subject} with Standard kits!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_izumi_ad_06",
+        "text": "Hold consciousness, {subject}! Izumi's moving in with gauze!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_izumi_ad_07",
+        "text": "Keep blades away from {subject}! Triage in progress!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_izumi_ad_08",
+        "text": "Extract {subject} behind the melee line! Quickly!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_ad_09",
+        "text": "Severe haemorrhage on {subject}! Screen my back!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_izumi_ad_10",
+        "text": "Stabilizing {subject} takes priority! Hold firm!",
+        "stance": "Wary"
+      }
+    ],
+    "character.izumi.intro.give": [
+      {
+        "id": "uniq_izumi_int_g_01",
+        "text": "Izumi. Field physician and researcher seeking steady patronage over noble fads.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_int_g_02",
+        "text": "I'm Izumi. Forty-grade medical skill, swift bench research, zero frontline brawling.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_int_g_03",
+        "text": "Name's Izumi. Keep me behind your shields and nobody bleeds out needlessly.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_int_g_04",
+        "text": "Izumi, formerly of the Empire towns. Out here studying things worth remembering.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_int_g_05",
+        "text": "Call me Izumi. Practical science and rapid field sutures.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_int_g_06",
+        "text": "I'm Izumi. Always pleased meeting minds sharper than Empire socialites.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.izumi.intro.reply": [
+      {
+        "id": "uniq_izumi_int_r_01",
+        "text": "Izumi. Maintain clean bandages and rational caution out there, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_int_r_02",
+        "text": "Pleasure, {listener}. Rare finding sensible conversation outside libraries.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_int_r_03",
+        "text": "May your expeditions yield sound data and intact limbs, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_int_r_04",
+        "text": "Never trust noble patronage longer than four weeks, {listener}. Free tip.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_int_r_05",
+        "text": "Safe travels and sterile dressings, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_int_r_06",
+        "text": "Noted your name, {listener}. Travel smart.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.izumi.any": [
+      {
+        "id": "uniq_izumi_any_01",
+        "text": "Fickle nobles chase novelties; ancient ruins hold permanent truths.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_any_02",
+        "text": "Standard kits ready, splints counted, decorative blade sensibly sheathed.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_any_03",
+        "text": "Every field suture refines speed toward master-grade medicine.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_izumi_any_04",
+        "text": "Observing local hazards from a prudently screened rear position.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_izumi_any_05",
+        "text": "Good steady patron beats ten wealthy Empire dilettantes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_izumi_any_06",
+        "text": "Cataloguing terrain notes as we march.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

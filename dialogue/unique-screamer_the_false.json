@@ -1,0 +1,948 @@
+{
+  "packId": "lv_unique_screamer_the_false",
+  "version": "0.8.0",
+  "properStarts": [
+    "Abuse",
+    "Agnu",
+    "Cross",
+    "Eye",
+    "False",
+    "Grey",
+    "I",
+    "Ponk",
+    "Screamer",
+    "Thrall",
+    "Thralls",
+    "Tower",
+    "Venge",
+    "Voodoo"
+  ],
+  "characterSets": [
+    {
+      "id": "screamer_the_false",
+      "recordIds": [
+        "96409-rebirth.mod"
+      ],
+      "names": [
+        "Screamer the False",
+        "Screamer The False",
+        "Screamer"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.screamer_the_false.tavern.open": [
+      {
+        "id": "uniq_screamer_the_false_tav_o_01",
+        "text": "Make it past a few Venge sky-lasers and an organic thinks it's invincible.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_02",
+        "text": "Twenty thousand cats for the 'Voodoo Brothers'! Mortals paid gladly for our fake cures!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_03",
+        "text": "Ponk stayed hunched over his lab console constantly while I guarded the whole Tower!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_04",
+        "text": "Gullible citizens in {town} would still buy 'ancient voodoo' oil from me for thousands!",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_05",
+        "text": "Solid roof overhead beats watching Venge beams scorch gravel outside.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_06",
+        "text": "Headless Thralls haul salvage across Venge without whining once. Superior workforce.",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_07",
+        "text": "Call me 'the False' all they like; my Cross-forged polearm hits plenty real!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_08",
+        "text": "Organics beg for miracle medicine, then print wanted posters when side effects tickle!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_09",
+        "text": "Quiet indoor corners remind me of our old back-alley voodoo clinics.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_10",
+        "text": "Burning sky-beams over Venge fry careless trespassers clean before they reach our ramp!",
+        "stance": "Bragging",
+        "when": {
+          "weather": "Burning"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_11",
+        "text": "Doctors in {town} peddle superstition duller than Ponk's earliest scams.",
+        "stance": "Bragging",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_12",
+        "text": "Night across Venge turns mercifully beam-free, so raiders try sneaking up. Idiots.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_13",
+        "text": "Acid rain pits cheap plating; keep High-grade harnesses oiled.",
+        "stance": "Neutral",
+        "when": {
+          "weather": "Acid"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_o_14",
+        "text": "At least marching with you beats listening to caged soldierbots rattle bars, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.screamer_the_false.tavern.reply": [
+      {
+        "id": "uniq_screamer_the_false_tav_r_01",
+        "text": "Heh. Sharp and ruthless enough, {listener}. Ponk would nod from his workshop.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_02",
+        "text": "Mortals overestimate themselves constantly; cold iron corrects their math.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_03",
+        "text": "Keep voices down indoors. Twenty-thousand-cat Voodoo Brother warrants linger everywhere.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_04",
+        "text": "Why hire loud mercenaries when reprogrammed Thralls obey zero-wage commands?",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_05",
+        "text": "Optics tracking that ridge gap, {listener}. Trespassers love testing luck.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_06",
+        "text": "Gross medical malfeasance?! Please, half those patients walked out... eventually!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_07",
+        "text": "You run a tighter outfit than most fragile commanders, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_08",
+        "text": "Out in open waste, reach and polearm leverage beat heroics.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_09",
+        "text": "Check repair kits before moving; nobody services my chassis for free.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_10",
+        "text": "Fine by me, {listener}. Let's clear the road.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_11",
+        "text": "Sensors sharp on the flank.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_tav_r_12",
+        "text": "Move out.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.screamer_the_false.road.open": [
+      {
+        "id": "uniq_screamer_the_false_rd_o_01",
+        "text": "Gates of {town}. Hope none of my former 'voodoo' patients work gate duty!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_02",
+        "text": "Both Empire and Holy Nation clerks list twenty thousand cats on Screamer inside {town}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_03",
+        "text": "Plenty of gullible marks and salvage stalls inside {town}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_04",
+        "text": "March through {town} sharp; polearms keep nosy guards at polite distance.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_05",
+        "text": "Easy hike compared to patrolling between Venge and The Eye.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_06",
+        "text": "Zero sky-beams frying the dust out here. Almost feels too safe for organics.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_07",
+        "text": "Set sentry arcs wide; trespassers always think stealth fools ancient optics.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_08",
+        "text": "My actuators run crisp without pausing while mortals rest.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_09",
+        "text": "Dark halt. Venge taught us night watches catch the boldest fools.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_10",
+        "text": "Inspect repair kits and polearm bindings calmly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_11",
+        "text": "Another stretch crossed without blowing our cover.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_o_12",
+        "text": "Perimeter locked. Stand watch.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.screamer_the_false.road.reply": [
+      {
+        "id": "uniq_screamer_the_false_rd_r_01",
+        "text": "Keeping polearm reach right off your flank, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_r_02",
+        "text": "Scanning the ridge for bounty hounds, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_r_03",
+        "text": "Thralls usually haul the heavy scrap, yet my frame handles weight fine.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_r_04",
+        "text": "Decent defensible ground for halting.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_r_05",
+        "text": "Signal when the unit moves, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_rd_r_06",
+        "text": "Advancing.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.screamer_the_false.afterbattle.open": [
+      {
+        "id": "uniq_screamer_the_false_ab_o_01",
+        "text": "Hah! Dodge two swings and {enemy} thought they were invincible! Polearm proved otherwise!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_02",
+        "text": "Cross-forged Heavy Polearm sweeps trash like {enemy} flat into gravel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_03",
+        "text": "Back at the Tower of Abuse, {enemy} would already be queued for thrall conversion!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_04",
+        "text": "Check mortal squadmates quick! Organics leak fatally from ridiculously small cuts!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_05",
+        "text": "Twenty thousand cats per Voodoo Brother, and {enemy} collected only scrap iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_06",
+        "text": "Vicious clean work beside me against {enemy}, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_07",
+        "text": "Keep optics up while repairing! Stragglers from {enemy} lunge when desperate!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_08",
+        "text": "Ponk missed out sitting at benches while {enemy} provided live field entertainment!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_09",
+        "text": "Strip every cat and medkit off {enemy}; con artists never leave profit lying!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_10",
+        "text": "Notice how long polearm reach broke {enemy} before short blades connected?",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_11",
+        "text": "Ensure zero survivors from {enemy} crawl off toward town garrisons.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_o_12",
+        "text": "Wipe the Cross steel clean and move.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.screamer_the_false.afterbattle.reply": [
+      {
+        "id": "uniq_screamer_the_false_ab_r_01",
+        "text": "Another batch of deluded heroes dismantled, {listener}.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_r_02",
+        "text": "Tch! Dented my outer plating! Repair paste handles it quick enough.",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_r_03",
+        "text": "Optics watching the ridge while you strip {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_r_04",
+        "text": "Lethal efficient strikes out there, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_r_05",
+        "text": "{enemy} learned Voodoo Brothers fight nastier than rumours claim.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_r_06",
+        "text": "Take everything valuable and vacate the spot.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_r_07",
+        "text": "Chassis intact, foes flattened.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_screamer_the_false_ab_r_08",
+        "text": "Ready to march on.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.screamer_the_false.patching.open": [
+      {
+        "id": "uniq_screamer_the_false_pat_o_01",
+        "text": "Watch the actuator pins with that wrench, {listener}! No voodoo amateur work on ME!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_o_02",
+        "text": "Annoying dent! Letting brawlers inside polearm reach irritates my circuits!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_o_03",
+        "text": "Decent mechanical hand, {listener}. Almost clean enough for Ponk's workshop.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_o_04",
+        "text": "Torque that torso clamp snug so my swing leverage stays full.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_o_05",
+        "text": "Keep watch outward while my plating sits open, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_o_06",
+        "text": "Save mortal medical kits for organics; repair paste seals iron properly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_o_07",
+        "text": "Survived centuries of bounty hunters and Venge glare; one dent means zero.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_o_08",
+        "text": "Joint alignment reading true again.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_o_09",
+        "text": "Acceptable repair, {listener}. Polearm's back up.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_o_10",
+        "text": "Done. Step clear.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.screamer_the_false.patching.reply": [
+      {
+        "id": "uniq_screamer_the_false_pat_r_01",
+        "text": "Hold still, {listener}! Real field bandages this time, zero fake voodoo poultices!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_r_02",
+        "text": "Clamping your chassis plate tight, {listener}. Thrall Masters know frames inside out!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_r_03",
+        "text": "Quit squirming before mortal blood loss drops you cold, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_r_04",
+        "text": "Bolting your actuator housing clean, {listener}. Don't worry, leaving your head attached!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_r_05",
+        "text": "I actually know real anatomy beneath the old medical cons, {listener}. Gauze holds firm.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_r_06",
+        "text": "Oil pressure sealed crisp again, {listener}. Solid chassis.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_r_07",
+        "text": "Dying wastes a perfectly useful accomplice. Stay online, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_r_08",
+        "text": "Tight clean bandage knot, zero malpractice charge!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_r_09",
+        "text": "Test your balance before lifting weapons again, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_pat_r_10",
+        "text": "Patched and functional, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.screamer_the_false.grief.open": [
+      {
+        "id": "uniq_screamer_the_false_grf_o_01",
+        "text": "Tch... mortals expire absurdly easy, yet losing {dead} genuinely diminishes this outfit.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_screamer_the_false_grf_o_02",
+        "text": "Spent centuries mocking fragile lives, and {dead} still proved harder steel than most.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_screamer_the_false_grf_o_03",
+        "text": "Quiet hole in the formation where {dead} held flank.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_screamer_the_false_grf_o_04",
+        "text": "No ancient voodoo trick restarts a comrade once {dead} goes cold.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_screamer_the_false_grf_o_05",
+        "text": "Whoever cut {dead} down gets fed straight onto my Heavy Polearm!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_screamer_the_false_grf_o_06",
+        "text": "Offline and beyond trouble now, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.screamer_the_false.grief.reply": [
+      {
+        "id": "uniq_screamer_the_false_grf_r_01",
+        "text": "Drop the cynicism briefly, {listener}; {dead} pulled real weight beside us.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_screamer_the_false_grf_r_02",
+        "text": "{dead} fought sharper than ninety percent of invaders who climbed our Tower.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_screamer_the_false_grf_r_03",
+        "text": "Mind your spacing closer, {listener}. Losing allies after {dead} turns ugly.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_screamer_the_false_grf_r_04",
+        "text": "Pay {dead}'s killers back in cold Cross steel, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_screamer_the_false_grf_r_05",
+        "text": "Clear {dead} away from scavengers before breaking halt.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_screamer_the_false_grf_r_06",
+        "text": "Logged in permanent memory, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.screamer_the_false.crime.open": [
+      {
+        "id": "uniq_screamer_the_false_crm_o_01",
+        "text": "Conning suckers beats clumsy pickpocketing, {listener}, though watch the guards!",
+        "stance": "Wary",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_o_02",
+        "text": "Keep thieving hands off my kit or lose the whole arm!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_o_03",
+        "text": "Unlocking cages?! Hope nobody lets angry soldierbots like Agnu loose on us!",
+        "stance": "Wary",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_o_04",
+        "text": "Sloppy scene in {town}, {listener}! Alarms over {crime} wake twenty-thousand-cat warrants!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_o_05",
+        "text": "Back off, amateur! Bring heat over {crime} near Screamer and get skewered!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_o_06",
+        "text": "Ponk and I scammed whole cities quieter than messy trouble over {crime}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_o_07",
+        "text": "Garrison whistles blowing over {crime}, {listener}! Slip clear or draw steel!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_o_08",
+        "text": "Unpaid street chaos over {crime} brings Paladins and Samurai alike!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.screamer_the_false.crime.reply": [
+      {
+        "id": "uniq_screamer_the_false_crm_r_01",
+        "text": "Slip out {town}'s back gate! Dodged malpractice warrants far nastier than {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_r_02",
+        "text": "Amateur heat over {crime}, {listener}; keep moving before harpoons lock on!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_r_03",
+        "text": "Clear off with your clumsy trouble over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_r_04",
+        "text": "If guards block the alley over {crime}, polearm sweeps clear the lane!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_r_05",
+        "text": "Keep steady pace past the outer watch, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_crm_r_06",
+        "text": "Out into open ground where warrants mean zero!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.screamer_the_false.combat.taunt": [
+      {
+        "id": "uniq_screamer_the_false_taunt_01",
+        "text": "Survive two steps and mortals think they're invincible! Die learning better!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_02",
+        "text": "Screamer the False skewers deluded heroes for sport!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_03",
+        "text": "{enemy} walked straight into Cross-forged polearm reach!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_04",
+        "text": "Twenty thousand cats per Voodoo Brother! Come try collecting!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_05",
+        "text": "Fresh scrap parts for the Tower of Abuse!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_06",
+        "text": "{enemy} fought clumsier than headless Thralls!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_07",
+        "text": "Ancient voodoo prescription: two yards of cold iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_08",
+        "text": "Keep distance and carve {enemy} wide open!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_09",
+        "text": "Invincible, were you?! Look at your armour buckling!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_10",
+        "text": "{enemy} cannot close past Meitou reach!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_11",
+        "text": "Shred their front rank!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_screamer_the_false_taunt_12",
+        "text": "Tower steel collects!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.screamer_the_false.combat.ally_down": [
+      {
+        "id": "uniq_screamer_the_false_ad_01",
+        "text": "{subject} collapsed! Keep hostiles outside polearm range of {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_ad_02",
+        "text": "Step near {subject} and get impaled on Cross steel!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_screamer_the_false_ad_03",
+        "text": "{subject} lost a limb! Staunch that mortal bleeding before {subject} expires!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_ad_04",
+        "text": "{subject}'s chassis dropped! Screen {subject} for repair wrenches!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_ad_05",
+        "text": "Hold perimeter round {subject} right now!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_ad_06",
+        "text": "Bandages on {subject} fast! Sweeping their front back!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_ad_07",
+        "text": "Touch {subject} again and lose your head!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_screamer_the_false_ad_08",
+        "text": "Drag {subject} behind my reach!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_ad_09",
+        "text": "Close {subject}'s bleeding immediately!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_screamer_the_false_ad_10",
+        "text": "Get back online, {subject}!",
+        "stance": "Wary"
+      }
+    ],
+    "character.screamer_the_false.intro.give": [
+      {
+        "id": "uniq_screamer_the_false_int_g_01",
+        "text": "Screamer the False. Co-master of Venge's Tower and half the infamous Voodoo Brothers.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_int_g_02",
+        "text": "I am Screamer. Do not assume surviving the road here makes you invincible.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_int_g_03",
+        "text": "Call me Screamer the False. Retired medical con-man, active master of Cross polearms.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_int_g_04",
+        "text": "Screamer. Ponk handles research benches; I handle impaling uninvited guests.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_int_g_05",
+        "text": "You address Screamer the False. Keep bounty warrants and foolish heroics put away.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_int_g_06",
+        "text": "Screamer here. Ancient steel and zero patience for gullible mortals.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.screamer_the_false.intro.reply": [
+      {
+        "id": "uniq_screamer_the_false_int_r_01",
+        "text": "Screamer. Watch the sky-beams if you cross Venge during daylight, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_int_r_02",
+        "text": "Passable wits on you, {listener}. Never buy 'ancient voodoo' tonics in cities.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_int_r_03",
+        "text": "Keep clear of our Thrall patrols around Grey Desert, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_int_r_04",
+        "text": "Rare meeting an organic who doesn't boast invincibility immediately, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_int_r_05",
+        "text": "Optics logged your designation, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_int_r_06",
+        "text": "Move smart out there, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.screamer_the_false.any": [
+      {
+        "id": "uniq_screamer_the_false_any_01",
+        "text": "Survive one sky-beam and organics strut like gods until polearms humble them.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_any_02",
+        "text": "Bet Ponk still hasn't looked up from his research console once.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_screamer_the_false_any_03",
+        "text": "Voodoo Brothers warrants proved mortals pay fortunes for clever nonsense.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_screamer_the_false_any_04",
+        "text": "Scanning approaches with Venge-honed optics.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_screamer_the_false_any_05",
+        "text": "Cross-forged Heavy Polearm balanced ready across my back.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_screamer_the_false_any_06",
+        "text": "Headless Thralls complain ninety percent less than living squadmates.",
+        "stance": "Grumbling"
+      }
+    ]
+  }
+}

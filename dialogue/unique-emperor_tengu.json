@@ -1,0 +1,950 @@
+{
+  "packId": "lv_unique_emperor_tengu",
+  "version": "0.8.0",
+  "properStarts": [
+    "Anzai",
+    "Clunknad",
+    "Emperor",
+    "Empire",
+    "Heft",
+    "I",
+    "Koin",
+    "Lord",
+    "Mystery",
+    "Okranites",
+    "Samurai",
+    "Shek",
+    "Spanner",
+    "Tengu",
+    "United",
+    "Valtena",
+    "Vault"
+  ],
+  "characterSets": [
+    {
+      "id": "emperor_tengu",
+      "recordIds": [
+        "51751-Dialogue.mod"
+      ],
+      "names": [
+        "Emperor Tengu",
+        "Lord Tengu",
+        "Tengu"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.emperor_tengu.tavern.open": [
+      {
+        "id": "uniq_emperor_tengu_tav_o_01",
+        "text": "Bah! Way to sour my relaxation time! Fetch finer refreshments for your Emperor!",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_02",
+        "text": "Talk to Koin about desert cleaning duties; filthy peasant business spoils my appetite!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_03",
+        "text": "Have you found Clunknad Spanner and the legendary Mystery Sack yet?! Ahahaha!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_04",
+        "text": "Why are commoners in {town} breathing near me?! Isn't poverty illegal here?!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_05",
+        "text": "Look at this golden Meitou katana! Three times sharper than anything peasants touch!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_06",
+        "text": "Dust?! Thank goodness for my stormgoggles! Servants, block the wind immediately!",
+        "stance": "Grumbling",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_07",
+        "text": "Outlawing starvation solved the Red Rebellion overnight! Pure imperial genius!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_08",
+        "text": "Anyone pulling faces behind my throne wins an all-expenses holiday in Tengu's Vault!",
+        "stance": "Accusing",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_09",
+        "text": "Why am I walking across barren sand?! Where is my palanquin, {listener}?!",
+        "stance": "Grumbling",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_10",
+        "text": "Leave those god chanters where they sit; they keep the bone loonies off my gates!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_11",
+        "text": "Citizens of {town} look suspiciously untaxed. Send collectors double-time!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_12",
+        "text": "Dark country gives me chills! Form twenty-two guards directly round my robes!",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_13",
+        "text": "Even Luquin wrote in his book that visiting me filled him with wonder!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_o_14",
+        "text": "Amuse your Emperor properly, {listener}, and perhaps I shan't tax your boots!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.emperor_tengu.tavern.reply": [
+      {
+        "id": "uniq_emperor_tengu_tav_r_01",
+        "text": "Boring! Summarize it in four words or tell Koin instead, {listener}!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_02",
+        "text": "Ahahaha! Oh, the look on your face! Priceless entertainment!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_03",
+        "text": "This hovel lacks velvet cushions! Wipe that bench twice before I sit!",
+        "stance": "Grumbling",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_04",
+        "text": "Naturally I thought of that first! Emperors possess unmatched intellect!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_05",
+        "text": "Guards! Check that bush before something unsavoury touches royal silk!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_06",
+        "text": "What was that inquisitor's name again? Vlahahlena? Whatever, crush him!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_07",
+        "text": "You make a passably entertaining attendant, {listener}. Keep applauding!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_08",
+        "text": "Careful with your tone, servant! Tengu's Vault always keeps spare cells!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_09",
+        "text": "Out here without chilled sake? Barbaric campaign planning, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_10",
+        "text": "Yes, yes, stamp my seal on it and bring sweetmeats!",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_11",
+        "text": "Stay directly between me and any flying dirt!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_tav_r_12",
+        "text": "March ahead and clear pebbles from my path!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.emperor_tengu.road.open": [
+      {
+        "id": "uniq_emperor_tengu_rd_o_01",
+        "text": "Gates of {town}! Why aren't trumpeters and kneeling magistrates lining the street?!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_02",
+        "text": "Have {town}'s kitchen prepare ten courses! Walking five yards famished me!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_03",
+        "text": "Arrest any malnourished eyesores near {town}'s gate before I spot them!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_04",
+        "text": "Inspect {town}'s tax ledgers! Every merchant owes royal tribute!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_05",
+        "text": "My royal feet were never meant for gravel! Slow down, {listener}!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_06",
+        "text": "Stormgoggles keep sand out of imperial lashes, at least!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_07",
+        "text": "Surround this halt with heavy samurai! Something scruffy just looked our way!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_08",
+        "text": "Koin handles maps; I handle pointing regally toward victory!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_09",
+        "text": "Pitch silk shade and bright lanterns! Dark deserts breed filthy rebels!",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_10",
+        "text": "Carry my spare coin chests carefully; a hundred thousand cats weighs plenty!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_11",
+        "text": "Remind me why Heft's palace cushions aren't under me right now!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_o_12",
+        "text": "Halt! Fan your Emperor while scouts check ahead!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.emperor_tengu.road.reply": [
+      {
+        "id": "uniq_emperor_tengu_rd_r_01",
+        "text": "Walk half a pace ahead to block arrows, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_r_02",
+        "text": "Did that dune move?! Guards, surround me immediately!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_r_03",
+        "text": "Do I look like a mule?! Servants carry packs!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_r_04",
+        "text": "Passable resting spot, assuming nobody tracks mud near my hem.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_r_05",
+        "text": "Proceed only once the trail ahead looks completely harmless, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_rd_r_06",
+        "text": "Escort your Emperor cleanly!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.emperor_tengu.afterbattle.open": [
+      {
+        "id": "uniq_emperor_tengu_ab_o_01",
+        "text": "Ahahaha! Witness my peerless Meitou blade! Did my guards finish {enemy} off?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_02",
+        "text": "Filthy dregs! {enemy} dared wrinkle imperial robes and paid dearly!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_03",
+        "text": "Throw any survivors from {enemy} straight into Tengu's Vault to rot!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_04",
+        "text": "Check me immediately! Did {enemy} scratch my sword arm?! Tell me both arms work!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_05",
+        "text": "See why the Noble Circle crowned me?! {enemy} collapsed before imperial majesty!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_06",
+        "text": "Acceptable bodyguard work against {enemy}, {listener}. Almost adequate!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_07",
+        "text": "Don't touch me with bloody gauntlets! Clean up {enemy} downwind!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_08",
+        "text": "Fine {enemy} ten thousand cats posthumously for disturbing my afternoon!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_09",
+        "text": "Keep shields raised around me! More rabble from {enemy} might lurk!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_10",
+        "text": "One flick of Cross steel and {enemy} squealed like starving peasants!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_11",
+        "text": "Confiscate every shiny trinket off {enemy} as overdue imperial tax!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_o_12",
+        "text": "Tell Koin to record another glorious triumph led single-handed by Lord Tengu!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.emperor_tengu.afterbattle.reply": [
+      {
+        "id": "uniq_emperor_tengu_ab_r_01",
+        "text": "Bow and cheer louder, {listener}! Imperial victory demands spectacle!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_r_02",
+        "text": "Eek! Blood on my sleeve! Guards, keep {enemy} miles away from me next time!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_r_03",
+        "text": "Stand double watch while {enemy} gets cleared off the road, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_r_04",
+        "text": "Not bad for hired muscle, {listener}! Worth your ration allowance!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_r_05",
+        "text": "{enemy} learned treason against the throne ends face-down!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_r_06",
+        "text": "Wipe my blade clean for me before sheathing it, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_r_07",
+        "text": "Another rebellion squashed effortlessly!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_ab_r_08",
+        "text": "Escort me clear of this mess!",
+        "stance": "Grumbling"
+      }
+    ],
+    "character.emperor_tengu.patching.open": [
+      {
+        "id": "uniq_emperor_tengu_pat_o_01",
+        "text": "OW!! High treason! Somebody let an enemy strike the Emperor!!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_o_02",
+        "text": "Use the finest medkit exclusively on ME first, {listener}! Immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_o_03",
+        "text": "Tell me my arm isn't crippled! If an arm goes, pull me straight behind twenty guards!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_o_04",
+        "text": "Gentle, clumsy fool! Royal skin bruises ten times finer than peasant hide!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_o_05",
+        "text": "Heads will roll in Heft if a scar ruins my court portrait!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_o_06",
+        "text": "Form an iron ring around me while {listener} ties this linen!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_o_07",
+        "text": "Stop the bleeding faster! Emperors aren't supposed to leak!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_o_08",
+        "text": "Passable wrapping, {listener}. You shan't visit the Vault after all.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_o_09",
+        "text": "Save the rest of that medkit in my personal pouch just in case!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_o_10",
+        "text": "Legs work! Good! Keep shields tight around me!",
+        "stance": "Wary"
+      }
+    ],
+    "character.emperor_tengu.patching.reply": [
+      {
+        "id": "uniq_emperor_tengu_pat_r_01",
+        "text": "Ugh, must I touch blood myself?! Hold still, {listener}, royal charity is rare!",
+        "stance": "Grumbling",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_r_02",
+        "text": "Tinkering greasy robot joints?! Disgusting, {listener}, only fixing my bodyguard!",
+        "stance": "Grumbling",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_r_03",
+        "text": "Don't bleed dry, {listener}! Who blocks arrows if my escort drops?!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_r_04",
+        "text": "Tightening your metal plate quick, {listener}; get back between me and danger!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_r_05",
+        "text": "Count yourself blessed, {listener}: bandaged personally by Emperor Tengu!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_r_06",
+        "text": "Clamp shut! Now stand up and resume shielding your sovereign, {listener}!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_r_07",
+        "text": "Waste zero extra gauze; first aid kits belong in royal reserve!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_r_08",
+        "text": "Knot's tied! Stop groaning near imperial ears, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_r_09",
+        "text": "Up on your feet! Bodyguards don't lounge!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_pat_r_10",
+        "text": "Fixed! You owe the crown triple taxes for that service!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.emperor_tengu.grief.open": [
+      {
+        "id": "uniq_emperor_tengu_grf_o_01",
+        "text": "Wait... {dead} actually died?! How inconvenient! Good escorts take forever to replace!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_emperor_tengu_grf_o_02",
+        "text": "Hmph. {dead} served the throne better than half those scheming lords in Heft.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_emperor_tengu_grf_o_03",
+        "text": "Quiet around here without {dead} standing guard... unsettlingly quiet.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_emperor_tengu_grf_o_04",
+        "text": "I forbid anyone else dying without imperial permission! Hear me?! Poor {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_emperor_tengu_grf_o_05",
+        "text": "Throw whoever killed {dead} into the deepest pit of Tengu's Vault!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_emperor_tengu_grf_o_06",
+        "text": "Commission a modest brass plaque for {dead}. Not gold, obviously, brass.",
+        "stance": "Somber"
+      }
+    ],
+    "character.emperor_tengu.grief.reply": [
+      {
+        "id": "uniq_emperor_tengu_grf_r_01",
+        "text": "Quit sniffling gloomily, {listener}; losing {dead} puts me off my supper too.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_emperor_tengu_grf_r_02",
+        "text": "{dead} blocked blades loyally. Genuinely annoying losing useful people.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_emperor_tengu_grf_r_03",
+        "text": "Stand closer to my flank, {listener}! Losing guards after {dead} makes me nervous!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_emperor_tengu_grf_r_04",
+        "text": "We avenge {dead} by taxing and executing their killers' entire village!",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_emperor_tengu_grf_r_05",
+        "text": "Have servants handle {dead} decently before we march.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_emperor_tengu_grf_r_06",
+        "text": "The crown notes {dead}'s service.",
+        "stance": "Somber"
+      }
+    ],
+    "character.emperor_tengu.crime.open": [
+      {
+        "id": "uniq_emperor_tengu_crm_o_01",
+        "text": "Stealing in front of the EMPEROR?! Guards! Chop fingers and haul them to the Vault!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_o_02",
+        "text": "Confiscating peasant goods isn't theft, {listener}, it's spontaneous taxation!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_o_03",
+        "text": "Enslaving vagrants?! Splendid! Keeps idle dregs productive in stone quarries!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "Enslaving",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_o_04",
+        "text": "Breaking convicts loose?! Treason! Put every prisoner back in chains immediately!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "FreeingPrisoners",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_o_05",
+        "text": "Idiot, {listener}! Causing street scenes in {town} over {crime} embarrasses Koin!",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_o_06",
+        "text": "Insolent peasant! Answer to Lord Tengu's guards over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_o_07",
+        "text": "Technically nothing an Emperor authorizes counts as {crime}, right, {listener}?",
+        "stance": "Bragging",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_o_08",
+        "text": "Local idiots are blowing whistles over {crime}! Shield me, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.emperor_tengu.crime.reply": [
+      {
+        "id": "uniq_emperor_tengu_crm_r_01",
+        "text": "Do you know who I AM?! How dare {town}'s watch blow whistles at us over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_r_02",
+        "text": "Escort me clear quickly, {listener}! Magistrates panic awkwardly around {crime}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_r_03",
+        "text": "Guards! Arrest this filthy criminal for trouble over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_r_04",
+        "text": "Have Koin pardon us retroactively once we clear this street over {crime}!",
+        "stance": "Bragging",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_r_05",
+        "text": "Form bodyguard wedge and march me out untouched!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_crm_r_06",
+        "text": "Utterly beneath imperial dignity!",
+        "stance": "Grumbling"
+      }
+    ],
+    "character.emperor_tengu.combat.taunt": [
+      {
+        "id": "uniq_emperor_tengu_taunt_01",
+        "text": "Guards! Cut these filthy peasants down before they scuff my boots!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_02",
+        "text": "Taste imperial Meitou steel, unwashed rabble!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_03",
+        "text": "{enemy} dared raise iron against Emperor Tengu?! Into the Vault!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_04",
+        "text": "Kneel and pay taxes, starving dogs!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_05",
+        "text": "Hey! Block that brute! Don't let {enemy} reach the Emperor!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_06",
+        "text": "Ahahaha! Look how fast dregs bleed on royal steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_07",
+        "text": "Treason! Every swing against me carries death sentences!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_08",
+        "text": "{enemy} smelled worse than Simion's dirt farmers!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_09",
+        "text": "Protect my sword arm, bodyguards! Attack!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_10",
+        "text": "Bow before Heft's golden throne!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_11",
+        "text": "Off to the torture cells with every survivor!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_taunt_12",
+        "text": "Kneel, servants!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.emperor_tengu.combat.ally_down": [
+      {
+        "id": "uniq_emperor_tengu_ad_01",
+        "text": "{subject} dropped! Somebody replace {subject} in front of me immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_ad_02",
+        "text": "How dare you strike {subject}, my personal escort?! Guards, kill them!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_ad_03",
+        "text": "{subject} lost a limb! Gross! Patch {subject} before my wall thins out!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_ad_04",
+        "text": "{subject}'s metal body broke! Fix {subject} so it keeps blocking arrows!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_ad_05",
+        "text": "Don't let them push past {subject} toward ME! Close ranks!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_ad_06",
+        "text": "Medics on {subject} fast! Good guards cost fortunes to train!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_ad_07",
+        "text": "Step over {subject} toward your Emperor and die!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_emperor_tengu_ad_08",
+        "text": "Drag {subject} back and plug that gap!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_ad_09",
+        "text": "Stop {subject} bleeding all over the path!",
+        "stance": "Grumbling",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_emperor_tengu_ad_10",
+        "text": "Get up and guard me, {subject}!",
+        "stance": "Accusing"
+      }
+    ],
+    "character.emperor_tengu.intro.give": [
+      {
+        "id": "uniq_emperor_tengu_int_g_01",
+        "text": "Kneel, drifter! You stand before Emperor Tengu, supreme ruler of the United Cities!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_int_g_02",
+        "text": "I am Lord Tengu! Speak amusingly or my twenty-two samurai throw you outside!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_int_g_03",
+        "text": "Emperor Tengu graces you! No, don't breathe too close to the silk!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_int_g_04",
+        "text": "Lord Tengu! Unless you brought tribute or the Mystery Sack, talk to Koin!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_int_g_05",
+        "text": "Behold Emperor Tengu, sharpest mind in the Noble Circle!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_int_g_06",
+        "text": "I am Emperor Tengu. Admire the Meitou hilt from five paces back!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.emperor_tengu.intro.reply": [
+      {
+        "id": "uniq_emperor_tengu_int_r_01",
+        "text": "Adequate grovelling, {listener}. Remember to pay gate taxes promptly!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_int_r_02",
+        "text": "Hmph. Seek out Clunknad Spanner if you desire an imperial quest, {listener}! Heh!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_int_r_03",
+        "text": "Speak with Diplomat Koin if you want tedious paperwork, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_emperor_tengu_int_r_04",
+        "text": "Do try looking wealthier next audience, {listener}. Poverty offends my eyes!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_int_r_05",
+        "text": "Run along now, {listener}; royal relaxation resumes!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_emperor_tengu_int_r_06",
+        "text": "Long live Emperor Tengu, obviously!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.emperor_tengu.any": [
+      {
+        "id": "uniq_emperor_tengu_any_01",
+        "text": "Being Emperor would be flawless if filthy rebels stopped spoiling dinner.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_emperor_tengu_any_02",
+        "text": "Still chuckling over sending fools hunting Clunknad Spanner!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_any_03",
+        "text": "Meitou steel at my hip, stormgoggles gleaming, Koin doing all the reading.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_emperor_tengu_any_04",
+        "text": "Make sure zero starving peasants wander within eyesight.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_emperor_tengu_any_05",
+        "text": "Wonder what fresh entertainment waits back in Heft's palace.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_emperor_tengu_any_06",
+        "text": "Taxes display authority; spending taxes buys nicer bloodrum.",
+        "stance": "Bragging"
+      }
+    ]
+  }
+}

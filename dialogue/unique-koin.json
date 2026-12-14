@@ -1,0 +1,955 @@
+{
+  "packId": "lv_unique_koin",
+  "version": "0.8.0",
+  "properStarts": [
+    "Anti-Slavers",
+    "Bast",
+    "Diplomat",
+    "Emperor",
+    "Empire",
+    "Heft",
+    "Holy",
+    "I",
+    "Koin",
+    "Lord",
+    "Okran",
+    "Samurai",
+    "Shek",
+    "Simion",
+    "Sinkuun",
+    "Tengu",
+    "Tinfist",
+    "United",
+    "Valtena"
+  ],
+  "characterSets": [
+    {
+      "id": "koin",
+      "recordIds": [
+        "58879-Dialogue.mod"
+      ],
+      "names": [
+        "Koin",
+        "Diplomat Koin"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.koin.tavern.open": [
+      {
+        "id": "uniq_koin_tav_o_01",
+        "text": "*Sigh*... Managing imperial affairs leaves scant quiet even off palace grounds.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_koin_tav_o_02",
+        "text": "Please never goad Lord Tengu with rash war notions; cleaning up afterwards falls on me.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_tav_o_03",
+        "text": "If western balance tips too far, unruly Shek barbarians pillage our desert next.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_tav_o_04",
+        "text": "Municipal order in {town} holds together on taxes, garrisons, and quiet compromise.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_koin_tav_o_05",
+        "text": "Ceremonial samurai plate weighs heavily at indoor tables, yet projects palace authority.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_koin_tav_o_06",
+        "text": "The Holy Nation makes a convenient buffer keeping Shek warlords occupied west of Bast.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_tav_o_07",
+        "text": "Open desert between cities reminds one why Tinfist and Simion remain tiresome headaches.",
+        "stance": "Grumbling",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_koin_tav_o_08",
+        "text": "Striking an Imperial diplomat carries a five-thousand-cat terrorism warrant.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_koin_tav_o_09",
+        "text": "Quiet cup indoors without correcting royal pronunciations... brief blessing.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_koin_tav_o_10",
+        "text": "Push Valtena out of Okran's Shield and the Holy Nation sticks inside its own plains.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_tav_o_11",
+        "text": "Patrol discipline in {town} looks passable enough from an administrative standpoint.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_koin_tav_o_12",
+        "text": "Night travel outside Heft's walls demands reliable Samurai escorts.",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_koin_tav_o_13",
+        "text": "Sandstorms clog ceremonial armour joints dreadfully.",
+        "stance": "Grumbling",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_koin_tav_o_14",
+        "text": "Competent allies make my palace workload noticeably lighter, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.koin.tavern.reply": [
+      {
+        "id": "uniq_koin_tav_r_01",
+        "text": "Sensible assessment, {listener}. We need smart statecraft, not impulse.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_tav_r_02",
+        "text": "*Sigh*... If only court petitioners spoke half as clearly as you, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_tav_r_03",
+        "text": "Keep diplomatic matters quiet at public benches. Rumours destabilize grain markets.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_koin_tav_r_04",
+        "text": "Lord Tengu may not show gratitude openly, {listener}, yet results keep Heft calm.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_tav_r_05",
+        "text": "Watch that ridge approach; Rebel Farmers and bandits ignore diplomatic immunity.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_koin_tav_r_06",
+        "text": "Taking defensive border positions beats costly crusades into unknown territories.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_tav_r_07",
+        "text": "Anti-Slavers do hiding best, unfortunately. Cowardly nuisance.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_koin_tav_r_08",
+        "text": "Your reliability earns genuine credit with the palace, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_koin_tav_r_09",
+        "text": "Heavy ceremonial steel slows running speed, so maintain formation out here.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_koin_tav_r_10",
+        "text": "Noted for the record, {listener}. Proceed.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_tav_r_11",
+        "text": "Eyes sharp on the perimeter.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_koin_tav_r_12",
+        "text": "Let us conclude this business orderly.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.koin.road.open": [
+      {
+        "id": "uniq_koin_rd_o_01",
+        "text": "Gates of {town}. Diplomatic credentials ensure courteous passage through watch posts.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_rd_o_02",
+        "text": "Check {town}'s granaries, {listener}; slave-camp disruptions ripple into cities.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_rd_o_03",
+        "text": "Maintain clean imperial bearing entering {town}. Appearances uphold order.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_rd_o_04",
+        "text": "Reached {town} intact despite clanking around inside heavy palace armour.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_rd_o_05",
+        "text": "Marching dunes in full ceremonial plate builds unwelcome respect for field officers.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_koin_rd_o_06",
+        "text": "Keep distance from Sinkuun borders unless hunting Simion's rebels in force.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_rd_o_07",
+        "text": "Establish clear sentry lines at halt; outlaws care zero for diplomatic seals.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_rd_o_08",
+        "text": "Bast proved how ugly border wars turn without defensive buffer forts.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_rd_o_09",
+        "text": "Dark halt. Maintain disciplined watch rotations until light returns.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_koin_rd_o_10",
+        "text": "Verify rations and first aid reserves; logistical collapse topples empires.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_rd_o_11",
+        "text": "Steady progress across the Great Desert.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_rd_o_12",
+        "text": "Halt logged. Rest efficiently.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.koin.road.reply": [
+      {
+        "id": "uniq_koin_rd_r_01",
+        "text": "Keeping pace inside the formation, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_rd_r_02",
+        "text": "Scanning the dune line carefully, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_koin_rd_r_03",
+        "text": "Heavy samurai armour taxes stealth and carry margin alike; pack accordingly.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_koin_rd_r_04",
+        "text": "Orderly ground for a scheduled pause.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_rd_r_05",
+        "text": "Ready whenever the escort advances, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_rd_r_06",
+        "text": "Proceeding on schedule.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.koin.afterbattle.open": [
+      {
+        "id": "uniq_koin_ab_o_01",
+        "text": "Lawless dregs neutralized. Glad getting {enemy} out of our hair.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_ab_o_02",
+        "text": "Ceremonial plate isn't masterwork, yet held together adequately against {enemy}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_ab_o_03",
+        "text": "Fighting {enemy} firsthand explains why border captains beg for reinforcements.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_ab_o_04",
+        "text": "Assaulting an Imperial diplomat constitutes terrorism; {enemy} paid the statutory price.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_koin_ab_o_05",
+        "text": "Account for casualties promptly, {listener}. Good governance starts with survivors.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_ab_o_06",
+        "text": "Competent, decisive work clearing {enemy}, {listener}. Makes my job easier.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_ab_o_07",
+        "text": "Post sentries while bandaging; desperate remnants from {enemy} lack all honour.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_ab_o_08",
+        "text": "Do not bother stripping uniform rags off {enemy}; resale margins fetch pennies.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_ab_o_09",
+        "text": "Order in the desert requires periodically reminding packs like {enemy} where power sits.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_ab_o_10",
+        "text": "Check everyone's bindings and blades before resuming travel.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_ab_o_11",
+        "text": "Clean engagement, minimal strategic disruption.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_ab_o_12",
+        "text": "Stabilize the wounded and reform column.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.koin.afterbattle.reply": [
+      {
+        "id": "uniq_koin_ab_r_01",
+        "text": "Efficiently handled, {listener}. Worthy of an Empire commendation.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_ab_r_02",
+        "text": "Unfortunate cut through armour seams; palace halls rarely swing back this hard.",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_koin_ab_r_03",
+        "text": "Watching the road approach while you clear {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_koin_ab_r_04",
+        "text": "Dependable field execution out there, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_ab_r_05",
+        "text": "{enemy} lacked discipline once organized steel answered.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_ab_r_06",
+        "text": "Gather essential supplies and depart cleanly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_ab_r_07",
+        "text": "Order restored to the route.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_ab_r_08",
+        "text": "Ready when ranks form, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.koin.patching.open": [
+      {
+        "id": "uniq_koin_pat_o_01",
+        "text": "Bind it neatly beneath the breastplate strap, {listener}. Much obliged.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_pat_o_02",
+        "text": "*Sigh*... Diplomatic status manifestly failed to impress that enemy blade.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_koin_pat_o_03",
+        "text": "Steady hands, {listener}. Better medical care than half Heft's barracks.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_pat_o_04",
+        "text": "Tie the dressing firm; metal plates chafe loose bandages raw.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_pat_o_05",
+        "text": "Maintain perimeter watch while armour buckles sit loose, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_pat_o_06",
+        "text": "Attend frontline fighters next; my combat contribution remains admittedly modest.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_pat_o_07",
+        "text": "Pain is manageable. Clean order matters more.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_pat_o_08",
+        "text": "Conserve spare linen prudently for remaining miles.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_pat_o_09",
+        "text": "Dressing secure. Thank you, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_pat_o_10",
+        "text": "Ready to resume duties.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.koin.patching.reply": [
+      {
+        "id": "uniq_koin_pat_r_01",
+        "text": "Hold still, {listener}. Even palace diplomats train basic emergency dressings.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_koin_pat_r_02",
+        "text": "Securing your damaged chassis plate carefully, {listener}. Hold steady.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_koin_pat_r_03",
+        "text": "Breathe evenly, {listener}! Losing capable field allies complicates everything!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_koin_pat_r_04",
+        "text": "Bolts tightened back to functional alignment, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_koin_pat_r_05",
+        "text": "The Empire cannot afford losing proven operatives needlessly, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_koin_pat_r_06",
+        "text": "Plating clamped firm again, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_koin_pat_r_07",
+        "text": "Endure the knot tension briefly, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_pat_r_08",
+        "text": "Neat serviceable wrap locked clean.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_koin_pat_r_09",
+        "text": "Steady your balance before strapping weapons back on.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_pat_r_10",
+        "text": "Fit for travel again, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.koin.grief.open": [
+      {
+        "id": "uniq_koin_grf_o_01",
+        "text": "*Sigh*... Heavy loss. Capable, steady souls like {dead} hold everything together.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_grf_o_02",
+        "text": "Palace reports reduce losses to ink numbers; watching {dead} fall hits starkly real.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_grf_o_03",
+        "text": "{dead} carried out hard duty without theatrical boasting.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_grf_o_04",
+        "text": "Order costs blood, and {dead} paid the steepest share here.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_grf_o_05",
+        "text": "I shall see {dead}'s service remembered properly beyond barren sand.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_grf_o_06",
+        "text": "Rest in dignified peace, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.koin.grief.reply": [
+      {
+        "id": "uniq_koin_grf_r_01",
+        "text": "Genuine competence is irreplaceable, {listener}. Losing {dead} diminishes us.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_grf_r_02",
+        "text": "Maintain discipline forward, {listener}; unravelling now squanders what {dead} protected.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_grf_r_03",
+        "text": "Keep tighter guard spacing, {listener}. Cannot absorb another loss after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_grf_r_04",
+        "text": "Stability and victory remain the truest monument to {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_grf_r_05",
+        "text": "See {dead} interred respectfully before moving column.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_koin_grf_r_06",
+        "text": "Honouring {dead}'s duty, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.koin.crime.open": [
+      {
+        "id": "uniq_koin_crm_o_01",
+        "text": "Unacceptable! Petty theft undermines the very imperial law I represent!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_koin_crm_o_02",
+        "text": "Breaking convicts loose?! Do you realize the administrative chaos jailbreaks unleash?!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "FreeingPrisoners",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_koin_crm_o_03",
+        "text": "Assaulting nobility?! Five-thousand-cat terrorism bounties exist for less!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "AttackingNoble",
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_koin_crm_o_04",
+        "text": "Pity's sake, {listener}! Provoking {town}'s watch over {crime} wrecks diplomacy!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_koin_crm_o_05",
+        "text": "Guards! Arrest this lawbreaker immediately over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_koin_crm_o_06",
+        "text": "*Sigh*... Explaining {crime} away on official paperwork takes miracles, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_koin_crm_o_07",
+        "text": "Watch whistles blowing over {crime}, {listener}! Disengage before warrants issue!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_koin_crm_o_08",
+        "text": "Reckless legal exposure over {crime} jeopardizes every alliance we hold, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.koin.crime.reply": [
+      {
+        "id": "uniq_koin_crm_r_01",
+        "text": "Walk out with calm official bearing, {listener}! Sprinting after {crime} invites harpoons!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_koin_crm_r_02",
+        "text": "*Sigh*... Worse mess than Lord Tengu's pranks! Clear the street after {crime}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_koin_crm_r_03",
+        "text": "Stand back, criminal! Keep trouble over {crime} away from Imperial envoys!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_koin_crm_r_04",
+        "text": "Let me flash palace credentials only if cornered; otherwise slip clear of {crime}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_koin_crm_r_05",
+        "text": "Defend ourselves strictly if watchmen draw lethal steel.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_crm_r_06",
+        "text": "Please exercise basic legal restraint hereafter, {listener}.",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.koin.combat.taunt": [
+      {
+        "id": "uniq_koin_taunt_01",
+        "text": "Attacking an Imperial diplomat carries a terrorism sentence! Stand down!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_koin_taunt_02",
+        "text": "Samurai, form line and crush these outlaws!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_koin_taunt_03",
+        "text": "{enemy} mistook diplomatic patience for lack of steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_koin_taunt_04",
+        "text": "For the stability of the Empire, put them down!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_koin_taunt_05",
+        "text": "Heavy ceremonial plate blocks clumsier swings than yours!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_koin_taunt_06",
+        "text": "{enemy} will scatter like leaderless bandits!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_koin_taunt_07",
+        "text": "Require immediate vanguard support on my flank!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_koin_taunt_08",
+        "text": "Lawless barbarians! Meet Imperial iron!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_koin_taunt_09",
+        "text": "Hold disciplined ranks and break their rush!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_taunt_10",
+        "text": "{enemy} signed their own execution warrant!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_koin_taunt_11",
+        "text": "Heft's authority does not yield to rabble!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_koin_taunt_12",
+        "text": "Order prevails!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.koin.combat.ally_down": [
+      {
+        "id": "uniq_koin_ad_01",
+        "text": "{subject} collapsed! Close escort ranks around {subject} immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_ad_02",
+        "text": "Stand away from {subject} in the Emperor's name!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_koin_ad_03",
+        "text": "{subject} lost a limb! Urgent tourniquet on {subject} right now!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_koin_ad_04",
+        "text": "{subject}'s chassis went down! Screen {subject} for field repair!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_koin_ad_05",
+        "text": "Hold defensive formation over {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_ad_06",
+        "text": "Medkits to {subject} swiftly! Keep their vanguard pinned!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_koin_ad_07",
+        "text": "Strike {subject} again and face Imperial execution!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_koin_ad_08",
+        "text": "Pull {subject} safely behind our Samurai screen!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_ad_09",
+        "text": "Staunch {subject}'s bleeding promptly!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_koin_ad_10",
+        "text": "Hold steady, {subject}! Help is here!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.koin.intro.give": [
+      {
+        "id": "uniq_koin_int_g_01",
+        "text": "Diplomat Koin of Heft. Lord Tengu stays busy, so Empire business passes through me.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_int_g_02",
+        "text": "I am Koin, Imperial spokesperson. State your allegiance and business plainly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_int_g_03",
+        "text": "Koin. If you seek sensible discussion with the United Cities, you found the right desk.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_int_g_04",
+        "text": "Diplomat Koin. Keep Holy Nation sermons and Anti-Slaver treason outside earshot.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_int_g_05",
+        "text": "Call me Koin. Balancing Empire frontiers takes patience and plain speech.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_int_g_06",
+        "text": "Koin of Heft's palace. Let us speak practically.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.koin.intro.reply": [
+      {
+        "id": "uniq_koin_int_r_01",
+        "text": "Diplomat Koin. Reasonable travellers remain welcome across Empire roads, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_int_r_02",
+        "text": "Keep balance in mind before toppling border rivals, {listener}. Safe travels.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_int_r_03",
+        "text": "If you clear out Simion or Tinfist, {listener}, Heft rewards results.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_koin_int_r_04",
+        "text": "Do not provoke Lord Tengu's temper if you visit the palace, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_int_r_05",
+        "text": "Noted your name cordially, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_int_r_06",
+        "text": "Orderly passage to you, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.koin.any": [
+      {
+        "id": "uniq_koin_any_01",
+        "text": "*Sigh*... Keeping both Lord Tengu and three hostile borders contained is full-time work.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_koin_any_02",
+        "text": "Let the Holy Nation and Shek wear each other thin while our desert prospers.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_any_03",
+        "text": "Ceremonial Samurai plate creaks every step, yet duty requires proper uniform.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_any_04",
+        "text": "Monitoring the road ahead with administrative caution.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_koin_any_05",
+        "text": "Valtena, not 'Vlahahlena'... still echoes in my ears.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_koin_any_06",
+        "text": "Smart diplomacy saves ten garrisons of wasted soldiers.",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}

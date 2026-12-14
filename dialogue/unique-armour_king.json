@@ -1,0 +1,934 @@
+{
+  "packId": "lv_unique_armour_king",
+  "version": "0.8.0",
+  "properStarts": [
+    "Armour",
+    "Ashlands",
+    "Cat-Lon",
+    "Catun",
+    "Drowned",
+    "I",
+    "Masterwork",
+    "Okranites",
+    "Second",
+    "Specialist",
+    "Thralls",
+    "Wend"
+  ],
+  "characterSets": [
+    {
+      "id": "armour_king",
+      "recordIds": [
+        "50250-rebirth.mod"
+      ],
+      "names": [
+        "Armour King",
+        "Armor King"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.armour_king.tavern.open": [
+      {
+        "id": "uniq_armour_king_tav_o_01",
+        "text": "Armour King! Saving lives with armouring for nine hundred thirty-seven years!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_tav_o_02",
+        "text": "I am the Armour King, the King of Armouring! Inspect your shoddy chestplates!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_tav_o_03",
+        "text": "Nine centuries in Wend's river canal, and zero smiths rival my temper!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_tav_o_04",
+        "text": "Look at the miserable tin plating sold in {town}! Practically criminal negligence!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_o_05",
+        "text": "My headless shop Thralls detect theft via sound sensors in their hands! Allegedly!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_o_06",
+        "text": "Out in open wastes, Specialist chainmail separates living adventurers from corpses!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_o_07",
+        "text": "Once toured the entire continent personally making sure I remained top armoursmith!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_tav_o_08",
+        "text": "Indoor shelter prevents river rust, though proper oiled Masterwork ignores damp!",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_o_09",
+        "text": "Mortals buy expensive swords first and wear paper rags! Backwards logic!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_armour_king_tav_o_10",
+        "text": "Acid rain pits inferior steel within minutes. My blackened chain laughs at it!",
+        "stance": "Bragging",
+        "when": {
+          "weather": "Acid"
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_o_11",
+        "text": "Even in dark camps, Masterwork rivets gleam with unmistakable perfection!",
+        "stance": "Bragging",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_o_12",
+        "text": "Garrisons in {town} clump around wearing stamped factory scrap. Tragic!",
+        "stance": "Grumbling",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_o_13",
+        "text": "Fragile organics survive solely because Armour King perfected impact distribution!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_o_14",
+        "text": "Listen to your hinges squeak, {listener}! Let a master inspect those buckles!",
+        "stance": "Grumbling"
+      }
+    ],
+    "character.armour_king.tavern.reply": [
+      {
+        "id": "uniq_armour_king_tav_r_01",
+        "text": "Aha! Spoken like a customer who appreciates Masterwork coverage, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_tav_r_02",
+        "text": "Saving lives with armouring solves ninety percent of what you just described!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_tav_r_03",
+        "text": "Keep voices down indoors? My Thralls hear vibrations through their palms anyway!",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_r_04",
+        "text": "Upgrade from Shoddy to Specialist plating and watch that problem vanish, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_tav_r_05",
+        "text": "Out in lawless scrub, three layers of riveted steel beat clever speeches!",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_r_06",
+        "text": "Nine hundred thirty-seven years of data confirms your point, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_tav_r_07",
+        "text": "Never mention bargain discounts near the King of Armouring!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_armour_king_tav_r_08",
+        "text": "Catun weapon-tinkers wish they understood metallurgy half this deeply!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_tav_r_09",
+        "text": "Scanning that ridge for poorly armoured raiders right now, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_armour_king_tav_r_10",
+        "text": "Rest assured, my chassis and your plating stand inspected and sound!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_tav_r_11",
+        "text": "Wait... did somebody say a rival smith makes finer plate?! Preposterous!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_armour_king_tav_r_12",
+        "text": "Onward! Let us field-test superior armouring!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.armour_king.road.open": [
+      {
+        "id": "uniq_armour_king_rd_o_01",
+        "text": "Gates of {town}! Let us inspect their local armour shops and laugh heartily!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_rd_o_02",
+        "text": "Guards of {town} wear lamentable Standard-grade harnesses. Embarrassing!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_armour_king_rd_o_03",
+        "text": "Keep watch through {town}, {listener}. Okranite zealots despise ancient craftsmen.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_armour_king_rd_o_04",
+        "text": "Arrived at {town} intact! Credit superior armouring across the entire column!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_rd_o_05",
+        "text": "Easier trek than swimming customers up Wend's canyon to my Drowned Ruins!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_rd_o_06",
+        "text": "Heavy plate slows careless novices; conditioned warriors glide inside Masterwork!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_rd_o_07",
+        "text": "Check every buckle and leather backing strip at this halt!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_rd_o_08",
+        "text": "Zero servo strain across the whole march. Ancient engineering endures!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_rd_o_09",
+        "text": "Dark halt ahead. Polished helmets catch starlight, so mind sentry angles!",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_rd_o_10",
+        "text": "Abrasive grit grinds into unsealed joints; wipe your greaves clean, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_rd_o_11",
+        "text": "Nine centuries watching empires crumble, yet good steel outlasts every dynasty.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_rd_o_12",
+        "text": "Perimeter secured! Admire how cleanly proper harnesses distributed pack load!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.armour_king.road.reply": [
+      {
+        "id": "uniq_armour_king_rd_r_01",
+        "text": "Marching beside you with zero joint rattle, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_rd_r_02",
+        "text": "Sensors scanning the dark approach carefully, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_armour_king_rd_r_03",
+        "text": "Load the heaviest salvage plates onto my frame; steel carries steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_rd_r_04",
+        "text": "Solid dry ground for tightening loose rivets.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_rd_r_05",
+        "text": "Ready whenever your harnesses are strapped snug, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_rd_r_06",
+        "text": "Advancing in armoured splendour!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.armour_king.afterbattle.open": [
+      {
+        "id": "uniq_armour_king_ab_o_01",
+        "text": "Aha!! Witness lives saved directly through superior armouring!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_02",
+        "text": "{enemy} wore pathetic Shoddy scrap and folded like wet parchment!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_03",
+        "text": "Did you hear {enemy} clang harmlessly off Masterwork bevels?! Music!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_04",
+        "text": "Once again, the King of Armouring proves defence wins wars!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_05",
+        "text": "Inspect every dented chestplate immediately! Structural creases need hammering!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_06",
+        "text": "Do not loot armour off {enemy}; wearing tin that awful insults dignity!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_07",
+        "text": "Stay alert, {listener}! More poorly plated fools from {enemy} may charge!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_08",
+        "text": "Even when outnumbered, proper blunt-resistance ratings humiliated {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_09",
+        "text": "Check your mortal comrades first; thin padding lets cuts slip through!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_10",
+        "text": "When rivals once claimed better smithing, they ended up flatter than {enemy}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_11",
+        "text": "Zero penetrated plates on my chassis! Nine centuries of craft vindicated!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_ab_o_12",
+        "text": "Buff those blade scuffs out before corrosion takes hold!",
+        "stance": "Neutral"
+      }
+    ],
+    "character.armour_king.afterbattle.reply": [
+      {
+        "id": "uniq_armour_king_ab_r_01",
+        "text": "Saving lives with armouring! Never grows old, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_ab_r_02",
+        "text": "Minor chassis dent! Nothing a repair kit and hammer cannot true up!",
+        "stance": "Neutral",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_ab_r_03",
+        "text": "Holding sentry watch while you inspect {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_armour_king_ab_r_04",
+        "text": "Magnificent combat testing out there, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_ab_r_05",
+        "text": "{enemy} learned cheap smithing equals swift defeat!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_ab_r_06",
+        "text": "Melt their junk iron down rather than wearing it, {listener}!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_armour_king_ab_r_07",
+        "text": "Every survivor here owes good steel gratitude!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_ab_r_08",
+        "text": "Ready to march in gleaming victory!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.armour_king.patching.open": [
+      {
+        "id": "uniq_armour_king_pat_o_01",
+        "text": "Careful with that repair wrench, {listener}! Nine-century craftsmanship sits underneath!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_armour_king_pat_o_02",
+        "text": "Outrageous! An impact actually scratched the Armour King's outer plating!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_armour_king_pat_o_03",
+        "text": "Torque that shoulder bolt clockwise smoothly, {listener}. Excellent!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_pat_o_04",
+        "text": "Must reinforce that joint gusset two millimetres thicker next bench stop!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_pat_o_05",
+        "text": "Thank you, {listener}! Even supreme armourers appreciate prompt chassis maintenance!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_pat_o_06",
+        "text": "Seal the hydraulic housing snug so river damp never creeps inside!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_pat_o_07",
+        "text": "Save spare repair compound once structural integrity hits ninety percent!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_pat_o_08",
+        "text": "Watch the perimeter while my torso plate sits unlatched, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_armour_king_pat_o_09",
+        "text": "Actuators humming true again! Fine mechanical assistance, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_pat_o_10",
+        "text": "Repaired and impervious once more!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.armour_king.patching.reply": [
+      {
+        "id": "uniq_armour_king_pat_r_01",
+        "text": "Hold still, {listener}! Bandaging fragile flesh until we fit you in Masterwork plate!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_armour_king_pat_r_02",
+        "text": "Rebuilding your dented chassis plate to Armour King standards, {listener}!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_pat_r_03",
+        "text": "Stop that mortal bleeding fast, {listener}! Shoddy coverage nearly cost your life!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_armour_king_pat_r_04",
+        "text": "Riveting your cracked frame tighter than factory tolerances, {listener}!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_pat_r_05",
+        "text": "Gauze treats wounds late; Masterwork armour stops impacts beforehand, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_armour_king_pat_r_06",
+        "text": "Oil pressure sealed flawless, {listener}! Admire that metallurgical patch!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_pat_r_07",
+        "text": "Next stop, thicker chainmail underpadding for you, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_pat_r_08",
+        "text": "Structural clamp locked down clean! Test your articulation, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_pat_r_09",
+        "text": "Remain stationary five seconds while dressings settle, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_pat_r_10",
+        "text": "Another life preserved by the Armour King!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.armour_king.grief.open": [
+      {
+        "id": "uniq_armour_king_grf_o_01",
+        "text": "Even Masterwork steel has tragedy limits... my armouring could not save {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_armour_king_grf_o_02",
+        "text": "Nine hundred thirty-seven years of forging protection, yet {dead} fell regardless.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_armour_king_grf_o_03",
+        "text": "Mortals flicker out terribly fast... {dead} shone brighter than most.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_armour_king_grf_o_04",
+        "text": "Every rivet I hammer hereafter will remember where {dead}'s harness gave way.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_armour_king_grf_o_05",
+        "text": "Silence heavier than drowned stone ruins without {dead} marching beside us.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_armour_king_grf_o_06",
+        "text": "Endure in memory beyond rust and ruin, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.armour_king.grief.reply": [
+      {
+        "id": "uniq_armour_king_grf_r_01",
+        "text": "Saving lives is my entire purpose, {listener}, so losing {dead} weighs crushing.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_armour_king_grf_r_02",
+        "text": "{dead} stood unyielding where thicker plate itself would buckle.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_armour_king_grf_r_03",
+        "text": "Check every strap on your harness, {listener}. Cannot lose you after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_armour_king_grf_r_04",
+        "text": "We honour {dead} by shielding every survivor twice as fiercely.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_armour_king_grf_r_05",
+        "text": "Lay {dead} to rest in full warrior panoply, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_armour_king_grf_r_06",
+        "text": "Remembering {dead} across the centuries ahead.",
+        "stance": "Somber"
+      }
+    ],
+    "character.armour_king.crime.open": [
+      {
+        "id": "uniq_armour_king_crm_o_01",
+        "text": "Thief!! Do not test me! My shop Thralls and I despise shoplifters!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_o_02",
+        "text": "Putting stolen faction uniforms on?! Appalling fit and worse craftsmanship!",
+        "stance": "Grumbling",
+        "when": {
+          "crime": "UniformTheft"
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_o_03",
+        "text": "Slaver shackles?! Abominable misuse of forged iron! Smash every link!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_o_04",
+        "text": "Careful, {listener}! Garrison crossbows in {town} pierce light plating over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_o_05",
+        "text": "Halt, criminal! Answer to the Armour King over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_o_06",
+        "text": "Breaking prison locks? Admirable leverage, just mind the harpoon turrets!",
+        "stance": "Wary",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_o_07",
+        "text": "Bounties over {crime} drive solvent armour customers away, {listener}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_o_08",
+        "text": "Alarms ringing over {crime}, {listener}! Brace your shields!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.armour_king.crime.reply": [
+      {
+        "id": "uniq_armour_king_crm_r_01",
+        "text": "Withdraw briskly, {listener}! Even Specialist plate dislikes ten harpoons over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_r_02",
+        "text": "Nine centuries running an honest shop, and now patrols chase us over {crime}!",
+        "stance": "Grumbling",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_r_03",
+        "text": "Remove yourself and all trouble over {crime} from the Armour King's sight!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_r_04",
+        "text": "Keep heaviest armoured frames rearward to deflect bolts if {crime} turns hot!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_armour_king_crm_r_05",
+        "text": "Clanking plate makes stealth tricky, {listener}, so pick wide alleys!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_crm_r_06",
+        "text": "Deflecting trouble cleanly! Move on!",
+        "stance": "Wary"
+      }
+    ],
+    "character.armour_king.combat.taunt": [
+      {
+        "id": "uniq_armour_king_taunt_01",
+        "text": "I am the Armour King! Witness what happens to rivals and raiders!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_taunt_02",
+        "text": "Your pathetic Shoddy tin cannot withstand Masterwork steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_taunt_03",
+        "text": "{enemy} wore laughable scrap! Allow an expert to dismantle it!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_taunt_04",
+        "text": "Nine hundred thirty-seven years of perfected lethality!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_taunt_05",
+        "text": "Saving lives with armouring, and ending raiders with heavy iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_taunt_06",
+        "text": "Look at those exposed seams! Embarrassing workmanship!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_armour_king_taunt_07",
+        "text": "{enemy} bounced harmlessly off supreme metallurgy!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_taunt_08",
+        "text": "Dare strike the King of Armouring?! Ruin awaits!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_armour_king_taunt_09",
+        "text": "Zero penetration! Pure deflection! Despair!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_taunt_10",
+        "text": "Come test nine centuries of forged perfection!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_taunt_11",
+        "text": "{enemy} will be hammered flat like raw bar stock!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_taunt_12",
+        "text": "Masterwork triumphs again!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.armour_king.combat.ally_down": [
+      {
+        "id": "uniq_armour_king_ad_01",
+        "text": "{subject} collapsed! Their armour failed! Shield {subject} immediately!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_armour_king_ad_02",
+        "text": "Back away from {subject} and strike Masterwork iron instead!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_armour_king_ad_03",
+        "text": "{subject} lost a limb! Staunch that flesh wound fast while I block!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_armour_king_ad_04",
+        "text": "{subject}'s chassis buckled! Repair kits to {subject} behind my guard!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_armour_king_ad_05",
+        "text": "Interpose heavy plating around {subject} right now!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_armour_king_ad_06",
+        "text": "Bandages to {subject}! Armour King holds the entire front!",
+        "stance": "Bragging",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_armour_king_ad_07",
+        "text": "Strike {subject} again and get cleaved through your cheap helmet!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_armour_king_ad_08",
+        "text": "Extract {subject} behind my chassis! Move!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_armour_king_ad_09",
+        "text": "Stabilize {subject} before mortal blood loss turns fatal!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_armour_king_ad_10",
+        "text": "Hold firm, {subject}! Superior steel covers you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.armour_king.intro.give": [
+      {
+        "id": "uniq_armour_king_int_g_01",
+        "text": "Behold! I am the Armour King, the King of Armouring! Saving lives for 937 years!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_int_g_02",
+        "text": "Greetings, customer! Armour King stands before you, peerless smith of Wend!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_int_g_03",
+        "text": "I am the Armour King! Try not to embarrass yourself wearing Shoddy plate near me!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_int_g_04",
+        "text": "Armour King! Nine hundred thirty-seven years in business and still undisputed!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_int_g_05",
+        "text": "Rejoice, traveler! You address the Armour King, saviour of fragile mortals!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_int_g_06",
+        "text": "I am the Armour King! Saving lives with armouring!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.armour_king.intro.reply": [
+      {
+        "id": "uniq_armour_king_int_r_01",
+        "text": "Splendid meeting you, {listener}! Invest in Masterwork chestplates immediately!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_int_r_02",
+        "text": "Armour King salutes you, {listener}! Though your current harness needs serious upgrades!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_int_r_03",
+        "text": "Visit Wend's Drowned Ruins anytime you crave real protection, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_int_r_04",
+        "text": "Never trust bargain-bin smiths with your vital organs, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_armour_king_int_r_05",
+        "text": "May Specialist plating preserve your travels, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_armour_king_int_r_06",
+        "text": "Armour King remembers discerning patrons, {listener}!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.armour_king.any": [
+      {
+        "id": "uniq_armour_king_any_01",
+        "text": "Armour King, saving lives with armouring across ten centuries!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_any_02",
+        "text": "Still pondering a new chainmail weave with four percent higher cut deflection.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_any_03",
+        "text": "Hope my headless Thralls are watching the shop shelves back in Wend.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_any_04",
+        "text": "Smiths rise and rust away; only the Armour King remains unmatched.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_armour_king_any_05",
+        "text": "Inspecting every passing harness for rivet spacing flaws.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_armour_king_any_06",
+        "text": "Nine hundred thirty-seven years and zero valid customer refunds!",
+        "stance": "Bragging"
+      }
+    ]
+  }
+}

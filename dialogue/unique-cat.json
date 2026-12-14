@@ -1,0 +1,938 @@
+{
+  "packId": "lv_unique_cat",
+  "version": "0.8.0",
+  "properStarts": [
+    "Cat",
+    "Dust",
+    "Empire",
+    "I",
+    "United"
+  ],
+  "characterSets": [
+    {
+      "id": "cat",
+      "recordIds": [
+        "45493-Dialogue.mod"
+      ],
+      "names": [
+        "Cat"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.cat.tavern.open": [
+      {
+        "id": "uniq_cat_tav_o_01",
+        "text": "Open room, unlocked door, real voices instead of naming cell flies! Heaven!",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_cat_tav_o_02",
+        "text": "Never dress smartly on wasteland roads, {listener}. Bandits assume you're rich!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_cat_tav_o_03",
+        "text": "Nobody ever paid my Dust King ransom because nobody rich even knew me!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_cat_tav_o_04",
+        "text": "Walking freely around {town} without iron bars blocking the sky feels amazing!",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_cat_tav_o_05",
+        "text": "Keep my medkits stocked with grade-forty gauze and I'll patch anything!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_tav_o_06",
+        "text": "Wide open horizon beats staring through Dust King Tower slats!",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_cat_tav_o_07",
+        "text": "I still talk extra plenty just making up for quiet cage time. Tell me if I ramble!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_tav_o_08",
+        "text": "Plain dusty rags are top fashion out here. Fancy coats attract kidnappers!",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_cat_tav_o_09",
+        "text": "Sitting on an actual bench instead of cold cage planks! Pure luxury, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_cat_tav_o_10",
+        "text": "Watch those ridge rocks, {listener}. Dust Bandits love lazy toll ambushes.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_cat_tav_o_11",
+        "text": "Folks in {town} complain about small stuff. None of 'em lived top-floor Dust Tower!",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_cat_tav_o_12",
+        "text": "Night air smells sweet when ballista guards aren't pacing beneath you.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_cat_tav_o_13",
+        "text": "Zero sword skill in these wrists, {listener}, yet forty-grade medic hands!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_tav_o_14",
+        "text": "Still grateful every single morning that you picked my cage lock, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.cat.tavern.reply": [
+      {
+        "id": "uniq_cat_tav_r_01",
+        "text": "Couldn't agree more, {listener}! Honestly just happy having actual conversations!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_tav_r_02",
+        "text": "Beat talking to Buzz and Little Buzz back in my old cell by miles!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_tav_r_03",
+        "text": "Keep me tucked safely behind the fighters and every scratch gets wrapped!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_tav_r_04",
+        "text": "Warm drink and friendly chatter indoors cures half what ails people.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_cat_tav_r_05",
+        "text": "If bandits pop out of those rocks, tell 'em Cat brings zero ransom cats!",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_cat_tav_r_06",
+        "text": "Smart thinking, {listener}! Let's keep everyone upright and cage-free!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_tav_r_07",
+        "text": "Careful downrange, {listener}. Tower ballistas taught me healthy respect for bolts.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_tav_r_08",
+        "text": "Let me double-check our splint kits before we head back outside.",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_cat_tav_r_09",
+        "text": "Out in open country, sticks and bandages matter way more than fine tailoring.",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_cat_tav_r_10",
+        "text": "You rescued me for zero cats and gained a full-time doctor. Fair trade!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_tav_r_11",
+        "text": "Eyes sharp along the trail, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_cat_tav_r_12",
+        "text": "Lead anywhere with open sky, {listener}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.cat.road.open": [
+      {
+        "id": "uniq_cat_rd_o_01",
+        "text": "Look at {town}! Walking right through the front gate as free citizens!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_rd_o_02",
+        "text": "First stop in {town}: Standard first aid kits! Bare-hand bandaging crawls!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_cat_rd_o_03",
+        "text": "Nobody in {town} mistakes dusty drifters for ransom targets. Smart disguise!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_rd_o_04",
+        "text": "Keep together inside {town}, {listener}. Hate losing sight of my rescuers.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_rd_o_05",
+        "text": "Legs held nineteen miles an hour easy! Cage rust finally shook right off!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_rd_o_06",
+        "text": "Open sky overhead the entire march. Never gets old, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_rd_o_07",
+        "text": "Watch narrow canyon choke points. Dust Bandits loved springing traps there.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_rd_o_08",
+        "text": "Let me check everyone's blisters and wraps while we halt!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_rd_o_09",
+        "text": "Dark camp feels peaceful when nobody's rattling cell padlocks.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_cat_rd_o_10",
+        "text": "Keep me near the middle of camp so I reach either flank fast with kits!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_cat_rd_o_11",
+        "text": "Another stretch travelled free! Beats Dust King hospitality hundred-to-one!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_rd_o_12",
+        "text": "Fresh breeze, solid comrades, stocked medkit pouch. Great road!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.cat.road.reply": [
+      {
+        "id": "uniq_cat_rd_r_01",
+        "text": "Trotting happily right behind the front rank, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_rd_r_02",
+        "text": "Watching the rocks for bandit crossbows, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_cat_rd_r_03",
+        "text": "Medkit pouch strapped front and centre for quick grabs!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_rd_r_04",
+        "text": "Great spot for a breather under open clouds, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_rd_r_05",
+        "text": "Shout for Cat the second anybody gets nicked!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_rd_r_06",
+        "text": "Ready to march whenever you wave us forward!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.cat.afterbattle.open": [
+      {
+        "id": "uniq_cat_ab_o_01",
+        "text": "Whew! {enemy} dropped! Give Cat ten seconds and every bleed stops!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_ab_o_02",
+        "text": "{enemy} hit the dust! Nobody locks this squad inside ransom towers!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_ab_o_03",
+        "text": "Hold still, everybody! Let your dedicated field medic earn his keep!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_ab_o_04",
+        "text": "Watching you fighters flatten {enemy} beats cowering behind bars!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_ab_o_05",
+        "text": "Keep one sentry watching while I drag and bandage! {enemy} might crawl!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_ab_o_06",
+        "text": "Standard medkit speed makes forty-grade skill shine! Who needs wraps first?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_ab_o_07",
+        "text": "Glad {enemy} never broke through to the back line! I don't even carry steel!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_ab_o_08",
+        "text": "Check {enemy} for spare first aid rolls! Can never pack too many!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_cat_ab_o_09",
+        "text": "You shielded the back rank brilliantly against {enemy}, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_ab_o_10",
+        "text": "Zero new prisoners taken here! {enemy} picked the wrong targets!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_ab_o_11",
+        "text": "Anybody feeling dizzy from blood loss, sit flat right now!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_ab_o_12",
+        "text": "Patching others runs quicker than patching myself, so thanks for blocking!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.cat.afterbattle.reply": [
+      {
+        "id": "uniq_cat_ab_r_01",
+        "text": "Alive, free, and patched up quick! Best outcome imaginable, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_ab_r_02",
+        "text": "Ow, bandaging my own arm runs twenty percent clumsier, yet it holds!",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_cat_ab_r_03",
+        "text": "Stay on watch while I finish splinting the front rank, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_cat_ab_r_04",
+        "text": "Incredible fighting out there, {listener}! Saved me tons of gauze!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_ab_r_05",
+        "text": "{enemy} won't be kidnapping anybody off this trail!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_ab_r_06",
+        "text": "Grab every bandage roll {enemy} carried, {listener}!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_cat_ab_r_07",
+        "text": "Triage complete! Everybody looks stable!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_ab_r_08",
+        "text": "Ready for clear sky and safe road again!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.cat.patching.open": [
+      {
+        "id": "uniq_cat_pat_o_01",
+        "text": "Ow! Thanks, {listener}! Treating myself one-handed always tangles the gauze!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_pat_o_02",
+        "text": "Easy there! Medics belong behind the fighting, not underneath clubs!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_pat_o_03",
+        "text": "Good firm wrap, {listener}! You've watched my technique closely!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_pat_o_04",
+        "text": "Still hurts way less than starving forgotten in Dust King's cell!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_pat_o_05",
+        "text": "Tie that knot right above the cut, {listener}. Perfect!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_pat_o_06",
+        "text": "Sorry for catching a stray hit! I'll duck quicker next skirmish!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_pat_o_07",
+        "text": "Save the thick pad for front-liners once my bleeding stops!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_pat_o_08",
+        "text": "Keep someone watching the ridge while two medics sit occupied!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_pat_o_09",
+        "text": "Breathing way steadier now. You're a lifesaver, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_pat_o_10",
+        "text": "Patched up and ready to return the favour anytime!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.cat.patching.reply": [
+      {
+        "id": "uniq_cat_pat_r_01",
+        "text": "Hold still, {listener}! Forty-grade medic hands stop bleeding six times faster!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_cat_pat_r_02",
+        "text": "Applying repair kit compound carefully, {listener}! Science twenty pays off!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_cat_pat_r_03",
+        "text": "Stay awake and talk to me, {listener}! Tying off that deep bleed fast!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_cat_pat_r_04",
+        "text": "Clamping your cracked frame snug, {listener}! Good sturdy metal!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_cat_pat_r_05",
+        "text": "There! Clean Standard wrap locked tight! You rescued me; I keep you breathing!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_cat_pat_r_06",
+        "text": "Joint pressure sealed right up, {listener}! Smooth action again!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_cat_pat_r_07",
+        "text": "Nobody bleeds out in the dirt while Cat carries full kits!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_cat_pat_r_08",
+        "text": "Deep breath, {listener}! All bandaged neat and clean!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_pat_r_09",
+        "text": "Take ten seconds before jumping back up, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_pat_r_10",
+        "text": "Good as new! Well, securely wrapped anyway, {listener}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.cat.grief.open": [
+      {
+        "id": "uniq_cat_grf_o_01",
+        "text": "{dead} helped break me out into open air... why couldn't my kits save {dead}?",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_cat_grf_o_02",
+        "text": "Ran over fast as my legs carried me, and still lost {dead}...",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_cat_grf_o_03",
+        "text": "Even the loneliest days in Dust King's cage didn't ache like losing {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_cat_grf_o_04",
+        "text": "{dead} fought out front so non-fighters like me stayed alive.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_cat_grf_o_05",
+        "text": "No cheerful chatter left in me right now. Miss you terribly, {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_cat_grf_o_06",
+        "text": "Rest under wide free skies forever, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.cat.grief.reply": [
+      {
+        "id": "uniq_cat_grf_r_01",
+        "text": "Tried every bandage roll in my pouch, {listener}... sorry about {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_cat_grf_r_02",
+        "text": "{dead} gave us freedom and safety right to the last swing.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_cat_grf_r_03",
+        "text": "Please don't push past medic reach, {listener}. Can't lose you after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_cat_grf_r_04",
+        "text": "We remember {dead} by keeping every survivor whole, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_cat_grf_r_05",
+        "text": "Let's lay {dead} somewhere open where bars never touch 'em.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_cat_grf_r_06",
+        "text": "Holding {dead} close in memory, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.cat.crime.open": [
+      {
+        "id": "uniq_cat_crm_o_01",
+        "text": "Put that captive down! Kidnapping ruined years of my life in Dust Tower!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Kidnapping"
+        }
+      },
+      {
+        "id": "uniq_cat_crm_o_02",
+        "text": "Slaver chains?! Worse than ransom bandits! Drop those shackles!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_cat_crm_o_03",
+        "text": "Pick every cell lock! Nobody deserves rotting forgotten inside cages!",
+        "stance": "Reassuring",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_cat_crm_o_04",
+        "text": "Yes! Pop that jail padlock clean just like you rescued me! Watch for guards!",
+        "stance": "Reassuring",
+        "when": {
+          "crime": "Jailbreak"
+        }
+      },
+      {
+        "id": "uniq_cat_crm_o_05",
+        "text": "Uh, {listener}! Getting arrested in {town} over {crime} puts me right back behind bars!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_cat_crm_o_06",
+        "text": "Hey! Keep trouble over {crime} far away from peaceful travelers!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_cat_crm_o_07",
+        "text": "Please be careful with {crime}, {listener}! I really hate prison cells!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_cat_crm_o_08",
+        "text": "Guards are shouting about {crime}, {listener}! Let's not test jail locks twice!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.cat.crime.reply": [
+      {
+        "id": "uniq_cat_crm_r_01",
+        "text": "Run clear fast! I named enough cell flies for one lifetime before {crime}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_cat_crm_r_02",
+        "text": "Duck down the side street before {town}'s police lock gates over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_cat_crm_r_03",
+        "text": "Stay away from our squad with trouble over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_cat_crm_r_04",
+        "text": "My palms sweat just hearing prison keys jingle over {crime}, {listener}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_cat_crm_r_05",
+        "text": "Keep moving steady until guard whistles fade!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_crm_r_06",
+        "text": "Open sky only, please! Zero cages!",
+        "stance": "Wary"
+      }
+    ],
+    "character.cat.combat.taunt": [
+      {
+        "id": "uniq_cat_taunt_01",
+        "text": "Nobody locks Cat back inside a ransom cage!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_cat_taunt_02",
+        "text": "Stay back! Our front-liners hit harder than tower ballistas!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_taunt_03",
+        "text": "{enemy} won't collect a single cat off this squad!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_taunt_04",
+        "text": "Hey! Leave the unarmed field medic out of this!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_taunt_05",
+        "text": "Survived Dust King's Tower! {enemy} cannot scare us!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_taunt_06",
+        "text": "Hands off our people, kidnapper scum!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_cat_taunt_07",
+        "text": "Try getting past warriors while I patch 'em back up!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_taunt_08",
+        "text": "{enemy} picked on folks who storm bandit towers for fun!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_taunt_09",
+        "text": "Somebody block this brawler off the doctor!",
+        "stance": "Wary",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_cat_taunt_10",
+        "text": "Zero ransom, zero prisoners!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_cat_taunt_11",
+        "text": "Back off before my friends flatten you!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_cat_taunt_12",
+        "text": "Free folk don't kneel to bandits!",
+        "stance": "Accusing"
+      }
+    ],
+    "character.cat.combat.ally_down": [
+      {
+        "id": "uniq_cat_ad_01",
+        "text": "{subject} dropped! Screen me so I can drag and bandage {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_ad_02",
+        "text": "Keep your blades off {subject}! Medic coming through!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_cat_ad_03",
+        "text": "{subject} lost a limb! Standard kit coming to {subject} right now!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_cat_ad_04",
+        "text": "{subject}'s metal frame collapsed! Cover {subject} while I grab repair tools!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_cat_ad_05",
+        "text": "Hold their rush three seconds so I pull {subject} behind our line!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_ad_06",
+        "text": "Hang tight, {subject}! Cat's right here with fast wraps!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_cat_ad_07",
+        "text": "Nobody kidnaps or finishes {subject}! Block that gap!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_cat_ad_08",
+        "text": "Dragging {subject} to safety! Cover us!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_ad_09",
+        "text": "Stopping {subject}'s bleeding fast! Keep 'em off my back!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_cat_ad_10",
+        "text": "Stay awake, {subject}! Got you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.cat.intro.give": [
+      {
+        "id": "uniq_cat_int_g_01",
+        "text": "Hi there! Name's Cat! Rescued out of Dust King's Tower and loving open sky!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_int_g_02",
+        "text": "I'm Cat! Dedicated field medic, terrible dresser, happy talking to non-flies!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_int_g_03",
+        "text": "Cat here! Don't let bandits mistake you for rich nobles like happened to me!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_cat_int_g_04",
+        "text": "Hello! Call me Cat! Forty-grade medic hands and zero ransom value!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_int_g_05",
+        "text": "Name's Cat! Always glad meeting friendly faces outside cage bars!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_int_g_06",
+        "text": "I'm Cat! Squad doctor and enthusiastic appreciator of fresh air!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.cat.intro.reply": [
+      {
+        "id": "uniq_cat_int_r_01",
+        "text": "Wonderful meeting you, {listener}! Wear plain dusty clothes on bandit roads!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_int_r_02",
+        "text": "Cat! May your travels stay cage-free and healthy, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_int_r_03",
+        "text": "Great chatting with real people out here, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_int_r_04",
+        "text": "Steer wide around Dust King's Tower if you travel unarmed, {listener}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_int_r_05",
+        "text": "Safe sunny trails ahead, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_int_r_06",
+        "text": "Always remember a stocked medkit, {listener}! Nice meeting you!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.cat.any": [
+      {
+        "id": "uniq_cat_any_01",
+        "text": "Clouds, breeze, unlocked horizon. Still beats Dust King's cage every second.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_any_02",
+        "text": "Plain ragged clothes keep ransom bandits wonderfully uninterested.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_cat_any_03",
+        "text": "Medkits sorted by grade so zero seconds get wasted after fights.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_cat_any_04",
+        "text": "Wonder whatever happened to those cell flies... hope they flew outside too.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_cat_any_05",
+        "text": "Staying tucked sensibly behind our fighters with splints ready.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_cat_any_06",
+        "text": "Nothing beats marching free beside the people who picked your padlock.",
+        "stance": "Reassuring"
+      }
+    ]
+  }
+}

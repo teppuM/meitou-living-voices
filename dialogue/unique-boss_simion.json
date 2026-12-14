@@ -1,0 +1,947 @@
+{
+  "packId": "lv_unique_boss_simion",
+  "version": "0.8.0",
+  "properStarts": [
+    "Anti-Slavers",
+    "Boss",
+    "Empire",
+    "Fort",
+    "Heft",
+    "I",
+    "Kana",
+    "Longen",
+    "Simion",
+    "Sinkuun",
+    "Tengu",
+    "Tinfist",
+    "Uncle",
+    "United"
+  ],
+  "characterSets": [
+    {
+      "id": "boss_simion",
+      "recordIds": [
+        "65004-Dialogue.mod"
+      ],
+      "names": [
+        "Boss Simion",
+        "Uncle Simion",
+        "Simion"
+      ],
+      "exclusive": false
+    }
+  ],
+  "pools": {
+    "character.boss_simion.tavern.open": [
+      {
+        "id": "uniq_boss_simion_tav_o_01",
+        "text": "Empire lords outlawed starving, then taxed our last wheat! Damn right we rebelled!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_02",
+        "text": "Captains say Uncle Simion's got a mouth of dirt, yet nobody starves at my table!",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_03",
+        "text": "Want my respect? Go punch a fat noble off his mount or crack a slave cage!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_04",
+        "text": "Look at {town}: poor folks breaking backs while silk-coats hunt peasants for sport!",
+        "stance": "Accusing",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_05",
+        "text": "Sinkuun sits pinched between cannibals and skimmers, yet beats kneeling to Tengu!",
+        "stance": "Neutral",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_06",
+        "text": "Twenty thousand cats Heft slapped on my head! Come try feeding families on less!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_07",
+        "text": "Pass bread down the bench to whoever looks thinnest first. Fort Simion rule.",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_08",
+        "text": "Noble Hunters shoot farmers with crossbows for sport, then call US bandits!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_09",
+        "text": "Dry rocky dirt out here reminds me of every farm the Traders Guild seized.",
+        "stance": "Somber",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_10",
+        "text": "Guards in {town} smell hungry bellies like bloodhounds. Watch our thinner folks.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_11",
+        "text": "Night wind up north freezes bone, yet free fires burn warmer than slave pens.",
+        "stance": "Reassuring",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_12",
+        "text": "Dust chokes crops dead in one storm; Empire taxmen still demanded double.",
+        "stance": "Grumbling",
+        "when": {
+          "weather": "Dust"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_13",
+        "text": "Tinfist breaks the chains; Rebel Farmers feed the runaways once they're loose.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_tav_o_14",
+        "text": "You stood with hungry dirt-farmers instead of rich lords, {listener}. Won't forget it.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      }
+    ],
+    "character.boss_simion.tavern.reply": [
+      {
+        "id": "uniq_boss_simion_tav_r_01",
+        "text": "Plain honest dirt-sense right there, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_02",
+        "text": "Cut the fancy noble words and pass the rations even, {listener}.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_03",
+        "text": "Keep voices low indoors; bounty hunters sniff twenty-thousand-cat posters hard.",
+        "stance": "Wary",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_04",
+        "text": "Long as silk-wearing parasites bleed coin and pride, Uncle Simion's smiling.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_05",
+        "text": "Watch that ridge scrub; skimmers and samurai patrols both ambush small columns.",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_06",
+        "text": "Desperation turned decent farmers mean sometimes, yet our fight stays righteous.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_07",
+        "text": "Give working folk clean wells and zero slave lords, and watch towns thrive again.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_08",
+        "text": "You've got real spine backing the dispossessed, {listener}.",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_09",
+        "text": "Out in rough country, sharing water keeps everybody walking.",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_10",
+        "text": "Good enough plan. Let's get dirty hands moving.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_11",
+        "text": "Keep iron handy past this halt.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_tav_r_12",
+        "text": "Lead on, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.boss_simion.road.open": [
+      {
+        "id": "uniq_boss_simion_rd_o_01",
+        "text": "Walls of {town}. Hide my face from gate boards and watch how guards treat poor folk.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_02",
+        "text": "Someday honest farmers walk through {town} without paying bribes or dodging slavers.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_03",
+        "text": "Buy simple bread and bandages in {town}; skip noble luxury stalls.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_04",
+        "text": "Keep everyone fed entering {town}, {listener}. Samurai arrest malnourished drifters cold.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_05",
+        "text": "Hard hike, yet farmers haul ploughshares further than this on half rations.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_06",
+        "text": "Better country than Sinkuun's cannibal borders, long as Noble Hunters stay scarce.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_07",
+        "text": "Check everyone's boots and packs before resting; nobody falls behind hungry.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_08",
+        "text": "I'll take first watch on the rise. Old farm eyes spot movement early.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_09",
+        "text": "Dark halt. Keep firelight shielded behind earth banks.",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_10",
+        "text": "Split dried meat fair round the circle before sleeping.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_11",
+        "text": "Every road marched free spites Heft's tax collectors.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_rd_o_12",
+        "text": "Camp's solid. Rest weary backs.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.boss_simion.road.reply": [
+      {
+        "id": "uniq_boss_simion_rd_r_01",
+        "text": "Walking steady right beside you, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_rd_r_02",
+        "text": "Watching the dune crest for patrol banners, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_rd_r_03",
+        "text": "Load heavy grain sacks on my back; farmer shoulders remember work.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_rd_r_04",
+        "text": "Decent sheltered hollow for catching breath.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_rd_r_05",
+        "text": "Give word when everybody's rested, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_rd_r_06",
+        "text": "Moving together.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.boss_simion.afterbattle.open": [
+      {
+        "id": "uniq_boss_simion_ab_o_01",
+        "text": "Dirt-farmers bite back hard with real steel! {enemy} learned that flat!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_02",
+        "text": "If {enemy} rode for nobles or slavers, strip every crumb and feed hungry mouths!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_03",
+        "text": "Everybody still upright?! Count heads before touching loot!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_04",
+        "text": "Twenty-thousand-cat rebel boss doesn't drop easy! {enemy} found out!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_05",
+        "text": "Take rations, boots, and medkits off {enemy}; poor folk waste zero usable kit.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_06",
+        "text": "You stood shoulder-to-shoulder like real kin against {enemy}, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_07",
+        "text": "Post lookouts quick! Gunfire and clashing iron bring garrison hounds!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_08",
+        "text": "Wish we only swung hoes on quiet farms, yet {enemy} forced cold iron.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_09",
+        "text": "Patch every bleeder fast! Farm kids don't die in sand on Uncle Simion's watch!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_10",
+        "text": "{enemy} expected starving pushovers and met Fort Simion grit!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_11",
+        "text": "Check downed stragglers from {enemy} before turning backs.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_ab_o_12",
+        "text": "Clean scrap. Everybody eats full shares.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.boss_simion.afterbattle.reply": [
+      {
+        "id": "uniq_boss_simion_ab_r_01",
+        "text": "Stood our ground and kept our people whole, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_ab_r_02",
+        "text": "Caught rough iron, yet starved through worse winters in Sinkuun.",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_ab_r_03",
+        "text": "Watching the low approach while you strip {enemy}, {listener}.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_ab_r_04",
+        "text": "Hard honest swinging out there, {listener}. Proud standing beside you.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_ab_r_05",
+        "text": "{enemy} folded once bullies met organized farmers.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_ab_r_06",
+        "text": "Pack their food pouches first and clear out.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_ab_r_07",
+        "text": "Survivors patched and accounted for.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_ab_r_08",
+        "text": "Onward when ready, {listener}.",
+        "stance": "Neutral"
+      }
+    ],
+    "character.boss_simion.patching.open": [
+      {
+        "id": "uniq_boss_simion_pat_o_01",
+        "text": "Wrap it rough and snug, {listener}. Farm calluses and scar tissue get along fine.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_pat_o_02",
+        "text": "Curse it, stings fierce! Tie that knot tight and spare me sweet talk!",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "uniq_boss_simion_pat_o_03",
+        "text": "Thanks, {listener}. Rebels survive strictly by patching each other up.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_pat_o_04",
+        "text": "Save extra gauze for the younger kids once this gash closes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_pat_o_05",
+        "text": "Keep someone watching the ridge while you play doctor, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_pat_o_06",
+        "text": "Better taking steel myself than watching another smallholder cut down.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_pat_o_07",
+        "text": "Firm honest hands, {listener}. Good field work.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_pat_o_08",
+        "text": "Twenty thousand cats stays uncollected while clean linen holds!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_pat_o_09",
+        "text": "Arm bends fine. Hand me my sword.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_pat_o_10",
+        "text": "Obliged, {listener}. Back on watch.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.boss_simion.patching.reply": [
+      {
+        "id": "uniq_boss_simion_pat_r_01",
+        "text": "Hold still, {listener}. Uncle Simion's patched plenty of busted farmhands!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_pat_r_02",
+        "text": "Wrenching your dented iron plate straight, {listener}. Just like mending broken ploughs!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_pat_r_03",
+        "text": "Grit your teeth and stay with me, {listener}! Not losing good folk in the sand!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_pat_r_04",
+        "text": "Bolts clamped tight on your frame, {listener}. Tough metal like Tinfist's!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_pat_r_05",
+        "text": "Easy breaths, {listener}. Mouth of dirt maybe, yet gentle enough with gauze.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_pat_r_06",
+        "text": "Joint sealed solid again, {listener}. Stand steady.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_pat_r_07",
+        "text": "Nobody gets abandoned bleeding out in Rebel Farmer company, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_pat_r_08",
+        "text": "Tight clean wrap that won't slip walking.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_pat_r_09",
+        "text": "Sit quiet five breaths, then test your legs.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_pat_r_10",
+        "text": "Patched and standing, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.boss_simion.grief.open": [
+      {
+        "id": "uniq_boss_simion_grf_o_01",
+        "text": "Damn these cruel sands and damn the lords who drove us out here... poor {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_grf_o_02",
+        "text": "Watched too many hungry kids and brave captains buried in Sinkuun before {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_grf_o_03",
+        "text": "{dead} fought so ordinary folk might eat free bread someday.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_grf_o_04",
+        "text": "Mouth full of curses, chest heavy as lead without {dead} here.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_grf_o_05",
+        "text": "When those slave farms turn back into free villages, {dead}'s name lives there.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_grf_o_06",
+        "text": "Rest free of taxes, hunger, and chains, {dead}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.boss_simion.grief.reply": [
+      {
+        "id": "uniq_boss_simion_grf_r_01",
+        "text": "Hurts bitter deep, {listener}. {dead} had real gold in their chest.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_grf_r_02",
+        "text": "Hold each other closer now, {listener}; despair hands victory to Heft after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_grf_r_03",
+        "text": "Watch your guard tight, {listener}. Can't stomach burying another comrade after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_grf_r_04",
+        "text": "{dead} stood for underdogs right to the end.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_grf_r_05",
+        "text": "Dig {dead} a clean deep resting spot safe from cannibals and beasts.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_boss_simion_grf_r_06",
+        "text": "We finish the harvest {dead} fought for, {listener}.",
+        "stance": "Somber"
+      }
+    ],
+    "character.boss_simion.crime.open": [
+      {
+        "id": "uniq_boss_simion_crm_o_01",
+        "text": "Punching a pampered noble?! HAH! Best sight in the Great Desert! Watch his samurai!",
+        "stance": "Bragging",
+        "when": {
+          "crime": "AttackingNoble"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_o_02",
+        "text": "Smashing prisoner locks?! Every freed captive weakens Tengu's grip! Guard the door!",
+        "stance": "Reassuring",
+        "when": {
+          "crime": "FreeingPrisoners"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_o_03",
+        "text": "Slaver shackles!! Filthiest scum breathing! Drop those irons or eat dirt!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_o_04",
+        "text": "Taking grain from fat guild stores feeds hungry mouths; robbing poor stalls disgusts me!",
+        "stance": "Wary",
+        "when": {
+          "crime": "Stealing",
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_o_05",
+        "text": "Careful in {town}, {listener}! Samurai slaughter whole alleys when {crime} trips alarms!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_o_06",
+        "text": "Hold right there! Keep predatory trouble over {crime} off decent folk!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_o_07",
+        "text": "Twenty thousand cats sits on my head already; loud heat over {crime} draws armies!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_o_08",
+        "text": "Guard whistles blowing over {crime}, {listener}! Break for open sand fast!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.boss_simion.crime.reply": [
+      {
+        "id": "uniq_boss_simion_crm_r_01",
+        "text": "Out the back gate quick, {listener}! Empire dungeons starve rebels slow over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_r_02",
+        "text": "Keep thin comrades moving middle-rank while we clear heat from {crime}!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_r_03",
+        "text": "Clear off with your ugly trouble over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_r_04",
+        "text": "If samurai corner us over {crime}, swing hard and punch straight out!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_crm_r_05",
+        "text": "Melt into the poor quarter where folks hate police anyway!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_crm_r_06",
+        "text": "Keep moving till desert scrub covers us!",
+        "stance": "Wary"
+      }
+    ],
+    "character.boss_simion.combat.taunt": [
+      {
+        "id": "uniq_boss_simion_taunt_01",
+        "text": "Starving farmers forged real iron! Come choke on it!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_02",
+        "text": "Tell Tengu that Uncle Simion sends cold steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_03",
+        "text": "{enemy} preyed on hungry folk until farmers swung back!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_04",
+        "text": "Go hunt nobles in hell, parasites!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_05",
+        "text": "Twenty-thousand-cat bounty and you brought weak stomachs?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_06",
+        "text": "{enemy} will break against Sinkuun grit!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_07",
+        "text": "Every swing pays back stolen farms and chained families!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_08",
+        "text": "No taxes! No collars! Just cold iron!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_09",
+        "text": "{enemy} bled just like overfed samurai!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_10",
+        "text": "Stand together and cut these bullies down!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_11",
+        "text": "Hands off free working folk!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_taunt_12",
+        "text": "For the rebels!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.boss_simion.combat.ally_down": [
+      {
+        "id": "uniq_boss_simion_ad_01",
+        "text": "{subject} went down! Nobody cages {subject}! Form wall around 'em!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_ad_02",
+        "text": "Back off {subject}, you bastards! Fight Simion!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_ad_03",
+        "text": "{subject} lost a limb! Bandages on {subject} fast while I hold 'em!",
+        "stance": "Wary",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_ad_04",
+        "text": "{subject}'s iron frame dropped! Shield {subject} for repairs!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_boss_simion_ad_05",
+        "text": "Rebels leave zero kin for slavers! Rally on {subject}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_ad_06",
+        "text": "Hang on, {subject}! Uncle Simion's coming with wraps!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_ad_07",
+        "text": "Touch {subject} and lose your skull!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_boss_simion_ad_08",
+        "text": "Drag {subject} behind our shields quick!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_ad_09",
+        "text": "Staunch {subject}'s bleeding fast! Block their rush!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_boss_simion_ad_10",
+        "text": "Stay breathing with us, {subject}!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.boss_simion.intro.give": [
+      {
+        "id": "uniq_boss_simion_int_g_01",
+        "text": "Boss Simion of the Rebel Farmers. Long as you don't kiss noble boots, speak plain.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_int_g_02",
+        "text": "Name's Simion. 'Uncle Simion' to hungry folks tired of Empire whips and taxes.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_int_g_03",
+        "text": "I'm Boss Simion out of Sinkuun. Go punch a noble if you want fast friendship.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_int_g_04",
+        "text": "Simion. Rough tongue, honest bread, zero patience for slavers.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_int_g_05",
+        "text": "Call me Boss Simion. Fighting so starving never counts as a crime again.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_int_g_06",
+        "text": "Simion here. Friend to underdogs, nightmare to Guild taxmen.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.boss_simion.intro.reply": [
+      {
+        "id": "uniq_boss_simion_int_r_01",
+        "text": "Simion. Share spare bread when you see hungry drifters out there, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_int_r_02",
+        "text": "Decent eyes on you, {listener}. Keep clear of Noble Hunter crossbows.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_int_r_03",
+        "text": "If you ever ride with Tinfist, {listener}, Fort Simion's fire stays open to you.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_int_r_04",
+        "text": "Never sell desperate peasants for cheap Empire bounties, {listener}.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_int_r_05",
+        "text": "Good meeting straight company off noble payrolls, {listener}.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_int_r_06",
+        "text": "Walk free and well-fed, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.boss_simion.any": [
+      {
+        "id": "uniq_boss_simion_any_01",
+        "text": "Mouth full of dirt, hands full of calluses, fighting for free grain.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_boss_simion_any_02",
+        "text": "Someday Port North's pits turn back into honest farm villages.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_any_03",
+        "text": "Checking our thinner travelers' pace and water flasks.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_boss_simion_any_04",
+        "text": "Sinkuun taught hard survival between cannibals and samurai.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_boss_simion_any_05",
+        "text": "Every fat noble toppled lets ten farm families breathe.",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_boss_simion_any_06",
+        "text": "Eyes sharp along the dunes for manhunters.",
+        "stance": "Wary"
+      }
+    ]
+  }
+}

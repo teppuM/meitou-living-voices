@@ -1,0 +1,981 @@
+{
+  "packId": "lv_unique_beep",
+  "version": "0.8.0",
+  "properStarts": [
+    "Agnu",
+    "Beep",
+    "Cyber-Beep",
+    "Hive",
+    "I",
+    "Mongrel",
+    "Okran",
+    "Shek",
+    "Skeleton",
+    "Skeletons"
+  ],
+  "characterSets": [
+    {
+      "id": "beep",
+      "recordIds": [
+        "57390-rebirth.mod"
+      ],
+      "names": [
+        "Beep"
+      ],
+      "exclusive": true
+    }
+  ],
+  "pools": {
+    "character.beep.tavern.open": [
+      {
+        "id": "uniq_beep_tav_o_01",
+        "text": "Beep!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_beep_tav_o_02",
+        "text": "Beep is training hard! Soon Beep will be the strongest swordsman!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_tav_o_03",
+        "text": "Nobody in {town} threw rocks at Beep! Better than the Hive already!",
+        "stance": "Reassuring",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_beep_tav_o_04",
+        "text": "Beep still doesn't understand why people trade shiny round cats for food.",
+        "stance": "Neutral",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_beep_tav_o_05",
+        "text": "Bench is nice! Even mighty warriors like Beep must rest their legs!",
+        "stance": "Reassuring",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_beep_tav_o_06",
+        "text": "Cyber-Beep's metal limb gleams! Beep is half Skeleton now! Bzzt!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_tav_o_07",
+        "text": "Cyber-Beep and Agnu are practically twin Skeletons now!",
+        "stance": "Reassuring",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_tav_o_08",
+        "text": "Beep likes travelling with {listener}. Nobody calls Beep defective here.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "uniq_beep_tav_o_09",
+        "text": "Too much fog back in Mongrel. Beep prefers open sky with friends!",
+        "stance": "Reassuring",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_beep_tav_o_10",
+        "text": "Did {listener} hear something in the scrub?! Beep... isn't scared! Beep!",
+        "stance": "Wary",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_beep_tav_o_11",
+        "text": "Beep barely needs food, so {listener} can eat the bigger share!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_tav_o_12",
+        "text": "Are there famous swordsmen in this bar? Beep wants to study their stance!",
+        "stance": "Neutral",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_beep_tav_o_13",
+        "text": "Dark out here. Good thing Beep's warrior eyes never blink! ...Beep!",
+        "stance": "Wary",
+        "when": {
+          "night": true,
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_beep_tav_o_14",
+        "text": "Acid rain doesn't bother Hivers! Beep will stand guard!",
+        "stance": "Bragging",
+        "when": {
+          "weather": "Acid"
+        }
+      }
+    ],
+    "character.beep.tavern.reply": [
+      {
+        "id": "uniq_beep_tav_r_01",
+        "text": "Beep agrees completely!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_tav_r_02",
+        "text": "Beep! Tell Beep everything, {listener}!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_beep_tav_r_03",
+        "text": "Watch how fast Beep learns, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_tav_r_04",
+        "text": "Cyber-Beep's iron strength backs you up, {listener}! Bzzt!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_tav_r_05",
+        "text": "Wait, does that make us stronger warriors? Tell Beep more!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_beep_tav_r_06",
+        "text": "Beep will remember that wisdom forever, {listener}!",
+        "stance": "Reassuring",
+        "when": {
+          "respect": "High"
+        }
+      },
+      {
+        "id": "uniq_beep_tav_r_07",
+        "text": "Nothing scares the mighty Beep! ...Except maybe fogmen. A little.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_tav_r_08",
+        "text": "If trouble starts in here, Beep will protect the table!",
+        "stance": "Bragging",
+        "when": {
+          "indoors": true
+        }
+      },
+      {
+        "id": "uniq_beep_tav_r_09",
+        "text": "Beep doesn't need wages! Travelling with real warriors is enough!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_tav_r_10",
+        "text": "Agnu would roar in agreement right now! Beep can tell!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_tav_r_11",
+        "text": "Beep's sword grip gets firmer every march!",
+        "stance": "Bragging",
+        "when": {
+          "inSettlement": false
+        }
+      },
+      {
+        "id": "uniq_beep_tav_r_12",
+        "text": "Yes! Onward to glory and swordsmanship!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.beep.road.open": [
+      {
+        "id": "uniq_beep_rd_o_01",
+        "text": "Beep sees {town}! Do they know Beep's famous name here yet?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_rd_o_02",
+        "text": "Walls of {town}! Much nicer gates than foggy Mongrel!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_rd_o_03",
+        "text": "We marched into {town} like real adventurers! Beep!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_rd_o_04",
+        "text": "Careful at {town}'s gate, {listener}. Guards stare funny at Hiveless.",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_rd_o_05",
+        "text": "Beep made the whole march without falling behind once!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_rd_o_06",
+        "text": "Cyber-Beep's robot limb never gets tired on long roads! Bzzt!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_rd_o_07",
+        "text": "We arrived! Should Beep practice sword swings or stand lookout?!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_rd_o_08",
+        "text": "Long trail finished! Beep's legs feel tougher already!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_rd_o_09",
+        "text": "Nobody got eaten on the road! Great victory for Beep's squad!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_rd_o_10",
+        "text": "Beep will check behind the rocks so nothing sneaks up on our halt!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_rd_o_11",
+        "text": "Dark arrival! Don't worry, {listener}, Beep hears every footstep!",
+        "stance": "Wary",
+        "when": {
+          "night": true
+        }
+      },
+      {
+        "id": "uniq_beep_rd_o_12",
+        "text": "Halt reached! Even legendary warriors pause to check medkits!",
+        "stance": "Neutral"
+      }
+    ],
+    "character.beep.road.reply": [
+      {
+        "id": "uniq_beep_rd_r_01",
+        "text": "Beep is right behind you, {listener}!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_rd_r_02",
+        "text": "Beep will guard the packs while everyone catches breath!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_rd_r_03",
+        "text": "Quiet and careful past the watch. Beep knows stealth! ...Beep!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_beep_rd_r_04",
+        "text": "Cyber-Beep marches in clean formation!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_rd_r_05",
+        "text": "Another road conquered by Beep and company!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_rd_r_06",
+        "text": "Tell Beep which task comes first!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.beep.afterbattle.open": [
+      {
+        "id": "uniq_beep_ab_o_01",
+        "text": "Beep won! Did everybody see Beep's mighty sword swing?!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_ab_o_02",
+        "text": "{enemy} crumbled before the invincible Beep!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_ab_o_03",
+        "text": "Cyber-Beep crushed {enemy} with unstoppable machine power! Bzzt!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_ab_o_04",
+        "text": "Beep... Beep is still in one piece! Beep!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_ab_o_05",
+        "text": "Nobody calls Beep defective after watching {enemy} drop like that!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_ab_o_06",
+        "text": "Are you hurt, {listener}?! Beep still has his first aid kit ready!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_ab_o_07",
+        "text": "{enemy} picked a fight with the wrong Hiver!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_ab_o_08",
+        "text": "That parry worked! Beep gets closer to strongest warrior!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_ab_o_09",
+        "text": "Careful! Make sure {enemy} won't crawl back up behind us!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_ab_o_10",
+        "text": "Beep's hands are shaking from pure warrior power! Definitely not fear!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_ab_o_11",
+        "text": "Watch the ridge, {listener}, in case {enemy} brought more bullies!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_ab_o_12",
+        "text": "Victory! Beep protected his friends!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.beep.afterbattle.reply": [
+      {
+        "id": "uniq_beep_ab_r_01",
+        "text": "Beep! Still standing and victorious!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_ab_r_02",
+        "text": "Nothing stops Beep's squad when we fight together!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_ab_r_03",
+        "text": "Beep is checking all our friends for cuts right now!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_ab_r_04",
+        "text": "Cyber-Beep barely took a scratch! Superior metal! Bzzt!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_ab_r_05",
+        "text": "Watching the bushes so {enemy} can't surprise us!",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        }
+      },
+      {
+        "id": "uniq_beep_ab_r_06",
+        "text": "You fought amazingly out there, {listener}! Teach Beep that move!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_ab_r_07",
+        "text": "Beep took a hit and kept swinging anyway! Real toughness!",
+        "stance": "Bragging",
+        "when": {
+          "wounded": true
+        }
+      },
+      {
+        "id": "uniq_beep_ab_r_08",
+        "text": "{enemy} learned to fear Beep's blade!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_ab_r_09",
+        "text": "Beep will help carry whatever salvage we need!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_ab_r_10",
+        "text": "Stronger after every single battle!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.beep.patching.open": [
+      {
+        "id": "uniq_beep_pat_o_01",
+        "text": "BEEP! Careful, that spot stings!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_pat_o_02",
+        "text": "Ow! Beep leaked a little blood, nothing serious for a great warrior!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_pat_o_03",
+        "text": "Thank you, {listener}! Beep doesn't have very much blood to spare!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_pat_o_04",
+        "text": "Wrap Beep tight so Beep can return to sword training!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_pat_o_05",
+        "text": "Cyber-Beep's flesh parts still need bandages! Metal parts held great!",
+        "stance": "Reassuring",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_pat_o_06",
+        "text": "Beep didn't cry! That sound was just a tactical 'Beep!'",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_pat_o_07",
+        "text": "If a limb falls off, Beep gets another cool robot limb like Agnu, right?!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_beep_pat_o_08",
+        "text": "Gentle with the wraps, {listener}... Beep!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_pat_o_09",
+        "text": "Scars prove Beep isn't weak anymore!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_pat_o_10",
+        "text": "Thanks for not leaving Beep behind in the dirt, {listener}.",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.beep.patching.reply": [
+      {
+        "id": "uniq_beep_pat_r_01",
+        "text": "Hold still, {listener}! Beep kept his first aid kit just for friends!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_beep_pat_r_02",
+        "text": "Beep is repairing {listener}'s metal body! Just like patching Agnu!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_beep_pat_r_03",
+        "text": "Don't bleed out, {listener}! Beep is wrapping as fast as Beep can!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_beep_pat_r_04",
+        "text": "Tightening {listener}'s bolts snug! Skeletons are so tough!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_beep_pat_r_05",
+        "text": "There! Mighty medic Beep saved the patient!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_pat_r_06",
+        "text": "Cyber-Beep understands machine repairs intimately! Hold steady, {listener}!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true,
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_beep_pat_r_07",
+        "text": "Stay awake, {listener}! Beep needs his comrades standing!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_pat_r_08",
+        "text": "Clean bandage knot! Beep practiced on rags back in Mongrel!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_beep_pat_r_09",
+        "text": "No dying allowed while Beep holds the medkit!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_pat_r_10",
+        "text": "All mended, {listener}! Beep!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.beep.grief.open": [
+      {
+        "id": "uniq_beep_grf_o_01",
+        "text": "...Beep? Why isn't {dead} waking up?",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_beep_grf_o_02",
+        "text": "{dead} never treated Beep like trash. Beep misses {dead} terribly.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_beep_grf_o_03",
+        "text": "Beep swore to become strong enough to save everyone... sorry, {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_beep_grf_o_04",
+        "text": "No beeping right now. Chest hurts thinking about {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_beep_grf_o_05",
+        "text": "Beep will become twice as strong so nobody falls like {dead} again.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_beep_grf_o_06",
+        "text": "{dead} walked beside Beep as true kin. Beep won't ever forget.",
+        "stance": "Somber"
+      }
+    ],
+    "character.beep.grief.reply": [
+      {
+        "id": "uniq_beep_grf_r_01",
+        "text": "Beep misses {dead} too, {listener}...",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_beep_grf_r_02",
+        "text": "Stay close to Beep, {listener}. Can't lose anyone else after {dead}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_beep_grf_r_03",
+        "text": "{dead} fought bravely. Beep will carry {dead}'s courage forward.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_beep_grf_r_04",
+        "text": "Even Cyber-Beep feels heavy inside without {dead} here.",
+        "stance": "Somber",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_grf_r_05",
+        "text": "We protect each other extra fierce for {dead} now, {listener}.",
+        "stance": "Somber"
+      },
+      {
+        "id": "uniq_beep_grf_r_06",
+        "text": "Quiet march for {dead}...",
+        "stance": "Somber"
+      }
+    ],
+    "character.beep.crime.open": [
+      {
+        "id": "uniq_beep_crm_o_01",
+        "text": "Beep! Put that back! Honourable warriors don't steal!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Stealing"
+        }
+      },
+      {
+        "id": "uniq_beep_crm_o_02",
+        "text": "Stop swinging that weapon! Put the blade down right now!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Violence"
+        }
+      },
+      {
+        "id": "uniq_beep_crm_o_03",
+        "text": "Drop those slaver chains! Nobody cages people around Beep!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Enslaving"
+        }
+      },
+      {
+        "id": "uniq_beep_crm_o_04",
+        "text": "Put that person down! Kidnapping isn't warrior behaviour!",
+        "stance": "Accusing",
+        "when": {
+          "crime": "Kidnapping"
+        }
+      },
+      {
+        "id": "uniq_beep_crm_o_05",
+        "text": "Beep! That's {crime} right in front of everybody!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_beep_crm_o_06",
+        "text": "Careful, {listener}! Guards in {town} lock people in cages for {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true,
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_beep_crm_o_07",
+        "text": "Stop right there! Mighty Beep won't let {crime} slide!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_beep_crm_o_08",
+        "text": "Why risk {crime}, {listener}?! Now patrols are staring at us! Beep!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      }
+    ],
+    "character.beep.crime.reply": [
+      {
+        "id": "uniq_beep_crm_r_01",
+        "text": "Beep!! Guards are looking! Walk normal, {listener}, walk normal!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_beep_crm_r_02",
+        "text": "Beep didn't mean trouble! Please don't cage Beep!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_crm_r_03",
+        "text": "Let's slip away fast before harpoons start flying over {crime}!",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
+      },
+      {
+        "id": "uniq_beep_crm_r_04",
+        "text": "Beep doesn't even know what laws cost, just don't get us arrested!",
+        "stance": "Wary",
+        "when": {
+          "factionRel": "allied"
+        }
+      },
+      {
+        "id": "uniq_beep_crm_r_05",
+        "text": "Stay back from Beep's squad with trouble over {crime}!",
+        "stance": "Accusing",
+        "when": {
+          "factionRel": "neutral,hostile"
+        }
+      },
+      {
+        "id": "uniq_beep_crm_r_06",
+        "text": "Act natural... BEEP! Sorry, nervous beep!",
+        "stance": "Wary"
+      }
+    ],
+    "character.beep.combat.taunt": [
+      {
+        "id": "uniq_beep_taunt_01",
+        "text": "BEEP! Taste Beep's steel!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_taunt_02",
+        "text": "Beep is the strongest warrior! Fear Beep's blade!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_taunt_03",
+        "text": "Cyber-Beep is unstoppable! Bzzt! BEEP!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_taunt_04",
+        "text": "You can't defeat Cyber-Beep's superior machine limbs!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_taunt_05",
+        "text": "{enemy} will tremble at the name of Beep!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_taunt_06",
+        "text": "No mercy for bullies who attack Beep's squad!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_beep_taunt_07",
+        "text": "Witness Beep's legendary sword technique!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_taunt_08",
+        "text": "{enemy} picked a fight with the mightiest Hiver alive!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_taunt_09",
+        "text": "Flee while you can! Beep shows zero fear!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_taunt_10",
+        "text": "Take that! And that! BEEP!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_taunt_11",
+        "text": "Did {enemy} think Beep was still weak?! Never again!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_taunt_12",
+        "text": "Strongest warrior coming through!",
+        "stance": "Bragging"
+      }
+    ],
+    "character.beep.combat.ally_down": [
+      {
+        "id": "uniq_beep_ad_01",
+        "text": "BEEP! {subject} went down! Protect {subject}!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_ad_02",
+        "text": "Get away from {subject}! Fight Beep instead!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_beep_ad_03",
+        "text": "No! Nobody touches {subject} while Beep still stands!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_beep_ad_04",
+        "text": "{subject} lost a limb! Hold on, {subject}, robot limbs make us stronger!",
+        "stance": "Reassuring",
+        "when": {
+          "subjectLostLimb": true,
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_beep_ad_05",
+        "text": "{subject}'s metal frame is damaged! Shield {subject} fast!",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "uniq_beep_ad_06",
+        "text": "Beep is coming with bandages for {subject}!",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "uniq_beep_ad_07",
+        "text": "Cyber-Beep will avenge {subject} right here!",
+        "stance": "Accusing",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_ad_08",
+        "text": "Hold the line over {subject}! Don't let 'em drag {subject} off!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_ad_09",
+        "text": "{subject} fell! Beep's fury is unleashed! BEEP!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "uniq_beep_ad_10",
+        "text": "Cover {subject} until medics reach 'em!",
+        "stance": "Wary"
+      }
+    ],
+    "character.beep.intro.give": [
+      {
+        "id": "uniq_beep_int_g_01",
+        "text": "Beep! Hello there, stranger!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_beep_int_g_02",
+        "text": "Hello! Beep is Beep, future strongest warrior in the world!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_int_g_03",
+        "text": "Greetings! You stand before Cyber-Beep, mighty warrior! Bzzt!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_int_g_04",
+        "text": "Beep's name is Beep! Glad to meet someone who doesn't chase Beep away!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_int_g_05",
+        "text": "Beep was exiled from the Hive, now travelling with real warriors!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_int_g_06",
+        "text": "Beep greets you peacefully, traveler!",
+        "stance": "Reassuring"
+      }
+    ],
+    "character.beep.intro.reply": [
+      {
+        "id": "uniq_beep_int_r_01",
+        "text": "Nice meeting you, {listener}! Beep is Beep!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_int_r_02",
+        "text": "Beep! Remember the name Beep when stories get told, {listener}!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_int_r_03",
+        "text": "Cyber-Beep salutes you, {listener}! Bzzt!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_int_r_04",
+        "text": "Glad you're friendly, {listener}! Safe roads from Beep!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_int_r_05",
+        "text": "Beep will remember {listener}'s name!",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_int_r_06",
+        "text": "Beep! Safe roads ahead, {listener}!",
+        "stance": "Neutral"
+      }
+    ],
+    "character.beep.any": [
+      {
+        "id": "uniq_beep_any_01",
+        "text": "...Beep! Just staying alert!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "uniq_beep_any_02",
+        "text": "Every step makes Beep a stronger warrior!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "uniq_beep_any_03",
+        "text": "Cyber-Beep's servos hum with supreme power! Bzzt!",
+        "stance": "Bragging",
+        "when": {
+          "prosthetic": true
+        }
+      },
+      {
+        "id": "uniq_beep_any_04",
+        "text": "Beep is glad he left Mongrel with real comrades.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "uniq_beep_any_05",
+        "text": "Keeping watch sharp! Nothing sneaks past Beep!",
+        "stance": "Wary"
+      },
+      {
+        "id": "uniq_beep_any_06",
+        "text": "Beep wonders what adventure waits past the next ridge!",
+        "stance": "Neutral"
+      }
+    ]
+  }
+}
