@@ -408,6 +408,33 @@ public sealed partial class LivingVoicesSystem :
     {
         if (_migrationScanned) return;
         _migrationScanned = true;
+
+        // Prune any legacy bonds involving loaded unnamed generic NPCs (saved prior to 0.8.0's bond gate).
+        var table = world.Characters;
+        var unnamedLoaded = new HashSet<ulong>();
+        for (int i = 0; i < table.Next.Length; i++)
+        {
+            if (table.Cold(i) is not { LastingId.IsNone: false } c) continue;
+            if (SquadRegistry.IsAnimal(c) || !IsNamedIndividual(c))
+            {
+                unnamedLoaded.Add(c.LastingId.Value);
+                _knownNames.Remove(c.LastingId.Value);
+            }
+        }
+        if (unnamedLoaded.Count > 0 && _bonds.Count > 0)
+        {
+            var dropBonds = new List<(ulong, ulong)>();
+            foreach (var key in _bonds.Keys)
+                if (unnamedLoaded.Contains(key.Observer) || unnamedLoaded.Contains(key.Target))
+                    dropBonds.Add(key);
+            if (dropBonds.Count > 0)
+            {
+                for (int i = 0; i < dropBonds.Count; i++) _bonds.Remove(dropBonds[i]);
+                _dirty = true;
+                Log($"Pruned {dropBonds.Count} legacy bond(s) involving unnamed NPCs.");
+            }
+        }
+
         if (_presetRevision >= CurrentPresetRevision)
         {
             _pendingMigration = null;
@@ -416,7 +443,6 @@ public sealed partial class LivingVoicesSystem :
 
         int silentCount = 0;
         var presetNames = new List<string>();
-        var table = world.Characters;
         foreach (var (lid, prof) in _profiles)
         {
             var cid = world.LastingIds.Find(new LastingId(lid));
@@ -1840,20 +1866,25 @@ public sealed partial class LivingVoicesSystem :
         var byChar = new Dictionary<CharacterId, CharacterProfileView>();
         var byLid = new Dictionary<ulong, CharacterProfileView>();
         var names = new Dictionary<ulong, string>();
+        var namedNames = new Dictionary<ulong, string>();
         var table = world.Characters;
 
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (table.Cold(i) is not { LastingId.IsNone: false } c || string.IsNullOrWhiteSpace(c.Name)) continue;
             names[c.LastingId.Value] = c.Name;
-            if (IsNamedIndividual(c)) _knownNames[c.LastingId.Value] = c.Name;
+            if (!SquadRegistry.IsAnimal(c) && IsNamedIndividual(c))
+            {
+                namedNames[c.LastingId.Value] = c.Name;
+                _knownNames[c.LastingId.Value] = c.Name;
+            }
         }
 
-        // Index bonds per observer for fast view construction, omitting unnamed/despawned ghosts with no known name.
+        // Index bonds per observer for fast view construction, omitting unnamed NPCs and despawned ghosts with no known name.
         var bondsByObserver = new Dictionary<ulong, List<BondView>>();
         foreach (var ((obs, tgt), bond) in _bonds)
         {
-            string? tgtName = names.TryGetValue(tgt, out var n) ? n
+            string? tgtName = namedNames.TryGetValue(tgt, out var n) ? n
                 : (_knownNames.TryGetValue(tgt, out var kn) ? kn : null);
             if (string.IsNullOrWhiteSpace(tgtName)) continue;
             if (!bondsByObserver.TryGetValue(obs, out var list)) bondsByObserver[obs] = list = [];

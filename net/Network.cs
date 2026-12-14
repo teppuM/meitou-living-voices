@@ -46,7 +46,8 @@ internal static class LivingVoicesNet
         {
             if (extras[i] is not LivingVoicesView view) continue;
             if (!view.Remote) return; // this machine's own world published it, and its system set the view already
-            Take(view, view, faction, "the snapshot's extras");
+            var shown = snapshot.Viewer.SeatId == 0 || view.PendingMigration is null ? view : view with { PendingMigration = null };
+            Take(shown, view, faction, "the snapshot's extras");
             return;
         }
         // The engine documents filling a replica's Extras from the blobs, but does not do it yet (its Decode has no caller), so
@@ -69,7 +70,8 @@ internal static class LivingVoicesNet
                 s_lastPicked = blob.Payload;
                 return;
             }
-            Take(decoded, blob.Payload, faction, "the snapshot's mod blobs");
+            var shownBlob = snapshot.Viewer.SeatId == 0 || decoded.PendingMigration is null ? decoded : decoded with { PendingMigration = null };
+            Take(shownBlob, blob.Payload, faction, "the snapshot's mod blobs");
             return;
         }
         // A joined game (no world of its own running the mod) that has seen no view for a while says what its snapshots hold.
@@ -249,7 +251,7 @@ internal static class LivingVoicesNet
     /// </summary>
     internal sealed class ViewCodec : ISnapshotExtraCodec<LivingVoicesView>
     {
-        const byte Format = 2;
+        const byte Format = 3;
         LivingVoicesView? _lastView;
         byte[]? _lastBytes;
         int _largestLogged;
@@ -333,6 +335,17 @@ internal static class LivingVoicesNet
                 w.Write(e.Trace ?? "");
                 w.Write(e.Faction);
             }
+            if (view.PendingMigration is { } mig)
+            {
+                w.Write(true);
+                w.Write(mig.SilentRaceCount);
+                w.Write(mig.PresetNames.Count);
+                foreach (string pn in mig.PresetNames) w.Write(pn ?? "");
+            }
+            else
+            {
+                w.Write(false);
+            }
         }
 
         public LivingVoicesView Read(BinaryReader reader)
@@ -403,7 +416,16 @@ internal static class LivingVoicesNet
                 int faction = r.ReadInt32();
                 log.Add(new ChatterLogEntry(hours, speaker, voice, mood, listener, topic, text, trace, faction));
             }
-            return new LivingVoicesView(byChar, byLid, log, profileCount, bondCount) { Remote = true };
+            MigrationPromptView? pendingMigration = null;
+            if (r.ReadBoolean())
+            {
+                int silentCount = r.ReadInt32();
+                int pnCount = r.ReadInt32();
+                var pnList = new List<string>(pnCount);
+                for (int i = 0; i < pnCount; i++) pnList.Add(r.ReadString());
+                pendingMigration = new MigrationPromptView(silentCount, pnList);
+            }
+            return new LivingVoicesView(byChar, byLid, log, profileCount, bondCount, pendingMigration) { Remote = true };
         }
     }
 }
