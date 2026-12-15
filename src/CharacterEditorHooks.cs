@@ -32,9 +32,12 @@ internal static class CharacterEditorHooks
     public const string KeyTrait3 = "trait_3";
     public const string KeyRank = "rank";
 
+    public const string AutoId = "auto";
+    public const string NoneId = "none";
+
     static readonly LookChoice[] BasePersonalityChoices =
     [
-        new("", "Auto") { Description = "Roll Kenshi's base personality naturally from the character or faction." },
+        new(AutoId, "Auto") { Description = "Roll Kenshi's base personality naturally from the character or faction." },
         new("Honorable", "Honorable") { Description = "Principled and duty-minded; favors Stoic and Warmhearted voices." },
         new("Traitorous", "Traitorous") { Description = "Self-serving and opportunistic; favors Guarded, Smooth, and Dry Wit voices." },
         new("Smart", "Smart") { Description = "Analytical and observant; favors Dry Wit, Guarded, and Smooth voices." },
@@ -49,7 +52,7 @@ internal static class CharacterEditorHooks
 
     static readonly LookChoice[] CultureChoices =
     [
-        new("", "Auto") { Description = "Detect speech culture automatically from race and faction." },
+        new(AutoId, "Auto") { Description = "Detect speech culture automatically from race and faction." },
         new("Neutral", "Wasteland") { Description = "General wasteland sayings with no regional accent." },
         new("Shek", "Shek") { Description = "Shek warrior idioms and honour-focused phrasing." },
         new("Hive", "Hive") { Description = "Hiver speech patterns and hive-born idioms." },
@@ -61,7 +64,7 @@ internal static class CharacterEditorHooks
 
     static readonly LookChoice[] RegisterChoices =
     [
-        new("", "Auto") { Description = "Roll vocabulary register naturally from culture, voice, and traits." },
+        new(AutoId, "Auto") { Description = "Roll vocabulary register naturally from culture, voice, and traits." },
         new("Plain", "Plain") { Description = "Everyday wasteland vocabulary." },
         new("Street", "Street") { Description = "Rough, clipped drifter and gutter slang." },
         new("Formal", "Formal") { Description = "Measured, educated, noble or official phrasing." },
@@ -71,7 +74,7 @@ internal static class CharacterEditorHooks
 
     static readonly LookChoice[] StressChoices =
     [
-        new("", "Auto") { Description = "Roll stress-coping style naturally from personality and traits." },
+        new(AutoId, "Auto") { Description = "Roll stress-coping style naturally from personality and traits." },
         new("Aggressive", "Aggressive") { Description = "Snaps and escalates under wounds, hunger, or crisis." },
         new("Withdrawn", "Withdrawn") { Description = "Clams up and falls into pointed silence under pressure." },
         new("Appeasing", "Appeasing") { Description = "Hedges, smooths tensions, and tries to de-escalate." },
@@ -80,7 +83,7 @@ internal static class CharacterEditorHooks
 
     static readonly LookChoice[] RankChoices =
     [
-        new("", "Auto") { Description = "Infer rank from squad leadership, unique status, or Fiefdom roles." },
+        new(AutoId, "Auto") { Description = "Infer rank from squad leadership, unique status, or Fiefdom roles." },
         new("Slave", "Slave") { Description = "Subordinate slave rank." },
         new("Recruit", "Recruit") { Description = "Junior member." },
         new("Member", "Member") { Description = "Full squad member." },
@@ -108,7 +111,7 @@ internal static class CharacterEditorHooks
         {
             var active = VoiceRegistry.Active;
             var picks = new LookChoice[active.Count + 1];
-            picks[0] = new LookChoice("", "Auto") { Description = "Roll a voice naturally from base personality and culture." };
+            picks[0] = new LookChoice(AutoId, "Auto") { Description = "Roll a voice naturally from base personality and culture." };
             for (int i = 0; i < active.Count; i++)
             {
                 var v = active[i];
@@ -124,11 +127,11 @@ internal static class CharacterEditorHooks
     }
 
     static readonly LookRow RowHeader = LookRow.Header(EditorTab.Face, "Living Voices");
-    static readonly LookRow RowBasePersonality = LookRow.Pick(EditorTab.Face, KeyBasePersonality, "Base Personality", BasePersonalityChoices, "") with { Scope = LookRowScope.Character };
-    static readonly LookRow RowCulture = LookRow.Pick(EditorTab.Face, KeyCulture, "Speech Culture", CultureChoices, "") with { Scope = LookRowScope.Character };
-    static readonly LookRow RowRegister = LookRow.Pick(EditorTab.Face, KeyRegister, "Vocabulary", RegisterChoices, "") with { Scope = LookRowScope.Character };
-    static readonly LookRow RowStress = LookRow.Pick(EditorTab.Face, KeyStress, "Stress Style", StressChoices, "") with { Scope = LookRowScope.Character };
-    static readonly LookRow RowRank = LookRow.Pick(EditorTab.Face, KeyRank, "Rank", RankChoices, "") with { Scope = LookRowScope.Character };
+    static readonly LookRow RowBasePersonality = LookRow.Pick(EditorTab.Face, KeyBasePersonality, "Base Personality", BasePersonalityChoices, AutoId) with { Scope = LookRowScope.Character };
+    static readonly LookRow RowCulture = LookRow.Pick(EditorTab.Face, KeyCulture, "Speech Culture", CultureChoices, AutoId) with { Scope = LookRowScope.Character };
+    static readonly LookRow RowRegister = LookRow.Pick(EditorTab.Face, KeyRegister, "Vocabulary", RegisterChoices, AutoId) with { Scope = LookRowScope.Character };
+    static readonly LookRow RowStress = LookRow.Pick(EditorTab.Face, KeyStress, "Stress Style", StressChoices, AutoId) with { Scope = LookRowScope.Character };
+    static readonly LookRow RowRank = LookRow.Pick(EditorTab.Face, KeyRank, "Rank", RankChoices, AutoId) with { Scope = LookRowScope.Character };
     static readonly LookRow RowAxesMode = LookRow.Toggle(EditorTab.Face, KeyAxesMode, "Custom Personality Axes", false) with { Scope = LookRowScope.Character };
     static readonly LookRow RowWarmth = LookRow.Slider(EditorTab.Face, KeyWarmth, "Warmth", -100, 100, 0) with { Scope = LookRowScope.Character };
     static readonly LookRow RowBoldness = LookRow.Slider(EditorTab.Face, KeyBoldness, "Boldness", -100, 100, 0) with { Scope = LookRowScope.Character };
@@ -142,12 +145,12 @@ internal static class CharacterEditorHooks
         context.AddLookRoll(RollEditorLook);
     }
 
-    static IReadOnlyList<LookRow> EditorRows(LookRowContext context)
+    internal static IReadOnlyList<LookRow> EditorRows(LookRowContext context)
     {
         bool customAxes = ModLooks.Int(context.Look, LivingVoicesSystem.ModId, KeyAxesMode, 0) == 1;
         bool customTraits = ModLooks.Int(context.Look, LivingVoicesSystem.ModId, KeyTraitsMode, 0) == 1;
 
-        var rowVoice = LookRow.Pick(EditorTab.Face, KeyVoice, "Voice", VoicePicks(), "") with { Scope = LookRowScope.Character };
+        var rowVoice = LookRow.Pick(EditorTab.Face, KeyVoice, "Voice", VoicePicks(), AutoId) with { Scope = LookRowScope.Character };
         var rows = new List<LookRow>(14) { RowHeader };
         if (context.Creation)
             rows.Add(RowBasePersonality);
@@ -185,7 +188,7 @@ internal static class CharacterEditorHooks
         for (int r = 0; r < TraitKeys.Length; r++)
         {
             var choices = new LookChoice[builtIn.Count + 1];
-            choices[0] = new LookChoice("", "None") { Description = "Leave this trait slot empty." };
+            choices[0] = new LookChoice(NoneId, "None") { Description = "Leave this trait slot empty." };
             for (int c = 0; c < builtIn.Count; c++)
             {
                 var def = builtIn[c];
@@ -212,15 +215,20 @@ internal static class CharacterEditorHooks
                 };
             }
 
-            yield return LookRow.Pick(EditorTab.Face, TraitKeys[r], $"Trait {r + 1}", choices, "") with { Scope = LookRowScope.Character };
+            yield return LookRow.Pick(EditorTab.Face, TraitKeys[r], $"Trait {r + 1}", choices, NoneId) with { Scope = LookRowScope.Character };
         }
     }
+
+    static bool IsDefaultId(string? id) =>
+        string.IsNullOrWhiteSpace(id)
+        || id.Equals(AutoId, StringComparison.OrdinalIgnoreCase)
+        || id.Equals(NoneId, StringComparison.OrdinalIgnoreCase);
 
     static LivingTrait? ReadTraitPick(FcsRecord look, string key)
     {
         string? id = ModLooks.Id(look, LivingVoicesSystem.ModId, key);
-        if (!string.IsNullOrEmpty(id))
-            return TraitCatalog.Find(id);
+        if (!IsDefaultId(id))
+            return TraitCatalog.Find(id!);
         // Legacy pre-0.8.0 int index fallback.
         int idx = ModLooks.Int(look, LivingVoicesSystem.ModId, key, 0);
         return idx > 0 && idx < EditorTraitIds.Length ? TraitCatalog.Find(EditorTraitIds[idx]) : null;
@@ -229,7 +237,7 @@ internal static class CharacterEditorHooks
     internal static VoiceDef? PickedVoice(FcsRecord look)
     {
         string? id = ModLooks.Id(look, LivingVoicesSystem.ModId, KeyVoice);
-        if (!string.IsNullOrEmpty(id) && VoiceRegistry.TryFind(id, out var byId))
+        if (!IsDefaultId(id) && VoiceRegistry.TryFind(id!, out var byId))
             return byId;
 
         // Legacy pre-0.8.0 int place + voice_id pin fallback.
@@ -252,8 +260,8 @@ internal static class CharacterEditorHooks
         var look = cold.Appearance?.Loadout?.Appearance.Record;
         if (look is null) return 0;
         string? id = ModLooks.Id(look, LivingVoicesSystem.ModId, KeyBasePersonality);
-        if (string.IsNullOrWhiteSpace(id)) return 0;
-        return StockPersonality.Parse(id);
+        if (IsDefaultId(id)) return 0;
+        return StockPersonality.Parse(id!);
     }
 
     /// <summary>
@@ -275,7 +283,7 @@ internal static class CharacterEditorHooks
     static CultureTag? PickedCulture(FcsRecord look)
     {
         string? id = ModLooks.Id(look, LivingVoicesSystem.ModId, KeyCulture);
-        if (!string.IsNullOrEmpty(id) && Enum.TryParse<CultureTag>(id, ignoreCase: true, out var byId))
+        if (!IsDefaultId(id) && Enum.TryParse<CultureTag>(id, ignoreCase: true, out var byId))
             return byId;
         int idx = ModLooks.Int(look, LivingVoicesSystem.ModId, KeyCulture, 0);
         return idx is >= 1 and <= 7 ? (CultureTag)(idx - 1) : null;
@@ -284,7 +292,7 @@ internal static class CharacterEditorHooks
     static RankTier? PickedRank(FcsRecord look)
     {
         string? id = ModLooks.Id(look, LivingVoicesSystem.ModId, KeyRank);
-        if (!string.IsNullOrEmpty(id) && Enum.TryParse<RankTier>(id, ignoreCase: true, out var byId) && byId != RankTier.Auto)
+        if (!IsDefaultId(id) && Enum.TryParse<RankTier>(id, ignoreCase: true, out var byId) && byId != RankTier.Auto)
             return byId;
         int idx = ModLooks.Int(look, LivingVoicesSystem.ModId, KeyRank, 0);
         return idx switch
@@ -320,8 +328,8 @@ internal static class CharacterEditorHooks
             for (int i = 0; i < active.Count && rolledVoiceId.Length == 0; i++)
                 if (active[i].RareOneIn <= 0 && pick-- == 0) rolledVoiceId = active[i].Id;
         }
-        context.SetId(KeyVoice, rolledVoiceId);
-        context.SetId(KeyCulture, "");
+        context.SetId(KeyVoice, rolledVoiceId.Length > 0 ? rolledVoiceId : AutoId);
+        context.SetId(KeyCulture, AutoId);
 
         if (ModLooks.Int(context.Look, LivingVoicesSystem.ModId, KeyAxesMode, 0) == 1)
         {
@@ -348,7 +356,7 @@ internal static class CharacterEditorHooks
                     chosen.Add(def);
                     pickId = def.Id;
                 }
-                context.SetId(TraitKeys[r], pickId);
+                context.SetId(TraitKeys[r], pickId.Length > 0 ? pickId : NoneId);
             }
         }
     }
@@ -389,14 +397,14 @@ internal static class CharacterEditorHooks
         }
 
         string? regId = ModLooks.Id(look, LivingVoicesSystem.ModId, KeyRegister);
-        if (!string.IsNullOrEmpty(regId) && IndividualityRoll.TryParseRegister(regId, out var desiredReg) && profile.Register != desiredReg)
+        if (!IsDefaultId(regId) && IndividualityRoll.TryParseRegister(regId!, out var desiredReg) && profile.Register != desiredReg)
         {
             profile.Register = desiredReg;
             changed = true;
         }
 
         string? stressId = ModLooks.Id(look, LivingVoicesSystem.ModId, KeyStress);
-        if (!string.IsNullOrEmpty(stressId) && IndividualityRoll.TryParseStressArchetype(stressId, out var desiredStress) && profile.StressStyle != desiredStress)
+        if (!IsDefaultId(stressId) && IndividualityRoll.TryParseStressArchetype(stressId!, out var desiredStress) && profile.StressStyle != desiredStress)
         {
             profile.StressStyle = desiredStress;
             changed = true;
@@ -489,6 +497,8 @@ internal static class CharacterEditorHooks
         hc.Add(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyVoice, 0));
         hc.Add(ModLooks.Id(look, LivingVoicesSystem.ModId, KeyCulture) ?? "");
         hc.Add(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyCulture, 0));
+        hc.Add(ModLooks.Id(look, LivingVoicesSystem.ModId, KeyRegister) ?? "");
+        hc.Add(ModLooks.Id(look, LivingVoicesSystem.ModId, KeyStress) ?? "");
         hc.Add(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyAxesMode, 0));
         hc.Add(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyWarmth, 0));
         hc.Add(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyBoldness, 0));
