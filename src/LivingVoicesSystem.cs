@@ -126,7 +126,7 @@ public sealed partial class LivingVoicesSystem :
 {
     public const string ModId = "living_voices";
     const int SaveVersion = 8;
-    public const int CurrentPresetRevision = 1;
+    public const int CurrentPresetRevision = 2;
     const int ScanEvery = 60;
     const int DecayEvery = 600;
     const int ChatterEvery = 450; // 15 seconds between ambient group checks

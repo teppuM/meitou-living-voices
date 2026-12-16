@@ -133,7 +133,7 @@ public static class VoiceRegistry
     }
 
     public static bool IsSilentRace(Meitou.Data.Gameplay.Bodies.RaceData? race) =>
-        race is not null && IsSilentRace(race.Name);
+        race is not null && IsSilentRace(race.Name, race.StringId);
 
     public static bool IsSilentRace(string? raceName, string? raceId = null)
     {
@@ -150,9 +150,10 @@ public static class VoiceRegistry
     static bool MatchesRacePattern(string pattern, string? candidate)
     {
         if (string.IsNullOrWhiteSpace(candidate)) return false;
+        ReadOnlySpan<char> text = candidate.AsSpan().Trim();
         if (pattern.EndsWith('*'))
-            return candidate.StartsWith(pattern.AsSpan(0, pattern.Length - 1), StringComparison.OrdinalIgnoreCase);
-        return string.Equals(pattern, candidate, StringComparison.OrdinalIgnoreCase);
+            return text.StartsWith(pattern.AsSpan(0, pattern.Length - 1), StringComparison.OrdinalIgnoreCase);
+        return text.Equals(pattern.AsSpan(), StringComparison.OrdinalIgnoreCase);
     }
 
     public static VoiceArchetype SilentVoiceIndex()
