@@ -338,6 +338,10 @@ public static class LexiconLibrary
         bool targetIsRobot)
     {
         if (!string.IsNullOrEmpty(bond.Moniker) || s_monikers.Count == 0) return "";
+        // Monikers are rare earned highlights, not automatic day-one stamps: 15% chance per qualifying event once regard is deep.
+        ulong chanceSalt = 0x4D4F4E4348414EUL ^ ((ulong)(uint)(bond.Warmth + 200) << 16) ^ ((ulong)(uint)(bond.Respect + 200) << 4) ^ (ulong)bond.Memories.Count;
+        if (Rng.Hash(worldSeed, observerId ^ (targetId * 0x9E3779B97F4A7C15UL), RngPurpose.Dialogue, chanceSalt ^ (ulong)triggerMemory) % 100UL >= 15UL)
+            return "";
         int w = bond.EffectiveWarmth;
         int r = bond.EffectiveRespect;
         byte cultBit = (byte)(1 << (int)observer.Culture);

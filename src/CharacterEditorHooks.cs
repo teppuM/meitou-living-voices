@@ -151,15 +151,7 @@ internal static class CharacterEditorHooks
         bool customTraits = ModLooks.Int(context.Look, LivingVoicesSystem.ModId, KeyTraitsMode, 0) == 1;
 
         var rowVoice = LookRow.Pick(EditorTab.Face, KeyVoice, "Voice", VoicePicks(), AutoId) with { Scope = LookRowScope.Character };
-        var rows = new List<LookRow>(14) { RowHeader };
-        if (context.Creation)
-            rows.Add(RowBasePersonality);
-        rows.Add(rowVoice);
-        rows.Add(RowCulture);
-        rows.Add(RowRegister);
-        rows.Add(RowStress);
-        rows.Add(RowRank);
-        rows.Add(RowAxesMode);
+        var rows = new List<LookRow>(14) { RowHeader, RowBasePersonality, rowVoice, RowCulture, RowRegister, RowStress, RowRank, RowAxesMode };
         if (customAxes)
         {
             rows.Add(RowWarmth);
@@ -253,7 +245,7 @@ internal static class CharacterEditorHooks
     }
 
     /// <summary>
-    /// Returns the Kenshi stock personality tag explicitly chosen at creation, or 0 for Auto.
+    /// Returns the Kenshi stock personality tag explicitly chosen in the editor (creation or plastic surgeon), or 0 for Auto.
     /// </summary>
     internal static int PickedBasePersonality(CharacterCold cold)
     {
@@ -262,6 +254,23 @@ internal static class CharacterEditorHooks
         string? id = ModLooks.Id(look, LivingVoicesSystem.ModId, KeyBasePersonality);
         if (IsDefaultId(id)) return 0;
         return StockPersonality.Parse(id!);
+    }
+
+    /// <summary>
+    /// When Base Personality is left on Auto alongside explicit Custom Personality Axes, returns a compatible stock
+    /// personality if the random Kenshi roll strongly contradicts the chosen Warmth axis (for example, Honorable or Kind
+    /// on a character explicitly customized to Warmth -100). Returns 0 when no override is needed.
+    /// </summary>
+    internal static int InferCompatibleBasePersonality(CharacterCold cold, int rolledBase)
+    {
+        var look = cold.Appearance?.Loadout?.Appearance.Record;
+        if (look is null || ModLooks.Int(look, LivingVoicesSystem.ModId, KeyAxesMode, 0) != 1) return 0;
+        int w = ModLooks.Int(look, LivingVoicesSystem.ModId, KeyWarmth, 0);
+        if (w <= -35 && rolledBase is StockPersonality.Honorable or StockPersonality.Kind or StockPersonality.Normal)
+            return w <= -60 ? StockPersonality.Cruel : StockPersonality.Traitorous;
+        if (w >= 40 && rolledBase is StockPersonality.Cruel or StockPersonality.Traitorous or StockPersonality.Maniacal)
+            return StockPersonality.Kind;
+        return 0;
     }
 
     /// <summary>

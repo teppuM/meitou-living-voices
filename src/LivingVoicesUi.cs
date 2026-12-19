@@ -162,24 +162,31 @@ public sealed class LivingVoicesUi : IUiExtension
                 break;
             case "rank":
                 if (ulong.TryParse(value, out ulong rlid) && LivingVoicesSystem.View.ByLastingId.TryGetValue(rlid, out var rpv))
-                {
-                    var nextRank = rpv.Rank switch
-                    {
-                        RankTier.Auto => RankTier.Slave,
-                        RankTier.Slave => RankTier.Recruit,
-                        RankTier.Recruit => RankTier.Member,
-                        RankTier.Member => RankTier.Officer,
-                        RankTier.Officer => RankTier.Commander,
-                        _ => RankTier.Auto,
-                    };
-                    Send(new SetRankCommand(rpv.Id, nextRank, rlid) { Tick = 0 });
-                }
+                    Send(new SetRankCommand(rpv.Id, NextRank(rpv.Rank), rlid) { Tick = 0 });
+                break;
+            case "facrank":
+                if (ulong.TryParse(value, out ulong flid) && LivingVoicesSystem.View.ByLastingId.TryGetValue(flid, out var fpv) && fpv.Faction >= 0)
+                    Send(new SetFactionBaseRankCommand(fpv.Faction, NextRank(fpv.FactionBaseRank)) { Tick = 0 });
+                break;
+            case "sqrank":
+                if (ulong.TryParse(value, out ulong slid) && LivingVoicesSystem.View.ByLastingId.TryGetValue(slid, out var spv) && spv.SquadId >= 0)
+                    Send(new SetSquadBaseRankCommand(spv.SquadId, NextRank(spv.SquadBaseRank)) { Tick = 0 });
                 break;
             case "migrate":
                 Send(new ApplyPresetMigrationCommand(value == "apply") { Tick = 0 });
                 break;
         }
     }
+
+    static RankTier NextRank(RankTier current) => current switch
+    {
+        RankTier.Auto => RankTier.Slave,
+        RankTier.Slave => RankTier.Recruit,
+        RankTier.Recruit => RankTier.Member,
+        RankTier.Member => RankTier.Officer,
+        RankTier.Officer => RankTier.Commander,
+        _ => RankTier.Auto,
+    };
 
     static UiNode BuildMigrationPrompt(UiFrameContext frame, Keys keys, MigrationPromptView mig)
     {
@@ -349,19 +356,46 @@ public sealed class LivingVoicesUi : IUiExtension
         var axesRow = new UiNode(keys.Node("prof-axes-row")) { Placement = P(UiLength.Fill, 24f), Pickable = false };
         axesRow.Children.Add(new UiNode(keys.Node("prof-axes"), UiNodeKind.Label)
         {
-            Placement = P(new UiLength(-148f, 1f), 22f, 0f, 1f), Style = axesKnown ? keys.Text : keys.Note,
+            Placement = P(new UiLength(-184f, 1f), 22f, 0f, 1f), Style = axesKnown ? keys.Text : keys.Note,
             Text = axesKnown
                 ? $"  Warmth {AxisText(focus.Warmth)}   Boldness {AxisText(focus.Boldness)}   Pride {AxisText(focus.Pride)}   Cadence {AxisText(focus.Cadence)}"
                 : "  Temperament: Unknown (uncovered through dialogue exchanges)",
         });
+        string rankText = focus.Rank == RankTier.Auto
+            ? $"Rank: Auto ({PersonalityProfile.RankLabel(focus.EffectiveRank)})"
+            : $"Rank: {PersonalityProfile.RankLabel(focus.Rank)}";
         axesRow.Children.Add(new UiNode(keys.Node("rank-cycle-btn"), UiNodeKind.Button)
         {
-            Placement = P(140f, 20f, Right: 4f, Top: 2f), Style = keys.Small,
-            Text = $"Rank: {PersonalityProfile.RankLabel(focus.Rank)}",
-            Tooltip = "Click to cycle hierarchy rank (Auto, Slave, Recruit, Member, Officer, Commander).",
+            Placement = P(176f, 20f, Right: 4f, Top: 2f), Style = keys.Small,
+            Text = rankText,
+            Tooltip = "Click to cycle this character's personal rank (Auto inherits from Squad base, then Faction base).",
             Action = keys.Do, Argument = $"rank:{focus.LastingId}",
         });
         scroll.Children.Add(axesRow);
+
+        if (focus.Faction >= 0)
+        {
+            var defaultsRow = new UiNode(keys.Node("rank-defaults-row")) { Placement = P(UiLength.Fill, 24f), Pickable = false };
+            defaultsRow.Children.Add(new UiNode(keys.Node("faction-rank-btn"), UiNodeKind.Button)
+            {
+                Placement = P(220f, 20f, 6f, 2f), Style = focus.FactionBaseRank != RankTier.Auto ? keys.SmallChosen : keys.Small,
+                Text = $"Faction base: {PersonalityProfile.RankLabel(focus.FactionBaseRank)}",
+                Tooltip = "Default rank for everyone in this faction whose personal rank is Auto.",
+                Action = keys.Do, Argument = $"facrank:{focus.LastingId}",
+            });
+            if (focus.SquadId >= 0 && !string.IsNullOrEmpty(focus.SquadName))
+            {
+                string sqLabel = focus.SquadName.Length <= 16 ? focus.SquadName : focus.SquadName[..14] + "..";
+                defaultsRow.Children.Add(new UiNode(keys.Node("squad-rank-btn"), UiNodeKind.Button)
+                {
+                    Placement = P(270f, 20f, 232f, 2f), Style = focus.SquadBaseRank != RankTier.Auto ? keys.SmallChosen : keys.Small,
+                    Text = $"Squad ({Esc(sqLabel)}): {PersonalityProfile.RankLabel(focus.SquadBaseRank)}",
+                    Tooltip = $"Default rank for everyone in squad '{focus.SquadName}' whose personal rank is Auto (overrides Faction base).",
+                    Action = keys.Do, Argument = $"sqrank:{focus.LastingId}",
+                });
+            }
+            scroll.Children.Add(defaultsRow);
+        }
 
         string vocabPart = voiceKnown ? IndividualityRoll.RegisterLabel(focus.Register) : "Unknown";
         string stressPart = stressKnown ? focus.StressStyle.ToString() : "Unknown";

@@ -28,8 +28,14 @@ internal static class LivingVoicesNet
             (w, c) => TraitCatalog.Find(c.TraitId ?? "") is not null && MayTouch(w, c, c.Character));
         context.RegisterCommand("set-rank", new SetRankCodec(),
             (w, c) => Enum.IsDefined(c.Rank) && (c.LastingId != 0 ? MayTouch(w, c, c.LastingId) : MayTouch(w, c, c.Character)));
+        context.RegisterCommand("set-faction-base-rank", new SetFactionBaseRankCodec(),
+            (w, c) => Enum.IsDefined(c.Rank) && MayTouchFaction(w, c, c.Faction));
+        context.RegisterCommand("set-squad-base-rank", new SetSquadBaseRankCodec(),
+            (w, c) => Enum.IsDefined(c.Rank) && MayTouchSquad(w, c, c.SquadId));
         context.RegisterCommand("apply-preset-migration", new ApplyPresetMigrationCodec(),
             (w, c) => SeatOf(w, c) is { Id: 0 });
+        context.RegisterCommand("clear-monikers", new ClearMonikersCodec(),
+            (w, c) => SeatOf(w, c) is not null);
         context.RegisterSnapshotExtra("view", new ViewCodec());
     }
 
@@ -142,6 +148,21 @@ internal static class LivingVoicesNet
         return MayTouch(world, command, world.LastingIds.Find(new LastingId(lastingId)));
     }
 
+    static bool MayTouchFaction(World world, SimCommand command, int faction)
+    {
+        if (SeatOf(world, command) is not { } seat) return false;
+        if (seat.Id == 0) return true;
+        return faction < 0 || faction == seat.Faction.Index;
+    }
+
+    static bool MayTouchSquad(World world, SimCommand command, int squadId)
+    {
+        if (SeatOf(world, command) is not { } seat) return false;
+        if (seat.Id == 0) return squadId >= 0;
+        if (squadId < 0 || world.Squads.Find(squadId) is not { } sq) return false;
+        return sq.Faction == seat.Faction.Index && seat.Faction.Roles.MayControl(squadId, seat.MemberKey);
+    }
+
     /// <summary>
     /// The played faction <paramref name="command"/> came from, for a command that acts on many characters at once (reveal all):
     /// -1 for seat 0, which acts on everyone as in a game of one's own.
@@ -244,6 +265,35 @@ internal static class LivingVoicesNet
         public ApplyPresetMigrationCommand Read(BinaryReader r, long tick) => new(r.ReadBoolean()) { Tick = tick };
     }
 
+    internal sealed class ClearMonikersCodec : ICommandCodec<ClearMonikersCommand>
+    {
+        public void Write(BinaryWriter w, ClearMonikersCommand c) { }
+
+        public ClearMonikersCommand Read(BinaryReader r, long tick) => new() { Tick = tick };
+    }
+
+    internal sealed class SetFactionBaseRankCodec : ICommandCodec<SetFactionBaseRankCommand>
+    {
+        public void Write(BinaryWriter w, SetFactionBaseRankCommand c)
+        {
+            w.Write(c.Faction);
+            w.Write((byte)c.Rank);
+        }
+
+        public SetFactionBaseRankCommand Read(BinaryReader r, long tick) => new(r.ReadInt32(), (RankTier)r.ReadByte()) { Tick = tick };
+    }
+
+    internal sealed class SetSquadBaseRankCodec : ICommandCodec<SetSquadBaseRankCommand>
+    {
+        public void Write(BinaryWriter w, SetSquadBaseRankCommand c)
+        {
+            w.Write(c.SquadId);
+            w.Write((byte)c.Rank);
+        }
+
+        public SetSquadBaseRankCommand Read(BinaryReader r, long tick) => new(r.ReadInt32(), (RankTier)r.ReadByte()) { Tick = tick };
+    }
+
     /// <summary>
     /// The inspector's view on the wire. Trait names and summaries are the mod's own catalog, which every player has, so only
     /// trait ids and flags travel. The last view written is kept as bytes: the server sends the same view to every player and
@@ -251,7 +301,7 @@ internal static class LivingVoicesNet
     /// </summary>
     internal sealed class ViewCodec : ISnapshotExtraCodec<LivingVoicesView>
     {
-        const byte Format = 3;
+        const byte Format = 4;
         LivingVoicesView? _lastView;
         byte[]? _lastBytes;
         int _largestLogged;
@@ -302,6 +352,12 @@ internal static class LivingVoicesNet
                 w.Write(p.ScarsSummary ?? "");
                 w.Write((byte)p.Register);
                 w.Write((byte)p.Known);
+                w.Write(p.Faction);
+                w.Write(p.SquadId);
+                w.Write(p.SquadName ?? "");
+                w.Write((byte)p.EffectiveRank);
+                w.Write((byte)p.FactionBaseRank);
+                w.Write((byte)p.SquadBaseRank);
                 w.Write(p.Traits.Count);
                 foreach (var t in p.Traits)
                 {
@@ -374,6 +430,12 @@ internal static class LivingVoicesNet
                 string scarsSummary = r.ReadString();
                 var register = (VocabularyRegister)r.ReadByte();
                 var known = (ProfileKnowledge)r.ReadByte();
+                int faction = r.ReadInt32();
+                int squadId = r.ReadInt32();
+                string squadName = r.ReadString();
+                var effRank = (RankTier)r.ReadByte();
+                var facBaseRank = (RankTier)r.ReadByte();
+                var sqBaseRank = (RankTier)r.ReadByte();
                 int tc = r.ReadInt32();
                 var traits = new List<TraitView>(tc);
                 for (int t = 0; t < tc; t++)
@@ -397,7 +459,7 @@ internal static class LivingVoicesNet
                     for (int m = 0; m < mc; m++) mems.Add(r.ReadString());
                     bonds.Add(new BondView(target, targetName, bw, bt, br, regard, mems, moniker));
                 }
-                var pv = new CharacterProfileView(id, lid, name, basePersonality, voice, culture, warmth, boldness, pride, cadence, mood, traits, bonds, rank, place, stressStyle, valuesSummary, scarsSummary, register, known);
+                var pv = new CharacterProfileView(id, lid, name, basePersonality, voice, culture, warmth, boldness, pride, cadence, mood, traits, bonds, rank, place, stressStyle, valuesSummary, scarsSummary, register, known, faction, squadId, squadName, effRank, facBaseRank, sqBaseRank);
                 byLid[lid] = pv;
                 if (!id.IsNone) byChar[id] = pv;
             }

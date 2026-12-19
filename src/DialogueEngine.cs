@@ -206,11 +206,13 @@ public readonly record struct RenderedTurn(
 /// </summary>
 public sealed class ExchangeBudget
 {
-    public const int MaxPetNamesPerExchange = 2;
+    public const int MaxPetNamesPerExchange = 1;
+    public const int MaxAddressTermsPerExchange = 1;
     readonly HashSet<string> _usedAddressTerms = new(StringComparer.OrdinalIgnoreCase);
     readonly HashSet<string> _usedOpeners = new(StringComparer.OrdinalIgnoreCase);
     readonly HashSet<string> _usedLexiconWords = new(StringComparer.OrdinalIgnoreCase);
     public int PetNamesUsed { get; private set; }
+    public int AddressTermsUsed { get; private set; }
     public bool LastTurnUsedAddressTerm { get; private set; }
 
     public bool HasUsedLexiconWord(string word) => !string.IsNullOrEmpty(word) && _usedLexiconWords.Contains(word);
@@ -219,9 +221,11 @@ public sealed class ExchangeBudget
     public bool TryTakeAddressTerm(string term, bool isPetName)
     {
         if (string.IsNullOrEmpty(term)) return false;
-        if (isPetName && (LastTurnUsedAddressTerm || PetNamesUsed >= MaxPetNamesPerExchange)) return false;
+        if (LastTurnUsedAddressTerm || AddressTermsUsed >= MaxAddressTermsPerExchange) return false;
+        if (isPetName && PetNamesUsed >= MaxPetNamesPerExchange) return false;
         if (!_usedAddressTerms.Add(term)) return false;
         if (isPetName) PetNamesUsed++;
+        AddressTermsUsed++;
         LastTurnUsedAddressTerm = true;
         return true;
     }
@@ -328,7 +332,7 @@ public static class DialogueEngine
         if (harshToSlave)
             effectiveRespect = RegardBand.Low;
 
-        var memory = bond?.StrongestMemoryFor(topic);
+        var memory = bond?.PickMemoryFor(topic, seed, speakerId, turnIndex);
         // Suppress intimate positive memories when an untrusted bystander is in earshot.
         if (roomGuarded && memory is { Kind: MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.PutMeToBed or MemoryKind.LostMutualFriend })
             memory = null;
@@ -357,7 +361,8 @@ public static class DialogueEngine
             candidates, speaker, mood, warmth, effectiveTrust, effectiveRespect,
             roomFormal, roomGuarded, kindToSlave, memory, topic, isReply, previousStance, ctx, out var marks,
             seed, speakerId, purpose, turnIndex,
-            stateMask, maskStrainHigh, defianceReady, underStress, hasSpilloverApology);
+            stateMask, maskStrainHigh, defianceReady, underStress, hasSpilloverApology,
+            recentLines, globalRecentLines);
 
         // Layered pick: the topic's own lines carry most turns; culture sayings, trait lines and situation lines each get a
         // fixed share however many lines their pools hold, so a large overlay pool never crowds out the topic.
@@ -400,9 +405,17 @@ public static class DialogueEngine
         bool namesListener = chosen.Text.Contains("{listener}", StringComparison.Ordinal);
         if (namesListener && safeListenerName.Length > 0)
             budget.TryTakeAddressTerm(safeListenerName, isPetName: false);
+        // Only speak an earned moniker when the bond actually holds deep regard (silences premature legacy monikers)
+        // and only on a fraction of turns so characters still use real names naturally.
+        string usableMoniker = bond is not null
+            && !string.IsNullOrEmpty(bond.Moniker)
+            && (bond.EffectiveWarmth >= 40 || bond.EffectiveWarmth <= -35)
+            ? bond.Moniker
+            : "";
+        ulong addressRoll = Meitou.Simulation.Rng.Hash(seed, speakerId, purpose, 0x41444452455353UL ^ (ulong)turnIndex);
         string address = isCombatBark || isSilentBeat || namesListener
             ? ""
-            : PickAddressTerm(voice, warmth, effectiveTrust, effectiveRespect, roomGuarded, allowPetNames, intent, safeListenerName, budget, deferToSuperior, bond?.Moniker);
+            : PickAddressTerm(voice, warmth, effectiveTrust, effectiveRespect, roomGuarded, allowPetNames, intent, safeListenerName, budget, deferToSuperior, usableMoniker, addressRoll);
         // A line opening on a placeholder opens on a name, which keeps its capital behind an address term.
         string final = AttachAddress(renderedText, address, intent, keepFirstCapital: OpensOnName(chosen.Text, renderedText));
         final = CleanLine(final);
@@ -413,12 +426,12 @@ public static class DialogueEngine
         if (recentLines is not null)
         {
             recentLines.Enqueue(chosenHash);
-            while (recentLines.Count > 24) recentLines.Dequeue();
+            while (recentLines.Count > 48) recentLines.Dequeue();
         }
         if (globalRecentLines is not null)
         {
             globalRecentLines.Enqueue(chosenHash);
-            while (globalRecentLines.Count > 64) globalRecentLines.Dequeue();
+            while (globalRecentLines.Count > 160) globalRecentLines.Dequeue();
         }
 
         int tension = ComputeTension(topic, chosen.Stance, warmth, effectiveTrust, effectiveRespect, consumedUnresolved, speaker);
@@ -551,12 +564,28 @@ public static class DialogueEngine
         bool maskStrainHigh = false,
         bool defianceReady = false,
         bool underStress = false,
-        bool hasSpilloverApology = false)
+        bool hasSpilloverApology = false,
+        Queue<uint>? recentLines = null,
+        Queue<uint>? globalRecentLines = null)
     {
         marks = default;
         var voice = VoiceRegistry.Get(speaker.Voice);
         string voiceKey = voice.Key;
         string cultureKey = CultureKey(speaker.Culture);
+
+        bool HasFresh(int fromIndex)
+        {
+            if (recentLines is null && globalRecentLines is null) return true;
+            for (int i = fromIndex; i < dest.Count; i++)
+            {
+                uint h = StableHash32(dest[i].RuleId);
+                if (RecencyPosition(recentLines, h) == 0 && RecencyPosition(globalRecentLines, h) == 0)
+                    return true;
+            }
+            return false;
+        }
+
+        ulong GateRoll(ulong salt) => Meitou.Simulation.Rng.Hash(seed, speakerId, purpose, salt ^ (ulong)turnIndex) % 100UL;
 
         void Collect(string poolKey) => DialogueLibrary.AppendMatching(
             poolKey, dest, speaker, mood, warmth, trust, respect,
@@ -650,11 +679,15 @@ public static class DialogueEngine
         }
 
         // 0c. Authority mask strain and defiance rupture (high authority + low personal respect/warmth).
-        if (maskStrainHigh && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle)
+        // Takes a strong share (~45%) rather than locking out every other topic/trait/situation pool forever.
+        if (maskStrainHigh
+            && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle
+            && GateRoll(0x4D41534B535452UL) < 45UL)
         {
             TryCollectCharacterFirst(defianceReady ? "mask_strain.defiance" : "mask_strain.compliance");
-            if (dest.Count > 0)
+            if (dest.Count > 0 && HasFresh(0))
                 return (defianceReady ? "mask:Defiance" : "mask:Compliance", false, false);
+            dest.Clear();
         }
 
         // 0e. Spontaneous spillover apology when anger has cooled after snapping at a warm ally.
@@ -716,20 +749,24 @@ public static class DialogueEngine
             }
         }
 
-        // 0d. Slave hierarchy exchanges on everyday topics.
-        if (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle)
+        // 0d. Slave hierarchy exchanges on everyday topics (~35% share so hierarchy feels distinct without trapping
+        // characters inside a 12-line loop forever).
+        if (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle
+            && GateRoll(0x534C4156454849UL) < 35UL)
         {
             if (ctx.ListenerIsSlave && !ctx.SpeakerIsSlave)
             {
                 Collect(kindToSlave ? "rank.to_slave.kind" : "rank.to_slave.harsh");
-                if (dest.Count > 0) return ("rank:ToSlave", false, false);
+                if (dest.Count > 0 && HasFresh(0)) return ("rank:ToSlave", false, false);
+                dest.Clear();
             }
             if (ctx.SpeakerIsSlave && !ctx.ListenerIsSlave)
             {
                 bool defiant = voice.DefiantAsSlave
                     || speaker.HasTrait(TraitCatalog.GrudgeHolder);
                 Collect(defiant ? "rank.from_slave.defiant" : "rank.from_slave.deferential");
-                if (dest.Count > 0) return ("rank:FromSlave", false, false);
+                if (dest.Count > 0 && HasFresh(0)) return ("rank:FromSlave", false, false);
+                dest.Clear();
             }
         }
 
@@ -778,26 +815,37 @@ public static class DialogueEngine
         }
 
         // 3. Topic-gated unified memory lines (Checklist Rules 1 & 2) on openers.
+        // Consumable memories fire at once; recurring permanent memories (such as SharedRoads or FoughtTogether) surface
+        // as highlights (~22% of openers, and only while fresh) so they do not eclipse the main layered dialogue library.
         if (memory is not null && !isReply)
         {
-            Collect($"memory.{MemoryKey(memory.Kind)}");
-            if (dest.Count > 0) return ($"mem:{memory.Kind}", false, memory.Kind == MemoryKind.SnappedAtAlly);
+            bool consumableMem = memory.Kind is MemoryKind.UnresolvedExchange or MemoryKind.SnappedAtAlly;
+            if (consumableMem || GateRoll(0x4D454D4F525947UL) < 22UL)
+            {
+                Collect($"memory.{MemoryKey(memory.Kind)}");
+                if (dest.Count > 0 && (consumableMem || HasFresh(0)))
+                    return ($"mem:{memory.Kind}", false, memory.Kind == MemoryKind.SnappedAtAlly);
+                dest.Clear();
+            }
         }
 
         // 4. Stance reactivity on replies (culprit answering CrimeReaction, or conversational follow-ups).
         // A culprit answers being caught, so a neutral-sounding witness line still reads as an accusation.
+        // Strong stances (Accusing/Bragging/Grumbling/Somber) react often (~70%); mild Reassuring/Wary turns in casual
+        // chatter react ~30% of the time so follow-up speakers also draw from the large main reply/trait/situation pools.
         if (topic == DialogueTopic.CrimeReaction && isReply && !ctx.IsBystanderReply && previousStance == TurnStance.Neutral)
             previousStance = TurnStance.Accusing;
         if (isReply && previousStance != TurnStance.Neutral)
         {
+            bool strongStance = previousStance is TurnStance.Accusing or TurnStance.Bragging or TurnStance.Grumbling or TurnStance.Somber;
             bool useStanceReply = topic == DialogueTopic.CrimeReaction
-                || topic == DialogueTopic.TavernChatter
-                || previousStance is TurnStance.Accusing or TurnStance.Bragging or TurnStance.Grumbling;
+                || (strongStance && GateRoll(0x5354414E434552UL) < 70UL)
+                || (topic == DialogueTopic.TavernChatter && GateRoll(0x5354414E434552UL) < 30UL);
             if (useStanceReply)
             {
                 Collect($"stance.{StanceKey(previousStance)}.{voiceKey}");
                 if (dest.Count == 0) Collect($"stance.{StanceKey(previousStance)}.any");
-                if (dest.Count > 0)
+                if (dest.Count > 0 && (topic == DialogueTopic.CrimeReaction || HasFresh(0)))
                 {
                     if (previousStance is TurnStance.Accusing or TurnStance.Grumbling)
                     {
@@ -807,15 +855,18 @@ public static class DialogueEngine
                     }
                     return ($"react:{previousStance}", false, false);
                 }
+                dest.Clear();
             }
         }
 
-        // 5. Audience-envelope guarded override when an untrusted bystander is listening in during casual chatter.
-        if (roomGuarded && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival && !isReply)
+        // 5. Audience-envelope guarded override when an untrusted bystander is listening in during casual chatter (~40% share).
+        if (roomGuarded && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival && !isReply
+            && GateRoll(0x47554152444544UL) < 40UL)
         {
             Collect($"room.guarded.{voiceKey}");
             if (dest.Count == 0) Collect("room.guarded.any");
-            if (dest.Count > 0) return ("env:RoomGuarded", false, false);
+            if (dest.Count > 0 && HasFresh(0)) return ("env:RoomGuarded", false, false);
+            dest.Clear();
         }
 
         // 6. Base topic lines, enriched with cultural sayings, trait overlays, weather, activity, body, rank, and faction overlays.
@@ -986,6 +1037,23 @@ public static class DialogueEngine
             collect($"trait.{speaker.Traits[i].Id}");
     }
 
+    /// <summary>
+    /// Returns 0 if <paramref name="hash"/> is not in <paramref name="queue"/>, or its 1-based position from oldest (1) to
+    /// most recently spoken (Count). Zero heap allocation.
+    /// </summary>
+    static int RecencyPosition(Queue<uint>? queue, uint hash)
+    {
+        if (queue is null || queue.Count == 0) return 0;
+        int last = 0;
+        int idx = 1;
+        foreach (uint h in queue)
+        {
+            if (h == hash) last = idx;
+            idx++;
+        }
+        return last;
+    }
+
     static DialogueLineDef PickByRendezvous(
         ulong seed,
         ulong speakerId,
@@ -996,12 +1064,11 @@ public static class DialogueEngine
         Queue<uint>? recentLines,
         Queue<uint>? globalRecentLines)
     {
-        DialogueLineDef bestFresh = default;
-        ulong bestFreshScore = ulong.MaxValue;
-        bool foundFresh = false;
-
-        DialogueLineDef bestAny = candidates[0];
-        ulong bestAnyScore = ulong.MaxValue;
+        DialogueLineDef best = candidates[0];
+        int bestTier = int.MaxValue;
+        int bestPrimaryAge = int.MaxValue;
+        int bestSecondaryAge = int.MaxValue;
+        ulong bestScore = ulong.MaxValue;
 
         uint voiceSeed = speaker.VoiceSeed != 0 ? speaker.VoiceSeed : 1u;
         ulong turnSalt = (ulong)turnIndex * 0x9E3779B97F4A7C15UL;
@@ -1011,10 +1078,10 @@ public static class DialogueEngine
             ulong ruleHash = StableHash64(c.RuleId);
             ulong turnScore = Meitou.Simulation.Rng.Hash(seed, speakerId, purpose, ruleHash ^ turnSalt);
 
-            // Permanent VoiceSeed idiolect affinity: each speaker consistently gravitates toward a personal subset of
-            // equivalent lines (~30% weight), while turn hash + cooldowns keep them rotating naturally.
+            // Permanent VoiceSeed idiolect affinity (~15% weight) gives subtle personal flavor without causing small pools
+            // to collapse onto the same favorite line once cooldowns wrap around.
             ulong habit = Meitou.Simulation.Rng.Hash(voiceSeed, ruleHash, purpose, 0x4944494F4C454354UL);
-            ulong score = (turnScore / 10UL) * 7UL + (habit / 10UL) * 3UL;
+            ulong score = (turnScore / 100UL) * 85UL + (habit / 100UL) * 15UL;
 
             // Six-domain attention priors: if a line tags a primary value domain, speakers who prize that domain favor it.
             if (c.Domain >= 0 && c.Domain < 6)
@@ -1022,34 +1089,42 @@ public static class DialogueEngine
                 int w = speaker.Values[(ValueDomain)c.Domain];
                 if (w > 0)
                 {
-                    ulong discount = (score / 100UL) * (ulong)(w * 35 / 100);
+                    ulong discount = (score / 100UL) * (ulong)(w * 20 / 100);
                     score = score > discount ? score - discount : 0UL;
                 }
                 else if (w < -25)
                 {
-                    ulong penalty = (ulong.MaxValue - score) / 4UL;
+                    ulong penalty = (ulong.MaxValue - score) / 5UL;
                     score += penalty;
                 }
             }
 
-            if (score < bestAnyScore)
-            {
-                bestAnyScore = score;
-                bestAny = c;
-            }
-
             uint ch = StableHash32(c.RuleId);
-            bool usedByMe = recentLines is not null && recentLines.Contains(ch);
-            bool usedInRoom = globalRecentLines is not null && globalRecentLines.Contains(ch);
-            if (!usedByMe && !usedInRoom && score < bestFreshScore)
+            int meAge = RecencyPosition(recentLines, ch);
+            int globalAge = RecencyPosition(globalRecentLines, ch);
+
+            // Tier 0: completely fresh (neither this speaker nor the room used it recently).
+            // Tier 1: fresh to this speaker, even if someone else said it (prefer oldest global use).
+            // Tier 2: already used by this speaker (prefer oldest personal use, then oldest global use).
+            int tier = meAge == 0 && globalAge == 0 ? 0 : meAge == 0 ? 1 : 2;
+            int primaryAge = tier == 0 ? 0 : tier == 1 ? globalAge : meAge;
+            int secondaryAge = tier == 2 ? globalAge : 0;
+
+            bool better = tier < bestTier
+                || (tier == bestTier && primaryAge < bestPrimaryAge)
+                || (tier == bestTier && primaryAge == bestPrimaryAge && secondaryAge < bestSecondaryAge)
+                || (tier == bestTier && primaryAge == bestPrimaryAge && secondaryAge == bestSecondaryAge && score < bestScore);
+            if (better)
             {
-                bestFreshScore = score;
-                bestFresh = c;
-                foundFresh = true;
+                bestTier = tier;
+                bestPrimaryAge = primaryAge;
+                bestSecondaryAge = secondaryAge;
+                bestScore = score;
+                best = c;
             }
         }
 
-        return foundFresh ? bestFresh : bestAny;
+        return best;
     }
 
     static int ComputeTension(DialogueTopic topic, TurnStance stance, RegardBand warmth, RegardBand trust, RegardBand respect, bool unresolved, PersonalityProfile speaker)
@@ -1098,7 +1173,8 @@ public static class DialogueEngine
         string listenerName,
         ExchangeBudget budget,
         bool deferToSuperior = false,
-        string? earnedMoniker = null)
+        string? earnedMoniker = null,
+        ulong addressRoll = 0)
     {
         if (intent == BeatIntent.WarnOrPushback)
         {
@@ -1111,8 +1187,14 @@ public static class DialogueEngine
             return "";
         }
 
-        if (deferToSuperior && !string.IsNullOrEmpty(listenerName) && budget.TryTakeAddressTerm(listenerName, isPetName: false))
-            return listenerName;
+        if (deferToSuperior)
+        {
+            if (!string.IsNullOrEmpty(listenerName) && ((addressRoll >> 16) % 100UL) < 25UL
+                && budget.TryTakeAddressTerm(listenerName, isPetName: false))
+                return listenerName;
+            budget.NoteTurnWithoutAddressTerm();
+            return "";
+        }
 
         if (respect == RegardBand.Low || warmth == RegardBand.Low || roomGuarded)
         {
@@ -1120,17 +1202,19 @@ public static class DialogueEngine
             return "";
         }
 
-        // Earned dyadic moniker overrides generic pet names when familiarity allows.
-        if (allowPetNames && !string.IsNullOrEmpty(earnedMoniker) && budget.TryTakeAddressTerm(earnedMoniker, isPetName: true))
+        // Earned dyadic moniker appears rarely (~12% of eligible turns) and at most once per exchange.
+        if (allowPetNames && !string.IsNullOrEmpty(earnedMoniker) && (addressRoll % 100UL) < 12UL
+            && budget.TryTakeAddressTerm(earnedMoniker, isPetName: true))
             return earnedMoniker;
 
-        if (allowPetNames && warmth == RegardBand.High && trust == RegardBand.High)
+        if (allowPetNames && warmth == RegardBand.High && trust == RegardBand.High && ((addressRoll >> 8) % 100UL) < 15UL)
         {
             string pet = respect == RegardBand.High && voice.PetNameRespected.Length > 0 ? voice.PetNameRespected : voice.PetName;
             if (pet.Length > 0 && budget.TryTakeAddressTerm(pet, isPetName: true)) return pet;
         }
 
-        if (!string.IsNullOrEmpty(listenerName) && voice.UsesNames
+        // Casual name address is occasional (~20% of turns, capped at once per exchange) so back-and-forth talk sounds natural.
+        if (!string.IsNullOrEmpty(listenerName) && voice.UsesNames && ((addressRoll >> 24) % 100UL) < 20UL
             && budget.TryTakeAddressTerm(listenerName, isPetName: false))
             return listenerName;
 

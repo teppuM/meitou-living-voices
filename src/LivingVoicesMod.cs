@@ -64,7 +64,7 @@ public sealed class LivingVoicesMod : IMod
         if (context.HasDependency("fiefdom"))
             FiefdomBridge.TryAttach(context);
         string fiefdomNote = FiefdomBridge.IsAttached ? "Fiefdom bridge active" : "standalone (Fiefdom not loaded)";
-        context.Log($"[LivingVoices] Initialized (v0.9.3, save format 8; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs, {LexiconLibrary.ConceptCount} lexicon concepts / {LexiconLibrary.EntryCount} entries, {LexiconLibrary.MonikerCount} monikers, {fiefdomNote}).");
+        context.Log($"[LivingVoices] Initialized (v0.9.4, save format 9; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs, {LexiconLibrary.ConceptCount} lexicon concepts / {LexiconLibrary.EntryCount} entries, {LexiconLibrary.MonikerCount} monikers, {fiefdomNote}).");
     }
 
     // The frame callback's pick-up of the server's view faulted once (logged once).
@@ -110,7 +110,7 @@ public sealed class LivingVoicesMod : IMod
                         LivingVoicesUi.OpenFor(pv.LastingId);
                         string traitText = pv.Traits.Count == 0 ? "none"
                             : string.Join(", ", pv.Traits.Select(t => $"{t.Name}{(t.Known ? "" : " [hidden]")}"));
-                        return $"{pv.Name}: {PersonalityProfile.VoiceLabel(pv.Voice)} (W:{pv.Warmth} B:{pv.Boldness} P:{pv.Pride} C:{pv.Cadence}), Mood={pv.Mood}, Rank={pv.Rank}, Traits=[{traitText}], Bonds={pv.Bonds.Count}, {pv.Place}.";
+                        return $"{pv.Name}: {PersonalityProfile.VoiceLabel(pv.Voice)} (W:{pv.Warmth} B:{pv.Boldness} P:{pv.Pride} C:{pv.Cadence}), Mood={pv.Mood}, Rank={pv.Rank} (eff={pv.EffectiveRank}, facBase={pv.FactionBaseRank}, sqBase={pv.SquadBaseRank}), Traits=[{traitText}], Bonds={pv.Bonds.Count}, {pv.Place}.";
                     }
 
                     case "traits":
@@ -201,8 +201,34 @@ public sealed class LivingVoicesMod : IMod
                         return $"Queued rank {rank}.";
                     }
 
+                    case "factionrank":
+                    {
+                        if (parts.Count < 2 || !Enum.TryParse<RankTier>(parts[1], ignoreCase: true, out var rank))
+                            return "Usage: lv factionrank <auto|slave|recruit|member|officer|commander>";
+                        int faction = -1;
+                        if (cmd.Selected.Count > 0 && view.ByCharacter.TryGetValue(cmd.Selected[0], out var pv) && pv.Faction >= 0)
+                            faction = pv.Faction;
+                        cmd.Enqueue(new SetFactionBaseRankCommand(faction, rank) { Tick = cmd.Tick });
+                        return $"Queued faction base rank {rank}.";
+                    }
+
+                    case "squadrank":
+                    {
+                        if (parts.Count < 2 || !Enum.TryParse<RankTier>(parts[1], ignoreCase: true, out var rank))
+                            return "Usage: lv squadrank <auto|slave|recruit|member|officer|commander>";
+                        var sel = cmd.Selected.Count > 0 ? cmd.Selected[0] : CharacterId.None;
+                        var pv = !sel.IsNone && view.ByCharacter.TryGetValue(sel, out var found) ? found : view.ByLastingId.Values.FirstOrDefault();
+                        if (pv is null || pv.SquadId < 0) return "Select a character in a squad first.";
+                        cmd.Enqueue(new SetSquadBaseRankCommand(pv.SquadId, rank) { Tick = cmd.Tick });
+                        return $"Queued squad base rank {rank} for '{pv.SquadName}'.";
+                    }
+
+                    case "clearmonikers":
+                        cmd.Enqueue(new ClearMonikersCommand { Tick = cmd.Tick });
+                        return "Queued clearing earned nicknames across bonds.";
+
                     default:
-                        return "Usage: lv <status|voices|inspect|traits|reveal|trait <add|remove> <id>|rank <tier>|banter [topic]|log|close|trace|regard <w> <t> <r>|memory <kind>>";
+                        return "Usage: lv <status|voices|inspect|traits|reveal|trait <add|remove> <id>|rank <tier>|factionrank <tier>|squadrank <tier>|clearmonikers|banter [topic]|log|close|trace|regard <w> <t> <r>|memory <kind>>";
                 }
             });
     }

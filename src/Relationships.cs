@@ -128,22 +128,86 @@ public readonly record struct SocialSignalModifiers(
     bool GrudgeHolder,
     bool Forgiving,
     bool TargetWellLiked,
-    bool TargetSilverTongue)
+    bool TargetSilverTongue,
+    bool ObserverCold = false,
+    bool ObserverHarsh = false,
+    int ClashScore = 0)
 {
-    public static SocialSignalModifiers From(PersonalityProfile? observer, PersonalityProfile? target, bool sameCircle = false) => new(
-        Loner: observer?.HasTrait(TraitCatalog.Loner) ?? false,
-        FastFriend: observer?.HasTrait(TraitCatalog.FastFriend) ?? false,
-        Cliquish: observer?.HasTrait(TraitCatalog.Cliquish) ?? false,
-        SameCircle: sameCircle,
-        Paranoid: observer?.HasTrait(TraitCatalog.Paranoid) ?? false,
-        Cynical: observer?.HasTrait(TraitCatalog.Cynical) ?? false,
-        Gullible: observer?.HasTrait(TraitCatalog.Gullible) ?? false,
-        Deferential: observer?.HasTrait(TraitCatalog.Deferential) ?? false,
-        SoftHearted: observer?.HasTrait(TraitCatalog.SoftHearted) ?? false,
-        GrudgeHolder: observer?.HasTrait(TraitCatalog.GrudgeHolder) ?? false,
-        Forgiving: observer?.HasTrait(TraitCatalog.Forgiving) ?? false,
-        TargetWellLiked: target?.HasTrait(TraitCatalog.WellLiked) ?? false,
-        TargetSilverTongue: target?.HasTrait(TraitCatalog.SilverTongue) ?? false);
+    public static SocialSignalModifiers From(PersonalityProfile? observer, PersonalityProfile? target, bool sameCircle = false)
+    {
+        bool obsCold = observer is not null && (observer.Warmth <= -25 || observer.BasePersonality is StockPersonality.Cruel or StockPersonality.Traitorous);
+        bool obsHarsh = observer is not null && (observer.Warmth <= -45
+            || observer.BasePersonality == StockPersonality.Cruel
+            || observer.HasTrait(TraitCatalog.Strict)
+            || observer.HasTrait(TraitCatalog.Troublemaker)
+            || observer.HasTrait(TraitCatalog.GrudgeHolder));
+        return new(
+            Loner: observer?.HasTrait(TraitCatalog.Loner) ?? false,
+            FastFriend: observer?.HasTrait(TraitCatalog.FastFriend) ?? false,
+            Cliquish: observer?.HasTrait(TraitCatalog.Cliquish) ?? false,
+            SameCircle: sameCircle,
+            Paranoid: observer?.HasTrait(TraitCatalog.Paranoid) ?? false,
+            Cynical: observer?.HasTrait(TraitCatalog.Cynical) ?? false,
+            Gullible: observer?.HasTrait(TraitCatalog.Gullible) ?? false,
+            Deferential: observer?.HasTrait(TraitCatalog.Deferential) ?? false,
+            SoftHearted: observer?.HasTrait(TraitCatalog.SoftHearted) ?? false,
+            GrudgeHolder: observer?.HasTrait(TraitCatalog.GrudgeHolder) ?? false,
+            Forgiving: observer?.HasTrait(TraitCatalog.Forgiving) ?? false,
+            TargetWellLiked: target?.HasTrait(TraitCatalog.WellLiked) ?? false,
+            TargetSilverTongue: target?.HasTrait(TraitCatalog.SilverTongue) ?? false,
+            ObserverCold: obsCold,
+            ObserverHarsh: obsHarsh,
+            ClashScore: ComputeClash(observer, target));
+    }
+
+    /// <summary>
+    /// Measures innate personality and trait friction (0 = compatible, 1 = mild rub, 2+ = sharp clash) between two profiles.
+    /// Drives realistic antipathy between opposing temperaments, egos, and codes of conduct.
+    /// </summary>
+    public static int ComputeClash(PersonalityProfile? observer, PersonalityProfile? target)
+    {
+        if (observer is null || target is null) return 0;
+        int clash = 0;
+
+        // Direct trait conflicts (any pair of traits that clash in TraitCatalog).
+        for (int i = 0; i < observer.Traits.Count; i++)
+        {
+            var a = TraitCatalog.Find(observer.Traits[i].Id);
+            if (a is null) continue;
+            for (int j = 0; j < target.Traits.Count; j++)
+            {
+                var b = TraitCatalog.Find(target.Traits[j].Id);
+                if (b is not null && TraitCatalog.Conflicts(a, b))
+                    clash++;
+            }
+        }
+
+        // Order vs disorder / law vs crime friction.
+        bool obsOrder = observer.HasTrait(TraitCatalog.Upright) || observer.HasTrait(TraitCatalog.Strict) || observer.HasTrait(TraitCatalog.Zealous);
+        bool tgtDisorder = target.HasTrait(TraitCatalog.Corrupt) || target.HasTrait(TraitCatalog.LightFingered) || target.HasTrait(TraitCatalog.Idler) || target.HasTrait(TraitCatalog.Troublemaker);
+        if (obsOrder && tgtDisorder) clash++;
+
+        bool obsDisorder = observer.HasTrait(TraitCatalog.Corrupt) || observer.HasTrait(TraitCatalog.LightFingered) || observer.HasTrait(TraitCatalog.Troublemaker);
+        bool tgtOrder = target.HasTrait(TraitCatalog.Upright) || target.HasTrait(TraitCatalog.Strict) || target.HasTrait(TraitCatalog.Snitch);
+        if (obsDisorder && tgtOrder) clash++;
+
+        // Temperament polarity: ice-cold/cruel vs very warm/soft-hearted grate on each other.
+        bool obsVeryCold = observer.Warmth <= -40 || observer.BasePersonality == StockPersonality.Cruel;
+        bool tgtVeryWarm = target.Warmth >= 40 || target.BasePersonality == StockPersonality.Kind || target.HasTrait(TraitCatalog.SoftHearted);
+        bool obsVeryWarm = observer.Warmth >= 40 || observer.BasePersonality == StockPersonality.Kind || observer.HasTrait(TraitCatalog.SoftHearted);
+        bool tgtVeryCold = target.Warmth <= -40 || target.BasePersonality == StockPersonality.Cruel;
+        if ((obsVeryCold && tgtVeryWarm) || (obsVeryWarm && tgtVeryCold)) clash++;
+
+        // Double high-pride ego friction.
+        if (observer.Pride >= 45 && target.Pride >= 45) clash++;
+
+        // Loners and terse cynics are rubbed raw by gossips or very talkative squadmates.
+        if ((observer.HasTrait(TraitCatalog.Loner) || observer.HasTrait(TraitCatalog.Cynical))
+            && (target.HasTrait(TraitCatalog.Gossip) || target.Cadence >= 45))
+            clash++;
+
+        return Math.Min(clash, 3);
+    }
 }
 
 /// <summary>
@@ -285,6 +349,33 @@ public sealed class BondRecord
             }
         }
 
+        // Cold and harsh observers do not warm up from routine chatter, and clashing personalities resist warmth while
+        // absorbing friction more sharply (Trust and Respect can still grow through shared competence).
+        if (mods.ObserverCold)
+        {
+            if (signalClass == SignalClass.Cheap)
+            {
+                if (dWarmth > 0) dWarmth = 0;
+            }
+            else
+            {
+                if (dWarmth > 0) dWarmth = (mods.ObserverHarsh && mods.ClashScore > 0) ? 0 : dWarmth / 2;
+                if (graceWarmth > 0) graceWarmth = mods.ObserverHarsh ? 0 : graceWarmth / 2;
+            }
+        }
+        if (mods.ClashScore > 0)
+        {
+            if (dWarmth > 0) dWarmth = signalClass == SignalClass.Cheap ? 0 : dWarmth / 2;
+            if (graceWarmth > 0) graceWarmth /= 2;
+            if (dWarmth < 0) dWarmth -= Math.Min(mods.ClashScore, 2);
+            if (dTrust < 0) dTrust -= 1;
+        }
+        if (mods.GrudgeHolder)
+        {
+            if (dWarmth < 0) dWarmth = (dWarmth * 3 - 1) / 2;
+            if (dTrust < 0) dTrust = (dTrust * 3 - 1) / 2;
+        }
+
         dWarmth = Math.Clamp(dWarmth, -cap, cap);
         dTrust = Math.Clamp(dTrust, -cap, cap);
         dRespect = Math.Clamp(dRespect, -cap, cap);
@@ -411,9 +502,10 @@ public sealed class BondRecord
         double quietHours = nowHours - LastInteractionHour;
         if (quietHours >= quietThreshold && elapsed >= stepInterval)
         {
-            int negativeFloor = grudge ? -60 : forgiving ? 0 : (prideAxis >= 25 ? -35 : 0);
+            bool obsVeryCold = (observerProfile?.Warmth ?? 0) <= -40;
+            int negativeFloor = grudge ? -60 : forgiving ? 0 : (obsVeryCold ? -45 : prideAxis >= 25 ? -35 : 0);
             int negStep = forgiving ? 2 : 1;
-            int posCeiling = fickle ? 25 : 60;
+            int posCeiling = fickle ? 25 : (obsVeryCold && !loyal ? 15 : 60);
             int posStep = loyal ? 0 : (fickle ? 2 : 1);
 
             int w = Warmth < negativeFloor ? StepToward(Warmth, negativeFloor, negStep)
@@ -496,6 +588,41 @@ public sealed class BondRecord
                 best = m;
         }
         return best;
+    }
+
+    /// <summary>
+    /// Picks a topic-relevant memory deterministically: consumable memories (<see cref="MemoryKind.UnresolvedExchange"/> and
+    /// <see cref="MemoryKind.SnappedAtAlly"/>) always surface first; otherwise rotates across all fitting memories weighted by
+    /// strength so one maxed-out memory (such as <see cref="MemoryKind.SharedRoads"/>) does not eclipse every other shared event.
+    /// </summary>
+    public SharedMemory? PickMemoryFor(DialogueTopic topic, ulong seed, ulong speakerId, int turnIndex)
+    {
+        SharedMemory? consumable = null;
+        int totalWeight = 0;
+        for (int i = 0; i < Memories.Count; i++)
+        {
+            var m = Memories[i];
+            if (!SharedMemory.FitsTopic(m.Kind, topic)) continue;
+            if (m.Kind is MemoryKind.UnresolvedExchange or MemoryKind.SnappedAtAlly)
+            {
+                if (consumable is null || m.Strength > consumable.Strength)
+                    consumable = m;
+            }
+            totalWeight += Math.Max(1, m.Strength);
+        }
+        if (consumable is not null) return consumable;
+        if (totalWeight <= 0) return null;
+
+        int pick = (int)(Rng.Hash(seed, speakerId, RngPurpose.Dialogue, 0x4D454D5049434BUL ^ (ulong)turnIndex) % (ulong)totalWeight);
+        for (int i = 0; i < Memories.Count; i++)
+        {
+            var m = Memories[i];
+            if (!SharedMemory.FitsTopic(m.Kind, topic)) continue;
+            int w = Math.Max(1, m.Strength);
+            if (pick < w) return m;
+            pick -= w;
+        }
+        return StrongestMemoryFor(topic);
     }
 
     public void Write(BinaryWriter w)

@@ -83,20 +83,24 @@ public sealed partial class LivingVoicesSystem
                 if (!_recentFight.TryGetValue(allyLid, out var rf) || rf.EnemyFaction != victim.Faction || world.Tick - rf.Tick > 300)
                     continue;
                 var pairKey = aLid < allyLid ? (aLid, allyLid) : (allyLid, aLid);
-                if (_recentFightCredit.TryGetValue(pairKey, out long prevTick) && world.Tick - prevTick < 600)
+                if (_recentFightCredit.TryGetValue(pairKey, out long prevTick) && world.Tick - prevTick < 3600)
                     continue;
                 _recentFightCredit[pairKey] = world.Tick;
 
                 EnsureProfile(world, allyLid, ally);
                 if (TryGetOrCreateBond(world, aLid, allyLid) is { } fb1)
                 {
-                    fb1.ApplySignal(SignalClass.Costly, 1, 2, 2, world.GameHours, graceTrust: 4, signalTag: 11, mods: ModsFor(world, aLid, allyLid));
+                    var mods1 = ModsFor(world, aLid, allyLid);
+                    int w1 = (mods1.ObserverCold || mods1.ClashScore > 0) ? 0 : 1;
+                    fb1.ApplySignal(SignalClass.Costly, w1, 1, 2, world.GameHours, graceTrust: 3, signalTag: 11, mods: mods1);
                     fb1.AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
                     TryEarnMoniker(world, aLid, allyLid, fb1, MemoryKind.FoughtTogether, ally.Race?.IsRobot ?? false);
                 }
                 if (TryGetOrCreateBond(world, allyLid, aLid) is { } fb2)
                 {
-                    fb2.ApplySignal(SignalClass.Costly, 1, 2, 2, world.GameHours, graceTrust: 4, signalTag: 11, mods: ModsFor(world, allyLid, aLid));
+                    var mods2 = ModsFor(world, allyLid, aLid);
+                    int w2 = (mods2.ObserverCold || mods2.ClashScore > 0) ? 0 : 1;
+                    fb2.ApplySignal(SignalClass.Costly, w2, 1, 2, world.GameHours, graceTrust: 3, signalTag: 11, mods: mods2);
                     fb2.AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
                     TryEarnMoniker(world, allyLid, aLid, fb2, MemoryKind.FoughtTogether, attacker.Race?.IsRobot ?? false);
                 }
@@ -262,7 +266,7 @@ public sealed partial class LivingVoicesSystem
                 DialogueTopic.AllyDown,
                 subjectName: DialogueName(victim, vLid),
                 lostLimb: false,
-                subjectRank: EffectiveRank(victim, vProf),
+                subjectRank: EffectiveRank(world, victim, vProf),
                 subjectLid: vLid,
                 subjectIsRobot: victim.Race?.IsRobot ?? false);
         }
@@ -329,7 +333,7 @@ public sealed partial class LivingVoicesSystem
                 DialogueTopic.AllyDown,
                 subjectName: DialogueName(victim, vLid),
                 lostLimb: true,
-                subjectRank: EffectiveRank(victim, vProf),
+                subjectRank: EffectiveRank(world, victim, vProf),
                 subjectLid: vLid,
                 subjectIsRobot: victim.Race?.IsRobot ?? false);
         }
@@ -558,12 +562,18 @@ public sealed partial class LivingVoicesSystem
 
             if (TryGetOrCreateBond(world, rLid, mLid) is { } rb1)
             {
-                rb1.ApplySignal(SignalClass.Costly, 3 + welcomeBonus, 2, 2, world.GameHours, graceWarmth: 6, signalTag: 16, mods: ModsFor(world, rLid, mLid));
+                var mods1 = ModsFor(world, rLid, mLid);
+                int rw1 = mods1.ClashScore > 0 ? -2 : (mods1.ObserverCold || mods1.Loner || mods1.Paranoid || mods1.Cynical ? 0 : 2 + welcomeBonus);
+                int rt1 = mods1.ClashScore > 0 ? -1 : 1;
+                rb1.ApplySignal(SignalClass.Costly, rw1, rt1, mods1.ClashScore > 0 ? 0 : 1, world.GameHours, graceWarmth: rw1 > 0 ? 4 : 0, signalTag: 16, mods: mods1);
                 rb1.AddMemory(MemoryKind.RecruitedTogether, world.GameHours, "", strength: 3);
             }
             if (TryGetOrCreateBond(world, mLid, rLid) is { } rb2)
             {
-                rb2.ApplySignal(SignalClass.Costly, 2 + welcomeBonus, 1, 1, world.GameHours, graceWarmth: 4, signalTag: 16, mods: ModsFor(world, mLid, rLid));
+                var mods2 = ModsFor(world, mLid, rLid);
+                int rw2 = mods2.ClashScore > 0 ? -2 : (mods2.ObserverCold || mods2.Loner || mods2.Paranoid || mods2.Cynical ? 0 : 2 + welcomeBonus);
+                int rt2 = mods2.ClashScore > 0 ? -1 : 1;
+                rb2.ApplySignal(SignalClass.Costly, rw2, rt2, mods2.ClashScore > 0 ? 0 : 1, world.GameHours, graceWarmth: rw2 > 0 ? 4 : 0, signalTag: 16, mods: mods2);
                 rb2.AddMemory(MemoryKind.RecruitedTogether, world.GameHours, "", strength: 3);
             }
         }
