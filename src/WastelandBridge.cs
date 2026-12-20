@@ -86,6 +86,7 @@ internal static class WastelandBridge
                 for (int i = 0; i < hunts.Count; i++)
                 {
                     var h = hunts[i];
+                    if (h is null) continue;
                     string kind = h.TryGetValue("Kind", out var kObj) && kObj is string k ? k.Trim() : "";
                     // Rivals are already handled by Rivals() and situation.twr.rival_known.
                     if (string.Equals(kind, "rival", StringComparison.OrdinalIgnoreCase)) continue;
@@ -100,21 +101,7 @@ internal static class WastelandBridge
             string rivalPhase = "";
             if (_rivalsMethod?.Invoke(null, null) is IReadOnlyList<IReadOnlyDictionary<string, object>> rivals && rivals.Count > 0)
             {
-                for (int i = 0; i < rivals.Count; i++)
-                {
-                    var r = rivals[i];
-                    if (!r.TryGetValue("Phase", out var pObj) || pObj is not string phase) continue;
-                    bool active = string.Equals(phase, "hunting", StringComparison.OrdinalIgnoreCase)
-                        || string.Equals(phase, "recovering", StringComparison.OrdinalIgnoreCase);
-                    if (!active) continue;
-                    if (r.TryGetValue("Name", out var rnObj) && rnObj is string rn && !string.IsNullOrWhiteSpace(rn))
-                    {
-                        rivalName = rn.Trim();
-                        rivalPhase = phase.ToLowerInvariant();
-                        // Prefer a rival actively hunting over one still recovering.
-                        if (rivalPhase == "hunting") break;
-                    }
-                }
+                (rivalName, rivalPhase) = PickActiveRival(rivals);
             }
 
             return new WastelandSnapshot(heatTier, huntKind, hunterName, rivalName, rivalPhase);
@@ -123,6 +110,33 @@ internal static class WastelandBridge
         {
             return default;
         }
+    }
+
+    internal static (string Name, string Phase) PickActiveRival(IReadOnlyList<IReadOnlyDictionary<string, object>>? rivals)
+    {
+        if (rivals is null || rivals.Count == 0) return ("", "");
+
+        string rivalName = "";
+        string rivalPhase = "";
+        for (int i = 0; i < rivals.Count; i++)
+        {
+            var r = rivals[i];
+            if (r is null) continue;
+            // Skip rivals whose pursuit is paused (e.g. currently locked in a player cage); older TWR builds omit this key.
+            if (r.TryGetValue("PursuitPaused", out var paused) && paused is true) continue;
+            if (!r.TryGetValue("Phase", out var pObj) || pObj is not string phase) continue;
+            bool active = string.Equals(phase, "hunting", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(phase, "recovering", StringComparison.OrdinalIgnoreCase);
+            if (!active) continue;
+            if (r.TryGetValue("Name", out var rnObj) && rnObj is string rn && !string.IsNullOrWhiteSpace(rn))
+            {
+                rivalName = rn.Trim();
+                rivalPhase = phase.ToLowerInvariant();
+                // Prefer a rival actively hunting over one still recovering.
+                if (rivalPhase == "hunting") break;
+            }
+        }
+        return (rivalName, rivalPhase);
     }
 
     static void EnsureProbed()
