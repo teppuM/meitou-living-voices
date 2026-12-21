@@ -54,11 +54,12 @@ public static class WorldPlaces
     /// The pool key for the region with BIOME_GROUP id <paramref name="biomeId"/> and name <paramref name="biomeName"/>:
     /// a pack may name it by either. Empty when no pack covers it.
     /// </summary>
-    public static string RegionKey(string? biomeId, string? biomeName)
+    public static string RegionKey(string? biomeId, string? biomeName, string? biomeBaseName = null)
     {
         if (string.IsNullOrEmpty(biomeId)) return "";
         if (s_byBiomeId.TryGetValue(biomeId, out string? key)) return key;
         key = s_regionKeys.TryGetValue(biomeId, out string? byId) ? byId
+            : !string.IsNullOrEmpty(biomeBaseName) && s_regionKeys.TryGetValue(biomeBaseName, out string? byBase) ? byBase
             : !string.IsNullOrEmpty(biomeName) && s_regionKeys.TryGetValue(biomeName, out string? byName) ? byName
             : "";
         s_byBiomeId[biomeId] = key;

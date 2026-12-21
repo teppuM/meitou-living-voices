@@ -187,6 +187,9 @@ public sealed partial class LivingVoicesSystem :
     readonly Dictionary<ulong, CampaignTown> _lastTown = [];
     readonly Dictionary<ulong, (int EnemyFaction, long Tick)> _recentFight = [];
     readonly Dictionary<(ulong A, ulong B), long> _recentFightCredit = [];
+    readonly Dictionary<ulong, (ulong PartnerLid, long Tick)> _recentSpar = [];
+    readonly Dictionary<(ulong A, ulong B), long> _recentSparCredit = [];
+    readonly Dictionary<ulong, long> _recentFriendlyFire = [];
     readonly Dictionary<(ulong A, ulong B), double> _recentRoadCredit = [];
     // The faction of the last person (never an animal) each character struck, for {enemy} in fight-aftermath lines.
     readonly Dictionary<ulong, int> _lastPersonEnemy = [];
@@ -489,7 +492,8 @@ public sealed partial class LivingVoicesSystem :
             var cid = world.LastingIds.Find(new LastingId(lid));
             if (cid.IsNone || !table.TryResolveNext(cid, out int slot) || table.Cold(slot) is not { } cold || SquadRegistry.IsAnimal(cold)) continue;
 
-            if (VoiceRegistry.IsSilentRace(cold.Race) && !VoiceRegistry.Get(prof.Voice).Silent)
+            string? raceBaseName = cold.Race is { } r0 ? _data.Db.Find(r0.StringId)?.BaseName : null;
+            if (VoiceRegistry.IsSilentRace(cold.Race, raceBaseName) && !VoiceRegistry.Get(prof.Voice).Silent)
             {
                 silentCount++;
                 continue;
@@ -497,7 +501,7 @@ public sealed partial class LivingVoicesSystem :
 
             var rec = !string.IsNullOrEmpty(cold.RecordId) ? _data.Db.Find(cold.RecordId) : null;
             bool isUnique = rec?.GetBool("unique") == true;
-            if (isUnique && CharacterPresets.Find(rec?.StringId, rec?.Name ?? cold.Name, true) is { } preset
+            if (isUnique && CharacterPresets.Find(rec?.StringId, rec?.BaseName ?? rec?.Name ?? cold.Name, true) is { } preset
                 && ProfileDiffersFromPreset(prof, preset, cold.Race?.IsRobot ?? false))
             {
                 presetNames.Add(cold.Name);
@@ -548,10 +552,11 @@ public sealed partial class LivingVoicesSystem :
                 var cid = world.LastingIds.Find(new LastingId(lid));
                 if (cid.IsNone || !table.TryResolveNext(cid, out int slot) || table.Cold(slot) is not { } cold || SquadRegistry.IsAnimal(cold)) continue;
 
-                if (VoiceRegistry.IsSilentRace(cold.Race) && !VoiceRegistry.Get(prof.Voice).Silent)
+                string? raceBaseName = cold.Race is { } r1 ? _data.Db.Find(r1.StringId)?.BaseName : null;
+                if (VoiceRegistry.IsSilentRace(cold.Race, raceBaseName) && !VoiceRegistry.Get(prof.Voice).Silent)
                 {
                     prof.Voice = VoiceRegistry.SilentVoiceIndex();
-                    if (cold.Race?.Name.Contains("Deadhive", StringComparison.OrdinalIgnoreCase) == true)
+                    if (VoiceRegistry.IsDeadhiveRace(cold.Race, raceBaseName))
                         prof.Culture = CultureTag.Neutral;
                     CharacterEditorHooks.ClearPresetOverrides(cold);
                     _lastLookHash[lid] = CharacterEditorHooks.ComputeLookHash(cold);
@@ -562,7 +567,7 @@ public sealed partial class LivingVoicesSystem :
                 var rec = !string.IsNullOrEmpty(cold.RecordId) ? _data.Db.Find(cold.RecordId) : null;
                 bool isUnique = rec?.GetBool("unique") == true;
                 bool isRobot = cold.Race?.IsRobot ?? false;
-                if (isUnique && CharacterPresets.Find(rec?.StringId, rec?.Name ?? cold.Name, true) is { } preset
+                if (isUnique && CharacterPresets.Find(rec?.StringId, rec?.BaseName ?? rec?.Name ?? cold.Name, true) is { } preset
                     && ProfileDiffersFromPreset(prof, preset, isRobot))
                 {
                     if (VoiceRegistry.TryFind(preset.Voice, out var v)) prof.Voice = (VoiceArchetype)v.Index;
@@ -1361,7 +1366,7 @@ public sealed partial class LivingVoicesSystem :
     string RegionKeyAt(Vector3 at)
     {
         if (WorldPlaces.RegionCount == 0 || _data.BiomeGroupAt(new Vector2(at.X, at.Z)) is not { } biomeId) return "";
-        return WorldPlaces.RegionKey(biomeId, BiomeNameOf(biomeId));
+        return WorldPlaces.RegionKey(biomeId, BiomeNameOf(biomeId), _data.Db.Find(biomeId)?.BaseName);
     }
 
     /// <summary>A BIOME_GROUP's name in the game's language, from its id; null for an id the data does not hold.</summary>
@@ -2005,11 +2010,13 @@ public sealed partial class LivingVoicesSystem :
                 cold.Personality = inferred;
             }
         }
-        var culture = PersonalityProfile.DetectCulture(cold.Race, factionName);
+        string? raceBaseName = cold.Race is { } race ? _data.Db.Find(race.StringId)?.BaseName : null;
+        string? factionBaseName = !string.IsNullOrEmpty(factionId) ? _data.Db.Find(factionId)?.BaseName : null;
+        var culture = PersonalityProfile.DetectCulture(cold.Race, factionName, raceBaseName, factionId, factionBaseName);
         var rec = !string.IsNullOrEmpty(cold.RecordId) ? _data.Db.Find(cold.RecordId) : null;
         bool isUnique = rec?.GetBool("unique") == true;
-        bool isSilentRace = VoiceRegistry.IsSilentRace(cold.Race);
-        var rolled = PersonalityProfile.RollForCharacter(world.Seed, lid, RollPurpose, basePers, culture, isRobot, rec?.StringId, rec?.Name ?? cold.Name, isUnique, isSilentRace);
+        bool isSilentRace = VoiceRegistry.IsSilentRace(cold.Race, raceBaseName);
+        var rolled = PersonalityProfile.RollForCharacter(world.Seed, lid, RollPurpose, basePers, culture, isRobot, rec?.StringId, rec?.BaseName ?? rec?.Name ?? cold.Name, isUnique, isSilentRace);
         CharacterEditorHooks.ApplyOverrides(rolled, cold);
         _profiles[lid] = rolled;
         _lastLookHash[lid] = CharacterEditorHooks.ComputeLookHash(cold);
@@ -2193,12 +2200,16 @@ public sealed partial class LivingVoicesSystem :
         LivingVoicesApi.Bind(world, this);
         ChronicleBridge.ResetProbe();
         WastelandBridge.ResetProbe();
+        SparringBridge.ResetProbe();
         _speech.Clear();
         _recentLines.Clear();
         _globalRecentLines.Clear();
         _lastTown.Clear();
         _recentFight.Clear();
         _recentFightCredit.Clear();
+        _recentSpar.Clear();
+        _recentSparCredit.Clear();
+        _recentFriendlyFire.Clear();
         _recentRoadCredit.Clear();
         _lastPersonEnemy.Clear();
         _recentHealCredit.Clear();

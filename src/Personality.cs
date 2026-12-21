@@ -347,17 +347,63 @@ public sealed class PersonalityProfile
         _ => "Auto",
     };
 
-    public static CultureTag DetectCulture(Meitou.Data.Gameplay.Bodies.RaceData? race, string? factionName)
+    public static CultureTag DetectCulture(Meitou.Data.Gameplay.Bodies.RaceData? race, string? factionName) =>
+        DetectCulture(race, factionName, null, null, null);
+
+    public static CultureTag DetectCulture(
+        Meitou.Data.Gameplay.Bodies.RaceData? race,
+        string? factionName,
+        string? raceBaseName,
+        string? factionId,
+        string? factionBaseName)
     {
         if (race is not null)
         {
-            if (race.IsRobot || race.Name.Contains("Skeleton", StringComparison.OrdinalIgnoreCase)) return CultureTag.Skeleton;
-            if (race.Name.Contains("Shek", StringComparison.OrdinalIgnoreCase)) return CultureTag.Shek;
-            if (race.Name.Contains("Hive", StringComparison.OrdinalIgnoreCase)
-                && !race.Name.Contains("Deadhive", StringComparison.OrdinalIgnoreCase))
+            string rName = !string.IsNullOrEmpty(raceBaseName) ? raceBaseName : race.Name;
+            if (race.IsRobot
+                || rName.Contains("Skeleton", StringComparison.OrdinalIgnoreCase)
+                || race.Name.Contains("Skeleton", StringComparison.OrdinalIgnoreCase))
+                return CultureTag.Skeleton;
+            if (race.StringId == "5276-chareditor.mod"
+                || rName.Contains("Shek", StringComparison.OrdinalIgnoreCase)
+                || race.Name.Contains("Shek", StringComparison.OrdinalIgnoreCase))
+                return CultureTag.Shek;
+            if (!VoiceRegistry.IsDeadhiveRace(race, raceBaseName)
+                && (race.StringId is "5346-stick_people.mod" or "18960-gamedata.base" or "18961-gamedata.base"
+                        or "57770-Newwworld.mod" or "57771-Newwworld.mod" or "57772-Newwworld.mod"
+                    || rName.Contains("Hive", StringComparison.OrdinalIgnoreCase)
+                    || (race.Name.Contains("Hive", StringComparison.OrdinalIgnoreCase)
+                        && !race.Name.Contains("Deadhive", StringComparison.OrdinalIgnoreCase))))
                 return CultureTag.Hive;
         }
-        if (!string.IsNullOrEmpty(factionName))
+        if (!string.IsNullOrEmpty(factionId))
+        {
+            switch (factionId)
+            {
+                case "1083-gamedata.base":
+                case "46241-Dialogue.mod":
+                case "42022-rebirth.mod":
+                    return CultureTag.HolyNation;
+                case "41162-Dialogue.mod":
+                case "48814-Dialogue.mod":
+                case "51638-rebirth.mod":
+                    return CultureTag.Swamp;
+                case "defaultEmpireFactionSID":
+                case "1088-gamedata.base":
+                case "1087-gamedata.base":
+                    return CultureTag.UnitedCities;
+            }
+        }
+        string? fCheck = !string.IsNullOrEmpty(factionBaseName) ? factionBaseName : factionName;
+        if (!string.IsNullOrEmpty(fCheck))
+        {
+            if (fCheck.Contains("Holy", StringComparison.OrdinalIgnoreCase)) return CultureTag.HolyNation;
+            if (fCheck.Contains("Swamp", StringComparison.OrdinalIgnoreCase) || fCheck.Contains("Hounds", StringComparison.OrdinalIgnoreCase))
+                return CultureTag.Swamp;
+            if (fCheck.Contains("United Cities", StringComparison.OrdinalIgnoreCase) || fCheck.Contains("Traders Guild", StringComparison.OrdinalIgnoreCase))
+                return CultureTag.UnitedCities;
+        }
+        if (!string.IsNullOrEmpty(factionName) && !string.Equals(factionName, fCheck, StringComparison.Ordinal))
         {
             if (factionName.Contains("Holy", StringComparison.OrdinalIgnoreCase)) return CultureTag.HolyNation;
             if (factionName.Contains("Swamp", StringComparison.OrdinalIgnoreCase) || factionName.Contains("Hounds", StringComparison.OrdinalIgnoreCase))

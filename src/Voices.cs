@@ -133,7 +133,20 @@ public static class VoiceRegistry
     }
 
     public static bool IsSilentRace(Meitou.Data.Gameplay.Bodies.RaceData? race) =>
-        race is not null && IsSilentRace(race.Name, race.StringId);
+        IsSilentRace(race, null);
+
+    public static bool IsSilentRace(Meitou.Data.Gameplay.Bodies.RaceData? race, string? raceBaseName) =>
+        race is not null && (IsSilentRace(race.Name, race.StringId)
+            || (!string.IsNullOrEmpty(raceBaseName) && !string.Equals(raceBaseName, race.Name, StringComparison.Ordinal) && IsSilentRace(raceBaseName, null)));
+
+    public static bool IsDeadhiveRace(Meitou.Data.Gameplay.Bodies.RaceData? race, string? raceBaseName = null)
+    {
+        if (race is null) return false;
+        if (race.StringId is "18915-small_changes_otto.mod" or "42031-rebirth.mod" or "42027-rebirth.mod")
+            return true;
+        return race.Name.Contains("Deadhive", StringComparison.OrdinalIgnoreCase)
+            || (raceBaseName?.Contains("Deadhive", StringComparison.OrdinalIgnoreCase) == true);
+    }
 
     public static bool IsSilentRace(string? raceName, string? raceId = null)
     {

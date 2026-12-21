@@ -16,9 +16,12 @@ public sealed partial class LivingVoicesSystem
 {
     const long MoodDurationTicks = 3600; // 2 real minutes / ~1 game hour
     const long HealCreditCooldown = 300; // avoid crediting every individual bandage tick
+    const long SparWindowTicks = 300; // 10 game seconds
+    const long SparCreditCooldownTicks = 3600; // 2 real minutes per sparring pair
 
     /// <summary>
-    /// Tracks friendly fire (drops trust/warmth) and shared combat (fighting the same enemy faction builds comradeship).
+    /// Tracks sparring (intentional same-faction melee hits), friendly fire (stray bolts or accidental sweeps),
+    /// and shared combat (fighting the same enemy faction builds comradeship).
     /// </summary>
     public void HitResolved(World world, in CombatHit hit)
     {
@@ -30,9 +33,30 @@ public sealed partial class LivingVoicesSystem
 
         if (attacker.Faction == victim.Faction && IsPlayed(world, attacker.Faction))
         {
-            // Friendly fire (stray bolt or splash sweep).
             ulong aLid = world.LastingIds.GetOrGive(hit.Attacker).Value;
             ulong vLid = world.LastingIds.GetOrGive(hit.Victim).Value;
+
+            // Sparring hits: melee strikes confirmed by SparringMeitou.SparringApi (covers BeatTheCount & SavageBulldog, including team-spar sweeps)
+            // or intentional same-faction melee strikes (covers dxseba's Sparring port and other sparring mods; vanilla never targets allies in melee).
+            bool recentRealFight = (_recentFight.TryGetValue(aLid, out var arf) && world.Tick - arf.Tick <= SparWindowTicks)
+                || (_recentFight.TryGetValue(vLid, out var vrf) && world.Tick - vrf.Tick <= SparWindowTicks);
+            bool apiActive = SparringBridge.IsActive;
+            bool apiSparHit = hit.Source == CombatHitSource.Melee && apiActive && SparringBridge.IsSparHit(hit.Attacker, hit.Victim);
+            bool isSparring = hit.Source == CombatHitSource.Melee
+                && (apiSparHit
+                    || hit.Intended
+                    || (!apiActive && !recentRealFight
+                        && ((_recentSpar.TryGetValue(aLid, out var prevA) && prevA.PartnerLid == vLid && world.Tick - prevA.Tick <= SparWindowTicks)
+                            || (_recentSpar.TryGetValue(vLid, out var prevV) && prevV.PartnerLid == aLid && world.Tick - prevV.Tick <= SparWindowTicks))));
+            if (isSparring)
+            {
+                HandleSparringHit(world, aLid, attacker, vLid, victim);
+                return;
+            }
+
+            // Friendly fire (stray bolt or splash sweep).
+            _recentSpar.Remove(vLid);
+            _recentFriendlyFire[vLid] = world.Tick;
             EnsureProfile(world, aLid, attacker);
             var vProf = EnsureProfile(world, vLid, victim);
             vProf.NoteProvocation(aLid, 45, world.GameHours);
@@ -53,6 +77,14 @@ public sealed partial class LivingVoicesSystem
             TriggerProtectiveBacklash(world, vLid, aLid, "friendly fire");
             _dirty = true;
             return;
+        }
+
+        // Enemy striking a played-faction character: clear any recent sparring state so ambush knockouts or sweeps are never misclassified.
+        if (attacker.Faction != victim.Faction && IsPlayed(world, victim.Faction))
+        {
+            ulong vLid = world.LastingIds.GetOrGive(hit.Victim).Value;
+            _recentSpar.Remove(vLid);
+            _recentFight[vLid] = (attacker.Faction, world.Tick);
         }
 
         // Heavy hit on a hostile enemy: personality-gated combat taunt bark.
@@ -224,6 +256,23 @@ public sealed partial class LivingVoicesSystem
 
         ulong vLid = world.LastingIds.GetOrGive(change.Character).Value;
         var vProf = EnsureProfile(world, vLid, victim);
+        bool recentRealFight = (_recentFight.TryGetValue(vLid, out var rf) && world.Tick - rf.Tick <= SparWindowTicks)
+            || (_recentFriendlyFire.TryGetValue(vLid, out long ffTick) && world.Tick - ffTick <= SparWindowTicks);
+        ulong sparPartnerLid = 0;
+        if (!recentRealFight)
+        {
+            if (_recentSpar.TryGetValue(vLid, out var spar) && world.Tick - spar.Tick <= SparWindowTicks)
+                sparPartnerLid = spar.PartnerLid;
+            else if (SparringBridge.OpponentOf(change.Character) is { IsNone: false } opp
+                && table.TryResolveNext(opp, out int oSlot) && table.Cold(oSlot) is { } oppCold
+                && oppCold.Faction == victim.Faction)
+                sparPartnerLid = world.LastingIds.GetOrGive(opp).Value;
+        }
+        if (sparPartnerLid != 0)
+        {
+            HandleSparringKnockout(world, vLid, vProf, victim, sparPartnerLid);
+            return;
+        }
         if (victim.InCombat) Grow(world, vLid, slot, PersonalityGrowth.Axis.Pride, -40);
         if (!vProf.HasTrait(TraitCatalog.Stalwart))
         {
@@ -578,5 +627,140 @@ public sealed partial class LivingVoicesSystem
             }
         }
         _dirty = true;
+    }
+
+    /// <summary>
+    /// Handles an intentional same-faction melee strike from a sparring mod: skips friendly-fire penalties and applies a
+    /// personality-driven respect and warmth signal on a pair cooldown.
+    /// </summary>
+    void HandleSparringHit(World world, ulong aLid, CharacterCold attacker, ulong vLid, CharacterCold victim)
+    {
+        _recentSpar[aLid] = (vLid, world.Tick);
+        _recentSpar[vLid] = (aLid, world.Tick);
+
+        var pairKey = aLid < vLid ? (aLid, vLid) : (vLid, aLid);
+        if (_recentSparCredit.TryGetValue(pairKey, out long prevTick) && world.Tick - prevTick < SparCreditCooldownTicks)
+            return;
+        _recentSparCredit[pairKey] = world.Tick;
+
+        var aProf = EnsureProfile(world, aLid, attacker);
+        var vProf = EnsureProfile(world, vLid, victim);
+
+        if (TryGetOrCreateBond(world, vLid, aLid) is { } vBond)
+        {
+            var vMods = ModsFor(world, vLid, aLid);
+            var (dw, dr, gw, gr) = SparringSignalFor(vProf, victim.Personality, in vMods, wasVictim: true);
+            if (dw != 0 || dr != 0 || gw != 0 || gr != 0)
+                vBond.ApplySignal(SignalClass.Costly, dWarmth: dw, dTrust: 0, dRespect: dr, world.GameHours,
+                    graceWarmth: gw, graceRespect: gr, signalTag: 22, mods: vMods);
+        }
+
+        if (TryGetOrCreateBond(world, aLid, vLid) is { } aBond)
+        {
+            var aMods = ModsFor(world, aLid, vLid);
+            var (dw, dr, gw, gr) = SparringSignalFor(aProf, attacker.Personality, in aMods, wasVictim: false);
+            if (dw != 0 || dr != 0 || gw != 0 || gr != 0)
+                aBond.ApplySignal(SignalClass.Costly, dWarmth: dw, dTrust: 0, dRespect: dr, world.GameHours,
+                    graceWarmth: gw, graceRespect: gr, signalTag: 22, mods: aMods);
+        }
+
+        if (aProf.HasTrait(TraitCatalog.Stalwart)) NoteTraitActed(aLid, TraitCatalog.Stalwart, steps: 1);
+        if (vProf.HasTrait(TraitCatalog.Stalwart)) NoteTraitActed(vLid, TraitCatalog.Stalwart, steps: 1);
+        if (aProf.HasTrait(TraitCatalog.Hardy)) NoteTraitActed(aLid, TraitCatalog.Hardy, steps: 1);
+        if (vProf.HasTrait(TraitCatalog.Hardy)) NoteTraitActed(vLid, TraitCatalog.Hardy, steps: 1);
+        _dirty = true;
+    }
+
+    /// <summary>
+    /// Handles a knockout that immediately followed a sparring exchange: avoids battle trauma and Rattled mood,
+    /// applying a personality-appropriate sparring reaction toward the sparring partner instead.
+    /// </summary>
+    void HandleSparringKnockout(World world, ulong vLid, PersonalityProfile vProf, CharacterCold victim, ulong partnerLid)
+    {
+        if (partnerLid == 0 || partnerLid == vLid) return;
+        if (TryGetOrCreateBond(world, vLid, partnerLid) is not { } bond) return;
+
+        var mods = ModsFor(world, vLid, partnerLid);
+        var (dw, dr, gw, gr) = SparringKnockoutSignalFor(vProf, victim.Personality, in mods);
+        if (dw != 0 || dr != 0 || gw != 0 || gr != 0)
+        {
+            bond.ApplySignal(SignalClass.Costly, dWarmth: dw, dTrust: 0, dRespect: dr, world.GameHours,
+                graceWarmth: gw, graceRespect: gr, signalTag: 23, mods: mods);
+            _dirty = true;
+        }
+    }
+
+    /// <summary>
+    /// Computes directional bond adjustments for one participant in a sparring exchange based on stock personality,
+    /// traits, temperament axes, and whether they were struck or landed the blow. Never destroys permanent trust.
+    /// </summary>
+    internal static (int dWarmth, int dRespect, int graceWarmth, int graceRespect) SparringSignalFor(
+        PersonalityProfile self, int stockPersonality, in SocialSignalModifiers mods, bool wasVictim)
+    {
+        bool eager = stockPersonality is StockPersonality.Brave or StockPersonality.Honorable
+            || self.HasTrait(TraitCatalog.Stalwart)
+            || self.HasTrait(TraitCatalog.Hardy)
+            || self.HasTrait(TraitCatalog.Workhorse)
+            || self.Boldness >= 20;
+
+        bool reluctant = stockPersonality is StockPersonality.Fearful or StockPersonality.Kind
+            || self.HasTrait(TraitCatalog.Cautious)
+            || self.HasTrait(TraitCatalog.SoftHearted)
+            || self.HasTrait(TraitCatalog.Peacemaker)
+            || self.HasTrait(TraitCatalog.Idler)
+            || self.Boldness <= -20;
+
+        bool proud = stockPersonality is StockPersonality.Cruel or StockPersonality.Maniacal
+            || self.HasTrait(TraitCatalog.GrudgeHolder)
+            || self.HasTrait(TraitCatalog.Troublemaker)
+            || self.Pride >= 35;
+
+        bool coldOrClash = mods.ObserverCold || mods.ClashScore > 0;
+
+        if (eager && !reluctant)
+        {
+            if (proud && wasVictim) return (0, 2, -1, 3);
+            return (coldOrClash ? 0 : 1, 2, coldOrClash ? 0 : 2, 3);
+        }
+
+        if (reluctant)
+        {
+            if (self.HasTrait(TraitCatalog.Loyal) || self.HasTrait(TraitCatalog.Deferential))
+                return (0, 1, 0, 1);
+            return (0, 0, wasVictim ? -2 : -1, 1);
+        }
+
+        if (proud)
+            return (0, 1, wasVictim ? -2 : (coldOrClash ? 0 : 1), 2);
+
+        return (0, 1, coldOrClash ? 0 : 1, 1);
+    }
+
+    /// <summary>
+    /// Computes the victim's bond adjustment toward their sparring partner after being knocked out in sparring.
+    /// </summary>
+    internal static (int dWarmth, int dRespect, int graceWarmth, int graceRespect) SparringKnockoutSignalFor(
+        PersonalityProfile self, int stockPersonality, in SocialSignalModifiers mods)
+    {
+        bool proud = stockPersonality is StockPersonality.Cruel or StockPersonality.Maniacal
+            || self.HasTrait(TraitCatalog.GrudgeHolder)
+            || self.HasTrait(TraitCatalog.Troublemaker)
+            || self.Pride >= 30;
+
+        bool eager = stockPersonality is StockPersonality.Brave or StockPersonality.Honorable
+            || self.HasTrait(TraitCatalog.Stalwart)
+            || self.HasTrait(TraitCatalog.Hardy)
+            || self.Boldness >= 20;
+
+        bool reluctant = stockPersonality is StockPersonality.Fearful or StockPersonality.Kind
+            || self.HasTrait(TraitCatalog.Cautious)
+            || self.HasTrait(TraitCatalog.SoftHearted)
+            || self.HasTrait(TraitCatalog.Peacemaker)
+            || self.Boldness <= -20;
+
+        if (proud) return (0, 1, -4, 2);
+        if (eager && !reluctant) return (0, 2, mods.ObserverCold || mods.ClashScore > 0 ? 0 : 1, 3);
+        if (reluctant) return (0, 0, -3, 0);
+        return (0, 1, -1, 1);
     }
 }
