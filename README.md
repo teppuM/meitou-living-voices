@@ -13,6 +13,7 @@ A standalone MeitouClient code mod that gives every living humanoid character in
 - **Character editor and in-game inspector:** Customize Base Personality, Voice, Speech Culture, Vocabulary, Stress Style, Rank, Personality Axes, and up to three Traits on the Face tab (both at character creation and at any Plastic Surgeon); right-click any character for `Personality & bonds` to inspect their profile, revealed traits, bonds, and chatter log.
 - **Multiplayer (MeitouClient 0.27.1 or newer):** Runs on the server; joined players see the same talk, the inspector and their own clan's chatter log, and can only change characters in squads their clan commands.
 - **Modder interop:** Exposes a zero-dependency reflection API (`LivingVoices.LivingVoicesApi`, `ApiVersion = 1`, documented in `MODDER_API.md`), an optional write-only `PZAMeitouChronicle` bridge (`src/ChronicleBridge.cs`), and an optional read-only `The Wasteland Remembers` (`WastelandApi`) bridge (`src/WastelandBridge.cs`) for town heat, active hunts, and named rivals in road and tavern banter.
+- **Languages:** The settings, the character editor's choices and descriptions, the character panel lines and the `Personality & bonds` window show in Russian, French, Spanish and Simplified Chinese when the game is set to one of them. Spoken lines stay in English for now.
 
 ## Building
 Requires .NET 11 SDK and two official MeitouClient releases. The mod is two DLLs so one build runs on MeitouClient 0.27.0 and on 0.27.1 or newer: `LivingVoices.dll` (`src/`) is compiled against `0.27.0`, and `LivingVoices.Net.dll` (`net/`, the multiplayer commands and the view sent to joined players) against `0.27.1-nightly.20261213` or newer. The mod loads the second DLL itself, only on a game that has the multiplayer pieces it needs (`src/NetPlay.cs`); on 0.27.0 it logs that multiplayer support is off and everything else runs.
@@ -21,4 +22,4 @@ Requires .NET 11 SDK and two official MeitouClient releases. The mod is two DLLs
 dotnet build net/LivingVoices.Net.csproj -c Release -p:MeitouBin=/path/to/MeitouClient-0.27.0/ -p:NetMeitouBin=/path/to/MeitouClient-0.27.1/
 ```
 
-Building `net/` builds `src/` first. Put both DLLs, `meitou.json`, `dialogue/` and `presets/` in the mod folder.
+Building `net/` builds `src/` first. Put both DLLs, `meitou.json`, `dialogue/`, `presets/` and `locale/` in the mod folder.

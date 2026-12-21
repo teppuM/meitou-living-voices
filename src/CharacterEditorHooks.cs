@@ -117,7 +117,8 @@ internal static class CharacterEditorHooks
                 var v = active[i];
                 string desc = v.Silent
                     ? "Never speaks Living Voices dialogue lines."
-                    : $"Axis centre: Warmth {v.Warmth:+0;-0;0}, Boldness {v.Boldness:+0;-0;0}, Pride {v.Pride:+0;-0;0}, Cadence {v.Cadence:+0;-0;0}.";
+                    : LvText.T("Axis centre: Warmth {1}, Boldness {2}, Pride {3}, Cadence {4}.",
+                        v.Warmth.ToString("+0;-0;0"), v.Boldness.ToString("+0;-0;0"), v.Pride.ToString("+0;-0;0"), v.Cadence.ToString("+0;-0;0"));
                 picks[i + 1] = new LookChoice(v.Id, v.Label) { Description = desc };
             }
             s_voicePicks = picks;
@@ -162,7 +163,32 @@ internal static class CharacterEditorHooks
         rows.Add(RowTraitsMode);
         if (customTraits)
             rows.AddRange(TraitRows(context));
+        for (int i = 0; i < rows.Count; i++)
+            rows[i] = Shown(rows[i]);
         return rows;
+    }
+
+    /// <summary>
+    /// <paramref name="row"/> as the editor shows it: its caption and each choice's caption, description and reason it is unavailable in the
+    /// player's language. Keys and choice ids stay English, so a look saved in one language reads the same in another.
+    /// </summary>
+    static LookRow Shown(LookRow row)
+    {
+        if (LvText.Context is null) return row;
+        var shown = row with { Caption = LvText.T(row.Caption) };
+        if (row.Picks is { Count: > 0 } picks)
+        {
+            var choices = new LookChoice[picks.Count];
+            for (int i = 0; i < picks.Count; i++)
+                choices[i] = picks[i] with
+                {
+                    Caption = LvText.T(picks[i].Caption),
+                    Description = picks[i].Description is { } d ? LvText.T(d) : null,
+                    Unavailable = picks[i].Unavailable is { } u ? LvText.T(u) : null,
+                };
+            shown = shown with { Picks = choices };
+        }
+        return shown;
     }
 
     /// <summary>
@@ -196,7 +222,7 @@ internal static class CharacterEditorHooks
                         if (o != r && picked[o] is { } other)
                         {
                             if (other.Id == def.Id) unavailable = "Already picked in another slot";
-                            else if (TraitCatalog.Conflicts(other, def)) unavailable = $"Clashes with {other.Name}";
+                            else if (TraitCatalog.Conflicts(other, def)) unavailable = LvText.T("Clashes with {1}", LvText.T(other.Name));
                         }
                     }
                 }
@@ -207,7 +233,7 @@ internal static class CharacterEditorHooks
                 };
             }
 
-            yield return LookRow.Pick(EditorTab.Face, TraitKeys[r], $"Trait {r + 1}", choices, NoneId) with { Scope = LookRowScope.Character };
+            yield return LookRow.Pick(EditorTab.Face, TraitKeys[r], LvText.T("Trait {1}", r + 1), choices, NoneId) with { Scope = LookRowScope.Character };
         }
     }
 

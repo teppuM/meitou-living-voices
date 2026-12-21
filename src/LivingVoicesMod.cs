@@ -31,6 +31,9 @@ public sealed class LivingVoicesMod : IMod
 {
     public void Initialize(ModContext context)
     {
+        // Russian, French, Spanish and Simplified Chinese interface texts; the spoken lines stay as the packs write them.
+        context.AddTranslations("living_voices");
+        LvText.Context = context;
         var settings = new LivingVoicesSettings();
         context.AddSettings(settings);
         LivingVoicesSystem.Settings = settings;

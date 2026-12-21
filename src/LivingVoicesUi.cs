@@ -101,16 +101,17 @@ public sealed class LivingVoicesUi : IUiExtension
         bool voiceKnown = (pv.Known & ProfileKnowledge.VoiceAndVocabulary) != 0;
         bool baseKnown = (pv.Known & ProfileKnowledge.BasePersonality) != 0;
         bool axesKnown = (pv.Known & ProfileKnowledge.AxesAndValues) != 0;
-        string moodPart = pv.Mood == MoodKind.Steady ? "" : $" ({PersonalityProfile.MoodLabel(pv.Mood)})";
-        string voiceVal = voiceKnown ? $"{PersonalityProfile.VoiceLabel(pv.Voice)}{moodPart}" : $"Unknown{moodPart}";
+        string moodPart = pv.Mood == MoodKind.Steady ? "" : $" ({LvText.T(PersonalityProfile.MoodLabel(pv.Mood))})";
+        string voiceVal = voiceKnown ? $"{LvText.T(PersonalityProfile.VoiceLabel(pv.Voice))}{moodPart}" : $"{LvText.T("Unknown")}{moodPart}";
         string voiceTip = axesKnown
-            ? $"Warmth {pv.Warmth:+0;-0;0}, Boldness {pv.Boldness:+0;-0;0}, Pride {pv.Pride:+0;-0;0}, Cadence {pv.Cadence:+0;-0;0}. Right-click -> Personality & bonds to inspect."
-            : "Uncovered through dialogue exchanges. Right-click -> Personality & bonds to inspect or reveal.";
-        yield return new UiCharacterLine("Voice", voiceVal, Tooltip: voiceTip);
-        yield return new UiCharacterLine("Personality", baseKnown ? StockPersonality.NameOf(pv.BasePersonality) : "Unknown",
-            Tooltip: baseKnown
+            ? LvText.T("Warmth {1}, Boldness {2}, Pride {3}, Cadence {4}. Right-click -> Personality & bonds to inspect.",
+                Signed(pv.Warmth), Signed(pv.Boldness), Signed(pv.Pride), Signed(pv.Cadence))
+            : LvText.T("Uncovered through dialogue exchanges. Right-click -> Personality & bonds to inspect or reveal.");
+        yield return new UiCharacterLine(LvText.T("Voice"), voiceVal, Tooltip: voiceTip);
+        yield return new UiCharacterLine(LvText.T("Personality"), LvText.T(baseKnown ? StockPersonality.NameOf(pv.BasePersonality) : "Unknown"),
+            Tooltip: LvText.T(baseKnown
                 ? "Kenshi's own personality for this character, uncovered through conversation."
-                : "Hidden until uncovered through dialogue exchanges (or revealed in Personality & bonds).");
+                : "Hidden until uncovered through dialogue exchanges (or revealed in Personality & bonds)."));
     }
 
     static void Send(SimCommand cmd)
@@ -202,23 +203,25 @@ public sealed class LivingVoicesUi : IUiExtension
         header.Children.Add(new UiNode(keys.Node("mig-title"), UiNodeKind.Label)
         {
             Placement = P(winW - 36f, 26f, 10f, 4f), Style = keys.TitleLeft,
-            Text = $"{HexGold}Living Voices - Update Saved Characters?",
+            Text = HexGold + LvText.T("Living Voices - Update Saved Characters?"),
         });
         panel.Children.Add(header);
 
         var parts = new List<string>(2);
         if (mig.SilentRaceCount > 0)
-            parts.Add($"{mig.SilentRaceCount} non-speaking character(s) (Fogmen, Fishmen, or Hive Queens) will be silenced.");
+            parts.Add(LvText.P("{1} non-speaking character (Fogmen, Fishmen, or Hive Queens) will be silenced.",
+                "{1} non-speaking characters (Fogmen, Fishmen, or Hive Queens) will be silenced.", mig.SilentRaceCount, mig.SilentRaceCount));
         if (mig.PresetNames.Count > 0)
         {
             string sample = mig.PresetNames.Count <= 6
                 ? string.Join(", ", mig.PresetNames)
-                : $"{string.Join(", ", mig.PresetNames.Take(6))}, and {mig.PresetNames.Count - 6} more";
-            parts.Add($"{mig.PresetNames.Count} unique character(s) have updated in-character presets ({sample}).");
+                : LvText.T("{1}, and {2} more", string.Join(", ", mig.PresetNames.Take(6)), mig.PresetNames.Count - 6);
+            parts.Add(LvText.P("{1} unique character has updated in-character presets ({2}).",
+                "{1} unique characters have updated in-character presets ({2}).", mig.PresetNames.Count, mig.PresetNames.Count, sample));
         }
 
         string bodyText = string.Join(" ", parts)
-            + " Previous manual voice or trait edits on these characters will be reset to match. Patch these characters now?";
+            + " " + LvText.T("Previous manual voice or trait edits on these characters will be reset to match. Patch these characters now?");
         var lines = WrapWords(bodyText, 64, 64);
         float y = 54f;
         for (int i = 0; i < lines.Count && i < 6; i++)
@@ -234,7 +237,7 @@ public sealed class LivingVoicesUi : IUiExtension
         panel.Children.Add(new UiNode(keys.Node("mig-apply"), UiNodeKind.Button)
         {
             Placement = P(220f, 32f, 28f, winH - 48f), Style = keys.SmallChosen,
-            Text = $"Patch characters ({total})", Action = keys.Do, Argument = "migrate:apply",
+            Text = LvText.T("Patch characters ({1})", total), Action = keys.Do, Argument = "migrate:apply",
         });
         panel.Children.Add(new UiNode(keys.Node("mig-keep"), UiNodeKind.Button)
         {
@@ -277,21 +280,24 @@ public sealed class LivingVoicesUi : IUiExtension
         header.Children.Add(new UiNode(keys.Node("title"), UiNodeKind.Label)
         {
             Placement = P(320f, 26f, 10f, 4f), Style = keys.TitleLeft,
-            Text = $"{HexGold}Living Voices  {HexDim}({view.ProfileCount} profiles, {view.BondCount} bonds)",
+            Text = $"{HexGold}Living Voices  {HexDim}{LvText.T("({1} profiles, {2} bonds)", view.ProfileCount, view.BondCount)}",
         });
+        // The three buttons sit right to left, each as wide as its shown text needs (English keeps 52, 116 and 124).
+        string chatterText = LvText.T("Chatter ({1})", view.ChatterLog.Count);
+        float closeW = ButtonW(LvText.T("Close"), 52f), chatterW = ButtonW(chatterText, 116f), profileW = ButtonW(LvText.T("Profile & Bonds"), 124f);
         header.Children.Add(new UiNode(keys.Node("tab-0"), UiNodeKind.Button)
         {
-            Placement = P(124f, 24f, Right: 186f, Top: 5f), Style = s_tab == 0 ? keys.SmallChosen : keys.Small,
+            Placement = P(profileW, 24f, Right: 18f + closeW + chatterW, Top: 5f), Style = s_tab == 0 ? keys.SmallChosen : keys.Small,
             Text = "Profile & Bonds", Action = keys.Do, Argument = "tab:0",
         });
         header.Children.Add(new UiNode(keys.Node("tab-1"), UiNodeKind.Button)
         {
-            Placement = P(116f, 24f, Right: 64f, Top: 5f), Style = s_tab == 1 ? keys.SmallChosen : keys.Small,
-            Text = $"Chatter ({view.ChatterLog.Count})", Action = keys.Do, Argument = "tab:1",
+            Placement = P(chatterW, 24f, Right: 12f + closeW, Top: 5f), Style = s_tab == 1 ? keys.SmallChosen : keys.Small,
+            Text = chatterText, Action = keys.Do, Argument = "tab:1",
         });
         header.Children.Add(new UiNode(keys.Node("close"), UiNodeKind.Button)
         {
-            Placement = P(52f, 24f, Right: 6f, Top: 5f), Style = keys.Small,
+            Placement = P(closeW, 24f, Right: 6f, Top: 5f), Style = keys.Small,
             Text = "Close", Action = keys.Do, Argument = "close",
         });
         panel.Children.Add(header);
@@ -320,7 +326,7 @@ public sealed class LivingVoicesUi : IUiExtension
             scroll.Children.Add(new UiNode(keys.Node("empty-profile"), UiNodeKind.Label)
             {
                 Placement = P(UiLength.Fill, 26f), Style = keys.Note,
-                Text = "  No profiled characters yet. Let a couple of seconds pass in game.",
+                Text = "  " + LvText.T("No profiled characters yet. Let a couple of seconds pass in game."),
             });
             return;
         }
@@ -332,12 +338,12 @@ public sealed class LivingVoicesUi : IUiExtension
         bool scarsKnown = (focus.Known & ProfileKnowledge.Scars) != 0;
 
         var hdrRow = new UiNode(keys.Node("prof-hdr-row")) { Placement = P(UiLength.Fill, 24f), Style = keys.GroupHead };
-        string hdrVoice = voiceKnown ? PersonalityProfile.VoiceLabel(focus.Voice) : "Unknown voice";
-        string hdrBase = baseKnown ? StockPersonality.NameOf(focus.BasePersonality) : "Unknown personality";
+        string hdrVoice = LvText.T(voiceKnown ? PersonalityProfile.VoiceLabel(focus.Voice) : "Unknown voice");
+        string hdrBase = LvText.T(baseKnown ? StockPersonality.NameOf(focus.BasePersonality) : "Unknown personality");
         hdrRow.Children.Add(new UiNode(keys.Node("prof-hdr"), UiNodeKind.Label)
         {
             Placement = P(new UiLength(-64f, 1f), 24f, 0f, 0f), Style = keys.GroupHead,
-            Text = $"{HexBright}{Esc(focus.Name)}  {HexGold}· {hdrVoice}  {HexDim}· {hdrBase} · {PersonalityProfile.CultureLabel(focus.Culture)} · Mood: {PersonalityProfile.MoodLabel(focus.Mood)}",
+            Text = $"{HexBright}{Esc(focus.Name)}  {HexGold}· {hdrVoice}  {HexDim}· {hdrBase} · {LvText.T(PersonalityProfile.CultureLabel(focus.Culture))} · {LvText.T("Mood: {1}", LvText.T(PersonalityProfile.MoodLabel(focus.Mood)))}",
         });
         if (LivingVoicesSystem.View.ByLastingId.Count > 1)
         {
@@ -358,17 +364,18 @@ public sealed class LivingVoicesUi : IUiExtension
         {
             Placement = P(new UiLength(-184f, 1f), 22f, 0f, 1f), Style = axesKnown ? keys.Text : keys.Note,
             Text = axesKnown
-                ? $"  Warmth {AxisText(focus.Warmth)}   Boldness {AxisText(focus.Boldness)}   Pride {AxisText(focus.Pride)}   Cadence {AxisText(focus.Cadence)}"
-                : "  Temperament: Unknown (uncovered through dialogue exchanges)",
+                ? "  " + LvText.T("Warmth {1}   Boldness {2}   Pride {3}   Cadence {4}",
+                    AxisText(focus.Warmth), AxisText(focus.Boldness), AxisText(focus.Pride), AxisText(focus.Cadence))
+                : "  " + LvText.T("Temperament: Unknown (uncovered through dialogue exchanges)"),
         });
         string rankText = focus.Rank == RankTier.Auto
-            ? $"Rank: Auto ({PersonalityProfile.RankLabel(focus.EffectiveRank)})"
-            : $"Rank: {PersonalityProfile.RankLabel(focus.Rank)}";
+            ? LvText.T("Rank: Auto ({1})", LvText.T(PersonalityProfile.RankLabel(focus.EffectiveRank)))
+            : LvText.T("Rank: {1}", LvText.T(PersonalityProfile.RankLabel(focus.Rank)));
         axesRow.Children.Add(new UiNode(keys.Node("rank-cycle-btn"), UiNodeKind.Button)
         {
             Placement = P(176f, 20f, Right: 4f, Top: 2f), Style = keys.Small,
             Text = rankText,
-            Tooltip = "Click to cycle this character's personal rank (Auto inherits from Squad base, then Faction base).",
+            Tooltip = LvText.T("Click to cycle this character's personal rank (Auto inherits from Squad base, then Faction base)."),
             Action = keys.Do, Argument = $"rank:{focus.LastingId}",
         });
         scroll.Children.Add(axesRow);
@@ -379,8 +386,8 @@ public sealed class LivingVoicesUi : IUiExtension
             defaultsRow.Children.Add(new UiNode(keys.Node("faction-rank-btn"), UiNodeKind.Button)
             {
                 Placement = P(220f, 20f, 6f, 2f), Style = focus.FactionBaseRank != RankTier.Auto ? keys.SmallChosen : keys.Small,
-                Text = $"Faction base: {PersonalityProfile.RankLabel(focus.FactionBaseRank)}",
-                Tooltip = "Default rank for everyone in this faction whose personal rank is Auto.",
+                Text = LvText.T("Faction base: {1}", LvText.T(PersonalityProfile.RankLabel(focus.FactionBaseRank))),
+                Tooltip = LvText.T("Default rank for everyone in this faction whose personal rank is Auto."),
                 Action = keys.Do, Argument = $"facrank:{focus.LastingId}",
             });
             if (focus.SquadId >= 0 && !string.IsNullOrEmpty(focus.SquadName))
@@ -389,28 +396,29 @@ public sealed class LivingVoicesUi : IUiExtension
                 defaultsRow.Children.Add(new UiNode(keys.Node("squad-rank-btn"), UiNodeKind.Button)
                 {
                     Placement = P(270f, 20f, 232f, 2f), Style = focus.SquadBaseRank != RankTier.Auto ? keys.SmallChosen : keys.Small,
-                    Text = $"Squad ({Esc(sqLabel)}): {PersonalityProfile.RankLabel(focus.SquadBaseRank)}",
-                    Tooltip = $"Default rank for everyone in squad '{focus.SquadName}' whose personal rank is Auto (overrides Faction base).",
+                    Text = LvText.T("Squad ({1}): {2}", Esc(sqLabel), LvText.T(PersonalityProfile.RankLabel(focus.SquadBaseRank))),
+                    Tooltip = LvText.T("Default rank for everyone in squad '{1}' whose personal rank is Auto (overrides Faction base).", focus.SquadName),
                     Action = keys.Do, Argument = $"sqrank:{focus.LastingId}",
                 });
             }
             scroll.Children.Add(defaultsRow);
         }
 
-        string vocabPart = voiceKnown ? IndividualityRoll.RegisterLabel(focus.Register) : "Unknown";
-        string stressPart = stressKnown ? focus.StressStyle.ToString() : "Unknown";
-        string valuesPart = axesKnown && !string.IsNullOrEmpty(focus.ValuesSummary) ? $"   Values: {Esc(focus.ValuesSummary)}" : "   Values: Unknown";
+        string vocabPart = LvText.T(voiceKnown ? IndividualityRoll.RegisterLabel(focus.Register) : "Unknown");
+        string stressPart = LvText.T(stressKnown ? focus.StressStyle.ToString() : "Unknown");
+        string valuesPart = "   " + LvText.T("Values: {1}",
+            axesKnown && !string.IsNullOrEmpty(focus.ValuesSummary) ? Esc(LvText.List(focus.ValuesSummary)) : LvText.T("Unknown"));
         scroll.Children.Add(new UiNode(keys.Node("prof-indiv"), UiNodeKind.Label)
         {
             Placement = P(UiLength.Fill, 20f), Style = keys.Note,
-            Text = $"  Vocabulary: {vocabPart}   Stress style: {stressPart}{valuesPart}",
+            Text = "  " + LvText.T("Vocabulary: {1}   Stress style: {2}", vocabPart, stressPart) + valuesPart,
         });
         if (scarsKnown && !string.IsNullOrEmpty(focus.ScarsSummary))
         {
             scroll.Children.Add(new UiNode(keys.Node("prof-scars"), UiNodeKind.Label)
             {
                 Placement = P(UiLength.Fill, 20f), Style = keys.Note,
-                Text = $"  Formative scars: {Esc(focus.ScarsSummary)}",
+                Text = "  " + LvText.T("Formative scars: {1}", Esc(LvText.List(focus.ScarsSummary))),
             });
         }
 
@@ -422,16 +430,17 @@ public sealed class LivingVoicesUi : IUiExtension
             {
                 var tr = focus.Traits[ti];
                 if (!tr.Known) { hiddenCount++; continue; }
-                string tagWord = tr.Criminal ? "[Criminal] " : tr.Social ? "[Social] " : "";
+                string tagWord = tr.Criminal ? LvText.T("[Criminal]") + " " : tr.Social ? LvText.T("[Social]") + " " : "";
                 string tag = tagWord.Length == 0 ? "" : (tr.Criminal ? HexBad : HexGold) + tagWord;
+                string trName = LvText.T(tr.Name);
                 // Labels do not wrap: the summary is laid out over as many lines as it needs (TraitLineChars a line).
-                var lines = WrapWords(tr.Summary, TraitLineChars - 2 - tagWord.Length - tr.Name.Length - 2, TraitLineChars - 6);
+                var lines = WrapWords(LvText.T(tr.Summary), TraitLineChars - 2 - LvText.Columns(tagWord) - LvText.Columns(trName) - 2, TraitLineChars - 6);
                 for (int li = 0; li < lines.Count; li++)
                 {
                     scroll.Children.Add(new UiNode(keys.Node(li == 0 ? $"trait-{ti}" : $"trait-{ti}-{li}"), UiNodeKind.Label)
                     {
                         Placement = P(UiLength.Fill, 20f), Style = keys.Text,
-                        Text = li == 0 ? $"  {tag}{HexBright}{Esc(tr.Name)}{HexDim}: {Esc(lines[0])}" : $"      {HexDim}{Esc(lines[li])}",
+                        Text = li == 0 ? $"  {tag}{HexBright}{Esc(trName)}{HexDim}: {Esc(lines[0])}" : $"      {HexDim}{Esc(lines[li])}",
                     });
                 }
             }
@@ -439,20 +448,20 @@ public sealed class LivingVoicesUi : IUiExtension
         bool anyHiddenProfile = focus.Known != ProfileKnowledge.All;
         if (hiddenCount > 0 || anyHiddenProfile)
         {
-            string label = hiddenCount > 0
-                ? (hiddenCount == 1
-                    ? "  1 trait and other personality details not yet uncovered."
-                    : $"  {hiddenCount} traits and other personality details not yet uncovered.")
-                : "  Some personality details not yet uncovered through conversation.";
+            string label = "  " + (hiddenCount > 0
+                ? LvText.P("{1} trait and other personality details not yet uncovered.",
+                    "{1} traits and other personality details not yet uncovered.", hiddenCount, hiddenCount)
+                : LvText.T("Some personality details not yet uncovered through conversation."));
             var hiddenRow = new UiNode(keys.Node("trait-hidden-row")) { Placement = P(UiLength.Fill, 22f), Pickable = false };
+            float revealW = ButtonW(LvText.T("Reveal all (debug)"), 136f);
             hiddenRow.Children.Add(new UiNode(keys.Node("trait-hidden"), UiNodeKind.Label)
             {
-                Placement = P(new UiLength(-144f, 1f), 20f, 0f, 1f), Style = keys.Note,
+                Placement = P(new UiLength(-(revealW + 8f), 1f), 20f, 0f, 1f), Style = keys.Note,
                 Text = label,
             });
             hiddenRow.Children.Add(new UiNode(keys.Node("trait-reveal-btn"), UiNodeKind.Button)
             {
-                Placement = P(136f, 20f, Right: 4f, Top: 1f), Style = keys.Small,
+                Placement = P(revealW, 20f, Right: 4f, Top: 1f), Style = keys.Small,
                 Text = "Reveal all (debug)", Action = keys.Do, Argument = $"reveal:{focus.LastingId}",
             });
             scroll.Children.Add(hiddenRow);
@@ -472,11 +481,12 @@ public sealed class LivingVoicesUi : IUiExtension
         float x = 4f;
         for (int i = 0; i < topics.Length; i++)
         {
-            float bw = topics[i].Label.Length * 7.2f + 16f;
+            string topicLabel = LvText.T(topics[i].Label);
+            float bw = LvText.Columns(topicLabel) * 7.2f + 16f;
             speakRow.Children.Add(new UiNode(keys.Node($"speak-{i}"), UiNodeKind.Button)
             {
                 Placement = P(bw, 22f, x, 2f), Style = keys.Small,
-                Text = topics[i].Label, Action = keys.Do, Argument = $"speak:{(int)topics[i].Topic}",
+                Text = topicLabel, Action = keys.Do, Argument = $"speak:{(int)topics[i].Topic}",
             });
             x += bw + 4f;
         }
@@ -485,7 +495,7 @@ public sealed class LivingVoicesUi : IUiExtension
         scroll.Children.Add(new UiNode(keys.Node("bonds-hdr"), UiNodeKind.Label)
         {
             Placement = P(UiLength.Fill, 22f), Style = keys.GroupHead,
-            Text = $"Directional Bonds ({focus.Bonds.Count})",
+            Text = LvText.T("Directional Bonds ({1})", focus.Bonds.Count),
         });
 
         if (focus.Bonds.Count == 0)
@@ -493,14 +503,16 @@ public sealed class LivingVoicesUi : IUiExtension
             scroll.Children.Add(new UiNode(keys.Node("bonds-empty"), UiNodeKind.Label)
             {
                 Placement = P(UiLength.Fill, 24f), Style = keys.Note,
-                Text = "  No personal bonds recorded yet.",
+                Text = "  " + LvText.T("No personal bonds recorded yet."),
             });
-            // Two lines: the window is about 100 characters of this text wide, and one line ran past its edge.
-            scroll.Children.Add(new UiNode(keys.Node("bonds-empty-how"), UiNodeKind.Label)
-            {
-                Placement = P(UiLength.Fill, 24f), Style = keys.Note,
-                Text = "  Fighting side by side, bandaging, carrying, trading or traveling together builds them.",
-            });
+            // Its own line, wrapped: the window is about 100 characters of this text wide, and one line ran past its edge.
+            var how = WrapWords(LvText.T("Fighting side by side, bandaging, carrying, trading or traveling together builds them."), BondsHowChars, BondsHowChars);
+            for (int h = 0; h < how.Count; h++)
+                scroll.Children.Add(new UiNode(keys.Node(h == 0 ? "bonds-empty-how" : $"bonds-empty-how-{h}"), UiNodeKind.Label)
+                {
+                    Placement = P(UiLength.Fill, 24f), Style = keys.Note,
+                    Text = "  " + how[h],
+                });
             return;
         }
 
@@ -516,18 +528,18 @@ public sealed class LivingVoicesUi : IUiExtension
                 Placement = P(150f, 20f, 6f, 3f), Style = keys.Small,
                 Text = Esc(b.TargetName), Action = keys.Do, Argument = $"focus:{b.TargetId}",
             });
-            string monikerNote = string.IsNullOrEmpty(b.Moniker) ? "" : $"  (calls \"{Esc(b.Moniker)}\")";
+            string monikerNote = string.IsNullOrEmpty(b.Moniker) ? "" : "  " + LvText.T("(calls \"{1}\")", Esc(b.Moniker));
             row.Children.Add(new UiNode(keys.Node($"bond-reg-{i}"), UiNodeKind.Label)
             {
                 Placement = P(new UiLength(-166f, 1f), 20f, 162f, 3f), Style = keys.Text,
-                Text = $"{Esc(b.RegardText)}{monikerNote}",
+                Text = $"{Esc(LvText.Regard(b.RegardText))}{monikerNote}",
             });
             if (b.Memories.Count > 0)
             {
                 row.Children.Add(new UiNode(keys.Node($"bond-mem-{i}"), UiNodeKind.Label)
                 {
                     Placement = P(new UiLength(-12f, 1f), 18f, 8f, 24f), Style = keys.Note,
-                    Text = $"Memories: {Esc(string.Join(", ", b.Memories))}",
+                    Text = LvText.T("Memories: {1}", Esc(string.Join(", ", b.Memories.Select(LvText.Memory)))),
                 });
             }
             scroll.Children.Add(row);
@@ -541,7 +553,7 @@ public sealed class LivingVoicesUi : IUiExtension
             scroll.Children.Add(new UiNode(keys.Node("log-empty"), UiNodeKind.Label)
             {
                 Placement = P(UiLength.Fill, 26f), Style = keys.Note,
-                Text = "  No dynamic lines spoken yet. Press a topic button on the Profile tab.",
+                Text = "  " + LvText.T("No dynamic lines spoken yet. Press a topic button on the Profile tab."),
             });
             return;
         }
@@ -559,7 +571,7 @@ public sealed class LivingVoicesUi : IUiExtension
             row.Children.Add(new UiNode(keys.Node($"log-meta-{idx}"), UiNodeKind.Label)
             {
                 Placement = P(new UiLength(-12f, 1f), 18f, 6f, 2f), Style = keys.Note,
-                Text = $"{HexGold}{Esc(e.SpeakerName)}{HexDim} [{PersonalityProfile.VoiceLabel(e.Voice)} | {e.Topic}]{toPart}",
+                Text = $"{HexGold}{Esc(e.SpeakerName)}{HexDim} [{LvText.T(PersonalityProfile.VoiceLabel(e.Voice))} | {LvText.T(e.Topic.ToString())}]{toPart}",
             });
             row.Children.Add(new UiNode(keys.Node($"log-text-{idx}"), UiNodeKind.Label)
             {
@@ -581,7 +593,18 @@ public sealed class LivingVoicesUi : IUiExtension
         }
     }
 
-    static string AxisText(int v) => v >= 20 ? $"{HexGood}{v:+0}{HexInk}" : v <= -20 ? $"{HexBad}{v:+0}{HexInk}" : $"{HexDim}{v:+0;-0;0}{HexInk}";
+    // The most Note-style character widths of the empty-bonds hint on one line (the English hint, 86, stays one line).
+    const int BondsHowChars = 88;
+    /// <summary>A small button's width for its shown text, never under <paramref name="least"/> (the English width).</summary>
+    static float ButtonW(string shown, float least)
+    {
+        // Measured at the Small style: Latin about 7 pixels a letter, Cyrillic about 8, Chinese, Japanese and Korean about 14.
+        float px = 10f;
+        foreach (char ch in shown) px += ch >= '⺀' ? 14f : ch >= 'Ѐ' && ch <= 'ӿ' ? 8f : 7f;
+        return Math.Max(least, px);
+    }
+    static string Signed(int v) => v.ToString("+0;-0;0", System.Globalization.CultureInfo.InvariantCulture);
+    static string AxisText(int v) => (v >= 20 ? HexGood : v <= -20 ? HexBad : HexDim) + Signed(v) + HexInk;
     // The most trace characters that fit the Chatter tab's width at the Note style.
     const int TraceShown = 84;
     static string ShortTrace(string trace) => trace.Length <= TraceShown ? trace : trace[..(TraceShown - 3)] + "...";
@@ -598,17 +621,34 @@ public sealed class LivingVoicesUi : IUiExtension
     {
         var lines = new List<string>();
         var line = new System.Text.StringBuilder();
-        int width = Math.Max(first, 10);
-        foreach (string word in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        int width = Math.Max(first, 10), used = 0;
+        foreach (string whole in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
         {
-            if (line.Length > 0 && line.Length + 1 + word.Length > width)
+            string word = whole;
+            while (true)
             {
-                lines.Add(line.ToString());
-                line.Clear();
+                int cols = LvText.Columns(word);
+                if (used > 0 && used + 1 + cols > width)
+                {
+                    lines.Add(line.ToString());
+                    line.Clear();
+                    used = 0;
+                    width = Math.Max(rest, 10);
+                }
+                if (cols <= width || used > 0)
+                {
+                    if (used > 0) { line.Append(' '); used++; }
+                    line.Append(word);
+                    used += cols;
+                    break;
+                }
+                // A run longer than a line (Chinese has no spaces): a line's worth of it, the rest on the next.
+                int end = 0, n = 0;
+                while (end < word.Length && n + LvText.Columns(word[end]) <= width) n += LvText.Columns(word[end++]);
+                lines.Add(word[..end]);
+                word = word[end..];
                 width = Math.Max(rest, 10);
             }
-            if (line.Length > 0) line.Append(' ');
-            line.Append(word);
         }
         if (line.Length > 0 || lines.Count == 0) lines.Add(line.ToString());
         return lines;
