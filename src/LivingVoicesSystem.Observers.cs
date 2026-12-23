@@ -313,7 +313,7 @@ public sealed partial class LivingVoicesSystem
                 closestAllySlot,
                 caller,
                 DialogueTopic.AllyDown,
-                subjectName: DialogueName(victim, vLid),
+                subjectName: DialogueName(victim, vLid), subjectIsFemale: victim.Appearance?.Female == true,
                 lostLimb: false,
                 subjectRank: EffectiveRank(world, victim, vProf),
                 subjectLid: vLid,
@@ -380,7 +380,7 @@ public sealed partial class LivingVoicesSystem
                 closestAllySlot,
                 caller,
                 DialogueTopic.AllyDown,
-                subjectName: DialogueName(victim, vLid),
+                subjectName: DialogueName(victim, vLid), subjectIsFemale: victim.Appearance?.Female == true,
                 lostLimb: true,
                 subjectRank: EffectiveRank(world, victim, vProf),
                 subjectLid: vLid,
@@ -432,7 +432,8 @@ public sealed partial class LivingVoicesSystem
                     $"{deadName} died, mourned by {mourners.Count} {allyWord}.",
                     $"death:{world.Tick}:{deadLid}");
             }
-            StartGroupExchange(world, mourners[0].Id, mourners[0].Slot, mourners[0].Cold, DialogueTopic.Grief, force: false, deadName: deadName);
+            StartGroupExchange(world, mourners[0].Id, mourners[0].Slot, mourners[0].Cold, DialogueTopic.Grief, force: false, deadName: deadName,
+                deadIsFemale: deadCold.Appearance?.Female == true);
         }
         _dirty = true;
     }

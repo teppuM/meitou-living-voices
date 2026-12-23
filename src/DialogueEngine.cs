@@ -75,7 +75,11 @@ public readonly record struct DialogueContext(
     CarryKind Carry = CarryKind.None,
     string SpeakerRecordId = "",
     ulong ListenerId = 0,
-    double GameHours = 0.0)
+    double GameHours = 0.0,
+    bool SpeakerIsFemale = false,
+    bool ListenerIsFemale = false,
+    bool SubjectIsFemale = false,
+    bool DeadIsFemale = false)
 {
     public static readonly DialogueContext Default = new();
 
@@ -111,8 +115,8 @@ public static class DialogueTokens
     {
         if (!text.Contains('{')) return 0;
         byte b = 0;
-        if (text.Contains("{town}", StringComparison.Ordinal)) b |= Town;
-        if (text.Contains("{enemy}", StringComparison.Ordinal)) b |= Enemy;
+        if (text.Contains("{town}", StringComparison.Ordinal) || text.Contains("{town:", StringComparison.Ordinal)) b |= Town;
+        if (text.Contains("{enemy}", StringComparison.Ordinal) || text.Contains("{enemy:", StringComparison.Ordinal)) b |= Enemy;
         if (text.Contains("{dead}", StringComparison.Ordinal)) b |= Dead;
         if (text.Contains("{crime}", StringComparison.Ordinal)) b |= Crime;
         return b;
@@ -370,7 +374,7 @@ public static class DialogueEngine
             sourceTag = NarrowToLayer(candidates, marks, sourceTag, Meitou.Simulation.Rng.Hash(seed, speakerId, purpose, 0x4C41594552UL ^ (ulong)turnIndex));
 
         if (candidates.Count == 0)
-            candidates.Add(FallbackLine);
+            candidates.Add(FallbackLine with { Shown = SpokenLanguage.Translated(FallbackLine.Text) });
 
         // Rendezvous hashing with permanent VoiceSeed idiolect habit affinity and six-domain attention priors.
         DialogueLineDef chosen = PickByRendezvous(seed, speakerId, purpose, turnIndex, speaker, candidates, recentLines, globalRecentLines);
@@ -396,8 +400,12 @@ public static class DialogueEngine
             && !speaker.HasTrait(TraitCatalog.Loner);
         string safeListenerName = (!isCombatBark && ctx.Acquainted) ? listenerName : "";
 
-        string renderedText = SubstituteTokens(chosen.Text, ctx.SpeakerName, ctx.SubjectName, safeListenerName, ctx.ActiveHunterName, ctx.ActiveHuntKind, ctx.ActiveRivalName, ctx);
-        renderedText = LexiconLibrary.ExpandTokens(
+        // The line in the game's language where its pack has one; every choice above rests on the English, so the language never changes it.
+        string? shown = chosen.Shown;
+        string renderedText = shown is not null
+            ? SpokenLanguage.Fill(shown, ctx.SpeakerName, ctx.SubjectName, safeListenerName, ctx.ActiveHunterName, ctx.ActiveHuntKind, ctx.ActiveRivalName, ctx)
+            : SubstituteTokens(chosen.Text, ctx.SpeakerName, ctx.SubjectName, safeListenerName, ctx.ActiveHunterName, ctx.ActiveHuntKind, ctx.ActiveRivalName, ctx);
+        if (shown is null) renderedText = LexiconLibrary.ExpandTokens(
             renderedText, seed, speakerId, turnIndex, stateMask, speaker, mood,
             warmth, effectiveTrust, effectiveRespect, roomFormal, roomGuarded,
             topic, isReply, previousStance, ctx, budget);
@@ -417,8 +425,10 @@ public static class DialogueEngine
             ? ""
             : PickAddressTerm(voice, warmth, effectiveTrust, effectiveRespect, roomGuarded, allowPetNames, intent, safeListenerName, budget, deferToSuperior, usableMoniker, addressRoll);
         // A line opening on a placeholder opens on a name, which keeps its capital behind an address term.
-        string final = AttachAddress(renderedText, address, intent, keepFirstCapital: OpensOnName(chosen.Text, renderedText));
-        final = CleanLine(final);
+        string final = shown is not null
+            ? SpokenLanguage.Clean(SpokenLanguage.AttachAddress(renderedText, SpokenLanguage.Term(address, ctx.ListenerIsFemale), inFront: intent == BeatIntent.WarnOrPushback,
+                keepFirstCapital: SpokenLanguage.OpensOnName(shown, ctx.SpeakerName, ctx.SubjectName, safeListenerName, ctx.ActiveHunterName, ctx.ActiveRivalName)))
+            : CleanLine(AttachAddress(renderedText, address, intent, keepFirstCapital: OpensOnName(chosen.Text, renderedText)));
 
         bool introducedSelf = chosen.RuleId.StartsWith("intro_give_", StringComparison.Ordinal);
 

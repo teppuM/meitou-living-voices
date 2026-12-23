@@ -39,6 +39,8 @@
     <None Include="meitou.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../presets/*.json" Link="presets/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../dialogue/*.json" Link="dialogue/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The spoken lines in other languages, one folder per language (read by SpokenLanguage.cs); a language goes in here only when it is complete. -->
+    <None Include="../translations/*/*.json" Link="translations/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- The interface translation catalogues (written from ../locale/strings.txt by mod-builder/translations/po.py) ship beside the DLL. -->
     <None Include="../locale/*/LC_MESSAGES/*.po" Link="locale/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

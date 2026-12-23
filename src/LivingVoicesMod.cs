@@ -31,7 +31,7 @@ public sealed class LivingVoicesMod : IMod
 {
     public void Initialize(ModContext context)
     {
-        // Russian, French, Spanish and Simplified Chinese interface texts; the spoken lines stay as the packs write them.
+        // Russian, French, Spanish and Simplified Chinese interface texts; the spoken lines have their own (SpokenLanguage).
         context.AddTranslations("living_voices");
         LvText.Context = context;
         var settings = new LivingVoicesSettings();
@@ -39,6 +39,7 @@ public sealed class LivingVoicesMod : IMod
         LivingVoicesSystem.Settings = settings;
         LivingVoicesSystem.Context = context;
         LivingVoicesSystem.RollPurpose = context.RngPurpose;
+        SpokenLanguage.Use(Meitou.Localisation.Loc.Language.Code);
         // Dialogue first: its packs declare the voices that presets name.
         DialogueLibrary.LoadFolder(Path.Combine(context.Folder, "dialogue"), context.Log);
         CharacterPresets.LoadFolder(Path.Combine(context.Folder, "presets"), context.Log);
@@ -67,7 +68,7 @@ public sealed class LivingVoicesMod : IMod
         if (context.HasDependency("fiefdom"))
             FiefdomBridge.TryAttach(context);
         string fiefdomNote = FiefdomBridge.IsAttached ? "Fiefdom bridge active" : "standalone (Fiefdom not loaded)";
-        context.Log($"[LivingVoices] Initialized (v0.9.7, save format 9; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs, {LexiconLibrary.ConceptCount} lexicon concepts / {LexiconLibrary.EntryCount} entries, {LexiconLibrary.MonikerCount} monikers, {fiefdomNote}).");
+        context.Log($"[LivingVoices] Initialized (v0.9.8, save format 9; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs{(SpokenLanguage.LineCount > 0 ? $" ({SpokenLanguage.LineCount} in {SpokenLanguage.Code})" : "")}, {LexiconLibrary.ConceptCount} lexicon concepts / {LexiconLibrary.EntryCount} entries, {LexiconLibrary.MonikerCount} monikers, {fiefdomNote}).");
     }
 
     // The frame callback's pick-up of the server's view faulted once (logged once).

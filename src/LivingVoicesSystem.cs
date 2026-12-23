@@ -1207,7 +1207,8 @@ public sealed partial class LivingVoicesSystem :
         int subjectRank = 0,
         ulong subjectLid = 0,
         string enemyName = "",
-        bool subjectIsRobot = false)
+        bool subjectIsRobot = false,
+        bool subjectIsFemale = false)
     {
         if (!Settings.CombatBarksEnabled) return false;
         long tick = world.Tick;
@@ -1237,7 +1238,7 @@ public sealed partial class LivingVoicesSystem :
             factionRelation: 0, rankDelta: rankDelta, acquainted: true,
             speakerName: speakerName, subjectName: subjectName, subjectLostLimb: lostLimb,
             speakerIsSlave: myRank == 0, listenerIsSlave: false)
-            with { EnemyName = enemyName };
+            with { EnemyName = enemyName, SubjectIsFemale = subjectIsFemale };
 
         var budget = new ExchangeBudget();
         var turn = DialogueEngine.RenderTurn(
@@ -1255,6 +1256,10 @@ public sealed partial class LivingVoicesSystem :
         _dirty = true;
         return true;
     }
+
+    /// <summary>For the words other languages fit to a person's sex (<see cref="SpokenLanguage"/>); false for nobody.</summary>
+    static bool IsFemale(World world, CharacterId id) =>
+        !id.IsNone && world.Characters.TryResolveNext(id, out int slot) && world.Characters.Cold(slot)?.Appearance?.Female == true;
 
     static string DialogueName(CharacterCold cold, ulong lastingId) =>
         ShownText.Any ? ShownText.Name("character", cold.RecordId, "", cold.Name, lastingId, ShownPlace.Dialogue) : cold.Name;
@@ -1359,7 +1364,8 @@ public sealed partial class LivingVoicesSystem :
             ActiveRivalPhase: twr.ActiveRivalPhase ?? "",
             TownName: spokenTownName,
             SpeakerRecordId: cold.RecordId ?? "",
-            GameHours: world.GameHours);
+            GameHours: world.GameHours,
+            SpeakerIsFemale: cold.Appearance?.Female == true);
     }
 
     /// <summary>The region pool key (<c>situation.biome.&lt;key&gt;</c>) the packs give the region at <paramref name="at"/>; empty for none.</summary>
@@ -1437,6 +1443,7 @@ public sealed partial class LivingVoicesSystem :
         bool force,
         CharacterId primaryListener = default,
         string deadName = "",
+        bool deadIsFemale = false,
         SpokenCrime crime = SpokenCrime.None)
     {
         var table = world.Characters;
@@ -1548,7 +1555,7 @@ public sealed partial class LivingVoicesSystem :
             acquainted: starterAcquainted, speakerName: starterName,
             subjectName: "", subjectLostLimb: false,
             speakerIsSlave: starterRank == 0, listenerIsSlave: firstListenerRank == 0)
-            with { EnemyName = enemyName, DeadName = deadName, Crime = crime, ListenerId = firstListenerLid };
+            with { EnemyName = enemyName, DeadName = deadName, DeadIsFemale = deadIsFemale, Crime = crime, ListenerId = firstListenerLid, ListenerIsFemale = IsFemale(world, firstListenerId) };
 
         RenderedTurn turn0 = DialogueEngine.RenderTurn(
             world.Seed + (ulong)tick, starterLid, RollPurpose, starterProfile, starterMood,
@@ -1707,7 +1714,7 @@ public sealed partial class LivingVoicesSystem :
                 acquainted: peerAcquainted, speakerName: peer.Name,
                 subjectName: "", subjectLostLimb: false,
                 speakerIsSlave: peer.Rank == 0, listenerIsSlave: targetRank == 0)
-                with { EnemyName = enemyName, DeadName = deadName, Crime = crime, ListenerId = targetLid };
+                with { EnemyName = enemyName, DeadName = deadName, DeadIsFemale = deadIsFemale, Crime = crime, ListenerId = targetLid, ListenerIsFemale = IsFemale(world, targetId) };
 
             RenderedTurn reply = DialogueEngine.RenderTurn(
                 world.Seed + (ulong)tick, peer.LastingId, RollPurpose, peerProfile, peerMood,

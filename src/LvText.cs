@@ -7,7 +7,7 @@ namespace LivingVoices;
 /// The one way Living Voices shows an interface text in the player's language: its own catalogue
 /// (<c>locale/&lt;code&gt;/LC_MESSAGES/living_voices.po</c>, read in <see cref="LivingVoicesMod"/>), then the game's; unchanged without one.
 /// Texts stay English everywhere they are stored, saved, hashed or compared (trait ids, editor choice ids, the view's summaries); only what is
-/// shown goes through here. Spoken dialogue lines never do.
+/// shown goes through here. Spoken dialogue lines go through <see cref="SpokenLanguage"/>.
 /// </summary>
 internal static class LvText
 {

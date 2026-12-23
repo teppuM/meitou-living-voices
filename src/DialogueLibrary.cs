@@ -294,7 +294,8 @@ public sealed class DialogueCondition
 }
 
 /// <summary>
-/// One compiled dialogue line entry loaded from a JSON dialogue pack.
+/// One compiled dialogue line entry loaded from a JSON dialogue pack. <c>Shown</c> is its text in the game's language, from the pack's translation
+/// (<see cref="SpokenLanguage"/>); null shows the English.
 /// </summary>
 public readonly record struct DialogueLineDef(
     string RuleId,
@@ -306,7 +307,8 @@ public readonly record struct DialogueLineDef(
     byte Needs = 0,
     ulong RequiredMask = 0,
     ulong ForbiddenMask = 0,
-    sbyte Domain = -1);
+    sbyte Domain = -1,
+    string? Shown = null);
 
 /// <summary>
 /// Overridable, multi-pack JSON dialogue library.
@@ -426,19 +428,58 @@ public static class DialogueLibrary
         }
         foreach (var (dto, label) in packs)
             ApplyVoices(dto, label, log);
+        // Each pack's lines take their translation as the pack loads, so a later pack that rewrites a line never shows the older pack's text.
+        string? translated = SpokenLanguage.FolderFor(folderPath);
+        if (translated is not null) SpokenLanguage.LoadTables(translated, log);
         int loaded = 0;
         foreach (var (dto, label) in packs)
-            if (ApplyPools(dto, label, log))
-                loaded++;
+        {
+            if (!ApplyPools(dto, label, log)) continue;
+            loaded++;
+            if (translated is not null) ApplyTranslation(dto, translated, label, log);
+        }
         return loaded;
+    }
+
+    /// <summary>Gives the lines and monikers a pack just declared their text in the game's language, by id. A text whose event names differ from the
+    /// English line's is refused: the line would be spoken when a name it needs is unknown.</summary>
+    static void ApplyTranslation(DialoguePackDto dto, string folder, string packFile, Action<string>? log)
+    {
+        var texts = SpokenLanguage.LoadLines(folder, packFile, s_properStarts, log);
+        if (texts.Count == 0) return;
+        int taken = 0, refused = 0;
+        foreach (string poolKey in dto.Pools?.Keys ?? Enumerable.Empty<string>())
+        {
+            if (!s_pools.TryGetValue(poolKey, out var list)) continue;
+            var own = new HashSet<string>(dto.Pools![poolKey].Select(e => e.Id?.Trim() ?? ""), StringComparer.Ordinal);
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (!own.Contains(list[i].RuleId) || !texts.TryGetValue(list[i].RuleId, out string? shown)) continue;
+                if (DialogueTokens.Needed(shown) != list[i].Needs) { refused++; continue; }
+                list[i] = list[i] with { Shown = shown };
+                taken++;
+            }
+        }
+        foreach (var m in dto.Monikers ?? [])
+            if (m?.Id is { } id && m.Text is { } english && texts.TryGetValue(id.Trim(), out string? shown)) SpokenLanguage.AddTerm(english.Trim(), shown);
+        SpokenLanguage.LineCount += taken;
+        if (refused > 0) log?.Invoke($"[LivingVoices] {refused} translated lines of '{packFile}' name other events than their English and stay English.");
     }
 
     public static bool LoadPackFile(string filePath, Action<string>? log = null)
     {
         try
         {
-            string json = File.ReadAllText(filePath);
-            return LoadPackJson(json, Path.GetFileName(filePath), log);
+            string label = Path.GetFileName(filePath);
+            if (Parse(File.ReadAllText(filePath), label, log) is not { } dto) return false;
+            ApplyVoices(dto, label, log);
+            if (!ApplyPools(dto, label, log)) return false;
+            if (Path.GetDirectoryName(Path.GetFullPath(filePath)) is { } folder && SpokenLanguage.FolderFor(folder) is { } translated)
+            {
+                SpokenLanguage.LoadTables(translated, log);
+                ApplyTranslation(dto, translated, label, log);
+            }
+            return true;
         }
         catch (Exception ex)
         {

@@ -528,7 +528,7 @@ public sealed class LivingVoicesUi : IUiExtension
                 Placement = P(150f, 20f, 6f, 3f), Style = keys.Small,
                 Text = Esc(b.TargetName), Action = keys.Do, Argument = $"focus:{b.TargetId}",
             });
-            string monikerNote = string.IsNullOrEmpty(b.Moniker) ? "" : "  " + LvText.T("(calls \"{1}\")", Esc(b.Moniker));
+            string monikerNote = string.IsNullOrEmpty(b.Moniker) ? "" : "  " + LvText.T("(calls \"{1}\")", Esc(SpokenLanguage.Term(b.Moniker, listenerFemale: false)));
             row.Children.Add(new UiNode(keys.Node($"bond-reg-{i}"), UiNodeKind.Label)
             {
                 Placement = P(new UiLength(-166f, 1f), 20f, 162f, 3f), Style = keys.Text,
