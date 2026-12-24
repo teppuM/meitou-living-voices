@@ -25,6 +25,9 @@ internal interface INetSide
     /// <summary>The played faction a command acting on many characters came from; -1 for seat 0, which acts on everyone.</summary>
     int SenderFaction(World world, SimCommand command);
 
+    /// <summary>The played faction index of the seat that sent <paramref name="command"/> (including seat 0), or -1 if unknown.</summary>
+    int SenderSeatFaction(World world, SimCommand command);
+
     /// <summary>Whether a clan on a server plays <paramref name="faction"/>.</summary>
     bool IsPlayed(World world, int faction);
 
@@ -111,6 +114,10 @@ internal static class NetPlay
     /// <inheritdoc cref="INetSide.SenderFaction"/>
     internal static int SenderFaction(World world, SimCommand command) => Side?.SenderFaction(world, command) ?? -1;
 
+    /// <inheritdoc cref="INetSide.SenderSeatFaction"/>
+    internal static int SenderSeatFaction(World world, SimCommand command) =>
+        Side is { } side ? side.SenderSeatFaction(world, command) : world.Player.Faction;
+
     /// <summary>Whether <paramref name="faction"/> is played: the player's own, or any clan's on a server.</summary>
     internal static bool IsPlayed(World world, int faction) => faction == world.Player.Faction || (Side?.IsPlayed(world, faction) ?? false);
 
@@ -132,13 +139,26 @@ internal static class NetPlay
     internal static LivingVoicesView OwnChatter(LivingVoicesView view, int faction)
     {
         if (faction < 0) return view;
-        bool foreign = false;
+        bool foreignChatter = false;
         foreach (var e in view.ChatterLog)
-            if (e.Faction >= 0 && e.Faction != faction) { foreign = true; break; }
-        if (!foreign) return view;
-        var own = new List<ChatterLogEntry>(view.ChatterLog.Count);
-        foreach (var e in view.ChatterLog)
-            if (e.Faction < 0 || e.Faction == faction) own.Add(e);
-        return view with { ChatterLog = own };
+            if (e.Faction >= 0 && e.Faction != faction) { foreignChatter = true; break; }
+        bool foreignNotice = view.StatusNotice is { Faction: >= 0 } sn && sn.Faction != faction;
+        if (!foreignChatter && !foreignNotice && view.ViewerFaction == faction) return view;
+
+        IReadOnlyList<ChatterLogEntry> ownLog = view.ChatterLog;
+        if (foreignChatter)
+        {
+            var own = new List<ChatterLogEntry>(view.ChatterLog.Count);
+            foreach (var e in view.ChatterLog)
+                if (e.Faction < 0 || e.Faction == faction) own.Add(e);
+            ownLog = own;
+        }
+        return view with
+        {
+            ChatterLog = ownLog,
+            StatusFeedback = foreignNotice ? "" : view.StatusFeedback,
+            StatusNotice = foreignNotice ? null : view.StatusNotice,
+            ViewerFaction = faction,
+        };
     }
 }

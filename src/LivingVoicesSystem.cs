@@ -66,7 +66,12 @@ public sealed record BondView(
     int Respect,
     string RegardText,
     IReadOnlyList<string> Memories,
-    string Moniker = "");
+    string Moniker = "",
+    string KinLabel = "",
+    RomanceStage Romance = RomanceStage.None,
+    bool Nudged = false,
+    bool BlocksRomance = false,
+    SocialStanding Standing = SocialStanding.None);
 
 /// <summary>Immutable snapshot of one profiled character for the UI thread.</summary>
 public sealed record CharacterProfileView(
@@ -95,7 +100,31 @@ public sealed record CharacterProfileView(
     string SquadName = "",
     RankTier EffectiveRank = RankTier.Member,
     RankTier FactionBaseRank = RankTier.Auto,
-    RankTier SquadBaseRank = RankTier.Auto);
+    RankTier SquadBaseRank = RankTier.Auto,
+    SpeciesKinModel SpeciesModel = SpeciesKinModel.Lineage,
+    string SpeciesGroupId = "human",
+    string SpeciesLabel = "Human",
+    string NatalTerm = "",
+    KinSex Sex = KinSex.Neutral,
+    bool IsPlayerFaction = false,
+    bool IsTownResident = false,
+    bool RomanceLocked = false,
+    RomancePreference RomancePref = RomancePreference.OpenAny,
+    IReadOnlyList<KinRelationView>? Kin = null,
+    IReadOnlyList<VendettaView>? Vendettas = null)
+{
+    public IReadOnlyList<KinRelationView> KinList => Kin ?? [];
+    public IReadOnlyList<VendettaView> VendettaList => Vendettas ?? [];
+}
+
+/// <summary>Structured client-translatable notice toast published in <see cref="LivingVoicesView"/>.</summary>
+public sealed record StatusNoticeView(
+    string Key,
+    string Arg1 = "",
+    string Arg2 = "",
+    string Arg3 = "",
+    bool TranslateArg2 = false,
+    int Faction = -1);
 
 /// <summary>Immutable snapshot published by <see cref="LivingVoicesSystem"/> for <see cref="LivingVoicesUi"/>.</summary>
 public sealed record LivingVoicesView(
@@ -104,10 +133,17 @@ public sealed record LivingVoicesView(
     IReadOnlyList<ChatterLogEntry> ChatterLog,
     int ProfileCount,
     int BondCount,
-    MigrationPromptView? PendingMigration = null)
+    MigrationPromptView? PendingMigration = null,
+    RomanceMode RomanceMode = RomanceMode.Off,
+    string StatusFeedback = "",
+    bool RomanceModeInitialized = false,
+    StatusNoticeView? StatusNotice = null)
 {
     /// <summary>True for a view a joined player's game read off the wire (multiplayer); false for one this machine's world built.</summary>
     public bool Remote { get; init; }
+
+    /// <summary>Viewer's own faction index on a joined multiplayer client (-1 on host/standalone).</summary>
+    public int ViewerFaction { get; init; } = -1;
 
     public static readonly LivingVoicesView Empty = new(
         new Dictionary<CharacterId, CharacterProfileView>(),
@@ -140,7 +176,7 @@ public sealed partial class LivingVoicesSystem :
     IRecruitObserver
 {
     public const string ModId = "living_voices";
-    const int SaveVersion = 9;
+    const int SaveVersion = 10;
     public const int CurrentPresetRevision = 2;
     const int ScanEvery = 60;
     const int DecayEvery = 600;
@@ -154,6 +190,7 @@ public sealed partial class LivingVoicesSystem :
     const long TurnSpacingTicks = 95; // ~3.2 seconds between consecutive speakers in one exchange
 
     public static volatile LivingVoicesView View = LivingVoicesView.Empty;
+    public static volatile int WorldReadyEpoch;
     public static LivingVoicesSettings Settings { get; set; } = new();
     public static ModContext? Context { get; set; }
     public static RngPurpose RollPurpose { get; set; }
@@ -219,6 +256,8 @@ public sealed partial class LivingVoicesSystem :
 
     readonly SpeechBridge _speech = new();
     long _firstSlowTick = -1;
+    bool _initialKinStepDone;
+    internal readonly SortedDictionary<string, (long Tick, List<ulong> Settlers)> PendingSettlerBatch = new(StringComparer.Ordinal);
     // When each played faction last had a road, ambient or after-battle exchange or a combat bark: the pacing is per faction,
     // so on a server one clan's talk never uses up another's turn (one faction in a game of one's own). Not saved; a load
     // starts them over, as before.
@@ -429,6 +468,24 @@ public sealed partial class LivingVoicesSystem :
                     break;
                 case ClearMonikersCommand cm:
                     ApplyClearMonikers(world, NetPlay.SenderFaction(world, cm));
+                    break;
+                case SetKinLinkCommand skl:
+                    ApplySetKinLink(world, skl);
+                    break;
+                case RemoveKinLinkCommand rkl:
+                    ApplyRemoveKinLink(world, rkl);
+                    break;
+                case SetRomanceModeCommand srm:
+                    ApplySetRomanceMode(world, srm);
+                    break;
+                case SetRomancePreferenceCommand srp:
+                    ApplySetRomancePreference(world, srp);
+                    break;
+                case RomanceActionCommand rac:
+                    ApplyRomanceAction(world, rac);
+                    break;
+                case SetBondPresetCommand sbp:
+                    ApplySetBondPreset(world, sbp);
                     break;
             }
         }
@@ -662,21 +719,23 @@ public sealed partial class LivingVoicesSystem :
             faction = senderFac >= 0 ? senderFac : world.Player.Faction;
         }
         if (faction < 0) return;
+        RankTier safeRank = cmd.Rank == RankTier.Leader ? RankTier.Commander : cmd.Rank;
         string key = FactionKeyOf(faction);
-        if (cmd.Rank == RankTier.Auto) _factionBaseRank.Remove(key);
-        else _factionBaseRank[key] = cmd.Rank;
+        if (safeRank == RankTier.Auto) _factionBaseRank.Remove(key);
+        else _factionBaseRank[key] = safeRank;
         _dirty = true;
-        Log($"Set faction base rank for {FactionName(faction)} ({key}) to {cmd.Rank}.");
+        Log($"Set faction base rank for {FactionName(faction)} ({key}) to {safeRank}.");
     }
 
     void ApplySetSquadBaseRank(World world, SetSquadBaseRankCommand cmd)
     {
         if (cmd.SquadId < 0 || world.Squads.Find(cmd.SquadId) is not { Name.Length: > 0 } sq) return;
+        RankTier safeRank = cmd.Rank == RankTier.Leader ? RankTier.Commander : cmd.Rank;
         string key = $"{FactionKeyOf(sq.Faction)}|{sq.Name.Trim()}";
-        if (cmd.Rank == RankTier.Auto) _squadBaseRank.Remove(key);
-        else _squadBaseRank[key] = cmd.Rank;
+        if (safeRank == RankTier.Auto) _squadBaseRank.Remove(key);
+        else _squadBaseRank[key] = safeRank;
         _dirty = true;
-        Log($"Set squad base rank for '{sq.Name}' ({key}) to {cmd.Rank}.");
+        Log($"Set squad base rank for '{sq.Name}' ({key}) to {safeRank}.");
     }
 
     void ApplyRevealCharacterTraits(ulong lastingId)
@@ -808,9 +867,15 @@ public sealed partial class LivingVoicesSystem :
         if (world.Tick % ScanEvery == 0)
         {
             ScanCharacters(world);
+            if (!_initialKinStepDone)
+            {
+                _initialKinStepDone = true;
+                StepKinshipAndSocialArcs(world);
+            }
             if (world.Tick % DecayEvery == 0)
             {
                 DecayBonds(world);
+                StepKinshipAndSocialArcs(world);
                 if (FiefdomBridge.IsAttached)
                     FiefdomBridge.StepTownTraits(world, this);
             }
@@ -868,12 +933,20 @@ public sealed partial class LivingVoicesSystem :
                 foreach (ulong lid in expired) _transientMoods.Remove(lid);
         }
 
-        // Ensure player-faction humanoids have persistent profiles and watch for shared road arrivals.
+        // Ensure player-faction humanoids have persistent profiles, cache deterministic names/sex for loaded named NPCs, and watch for shared road arrivals.
         if (!_migrationScanned)
             ScanPresetMigration(world);
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (!table.Next[i].Alive || table.Cold(i) is not { } cold || SquadRegistry.IsAnimal(cold)) continue;
+            if (!cold.LastingId.IsNone && IsNamedIndividual(cold))
+            {
+                ulong nLid = cold.LastingId.Value;
+                if (!string.IsNullOrWhiteSpace(cold.Name))
+                    _knownNames[nLid] = cold.Name;
+                _knownSex[nLid] = ResolveKinSexOf(cold);
+                _speciesCache[nLid] = ResolveSpeciesOf(cold);
+            }
             if (!cold.IsPlayer && !IsPlayed(world, cold.Faction)) continue;
 
             var cid = table.IdOf(i);
@@ -881,11 +954,19 @@ public sealed partial class LivingVoicesSystem :
             int pickedBase = CharacterEditorHooks.PickedBasePersonality(cold);
             if (pickedBase > 0 && cold.Personality != pickedBase)
                 cold.Personality = pickedBase;
+            _knownSex[lid] = ResolveKinSexOf(cold);
+            _speciesCache[lid] = ResolveSpeciesOf(cold);
             EnsureProfile(world, lid, cold);
 
-            // An enslavement hardens the friends who know of it. The first sight of a character only records its state.
+            // An enslavement hardens the friends who know of it, and close kin/partners swear a personal vendetta.
             if (_lastSlaveState.TryGetValue(lid, out byte wasSlave) && wasSlave != 1 && cold.SlaveState == 1)
+            {
                 HardenFriendsOf(world, lid);
+                int slaverFac = cold.SlaveOwner >= 0 ? cold.SlaveOwner
+                    : (_recentFight.TryGetValue(lid, out var srf) && tick - srf.Tick <= 3600 ? srf.EnemyFaction : -1);
+                if (slaverFac >= 0)
+                    RecordKinVendettaIfHarmByEnemy(world, lid, CanonicalName(cold, lid), slaverFac, VendettaCause.Enslaved);
+            }
             _lastSlaveState[lid] = cold.SlaveState;
 
             // Detect entering a new town with nearby allies for SharedRoads memories (skipping initial load warm-up).
@@ -1170,12 +1251,12 @@ public sealed partial class LivingVoicesSystem :
         if (cold.SlaveState == 1) return RankTier.Slave;
         string sqKey = SquadKeyOf(world, cold.Faction, cold.SquadId);
         if (sqKey.Length > 0 && _squadBaseRank.TryGetValue(sqKey, out var sqRank) && sqRank != RankTier.Auto)
-            return sqRank;
+            return sqRank == RankTier.Leader ? RankTier.Commander : sqRank;
         string facKey = FactionKeyOf(cold.Faction);
         if (_factionBaseRank.TryGetValue(facKey, out var facRank) && facRank != RankTier.Auto)
-            return facRank;
+            return facRank == RankTier.Leader ? RankTier.Commander : facRank;
         if (!string.IsNullOrEmpty(cold.RecordId) && _data.Db.Find(cold.RecordId) is { } rec && rec.GetBool("unique") && cold.Role == (int)SquadRole.Leader)
-            return RankTier.Commander;
+            return !IsPlayed(world, cold.Faction) ? RankTier.Leader : RankTier.Commander;
         if (cold.Role == (int)SquadRole.Leader) return RankTier.Officer;
         return RankTier.Member;
     }
@@ -1208,7 +1289,8 @@ public sealed partial class LivingVoicesSystem :
         ulong subjectLid = 0,
         string enemyName = "",
         bool subjectIsRobot = false,
-        bool subjectIsFemale = false)
+        bool subjectIsFemale = false,
+        int enemyFaction = -1)
     {
         if (!Settings.CombatBarksEnabled) return false;
         long tick = world.Tick;
@@ -1232,13 +1314,26 @@ public sealed partial class LivingVoicesSystem :
         bool isRobot = speakerCold.Race?.IsRobot ?? false;
         string speakerName = DialogueName(speakerCold, speakerLid);
 
-        var ctx = BuildDialogueContext(
+        int barkEnemyFac = enemyFaction >= 0
+            ? enemyFaction
+            : (_recentFight.TryGetValue(speakerLid, out var brf) && tick - brf.Tick <= 900 ? brf.EnemyFaction : -1);
+        CharacterCold? subjectCold = null;
+        PersonalityProfile? subjectProf = null;
+        if (subjectLid != 0)
+        {
+            var scid = world.LastingIds.Find(new LastingId(subjectLid));
+            if (!scid.IsNone && world.Characters.TryResolveNext(scid, out int sslot))
+                subjectCold = world.Characters.Cold(sslot);
+            _profiles.TryGetValue(subjectLid, out subjectProf);
+        }
+        var baseBarkCtx = BuildDialogueContext(
             world, speakerSlot, speakerCold, mood,
             listenerIsRobot: subjectIsRobot, isMedicReply: false, isBystanderReply: false, // a bark's "listener" is its subject
             factionRelation: 0, rankDelta: rankDelta, acquainted: true,
             speakerName: speakerName, subjectName: subjectName, subjectLostLimb: lostLimb,
             speakerIsSlave: myRank == 0, listenerIsSlave: false)
             with { EnemyName = enemyName, SubjectIsFemale = subjectIsFemale };
+        var ctx = EnrichSocialContext(world, speakerLid, speakerCold, profile, subjectLid, subjectCold, subjectProf, topic, barkEnemyFac, in baseBarkCtx);
 
         var budget = new ExchangeBudget();
         var turn = DialogueEngine.RenderTurn(
@@ -1260,6 +1355,9 @@ public sealed partial class LivingVoicesSystem :
     /// <summary>For the words other languages fit to a person's sex (<see cref="SpokenLanguage"/>); false for nobody.</summary>
     static bool IsFemale(World world, CharacterId id) =>
         !id.IsNone && world.Characters.TryResolveNext(id, out int slot) && world.Characters.Cold(slot)?.Appearance?.Female == true;
+
+    static string CanonicalName(CharacterCold cold, ulong lastingId) =>
+        !string.IsNullOrWhiteSpace(cold.Name) ? cold.Name : $"#{lastingId}";
 
     static string DialogueName(CharacterCold cold, ulong lastingId) =>
         ShownText.Any ? ShownText.Name("character", cold.RecordId, "", cold.Name, lastingId, ShownPlace.Dialogue) : cold.Name;
@@ -1507,6 +1605,9 @@ public sealed partial class LivingVoicesSystem :
             bool aUnres = HasMemory(starterLid, a.LastingId, MemoryKind.UnresolvedExchange);
             bool bUnres = HasMemory(starterLid, b.LastingId, MemoryKind.UnresolvedExchange);
             if (aUnres != bUnres) return aUnres ? -1 : 1;
+            bool aNudged = _worldRomanceMode != RomanceMode.Off && _kinship.IsPairNudged(starterLid, a.LastingId, world.GameHours);
+            bool bNudged = _worldRomanceMode != RomanceMode.Off && _kinship.IsPairNudged(starterLid, b.LastingId, world.GameHours);
+            if (aNudged != bNudged) return aNudged ? -1 : 1;
             ulong ha = Rng.Hash(pairSalt, a.LastingId, RollPurpose, 0x50414952524F54UL);
             ulong hb = Rng.Hash(pairSalt, b.LastingId, RollPurpose, 0x50414952524F54UL);
             int cmp = ha.CompareTo(hb);
@@ -1548,7 +1649,10 @@ public sealed partial class LivingVoicesSystem :
         int starterFacRel = FactionRelationOf(starterCold.Faction, firstListenerFaction);
         MoodKind starterMood = EffectiveMood(starterLid, starterCold);
         AudienceEnvelope starterAudience = ComputeAudienceEnvelope(starterLid, starterLid);
-        var starterCtx = BuildDialogueContext(
+        int activeEnemyFac = topic == DialogueTopic.AfterBattle && _lastPersonEnemy.TryGetValue(starterLid, out int ef0) ? ef0 : -1;
+        CharacterCold? firstListenerCold = _nearbyScratch.Count > 0 ? table.Cold(_nearbyScratch[0].Slot) : null;
+        PersonalityProfile? firstListenerProf = firstListenerLid != 0 && _profiles.TryGetValue(firstListenerLid, out var flp) ? flp : null;
+        var baseStarterCtx = BuildDialogueContext(
             world, starterSlot, starterCold, starterMood,
             listenerIsRobot: firstListenerIsRobot, isMedicReply: false, isBystanderReply: false,
             factionRelation: starterFacRel, rankDelta: firstListenerRank - starterRank,
@@ -1556,11 +1660,17 @@ public sealed partial class LivingVoicesSystem :
             subjectName: "", subjectLostLimb: false,
             speakerIsSlave: starterRank == 0, listenerIsSlave: firstListenerRank == 0)
             with { EnemyName = enemyName, DeadName = deadName, DeadIsFemale = deadIsFemale, Crime = crime, ListenerId = firstListenerLid, ListenerIsFemale = IsFemale(world, firstListenerId) };
+        var starterCtx = EnrichSocialContext(world, starterLid, starterCold, starterProfile, firstListenerLid, firstListenerCold, firstListenerProf, topic, activeEnemyFac, in baseStarterCtx);
 
         RenderedTurn turn0 = DialogueEngine.RenderTurn(
             world.Seed + (ulong)tick, starterLid, RollPurpose, starterProfile, starterMood,
             starterBond, starterAudience, firstListenerName, topic, isReply: false,
             previousStance: TurnStance.Neutral, turnIndex: 0, budget, RecentOf(starterLid), _globalRecentLines, starterCtx);
+        if (activeEnemyFac >= 0 && starterCtx.HasVendetta && turn0.Trace.Contains("vendetta:", StringComparison.Ordinal))
+        {
+            if (_kinship.MarkVendettaAvenged(starterLid, activeEnemyFac))
+                _dirty = true;
+        }
         if (turn0.ConsumedUnresolvedMemory && starterBond is not null)
             starterBond.RemoveMemory(MemoryKind.UnresolvedExchange);
         if (turn0.ConsumedApology && starterBond is not null)
@@ -1706,7 +1816,9 @@ public sealed partial class LivingVoicesSystem :
                 || !namedPair
                 || (peerBond is not null && (peerBond.Acquainted || peerBond.Memories.Count > 0 || peerBond.Warmth != 0 || peerBond.Trust != 0 || peerBond.Respect != 0));
             AudienceEnvelope peerAudience = ComputeAudienceEnvelope(peer.LastingId, starterLid);
-            var peerCtx = BuildDialogueContext(
+            CharacterCold? targetCold = !targetId.IsNone && table.TryResolveNext(targetId, out int tgtSlotResolved) ? table.Cold(tgtSlotResolved) : null;
+            PersonalityProfile? targetProf = targetLid != 0 && _profiles.TryGetValue(targetLid, out var tp) ? tp : null;
+            var basePeerCtx = BuildDialogueContext(
                 world, peer.Slot, peerCold, peerMood,
                 listenerIsRobot: targetIsRobot, isMedicReply: isMedicReply, isBystanderReply: isBystanderReply,
                 factionRelation: FactionRelationOf(peer.Faction, targetFaction),
@@ -1715,6 +1827,7 @@ public sealed partial class LivingVoicesSystem :
                 subjectName: "", subjectLostLimb: false,
                 speakerIsSlave: peer.Rank == 0, listenerIsSlave: targetRank == 0)
                 with { EnemyName = enemyName, DeadName = deadName, DeadIsFemale = deadIsFemale, Crime = crime, ListenerId = targetLid, ListenerIsFemale = IsFemale(world, targetId) };
+            var peerCtx = EnrichSocialContext(world, peer.LastingId, peerCold, peerProfile, targetLid, targetCold, targetProf, topic, activeEnemyFac, in basePeerCtx);
 
             RenderedTurn reply = DialogueEngine.RenderTurn(
                 world.Seed + (ulong)tick, peer.LastingId, RollPurpose, peerProfile, peerMood,
@@ -2128,13 +2241,10 @@ public sealed partial class LivingVoicesSystem :
             if (table.Cold(i) is not { LastingId.IsNone: false } c || string.IsNullOrWhiteSpace(c.Name)) continue;
             names[c.LastingId.Value] = c.Name;
             if (!SquadRegistry.IsAnimal(c) && IsNamedIndividual(c))
-            {
                 namedNames[c.LastingId.Value] = c.Name;
-                _knownNames[c.LastingId.Value] = c.Name;
-            }
         }
 
-        // Index bonds per observer for fast view construction, omitting unnamed NPCs and despawned ghosts with no known name.
+        // Index bonds per observer for fast view construction (strictly read-only: never mutate hashed _knownNames or _knownSex here).
         var bondsByObserver = new Dictionary<ulong, List<BondView>>();
         foreach (var ((obs, tgt), bond) in _bonds)
         {
@@ -2145,9 +2255,21 @@ public sealed partial class LivingVoicesSystem :
             var mems = new List<string>(bond.Memories.Count);
             foreach (var m in bond.Memories)
                 mems.Add(string.IsNullOrEmpty(m.Detail) ? SharedMemory.Label(m.Kind) : $"{SharedMemory.Label(m.Kind)} ({m.Detail})");
-            list.Add(new BondView(tgt, tgtName, bond.EffectiveWarmth, bond.EffectiveTrust, bond.EffectiveRespect, bond.RegardSummary(), mems, bond.Moniker));
+            var kinRes = _kinship.Resolve(obs, tgt);
+            var tgtSp = PeekSpeciesInfo(world, tgt);
+            string kinLabel = kinRes.Any ? kinRes.LabelForTarget(PeekKinSex(world, tgt), _kinship.IsDeceased(tgt), tgtSp.NatalTerm) : "";
+            var romStage = (_worldRomanceMode != RomanceMode.Off || _kinship.AreSpouses(obs, tgt))
+                ? _kinship.GetRomanceStage(obs, tgt)
+                : RomanceStage.None;
+            bool nudged = _worldRomanceMode != RomanceMode.Off && _kinship.IsPairNudged(obs, tgt, world.GameHours);
+            bool blocksRom = _kinship.BlocksRomance(obs, tgt);
+            _profiles.TryGetValue(obs, out var obsProfForStanding);
+            _profiles.TryGetValue(tgt, out var tgtProfForStanding);
+            var standing = bond.ResolveStanding(obsProfForStanding, tgtProfForStanding);
+            list.Add(new BondView(tgt, tgtName, bond.EffectiveWarmth, bond.EffectiveTrust, bond.EffectiveRespect, bond.RegardSummary(), mems, bond.Moniker, kinLabel, romStage, nudged, blocksRom, standing));
         }
 
+        var allProfileKeys = _profiles.Keys.ToArray();
         foreach (var (lid, profile) in _profiles)
         {
             var cid = world.LastingIds.Find(new LastingId(lid));
@@ -2190,12 +2312,52 @@ public sealed partial class LivingVoicesSystem :
             RankTier facBase = facIdx >= 0 && _factionBaseRank.TryGetValue(FactionKeyOf(facIdx), out var fb) ? fb : RankTier.Auto;
             string sqKeyView = cold is not null ? SquadKeyOf(world, facIdx, sqId) : "";
             RankTier sqBase = sqKeyView.Length > 0 && _squadBaseRank.TryGetValue(sqKeyView, out var sb) ? sb : RankTier.Auto;
-            var pv = new CharacterProfileView(cid, lid, name, profile.BasePersonality, profile.Voice, profile.Culture, profile.Warmth, profile.Boldness, profile.Pride, profile.Cadence, mood, traitViews, bonds, profile.Rank, place, profile.StressStyle, profile.Values.TopTwoSummary(), scarsSummary, profile.Register, profile.Known, facIdx, sqId, sqName, effRank, facBase, sqBase);
+
+            SpeciesInfo spInfo = cold is not null ? ResolveSpeciesOf(cold) : PeekSpeciesInfo(world, lid);
+            KinSex sexInfo = cold is not null ? ResolveKinSexOf(cold) : PeekKinSex(world, lid);
+            bool isPlayerFac = cold is not null && (cold.IsPlayer || IsPlayed(world, cold.Faction));
+            bool isTownRes = FiefdomBridge.IsAttached && FiefdomBridge.IsTownResidentSafe(world, lid);
+            bool romLocked = IsRomanceLocked(cold, lid);
+            var romPref = _kinship.GetPreference(lid);
+
+            var rawRels = _kinship.AllRelativesOf(lid, allProfileKeys);
+            var kinViews = new List<KinRelationView>(rawRels.Count);
+            for (int ki = 0; ki < rawRels.Count; ki++)
+            {
+                var (relLid, relRes) = rawRels[ki];
+                string? relName = namedNames.TryGetValue(relLid, out var rn) ? rn
+                    : (_knownNames.TryGetValue(relLid, out var rkn) ? rkn : null);
+                if (string.IsNullOrWhiteSpace(relName)) continue;
+                bool relDead = _kinship.IsDeceased(relLid);
+                var relSp = PeekSpeciesInfo(world, relLid);
+                string relLabel = relRes.LabelForTarget(PeekKinSex(world, relLid), relDead, relSp.NatalTerm);
+                kinViews.Add(new KinRelationView(relLid, relName, relRes.Kind, relRes.IsAdoptive, relLabel, relRes.UiGroup(relDead), relDead));
+            }
+
+            var rawVends = _kinship.GetVendettas(lid);
+            var vendViews = new List<VendettaView>(rawVends.Count);
+            for (int vi = 0; vi < rawVends.Count; vi++)
+            {
+                var vr = rawVends[vi];
+                vendViews.Add(new VendettaView(vr.EnemyFaction, vr.EnemyFactionName, vr.VictimName, vr.RelationLabel, vr.Cause, vr.Avenged));
+            }
+
+            var pv = new CharacterProfileView(
+                cid, lid, name, profile.BasePersonality, profile.Voice, profile.Culture,
+                profile.Warmth, profile.Boldness, profile.Pride, profile.Cadence, mood,
+                traitViews, bonds, profile.Rank, place, profile.StressStyle,
+                profile.Values.TopTwoSummary(), scarsSummary, profile.Register, profile.Known,
+                facIdx, sqId, sqName, effRank, facBase, sqBase,
+                spInfo.Model, spInfo.GroupId, spInfo.Label, spInfo.NatalTerm,
+                sexInfo, isPlayerFac, isTownRes, romLocked, romPref, kinViews, vendViews);
             byLid[lid] = pv;
             if (!cid.IsNone) byChar[cid] = pv;
         }
 
-        return new LivingVoicesView(byChar, byLid, [.. _speech.LogEntries], _profiles.Count, _bonds.Count, _pendingMigration);
+        bool showFb = world.Tick - _lastUiFeedbackTick <= 900;
+        string statusFb = showFb ? _lastUiFeedback : "";
+        StatusNoticeView? statusNotice = showFb ? _lastUiNotice : null;
+        return new LivingVoicesView(byChar, byLid, [.. _speech.LogEntries], _profiles.Count, _bonds.Count, _pendingMigration, _worldRomanceMode, statusFb, _romanceModeInitialized, statusNotice);
     }
 
     #endregion
@@ -2204,6 +2366,7 @@ public sealed partial class LivingVoicesSystem :
 
     public void Ready(World world, bool fromSave)
     {
+        System.Threading.Interlocked.Increment(ref WorldReadyEpoch);
         LivingVoicesApi.Bind(world, this);
         ChronicleBridge.ResetProbe();
         WastelandBridge.ResetProbe();
@@ -2232,11 +2395,22 @@ public sealed partial class LivingVoicesSystem :
         _lastAmbientExchange.Clear();
         _lastAfterBattleExchange.Clear();
         _lastTraitActDay.Clear();
+        _speciesCache.Clear();
+        _uniqueCache.Clear();
+        _dnProbed = false;
+        _dnSystem = null;
+        _dnUsedNames = null;
+        _lastUiFeedback = "";
+        _lastUiNotice = null;
+        _lastUiFeedbackTick = -10000;
         _pendingMigration = null;
         if (!fromSave)
         {
             _presetRevision = CurrentPresetRevision;
             _migrationScanned = true;
+            _romanceModeInitialized = false;
+            _initialKinStepDone = false;
+            PendingSettlerBatch.Clear();
         }
         else
         {
@@ -2310,12 +2484,38 @@ public sealed partial class LivingVoicesSystem :
             w.Write(sk);
             w.Write((byte)rk);
         }
+        w.Write((byte)_worldRomanceMode);
+        w.Write(_romanceModeInitialized);
+        w.Write(_knownSex.Count);
+        foreach (var (lid, sex) in _knownSex)
+        {
+            w.Write(lid);
+            w.Write((byte)sex);
+        }
+        _kinship.Write(w);
+        w.Write(_initialKinStepDone);
+        w.Write(PendingSettlerBatch.Count);
+        foreach (var (townKey, batch) in PendingSettlerBatch)
+        {
+            w.Write(townKey);
+            w.Write(batch.Tick);
+            w.Write(batch.Settlers.Count);
+            for (int i = 0; i < batch.Settlers.Count; i++) w.Write(batch.Settlers[i]);
+        }
     }
 
     public void Read(Stream stream)
     {
         _profiles.Clear();
         _knownNames.Clear();
+        _knownSex.Clear();
+        _speciesCache.Clear();
+        _uniqueCache.Clear();
+        _kinship.Clear();
+        _worldRomanceMode = RomanceMode.Off;
+        _romanceModeInitialized = false;
+        _initialKinStepDone = false;
+        PendingSettlerBatch.Clear();
         _factionBaseRank.Clear();
         _squadBaseRank.Clear();
         _lastLookHash.Clear();
@@ -2367,13 +2567,37 @@ public sealed partial class LivingVoicesSystem :
             {
                 string fk = r.ReadString();
                 var rk = (RankTier)r.ReadByte();
-                if (rk != RankTier.Auto) _factionBaseRank[fk] = rk;
+                if (rk != RankTier.Auto) _factionBaseRank[fk] = rk == RankTier.Leader ? RankTier.Commander : rk;
             }
             for (int n = r.ReadInt32(); n > 0; n--)
             {
                 string sk = r.ReadString();
                 var rk = (RankTier)r.ReadByte();
-                if (rk != RankTier.Auto) _squadBaseRank[sk] = rk;
+                if (rk != RankTier.Auto) _squadBaseRank[sk] = rk == RankTier.Leader ? RankTier.Commander : rk;
+            }
+        }
+        if (version >= 10 && r.BaseStream.Position < r.BaseStream.Length)
+        {
+            _worldRomanceMode = (RomanceMode)r.ReadByte();
+            _romanceModeInitialized = r.ReadBoolean();
+            for (int n = r.ReadInt32(); n > 0; n--)
+            {
+                ulong lid = r.ReadUInt64();
+                _knownSex[lid] = (KinSex)r.ReadByte();
+            }
+            _kinship.Read(r);
+            if (r.BaseStream.Position < r.BaseStream.Length)
+            {
+                _initialKinStepDone = r.ReadBoolean();
+                for (int n = r.ReadInt32(); n > 0; n--)
+                {
+                    string tk = r.ReadString();
+                    long bTick = r.ReadInt64();
+                    int sc = r.ReadInt32();
+                    var settlers = new List<ulong>(sc);
+                    for (int i = 0; i < sc; i++) settlers.Add(r.ReadUInt64());
+                    PendingSettlerBatch[tk] = (bTick, settlers);
+                }
             }
         }
         _migrationScanned = false;
@@ -2427,6 +2651,24 @@ public sealed partial class LivingVoicesSystem :
         {
             hasher.Add(Rng.StableHash(sk));
             hasher.Add((int)rk);
+        }
+        hasher.Add((int)_worldRomanceMode);
+        hasher.Add(_romanceModeInitialized ? 1 : 0);
+        hasher.Add(_knownSex.Count);
+        foreach (var (lid, sex) in _knownSex)
+        {
+            hasher.Add(lid);
+            hasher.Add((int)sex);
+        }
+        _kinship.Hash(ref hasher);
+        hasher.Add(_initialKinStepDone ? 1 : 0);
+        hasher.Add(PendingSettlerBatch.Count);
+        foreach (var (townKey, batch) in PendingSettlerBatch)
+        {
+            hasher.Add(Rng.StableHash(townKey));
+            hasher.Add(batch.Tick);
+            hasher.Add(batch.Settlers.Count);
+            for (int i = 0; i < batch.Settlers.Count; i++) hasher.Add(batch.Settlers[i]);
         }
     }
 

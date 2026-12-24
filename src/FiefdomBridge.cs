@@ -22,6 +22,14 @@ internal static class FiefdomBridge
 {
     public static bool IsAttached { get; private set; }
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    public static bool IsTownResidentSafe(World world, ulong lastingId)
+    {
+        if (!IsAttached || lastingId == 0) return false;
+        try { return FiefdomApi.IsTownResident(world, lastingId); }
+        catch { return false; }
+    }
+
     public static void TryAttach(ModContext context)
     {
         try
@@ -78,6 +86,8 @@ internal static class FiefdomBridge
         for (int t = 0; t < towns.Count; t++)
         {
             var town = towns[t];
+            FlushPendingSettlerHouseholdRoll(world, sys, town.Key, forceFlush: false);
+
             var residents = FiefdomApi.GetTownResidents(world, town.Key);
             for (int i = 0; i < residents.Count; i++)
             {
@@ -96,7 +106,71 @@ internal static class FiefdomBridge
 
                 world.Commands.Enqueue(new ResidentShops(lid, MaxPrice: 2000) { Tick = world.Tick + 1 });
             }
+
+            // Off-shift household shared-table errands: couples, siblings, parents/children, and clutchmates occasionally sit together at home.
+            for (int i = 0; i < residents.Count - 1; i++)
+            {
+                var rA = residents[i];
+                if (rA.LastingId == 0 || rA.AtWork || !string.IsNullOrEmpty(rA.Errand)) continue;
+
+                for (int j = i + 1; j < residents.Count; j++)
+                {
+                    var rB = residents[j];
+                    if (rB.LastingId == 0 || rB.AtWork || !string.IsNullOrEmpty(rB.Errand)) continue;
+                    if (!sys.AreHouseholdCompanions(rA.LastingId, rB.LastingId)) continue;
+
+                    string sharedSite = !string.IsNullOrEmpty(rA.HomeSiteId) ? rA.HomeSiteId : rB.HomeSiteId;
+                    if (string.IsNullOrEmpty(sharedSite)) continue;
+
+                    ulong pairLo = Math.Min(rA.LastingId, rB.LastingId);
+                    ulong pairHi = Math.Max(rA.LastingId, rB.LastingId);
+                    ulong hRoll = Rng.Hash(world.Seed, pairLo, LivingVoicesSystem.RollPurpose, pairHi ^ (stepBucket * 0x484F4D45UL));
+                    if (Rng.Int(hRoll, 16) != 0) continue;
+
+                    world.Commands.Enqueue(new ResidentErrand(rA.LastingId, sharedSite, 2.0, "household") { Tick = world.Tick + 1 });
+                    world.Commands.Enqueue(new ResidentErrand(rB.LastingId, sharedSite, 2.0, "household") { Tick = world.Tick + 1 });
+                    break;
+                }
+            }
         }
+    }
+
+    static void FlushPendingSettlerHouseholdRoll(World world, LivingVoicesSystem sys, string townKey, bool forceFlush)
+    {
+        if (string.IsNullOrEmpty(townKey) || !sys.PendingSettlerBatch.TryGetValue(townKey, out var batch)) return;
+        if (!forceFlush && world.Tick - batch.Tick < 60) return;
+        sys.PendingSettlerBatch.Remove(townKey);
+        if (batch.Settlers.Count < 2) return;
+
+        var members = new List<(ulong Lid, CharacterId Cid, int Slot, CharacterCold Cold, SpeciesInfo Species, KinSex Sex)>();
+        for (int i = 0; i < batch.Settlers.Count; i++)
+        {
+            if (sys.TryBuildGroupRollMember(world, batch.Settlers[i], out var m))
+                members.Add(m);
+        }
+        if (members.Count < 2) return;
+        members.Sort(static (a, b) => a.Lid.CompareTo(b.Lid));
+
+        string groupKey = $"fief:{townKey}:{members[0].Lid}:{members[1].Lid}";
+        if (!sys.TryMarkGroupRolled(groupKey)) return;
+
+        if (sys.RollGroupKinCluster(world, members, groupKey, chancePercent: 32, out string note) && note.Length > 0)
+        {
+            world.Commands.Enqueue(new PostTownNews(townKey, $"New household: {note} settled in together.") { Tick = world.Tick + 1 });
+        }
+    }
+
+    static bool TownHasResidentHouseholdAnchor(World world, LivingVoicesSystem sys, ulong lastingId, string townKey)
+    {
+        if (lastingId == 0 || string.IsNullOrEmpty(townKey)) return false;
+        var residents = FiefdomApi.GetTownResidents(world, townKey);
+        for (int i = 0; i < residents.Count; i++)
+        {
+            ulong other = residents[i].LastingId;
+            if (other != 0 && other != lastingId && sys.AreHouseholdCompanions(lastingId, other))
+                return true;
+        }
+        return false;
     }
 
     #region Shared deterministic helpers
@@ -188,6 +262,13 @@ internal static class FiefdomBridge
             else if (prof.HasTrait(TraitCatalog.Greedy))
             {
                 leaveAfterDays = Math.Min(leaveAfterDays, 2);
+            }
+
+            if (leaveAfterDays < int.MaxValue - 1
+                && LivingVoicesApi.SystemOf(world) is { } sys
+                && TownHasResidentHouseholdAnchor(world, sys, lastingId, townKey))
+            {
+                leaveAfterDays += 1;
             }
         }
 
@@ -821,13 +902,49 @@ internal static class FiefdomBridge
                         var town = FindTown(world, ev.TownKey);
                         if (town is not null && town.Steward != 0 && town.Steward != ev.ActorLastingId)
                             sys.TriggerProtectiveBacklash(world, ev.ActorLastingId, town.Steward, "evicted from town");
+
+                        string evictedName = sys.GetDisplayName(world, ev.ActorLastingId);
+                        if (!evictedName.StartsWith('#') && !string.IsNullOrEmpty(ev.TownKey))
+                        {
+                            ulong departedLid = ev.ActorLastingId;
+                            var staySet = new HashSet<ulong>();
+                            var residents = FiefdomApi.GetTownResidents(world, ev.TownKey);
+                            for (int i = 0; i < residents.Count; i++)
+                                if (residents[i].LastingId != 0 && residents[i].LastingId != departedLid)
+                                    staySet.Add(residents[i].LastingId);
+                            sys.RecordPersonDeparted(world, departedLid, evictedName, staySet);
+                        }
+
+                        // Committed spouse or partner living in the same town departs together unless Fickle.
+                        ulong partnerLid = sys.GetActivePartnerOrSpouseId(ev.ActorLastingId);
+                        if (partnerLid != 0 && partnerLid != ev.ActorLastingId
+                            && !sys.HasTrait(partnerLid, TraitCatalog.Fickle)
+                            && FiefdomApi.GetResident(world, partnerLid) is { } pRes
+                            && string.Equals(pRes.TownKey, ev.TownKey, StringComparison.Ordinal))
+                        {
+                            world.Commands.Enqueue(new ResidentLeaves(partnerLid, $"left with {evictedName}") { Tick = world.Tick + 2 });
+                        }
                     }
                     break;
 
                 case FiefdomTownEventKind.ResidentLeftUnpaid:
                 case FiefdomTownEventKind.ResidentLeftHungry:
-                    if (ev.ActorLastingId != 0 && sys.HasTrait(ev.ActorLastingId, TraitCatalog.Fickle))
-                        NoteAct(world, ev.ActorLastingId, TraitCatalog.Fickle, ev.TownKey, revealAfter: 1);
+                    if (ev.ActorLastingId != 0)
+                    {
+                        if (sys.HasTrait(ev.ActorLastingId, TraitCatalog.Fickle))
+                            NoteAct(world, ev.ActorLastingId, TraitCatalog.Fickle, ev.TownKey, revealAfter: 1);
+                        string leftName = sys.GetDisplayName(world, ev.ActorLastingId);
+                        if (!leftName.StartsWith('#') && !string.IsNullOrEmpty(ev.TownKey))
+                        {
+                            ulong departedLid = ev.ActorLastingId;
+                            var staySet = new HashSet<ulong>();
+                            var residents = FiefdomApi.GetTownResidents(world, ev.TownKey);
+                            for (int i = 0; i < residents.Count; i++)
+                                if (residents[i].LastingId != 0 && residents[i].LastingId != departedLid)
+                                    staySet.Add(residents[i].LastingId);
+                            sys.RecordPersonDeparted(world, departedLid, leftName, staySet);
+                        }
+                    }
                     break;
 
                 case FiefdomTownEventKind.RaidMuster:
@@ -941,6 +1058,22 @@ internal static class FiefdomBridge
         static void OnSettlerAdmitted(World world, LivingVoicesSystem sys, in FiefdomTownEvent ev)
         {
             if (string.IsNullOrEmpty(ev.TownKey)) return;
+
+            if (ev.ActorLastingId != 0)
+            {
+                if (sys.PendingSettlerBatch.TryGetValue(ev.TownKey, out var existing) && world.Tick - existing.Tick <= 180)
+                {
+                    if (!existing.Settlers.Contains(ev.ActorLastingId))
+                        existing.Settlers.Add(ev.ActorLastingId);
+                }
+                else
+                {
+                    if (existing.Settlers is { Count: >= 2 })
+                        FlushPendingSettlerHouseholdRoll(world, sys, ev.TownKey, forceFlush: true);
+                    sys.PendingSettlerBatch[ev.TownKey] = (world.Tick, [ev.ActorLastingId]);
+                }
+            }
+
             var residents = FiefdomApi.GetTownResidents(world, ev.TownKey);
             for (int i = 0; i < residents.Count; i++)
             {
@@ -972,7 +1105,7 @@ internal static class FiefdomBridge
 
         public void ShapeTabs(FiefdomWindowContext context, IList<FiefdomWindowTab> tabs)
         {
-            tabs.Add(new FiefdomWindowTab(TraitsTabId, "Traits", BuildTraitsTab));
+            tabs.Add(new FiefdomWindowTab(TraitsTabId, LvText.T("Traits"), BuildTraitsTab));
         }
 
         static void BuildTraitsTab(FiefdomWindowContext context)
@@ -986,8 +1119,8 @@ internal static class FiefdomBridge
 
             var card = FiefdomWindowParts.Card(nodeKey("fief-traits-card"),
                 FiefdomWindowParts.Place(UiLength.Fill, UiLength.Fill),
-                "RESIDENT VOICES & TRAITS",
-                $"{people.Count} resident{(people.Count == 1 ? "" : "s")}");
+                LvText.T("RESIDENT VOICES & TRAITS"),
+                LvText.P("{1} resident", "{1} residents", people.Count, people.Count));
             body.Children.Add(card);
 
             var scroll = new UiNode(nodeKey("fief-traits-scroll"), UiNodeKind.ScrollView)
@@ -1004,7 +1137,7 @@ internal static class FiefdomBridge
             {
                 scroll.Children.Add(FiefdomWindowParts.Label(nodeKey("fief-traits-empty"),
                     FiefdomWindowParts.Place(UiLength.Fill, 26f),
-                    "  No residents in this town yet.", note: true));
+                    "  " + LvText.T("No residents in this town yet."), note: true));
                 return;
             }
 
@@ -1019,9 +1152,10 @@ internal static class FiefdomBridge
                     Style = i % 2 == 0 ? styles.RowEven : styles.RowOdd,
                 };
 
-                string postPart = string.IsNullOrEmpty(person.Post) ? "Unposted" : person.Post;
+                string postPart = string.IsNullOrEmpty(person.Post) ? LvText.T("Unposted") : LvText.T(person.Post);
+                string leaderPart = pv is { EffectiveRank: RankTier.Leader } ? $" #F2C96B[{Esc(LvText.T("Leader"))}]" : "";
                 string leftText = pv is not null
-                    ? $"{Esc(person.Name)}  #9C937E[{PersonalityProfile.VoiceLabel(pv.Voice)} | {Esc(postPart)}]"
+                    ? $"{Esc(person.Name)}{leaderPart}  #9C937E[{Esc(LvText.T(PersonalityProfile.VoiceLabel(pv.Voice)))} | {Esc(postPart)}]"
                     : $"{Esc(person.Name)}  #9C937E[{Esc(postPart)}]";
 
                 row.Children.Add(new UiNode(rowId + "-n", UiNodeKind.Label)
@@ -1031,7 +1165,7 @@ internal static class FiefdomBridge
                     Text = leftText,
                 });
 
-                string traitSummary = FormatTraits(pv);
+                string traitSummary = FormatTraitsAndKin(pv);
                 row.Children.Add(new UiNode(rowId + "-t", UiNodeKind.Label)
                 {
                     Placement = FiefdomWindowParts.Place(new UiLength(-84f, 0.56f), 28f, new UiLength(4f, 0.44f), 3f),
@@ -1042,31 +1176,66 @@ internal static class FiefdomBridge
                 if (pv is not null && !string.IsNullOrEmpty(actionKey))
                 {
                     row.Children.Add(FiefdomWindowParts.Button(rowId + "-b",
-                        FiefdomWindowParts.Place(72f, 24f, right: 6f, top: 5f),
-                        "Inspect", actionKey, $"focus:{pv.LastingId.ToString(CultureInfo.InvariantCulture)}"));
+                        FiefdomWindowParts.Place(76f, 24f, right: 6f, top: 5f),
+                        LvText.T("Inspect"), actionKey, $"focus:{pv.LastingId.ToString(CultureInfo.InvariantCulture)}"));
                 }
 
                 scroll.Children.Add(row);
             }
         }
 
-        static string FormatTraits(CharacterProfileView? pv)
+        static string FormatTraitsAndKin(CharacterProfileView? pv)
         {
-            if (pv is null) return "Not profiled yet";
-            if (pv.Traits.Count == 0) return "None";
+            if (pv is null) return LvText.T("Not profiled yet");
+
+            string kinPrefix = "";
+            BondView? romBond = null;
+            for (int i = 0; i < pv.Bonds.Count; i++)
+            {
+                if (pv.Bonds[i].Romance is RomanceStage.Spouses or RomanceStage.Partners or RomanceStage.Courting)
+                {
+                    romBond = pv.Bonds[i];
+                    break;
+                }
+            }
+
+            if (romBond is not null && romBond.TargetName.Length > 0)
+            {
+                string st = romBond.Romance == RomanceStage.Spouses ? LvText.T("Spouse")
+                    : romBond.Romance == RomanceStage.Partners ? LvText.T("Partner")
+                    : LvText.T("Courting");
+                kinPrefix = $"#D8B878[{Esc(st)}: {Esc(romBond.TargetName)}]#9C937E ";
+            }
+            else if (pv.KinList.Count > 0)
+            {
+                var kr = pv.KinList[0];
+                string extra = pv.KinList.Count > 1 ? $" +{pv.KinList.Count - 1}" : "";
+                kinPrefix = $"#D8B878[{Esc(LvText.KinLabel(kr.Label))}: {Esc(kr.TargetName)}{extra}]#9C937E ";
+            }
+
+            if (pv.Traits.Count == 0) return kinPrefix.Length > 0 ? kinPrefix.TrimEnd() : LvText.T("None");
 
             var known = new List<string>(pv.Traits.Count);
             int hidden = 0;
             for (int i = 0; i < pv.Traits.Count; i++)
             {
                 var t = pv.Traits[i];
-                if (t.Known) known.Add(t.Criminal ? $"#E08275{Esc(t.Name)}#9C937E" : $"#FFD973{Esc(t.Name)}#9C937E");
+                if (t.Known)
+                {
+                    string tn = LvText.T(t.Name);
+                    known.Add(t.Criminal ? $"#E08275{Esc(tn)}#9C937E" : $"#FFD973{Esc(tn)}#9C937E");
+                }
                 else hidden++;
             }
 
-            if (known.Count == 0) return $"{hidden} hidden";
-            string joined = string.Join(", ", known);
-            return hidden > 0 ? $"{joined} (+{hidden} hidden)" : joined;
+            string traitsPart;
+            if (known.Count == 0) traitsPart = LvText.T("{1} hidden", hidden);
+            else
+            {
+                string joined = string.Join(", ", known);
+                traitsPart = hidden > 0 ? $"{joined} (+{LvText.T("{1} hidden", hidden)})" : joined;
+            }
+            return kinPrefix + traitsPart;
         }
 
         static string Esc(string text) => text.IndexOf('#') >= 0 ? text.Replace("#", "##") : text;

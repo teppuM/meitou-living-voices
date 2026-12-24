@@ -4,6 +4,36 @@ using Meitou.Simulation;
 namespace LivingVoices;
 
 /// <summary>
+/// Readable social standing resolved naturally from directional Warmth, Trust, Respect, and temperament
+/// (or seeded manually from the Bonds tab). Continues to evolve naturally as deeds accumulate.
+/// </summary>
+public enum SocialStanding : byte
+{
+    None = 0,
+    Friend = 1,
+    CloseFriend = 2,
+    TrustedComrade = 3,
+    FriendlyRival = 4,
+    BitterRival = 5,
+    Disliked = 6,
+    BitterEnemy = 7,
+}
+
+/// <summary>
+/// Manual backstory or relationship presets selectable in the Bonds tab (with or without Romance enabled).
+/// </summary>
+public enum BondPresetKind : byte
+{
+    NeutralAcquaintances = 0,
+    Friends = 1,
+    CloseFriends = 2,
+    TrustedComrades = 3,
+    FriendlyRivals = 4,
+    BitterRivals = 5,
+    BitterEnemies = 6,
+}
+
+/// <summary>
 /// Discrete regard band along any of the three directional axes (Cold/Neutral/Warm, Suspicious/Neutral/Trusting, Contempt/Neutral/Reverent).
 /// </summary>
 public enum RegardBand : byte
@@ -49,6 +79,9 @@ public enum MemoryKind : byte
     Humbled = 17,
     // Spillover apology: speaker snapped harshly at a warm ally from displaced anger and wants to make amends once cooled.
     SnappedAtAlly = 18,
+    // Bereavement & absence memories: fallen family/partners and old comrades who left or moved on.
+    FallenKin = 19,
+    PartedWays = 20,
 }
 
 /// <summary>
@@ -91,6 +124,8 @@ public sealed record SharedMemory(MemoryKind Kind, double GameHours, string Deta
         MemoryKind.WarmedUp => "Warmed up",
         MemoryKind.Humbled => "Was humbled",
         MemoryKind.SnappedAtAlly => "Snapped at them in anger",
+        MemoryKind.FallenKin => "Mourned fallen kin",
+        MemoryKind.PartedWays => "Parted ways with an old comrade",
         _ => "None",
     };
 
@@ -100,10 +135,10 @@ public sealed record SharedMemory(MemoryKind Kind, double GameHours, string Deta
     public static bool FitsTopic(MemoryKind kind, DialogueTopic topic) => topic switch
     {
         DialogueTopic.PatchingUp => kind is MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.PutMeToBed or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.SnappedAtAlly,
-        DialogueTopic.AfterBattle => kind is MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.UnresolvedExchange or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly,
-        DialogueTopic.RoadArrival => kind is MemoryKind.SharedRoads or MemoryKind.RecruitedTogether or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly,
-        DialogueTopic.TavernChatter => kind is MemoryKind.UnresolvedExchange or MemoryKind.SharedRoads or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.RecruitedTogether or MemoryKind.FreedFromCage or MemoryKind.SavedMyLife or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly,
-        DialogueTopic.Grief => kind is MemoryKind.LostMutualFriend or MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.SharedRoads,
+        DialogueTopic.AfterBattle => kind is MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.UnresolvedExchange or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly or MemoryKind.LostMutualFriend or MemoryKind.FallenKin,
+        DialogueTopic.RoadArrival => kind is MemoryKind.SharedRoads or MemoryKind.RecruitedTogether or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly or MemoryKind.LostMutualFriend or MemoryKind.FallenKin or MemoryKind.PartedWays,
+        DialogueTopic.TavernChatter => kind is MemoryKind.UnresolvedExchange or MemoryKind.SharedRoads or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.RecruitedTogether or MemoryKind.FreedFromCage or MemoryKind.SavedMyLife or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly or MemoryKind.LostMutualFriend or MemoryKind.FallenKin or MemoryKind.PartedWays,
+        DialogueTopic.Grief => kind is MemoryKind.LostMutualFriend or MemoryKind.FallenKin or MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.SharedRoads,
         DialogueTopic.CrimeReaction => kind is MemoryKind.WitnessedCrime or MemoryKind.UnresolvedExchange or MemoryKind.FreedFromCage or MemoryKind.FriendlyFire,
         DialogueTopic.CombatTaunt => kind is MemoryKind.FoughtTogether or MemoryKind.FriendlyFire or MemoryKind.WitnessedCrime,
         DialogueTopic.AllyDown => kind is MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FoughtTogether or MemoryKind.SawMeFall,
@@ -255,6 +290,9 @@ public sealed class BondRecord
     /// <summary>Earned dyadic nickname or epithet this observer uses for the target (saved since format 8; empty if none).</summary>
     public string Moniker { get; set; } = "";
 
+    /// <summary>True when competitive friendly-rivalry banter was seeded or sparked on this bond (saved since format 10).</summary>
+    public bool FriendlyRival { get; set; }
+
     public int EffectiveWarmth => Math.Clamp(Warmth + GraceWarmth, -100, 100);
     public int EffectiveTrust => Math.Clamp(Trust + GraceTrust, -100, 100);
     public int EffectiveRespect => Math.Clamp(Respect + GraceRespect, -100, 100);
@@ -266,6 +304,54 @@ public sealed class BondRecord
     public bool IsAvoiding(double nowHours) => nowHours < AvoidUntilHour;
 
     public static RegardBand BandOf(int value) => value <= -20 ? RegardBand.Low : value >= 20 ? RegardBand.High : RegardBand.Neutral;
+
+    public static string StandingLabel(SocialStanding s) => s switch
+    {
+        SocialStanding.Friend => "Friend",
+        SocialStanding.CloseFriend => "Close Friend",
+        SocialStanding.TrustedComrade => "Trusted Comrade",
+        SocialStanding.FriendlyRival => "Friendly Rival",
+        SocialStanding.BitterRival => "Bitter Rival",
+        SocialStanding.Disliked => "Disliked",
+        SocialStanding.BitterEnemy => "Bitter Enemy",
+        _ => "",
+    };
+
+    /// <summary>
+    /// Resolves the readable social standing between observer and target from live effective Warmth, Trust, and Respect
+    /// (plus competitive pride or explicit friendly-rivalry flag), so friendships, comradeship, rivalries, and enmity
+    /// unfold organically from gameplay without requiring manual labels.
+    /// </summary>
+    public SocialStanding ResolveStanding(PersonalityProfile? observer = null, PersonalityProfile? target = null)
+    {
+        int w = EffectiveWarmth;
+        int t = EffectiveTrust;
+        int r = EffectiveRespect;
+
+        if (w <= -40 && (t <= -30 || r <= -25))
+            return SocialStanding.BitterEnemy;
+        if (w <= -20 && r >= 20)
+            return SocialStanding.BitterRival;
+        if (w <= -22 || t <= -25)
+            return SocialStanding.Disliked;
+
+        if (FriendlyRival && w > -15 && t > -15 && r >= 10)
+            return SocialStanding.FriendlyRival;
+        if (r >= 30 && w is >= 8 and <= 44 && t >= 12
+            && observer is not null && target is not null
+            && (observer.Pride >= 35 || observer.Boldness >= 45)
+            && (target.Pride >= 35 || target.Boldness >= 45))
+            return SocialStanding.FriendlyRival;
+
+        if (w >= 45 && t >= 38 && r >= 15)
+            return SocialStanding.CloseFriend;
+        if (w is > -20 and < 20 && t >= 25 && r >= 25)
+            return SocialStanding.TrustedComrade;
+        if (w >= 20 && t >= 10 && r >= -10)
+            return SocialStanding.Friend;
+
+        return SocialStanding.None;
+    }
 
     public static string WarmthWord(RegardBand b) => b switch { RegardBand.Low => "Cold", RegardBand.High => "Warm", _ => "Neutral" };
     public static string TrustWord(RegardBand b) => b switch { RegardBand.Low => "Suspicious", RegardBand.High => "Trusting", _ => "Neutral" };
@@ -649,6 +735,7 @@ public sealed class BondRecord
         }
         w.Write(Acquainted);
         w.Write(Moniker ?? "");
+        w.Write(FriendlyRival);
     }
 
     public static BondRecord Read(BinaryReader r, int saveVersion = 4)
@@ -680,6 +767,8 @@ public sealed class BondRecord
         bond.Acquainted = saveVersion >= 4 ? r.ReadBoolean() : true;
         if (saveVersion >= 8)
             bond.Moniker = r.ReadString();
+        if (saveVersion >= 10)
+            bond.FriendlyRival = r.ReadBoolean();
         return bond;
     }
 
@@ -697,6 +786,7 @@ public sealed class BondRecord
         hasher.Add(RecentSignalCount);
         hasher.Add(Acquainted);
         hasher.Add(Rng.StableHash(Moniker ?? ""));
+        hasher.Add(FriendlyRival);
         hasher.Add(Memories.Count);
         foreach (var m in Memories)
         {

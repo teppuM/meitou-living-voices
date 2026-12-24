@@ -22,6 +22,12 @@ public sealed class LivingVoicesSettings
 
     [Setting("Personality growth", Hint = "Let lived events slowly move a squadmate's personality: fights survived make them bolder, beatings humble them, losing friends hardens them, kindness thaws them.")]
     public bool PersonalityGrowth { get; set; } = true;
+
+    [Setting("Romance enabled (opt-in)", Hint = "Enable opt-in romance mechanics and controls on the Bonds & Romance tab (Off by default; family members are always excluded).")]
+    public bool RomanceEnabled { get; set; } = false;
+
+    [Setting("Organic romance (autonomous courtship)", Hint = "When Romance is enabled, allow deeply bonded compatible characters to start courting on their own without requiring a player nudge (Off by default).")]
+    public bool OrganicRomance { get; set; } = false;
 }
 
 /// <summary>
@@ -29,13 +35,69 @@ public sealed class LivingVoicesSettings
 /// </summary>
 public sealed class LivingVoicesMod : IMod
 {
+    internal static ModSettingsGroup? SettingsGroup { get; private set; }
+    static RomanceMode s_lastObservedSettingsMode = RomanceMode.Off;
+    static int s_syncedWorldEpoch = -1;
+
+    static RomanceMode DesiredModeFromSettings() =>
+        !LivingVoicesSystem.Settings.RomanceEnabled
+            ? RomanceMode.Off
+            : (LivingVoicesSystem.Settings.OrganicRomance ? RomanceMode.OrganicAndNudged : RomanceMode.PlayerNudgedOnly);
+
+    internal static void SyncRomanceSettingsToUserConfig(RomanceMode mode)
+    {
+        bool enabled = mode != RomanceMode.Off;
+        bool organic = mode == RomanceMode.OrganicAndNudged;
+        LivingVoicesSystem.Settings.RomanceEnabled = enabled;
+        LivingVoicesSystem.Settings.OrganicRomance = organic;
+        s_lastObservedSettingsMode = mode;
+        if (SettingsGroup is { } g)
+        {
+            g.Settings.FirstOrDefault(s => s.Key == nameof(LivingVoicesSettings.RomanceEnabled))?.Set(enabled);
+            g.Settings.FirstOrDefault(s => s.Key == nameof(LivingVoicesSettings.OrganicRomance))?.Set(organic);
+        }
+    }
+
+    static void SyncRomanceSettingsOnHostFrame(ModContext context, WorldSnapshot? snapshot)
+    {
+        if (snapshot is null) return;
+        var view = LivingVoicesSystem.View;
+        if (view.Remote) return;
+
+        int worldEpoch = LivingVoicesSystem.WorldReadyEpoch;
+        var settingsMode = DesiredModeFromSettings();
+        if (s_syncedWorldEpoch != worldEpoch)
+        {
+            s_syncedWorldEpoch = worldEpoch;
+            if (view.RomanceModeInitialized)
+            {
+                // Loaded a save that already stores its romance mode: reflect it in Mod Settings so we don't clobber the save.
+                SyncRomanceSettingsToUserConfig(view.RomanceMode);
+                return;
+            }
+            // Fresh world (or pre-0.10.0 save): if user enabled Romance in Mod Settings before starting, apply via SimCommand.
+            s_lastObservedSettingsMode = settingsMode;
+            if (settingsMode != view.RomanceMode)
+                LivingVoicesUi.Send(new SetRomanceModeCommand(settingsMode) { Tick = 0 });
+            return;
+        }
+
+        // Mid-game Mod Settings toggle by the host: dispatch deterministic SetRomanceModeCommand!
+        if (settingsMode != s_lastObservedSettingsMode)
+        {
+            s_lastObservedSettingsMode = settingsMode;
+            if (settingsMode != view.RomanceMode)
+                LivingVoicesUi.Send(new SetRomanceModeCommand(settingsMode) { Tick = 0 });
+        }
+    }
+
     public void Initialize(ModContext context)
     {
         // Russian, French, Spanish and Simplified Chinese interface texts; the spoken lines have their own (SpokenLanguage).
         context.AddTranslations("living_voices");
         LvText.Context = context;
         var settings = new LivingVoicesSettings();
-        context.AddSettings(settings);
+        SettingsGroup = context.AddSettings(settings);
         LivingVoicesSystem.Settings = settings;
         LivingVoicesSystem.Context = context;
         LivingVoicesSystem.RollPurpose = context.RngPurpose;
@@ -56,6 +118,8 @@ public sealed class LivingVoicesMod : IMod
                 WorldSnapshot? snapshot = null;
                 try { snapshot = frame.Snapshot; } catch (NullReferenceException) { } // no game yet (title screen)
                 NetPlay.PickUp(snapshot);
+                LivingVoicesUi.SyncFromSnapshot(snapshot);
+                SyncRomanceSettingsOnHostFrame(context, snapshot);
             }
             catch (Exception e) when (e is not OutOfMemoryException)
             {
@@ -68,7 +132,7 @@ public sealed class LivingVoicesMod : IMod
         if (context.HasDependency("fiefdom"))
             FiefdomBridge.TryAttach(context);
         string fiefdomNote = FiefdomBridge.IsAttached ? "Fiefdom bridge active" : "standalone (Fiefdom not loaded)";
-        context.Log($"[LivingVoices] Initialized (v0.9.8, save format 9; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs{(SpokenLanguage.LineCount > 0 ? $" ({SpokenLanguage.LineCount} in {SpokenLanguage.Code})" : "")}, {LexiconLibrary.ConceptCount} lexicon concepts / {LexiconLibrary.EntryCount} entries, {LexiconLibrary.MonikerCount} monikers, {fiefdomNote}).");
+        context.Log($"[LivingVoices] Initialized (v0.10.0, save format 10; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs{(SpokenLanguage.LineCount > 0 ? $" ({SpokenLanguage.LineCount} in {SpokenLanguage.Code})" : "")}, {LexiconLibrary.ConceptCount} lexicon concepts / {LexiconLibrary.EntryCount} entries, {LexiconLibrary.MonikerCount} monikers, {fiefdomNote}).");
     }
 
     // The frame callback's pick-up of the server's view faulted once (logged once).
@@ -89,7 +153,7 @@ public sealed class LivingVoicesMod : IMod
                 switch (verb)
                 {
                     case "status":
-                        return $"Living Voices: {view.ProfileCount} profiles, {view.BondCount} bonds, {view.ChatterLog.Count} chatter lines logged, {DialogueLibrary.TotalLineCount} templates in {DialogueLibrary.PackCount} packs ({DialogueLibrary.PoolCount} pools).";
+                        return $"Living Voices: {view.ProfileCount} profiles, {view.BondCount} bonds, Romance={LivingVoicesSystem.RomanceModeLabel(view.RomanceMode)}, {view.ChatterLog.Count} chatter lines logged, {DialogueLibrary.TotalLineCount} templates in {DialogueLibrary.PackCount} packs ({DialogueLibrary.PoolCount} pools).";
 
                     case "voices":
                     {
@@ -231,10 +295,129 @@ public sealed class LivingVoicesMod : IMod
                         cmd.Enqueue(new ClearMonikersCommand { Tick = cmd.Tick });
                         return "Queued clearing earned nicknames across bonds.";
 
+                    case "kin":
+                    {
+                        if (parts.Count < 2 || !Enum.TryParse<KinLinkAction>(parts[1], ignoreCase: true, out var action))
+                            return "Usage: lv kin <BloodParentOfTarget|BloodChildOfTarget|BloodSibling|BloodCousin|Clutchmate|AdoptiveParentOfTarget|AdoptiveChildOfTarget|AdoptiveSibling|Spouse|SwornSibling|MentorOfTarget|ApprenticeOfTarget> [actorName] [targetName]";
+                        var (a, b) = ResolveConsolePair(view, cmd.Selected, parts.Count > 2 ? parts[2] : null, parts.Count > 3 ? parts[3] : null);
+                        if (a is null || b is null) return "Need two profiled characters (by selection, names, or roster).";
+                        cmd.Enqueue(new SetKinLinkCommand(a.LastingId, b.LastingId, action) { Tick = cmd.Tick });
+                        return $"Queued kin link {action}: {a.Name} -> {b.Name}.";
+                    }
+
+                    case "unkin":
+                    {
+                        var (a, b) = ResolveConsolePair(view, cmd.Selected, parts.Count > 1 ? parts[1] : null, parts.Count > 2 ? parts[2] : null);
+                        if (a is null || b is null) return "Need two profiled characters.";
+                        cmd.Enqueue(new RemoveKinLinkCommand(a.LastingId, b.LastingId) { Tick = cmd.Tick });
+                        return $"Queued removing kin link between {a.Name} and {b.Name}.";
+                    }
+
+                    case "romance":
+                    {
+                        if (parts.Count < 2)
+                            return $"Romance mode: {view.RomanceMode}. Usage: lv romance <off|nudged|organic>";
+                        RomanceMode mode = parts[1].ToLowerInvariant() switch
+                        {
+                            "nudged" or "player" or "on" => RomanceMode.PlayerNudgedOnly,
+                            "organic" or "auto" or "full" => RomanceMode.OrganicAndNudged,
+                            _ => RomanceMode.Off,
+                        };
+                        cmd.Enqueue(new SetRomanceModeCommand(mode) { Tick = cmd.Tick });
+                        return $"Queued romance mode {mode}.";
+                    }
+
+                    case "nudge":
+                    {
+                        var (a, b) = ResolveConsolePair(view, cmd.Selected, parts.Count > 1 ? parts[1] : null, parts.Count > 2 ? parts[2] : null);
+                        if (a is null || b is null) return "Need two profiled characters.";
+                        cmd.Enqueue(new RomanceActionCommand(a.LastingId, b.LastingId, RomanceCommandKind.NudgeTogether) { Tick = cmd.Tick });
+                        return $"Queued romantic nudge between {a.Name} and {b.Name}.";
+                    }
+
+                    case "breakup":
+                    {
+                        var (a, b) = ResolveConsolePair(view, cmd.Selected, parts.Count > 1 ? parts[1] : null, parts.Count > 2 ? parts[2] : null);
+                        if (a is null || b is null) return "Need two profiled characters.";
+                        cmd.Enqueue(new RomanceActionCommand(a.LastingId, b.LastingId, RomanceCommandKind.BreakApart) { Tick = cmd.Tick });
+                        return $"Queued breakup between {a.Name} and {b.Name}.";
+                    }
+
+                    case "exes":
+                    {
+                        if (parts.Count < 2) return "Usage: lv exes <amicable|bitter> [actor] [target]";
+                        var act = parts[1].Equals("bitter", StringComparison.OrdinalIgnoreCase)
+                            ? RomanceCommandKind.SetExBitter
+                            : RomanceCommandKind.SetExAmicable;
+                        var (a, b) = ResolveConsolePair(view, cmd.Selected, parts.Count > 2 ? parts[2] : null, parts.Count > 3 ? parts[3] : null);
+                        if (a is null || b is null) return "Need two profiled characters.";
+                        cmd.Enqueue(new RomanceActionCommand(a.LastingId, b.LastingId, act) { Tick = cmd.Tick });
+                        return $"Queued {act} between {a.Name} and {b.Name}.";
+                    }
+
+                    case "bond":
+                    {
+                        if (parts.Count < 2)
+                            return "Usage: lv bond <neutral|friends|closefriends|comrades|friendlyrivals|bitterrivals|enemies> [actor] [target]";
+                        BondPresetKind preset = parts[1].ToLowerInvariant() switch
+                        {
+                            "friend" or "friends" => BondPresetKind.Friends,
+                            "close" or "closefriend" or "closefriends" or "bestfriends" => BondPresetKind.CloseFriends,
+                            "comrade" or "comrades" or "trusted" or "trustedcomrades" => BondPresetKind.TrustedComrades,
+                            "rival" or "rivals" or "friendlyrival" or "friendlyrivals" => BondPresetKind.FriendlyRivals,
+                            "bitterrival" or "bitterrivals" => BondPresetKind.BitterRivals,
+                            "enemy" or "enemies" or "bitterenemies" => BondPresetKind.BitterEnemies,
+                            _ => BondPresetKind.NeutralAcquaintances,
+                        };
+                        var (a, b) = ResolveConsolePair(view, cmd.Selected, parts.Count > 2 ? parts[2] : null, parts.Count > 3 ? parts[3] : null);
+                        if (a is null || b is null) return "Need two profiled characters.";
+                        cmd.Enqueue(new SetBondPresetCommand(a.LastingId, b.LastingId, preset) { Tick = cmd.Tick });
+                        return $"Queued bond preset {preset} between {a.Name} and {b.Name}.";
+                    }
+
+                    case "vendettas":
+                    {
+                        var sel = cmd.Selected.Count > 0 ? cmd.Selected[0] : CharacterId.None;
+                        var pv = !sel.IsNone && view.ByCharacter.TryGetValue(sel, out var found) ? found : view.ByLastingId.Values.FirstOrDefault();
+                        if (pv is null) return "No profiled characters yet.";
+                        if (pv.VendettaList.Count == 0) return $"{pv.Name}: no personal blood vendettas.";
+                        return $"{pv.Name} vendettas: " + string.Join(", ", pv.VendettaList.Select(v => $"{v.EnemyFactionName} ({v.Cause} {v.RelationLabel} {v.VictimName}{(v.Avenged ? ", avenged" : "")})"));
+                    }
+
                     default:
-                        return "Usage: lv <status|voices|inspect|traits|reveal|trait <add|remove> <id>|rank <tier>|factionrank <tier>|squadrank <tier>|clearmonikers|banter [topic]|log|close|trace|regard <w> <t> <r>|memory <kind>>";
+                        return "Usage: lv <status|voices|inspect|traits|reveal|trait <add|remove> <id>|rank <tier>|factionrank <tier>|squadrank <tier>|kin <action> [a] [b]|unkin [a] [b]|romance <off|nudged|organic>|nudge [a] [b]|breakup [a] [b]|vendettas|clearmonikers|banter [topic]|log|close|trace|regard <w> <t> <r>|memory <kind>>";
                 }
             });
+    }
+
+    static (CharacterProfileView? A, CharacterProfileView? B) ResolveConsolePair(
+        LivingVoicesView view,
+        IReadOnlyList<CharacterId> selected,
+        string? nameA,
+        string? nameB)
+    {
+        CharacterProfileView? FindByName(string? q)
+        {
+            if (string.IsNullOrWhiteSpace(q)) return null;
+            return view.ByLastingId.Values.FirstOrDefault(p => p.Name.Equals(q.Trim(), StringComparison.OrdinalIgnoreCase))
+                ?? view.ByLastingId.Values.FirstOrDefault(p => p.Name.Contains(q.Trim(), StringComparison.OrdinalIgnoreCase));
+        }
+
+        var a = FindByName(nameA);
+        var b = FindByName(nameB);
+        if (a is not null && b is not null && a.LastingId != b.LastingId) return (a, b);
+        if (selected.Count >= 2
+            && view.ByCharacter.TryGetValue(selected[0], out var sa)
+            && view.ByCharacter.TryGetValue(selected[1], out var sb)
+            && sa.LastingId != sb.LastingId)
+            return (sa, sb);
+        if (a is not null)
+        {
+            var other = view.ByLastingId.Values.FirstOrDefault(p => p.LastingId != a.LastingId);
+            return (a, other);
+        }
+        var firstTwo = view.ByLastingId.Values.Take(2).ToList();
+        return firstTwo.Count >= 2 ? (firstTwo[0], firstTwo[1]) : (null, null);
     }
 
     static DialogueTopic ParseTopic(string s) => s.ToLowerInvariant() switch

@@ -68,6 +68,23 @@ internal static class LvText
         return open < 0 ? T(text) : T(text[..open]) + text[open..];
     }
 
+    /// <summary>
+    /// A kinship or relation label ("Father", "Late Father", "Late Husband", "Adoptive Sister") in the player's language,
+    /// preferring dedicated gender-inflected catalogue entries when present and falling back to parameterized "Late {1}".
+    /// </summary>
+    public static string KinLabel(string label)
+    {
+        if (Context is null || label.Length == 0) return label;
+        const string late = "Late ";
+        if (label.StartsWith(late, StringComparison.Ordinal))
+        {
+            string direct = T(label);
+            if (!string.Equals(direct, label, StringComparison.Ordinal)) return direct;
+            return T("Late {1}", T(label[late.Length..]));
+        }
+        return T(label);
+    }
+
     /// <summary>How many character widths <paramref name="text"/> takes: 2 for Chinese, Japanese and Korean characters, 1 for the rest.</summary>
     public static int Columns(string text)
     {

@@ -22,20 +22,36 @@ internal static class LivingVoicesNet
             (w, c) => c.TargetId != 0 && MayTouch(w, c, c.ObserverId));
         context.RegisterCommand("add-memory", new AddMemoryCodec(),
             (w, c) => c.TargetId != 0 && Enum.IsDefined(c.Kind) && (c.Detail?.Length ?? 0) <= NetPlay.MaxMemoryDetail && MayTouch(w, c, c.ObserverId));
-        context.RegisterCommand("reveal-all", new RevealAllCodec(), (w, c) => SeatOf(w, c) is not null);
+        context.RegisterCommand("reveal-all", new RevealAllCodec(), (w, c) => MayTouchWholeFaction(w, c, -1));
         context.RegisterCommand("reveal-character", new RevealCharacterCodec(), (w, c) => MayTouch(w, c, c.LastingId));
         context.RegisterCommand("set-trait", new SetTraitCodec(),
             (w, c) => TraitCatalog.Find(c.TraitId ?? "") is not null && MayTouch(w, c, c.Character));
         context.RegisterCommand("set-rank", new SetRankCodec(),
             (w, c) => Enum.IsDefined(c.Rank) && (c.LastingId != 0 ? MayTouch(w, c, c.LastingId) : MayTouch(w, c, c.Character)));
         context.RegisterCommand("set-faction-base-rank", new SetFactionBaseRankCodec(),
-            (w, c) => Enum.IsDefined(c.Rank) && MayTouchFaction(w, c, c.Faction));
+            (w, c) => Enum.IsDefined(c.Rank) && MayTouchWholeFaction(w, c, c.Faction));
         context.RegisterCommand("set-squad-base-rank", new SetSquadBaseRankCodec(),
             (w, c) => Enum.IsDefined(c.Rank) && MayTouchSquad(w, c, c.SquadId));
         context.RegisterCommand("apply-preset-migration", new ApplyPresetMigrationCodec(),
             (w, c) => SeatOf(w, c) is { Id: 0 });
         context.RegisterCommand("clear-monikers", new ClearMonikersCodec(),
-            (w, c) => SeatOf(w, c) is not null);
+            (w, c) => MayTouchWholeFaction(w, c, -1));
+        context.RegisterCommand("set-kin-link", new SetKinLinkCodec(),
+            (w, c) => Enum.IsDefined(c.Action) && c.ActorId != 0 && c.TargetId != 0 && c.ActorId != c.TargetId
+                && MayTouch(w, c, c.ActorId) && MayTouch(w, c, c.TargetId));
+        context.RegisterCommand("remove-kin-link", new RemoveKinLinkCodec(),
+            (w, c) => c.ActorId != 0 && c.TargetId != 0 && c.ActorId != c.TargetId
+                && MayTouch(w, c, c.ActorId) && MayTouch(w, c, c.TargetId));
+        context.RegisterCommand("set-romance-mode", new SetRomanceModeCodec(),
+            (w, c) => Enum.IsDefined(c.Mode) && SeatOf(w, c) is { Id: 0 });
+        context.RegisterCommand("set-romance-pref", new SetRomancePrefCodec(),
+            (w, c) => Enum.IsDefined(c.Preference) && c.LastingId != 0 && MayTouch(w, c, c.LastingId));
+        context.RegisterCommand("romance-action", new RomanceActionCodec(),
+            (w, c) => Enum.IsDefined(c.Action) && c.ActorId != 0 && c.TargetId != 0 && c.ActorId != c.TargetId
+                && MayTouch(w, c, c.ActorId) && MayTouch(w, c, c.TargetId));
+        context.RegisterCommand("set-bond-preset", new SetBondPresetCodec(),
+            (w, c) => Enum.IsDefined(c.Preset) && c.ActorId != 0 && c.TargetId != 0 && c.ActorId != c.TargetId
+                && MayTouch(w, c, c.ActorId) && MayTouch(w, c, c.TargetId));
         context.RegisterSnapshotExtra("view", new ViewCodec());
     }
 
@@ -148,11 +164,20 @@ internal static class LivingVoicesNet
         return MayTouch(world, command, world.LastingIds.Find(new LastingId(lastingId)));
     }
 
-    static bool MayTouchFaction(World world, SimCommand command, int faction)
+    static bool MayTouchWholeFaction(World world, SimCommand command, int faction)
     {
         if (SeatOf(world, command) is not { } seat) return false;
         if (seat.Id == 0) return true;
-        return faction < 0 || faction == seat.Faction.Index;
+        if (faction >= 0 && faction != seat.Faction.Index) return false;
+        // In co-op mode where roles restrict squad control, require control over every active squad of the shared faction.
+        var table = world.Characters;
+        for (int i = 0; i < table.Next.Length; i++)
+        {
+            if (!table.Next[i].Alive || table.Cold(i) is not { } cold) continue;
+            if (SideOf(world, cold) == seat.Faction && !seat.Faction.Roles.MayControl(cold.SquadId, seat.MemberKey))
+                return false;
+        }
+        return true;
     }
 
     static bool MayTouchSquad(World world, SimCommand command, int squadId)
@@ -169,6 +194,9 @@ internal static class LivingVoicesNet
     /// </summary>
     internal static int SenderFaction(World world, SimCommand command) =>
         world.Players.SeatOf(command) is { Id: > 0 } seat ? seat.Faction.Index : -1;
+
+    internal static int SenderSeatFaction(World world, SimCommand command) =>
+        world.Players.SeatOf(command) is { } seat ? seat.Faction.Index : world.Player.Faction;
 
     static void WriteId(BinaryWriter w, CharacterId id)
     {
@@ -272,6 +300,64 @@ internal static class LivingVoicesNet
         public ClearMonikersCommand Read(BinaryReader r, long tick) => new() { Tick = tick };
     }
 
+    internal sealed class SetKinLinkCodec : ICommandCodec<SetKinLinkCommand>
+    {
+        public void Write(BinaryWriter w, SetKinLinkCommand c)
+        {
+            w.Write(c.ActorId);
+            w.Write(c.TargetId);
+            w.Write((byte)c.Action);
+        }
+
+        public SetKinLinkCommand Read(BinaryReader r, long tick) =>
+            new(r.ReadUInt64(), r.ReadUInt64(), (KinLinkAction)r.ReadByte()) { Tick = tick };
+    }
+
+    internal sealed class RemoveKinLinkCodec : ICommandCodec<RemoveKinLinkCommand>
+    {
+        public void Write(BinaryWriter w, RemoveKinLinkCommand c)
+        {
+            w.Write(c.ActorId);
+            w.Write(c.TargetId);
+        }
+
+        public RemoveKinLinkCommand Read(BinaryReader r, long tick) =>
+            new(r.ReadUInt64(), r.ReadUInt64()) { Tick = tick };
+    }
+
+    internal sealed class SetRomanceModeCodec : ICommandCodec<SetRomanceModeCommand>
+    {
+        public void Write(BinaryWriter w, SetRomanceModeCommand c) => w.Write((byte)c.Mode);
+
+        public SetRomanceModeCommand Read(BinaryReader r, long tick) =>
+            new((RomanceMode)r.ReadByte()) { Tick = tick };
+    }
+
+    internal sealed class SetRomancePrefCodec : ICommandCodec<SetRomancePreferenceCommand>
+    {
+        public void Write(BinaryWriter w, SetRomancePreferenceCommand c)
+        {
+            w.Write(c.LastingId);
+            w.Write((byte)c.Preference);
+        }
+
+        public SetRomancePreferenceCommand Read(BinaryReader r, long tick) =>
+            new(r.ReadUInt64(), (RomancePreference)r.ReadByte()) { Tick = tick };
+    }
+
+    internal sealed class RomanceActionCodec : ICommandCodec<RomanceActionCommand>
+    {
+        public void Write(BinaryWriter w, RomanceActionCommand c)
+        {
+            w.Write(c.ActorId);
+            w.Write(c.TargetId);
+            w.Write((byte)c.Action);
+        }
+
+        public RomanceActionCommand Read(BinaryReader r, long tick) =>
+            new(r.ReadUInt64(), r.ReadUInt64(), (RomanceCommandKind)r.ReadByte()) { Tick = tick };
+    }
+
     internal sealed class SetFactionBaseRankCodec : ICommandCodec<SetFactionBaseRankCommand>
     {
         public void Write(BinaryWriter w, SetFactionBaseRankCommand c)
@@ -294,6 +380,19 @@ internal static class LivingVoicesNet
         public SetSquadBaseRankCommand Read(BinaryReader r, long tick) => new(r.ReadInt32(), (RankTier)r.ReadByte()) { Tick = tick };
     }
 
+    internal sealed class SetBondPresetCodec : ICommandCodec<SetBondPresetCommand>
+    {
+        public void Write(BinaryWriter w, SetBondPresetCommand c)
+        {
+            w.Write(c.ActorId);
+            w.Write(c.TargetId);
+            w.Write((byte)c.Preset);
+        }
+
+        public SetBondPresetCommand Read(BinaryReader r, long tick) =>
+            new(r.ReadUInt64(), r.ReadUInt64(), (BondPresetKind)r.ReadByte()) { Tick = tick };
+    }
+
     /// <summary>
     /// The inspector's view on the wire. Trait names and summaries are the mod's own catalog, which every player has, so only
     /// trait ids and flags travel. The last view written is kept as bytes: the server sends the same view to every player and
@@ -301,7 +400,7 @@ internal static class LivingVoicesNet
     /// </summary>
     internal sealed class ViewCodec : ISnapshotExtraCodec<LivingVoicesView>
     {
-        const byte Format = 4;
+        const byte Format = 5;
         LivingVoicesView? _lastView;
         byte[]? _lastBytes;
         int _largestLogged;
@@ -358,6 +457,15 @@ internal static class LivingVoicesNet
                 w.Write((byte)p.EffectiveRank);
                 w.Write((byte)p.FactionBaseRank);
                 w.Write((byte)p.SquadBaseRank);
+                w.Write((byte)p.SpeciesModel);
+                w.Write(p.SpeciesGroupId ?? "");
+                w.Write(p.SpeciesLabel ?? "");
+                w.Write(p.NatalTerm ?? "");
+                w.Write((byte)p.Sex);
+                w.Write(p.IsPlayerFaction);
+                w.Write(p.IsTownResident);
+                w.Write(p.RomanceLocked);
+                w.Write((byte)p.RomancePref);
                 w.Write(p.Traits.Count);
                 foreach (var t in p.Traits)
                 {
@@ -374,8 +482,36 @@ internal static class LivingVoicesNet
                     w.Write(b.Respect);
                     w.Write(b.RegardText ?? "");
                     w.Write(b.Moniker ?? "");
+                    w.Write(b.KinLabel ?? "");
+                    w.Write((byte)b.Romance);
+                    w.Write(b.Nudged);
+                    w.Write(b.BlocksRomance);
+                    w.Write((byte)b.Standing);
                     w.Write(b.Memories.Count);
                     foreach (var m in b.Memories) w.Write(m ?? "");
+                }
+                var kinList = p.KinList;
+                w.Write(kinList.Count);
+                foreach (var k in kinList)
+                {
+                    w.Write(k.TargetId);
+                    w.Write(k.TargetName ?? "");
+                    w.Write((byte)k.Kind);
+                    w.Write(k.IsAdoptive);
+                    w.Write(k.Label ?? "");
+                    w.Write((byte)k.Group);
+                    w.Write(k.Deceased);
+                }
+                var vendList = p.VendettaList;
+                w.Write(vendList.Count);
+                foreach (var v in vendList)
+                {
+                    w.Write(v.EnemyFaction);
+                    w.Write(v.EnemyFactionName ?? "");
+                    w.Write(v.VictimName ?? "");
+                    w.Write(v.RelationLabel ?? "");
+                    w.Write((byte)v.Cause);
+                    w.Write(v.Avenged);
                 }
             }
             w.Write(view.ChatterLog.Count);
@@ -397,6 +533,23 @@ internal static class LivingVoicesNet
                 w.Write(mig.SilentRaceCount);
                 w.Write(mig.PresetNames.Count);
                 foreach (string pn in mig.PresetNames) w.Write(pn ?? "");
+            }
+            else
+            {
+                w.Write(false);
+            }
+            w.Write((byte)view.RomanceMode);
+            w.Write(view.RomanceModeInitialized);
+            w.Write(view.StatusFeedback ?? "");
+            if (view.StatusNotice is { } sn)
+            {
+                w.Write(true);
+                w.Write(sn.Key ?? "");
+                w.Write(sn.Arg1 ?? "");
+                w.Write(sn.Arg2 ?? "");
+                w.Write(sn.Arg3 ?? "");
+                w.Write(sn.TranslateArg2);
+                w.Write(sn.Faction);
             }
             else
             {
@@ -436,6 +589,15 @@ internal static class LivingVoicesNet
                 var effRank = (RankTier)r.ReadByte();
                 var facBaseRank = (RankTier)r.ReadByte();
                 var sqBaseRank = (RankTier)r.ReadByte();
+                var spModel = (SpeciesKinModel)r.ReadByte();
+                string spGroupId = r.ReadString();
+                string spLabel = r.ReadString();
+                string natalTerm = r.ReadString();
+                var sex = (KinSex)r.ReadByte();
+                bool isPlayerFac = r.ReadBoolean();
+                bool isTownRes = r.ReadBoolean();
+                bool romLocked = r.ReadBoolean();
+                var romPref = (RomancePreference)r.ReadByte();
                 int tc = r.ReadInt32();
                 var traits = new List<TraitView>(tc);
                 for (int t = 0; t < tc; t++)
@@ -454,12 +616,46 @@ internal static class LivingVoicesNet
                     int bw = r.ReadInt32(), bt = r.ReadInt32(), br = r.ReadInt32();
                     string regard = r.ReadString();
                     string moniker = r.ReadString();
+                    string kinLabel = r.ReadString();
+                    var rom = (RomanceStage)r.ReadByte();
+                    bool nudged = r.ReadBoolean();
+                    bool blocksRom = r.ReadBoolean();
+                    var standing = (SocialStanding)r.ReadByte();
                     int mc = r.ReadInt32();
                     var mems = new List<string>(mc);
                     for (int m = 0; m < mc; m++) mems.Add(r.ReadString());
-                    bonds.Add(new BondView(target, targetName, bw, bt, br, regard, mems, moniker));
+                    bonds.Add(new BondView(target, targetName, bw, bt, br, regard, mems, moniker, kinLabel, rom, nudged, blocksRom, standing));
                 }
-                var pv = new CharacterProfileView(id, lid, name, basePersonality, voice, culture, warmth, boldness, pride, cadence, mood, traits, bonds, rank, place, stressStyle, valuesSummary, scarsSummary, register, known, faction, squadId, squadName, effRank, facBaseRank, sqBaseRank);
+                int kc = r.ReadInt32();
+                var kin = new List<KinRelationView>(kc);
+                for (int k = 0; k < kc; k++)
+                {
+                    kin.Add(new KinRelationView(
+                        r.ReadUInt64(),
+                        r.ReadString(),
+                        (KinRelationKind)r.ReadByte(),
+                        r.ReadBoolean(),
+                        r.ReadString(),
+                        (KinUiGroup)r.ReadByte(),
+                        r.ReadBoolean()));
+                }
+                int vc = r.ReadInt32();
+                var vends = new List<VendettaView>(vc);
+                for (int v = 0; v < vc; v++)
+                {
+                    vends.Add(new VendettaView(
+                        r.ReadInt32(),
+                        r.ReadString(),
+                        r.ReadString(),
+                        r.ReadString(),
+                        (VendettaCause)r.ReadByte(),
+                        r.ReadBoolean()));
+                }
+                var pv = new CharacterProfileView(
+                    id, lid, name, basePersonality, voice, culture, warmth, boldness, pride, cadence, mood,
+                    traits, bonds, rank, place, stressStyle, valuesSummary, scarsSummary, register, known,
+                    faction, squadId, squadName, effRank, facBaseRank, sqBaseRank,
+                    spModel, spGroupId, spLabel, natalTerm, sex, isPlayerFac, isTownRes, romLocked, romPref, kin, vends);
                 byLid[lid] = pv;
                 if (!id.IsNone) byChar[id] = pv;
             }
@@ -487,7 +683,21 @@ internal static class LivingVoicesNet
                 for (int i = 0; i < pnCount; i++) pnList.Add(r.ReadString());
                 pendingMigration = new MigrationPromptView(silentCount, pnList);
             }
-            return new LivingVoicesView(byChar, byLid, log, profileCount, bondCount, pendingMigration) { Remote = true };
+            var romanceMode = (RomanceMode)r.ReadByte();
+            bool romanceModeInitialized = r.ReadBoolean();
+            string statusFeedback = r.ReadString();
+            StatusNoticeView? statusNotice = null;
+            if (r.ReadBoolean())
+            {
+                statusNotice = new StatusNoticeView(
+                    r.ReadString(),
+                    r.ReadString(),
+                    r.ReadString(),
+                    r.ReadString(),
+                    r.ReadBoolean(),
+                    r.ReadInt32());
+            }
+            return new LivingVoicesView(byChar, byLid, log, profileCount, bondCount, pendingMigration, romanceMode, statusFeedback, romanceModeInitialized, statusNotice) { Remote = true };
         }
     }
 }
@@ -502,6 +712,8 @@ internal sealed class NetSide : INetSide
     public int SeatIdOf(World world, SimCommand command) => world.Players.SeatOf(command) is { } seat ? seat.Id : -1;
 
     public int SenderFaction(World world, SimCommand command) => LivingVoicesNet.SenderFaction(world, command);
+
+    public int SenderSeatFaction(World world, SimCommand command) => LivingVoicesNet.SenderSeatFaction(world, command);
 
     public bool IsPlayed(World world, int faction) => world.Players.Of(faction) is not null;
 

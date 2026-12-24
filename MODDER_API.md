@@ -1,4 +1,4 @@
-# Living Voices Modder API (`LivingVoices.LivingVoicesApi`, `ApiVersion = 1`)
+# Living Voices Modder API (`LivingVoices.LivingVoicesApi`, `ApiVersion = 2`)
 
 Other MeitouClient mods can read and call `LivingVoices.LivingVoicesApi` by reflection with zero hard dependency. Look up the type on first tick (assemblies load in any order) and call from the simulation thread.
 
@@ -12,12 +12,12 @@ var lvApi = AppDomain.CurrentDomain.GetAssemblies()
 int version = lvApi?.GetField("ApiVersion")?.GetValue(null) is int v ? v : 0;
 ```
 
-## Settled Surface (`ApiVersion = 1`)
+## Settled Surface (`ApiVersion = 2`)
 
-- `const int ApiVersion = 1`
+- `const int ApiVersion = 2`
 - `bool IsReady(World world)`: true when Living Voices is active for `world`.
 - `IReadOnlyList<string> CoveredMemoryKinds()`: exact list of `MemoryKind` names Living Voices actively records and talks about in dialogue:
-  `SavedMyLife`, `CarriedMeOut`, `PutMeToBed`, `FreedFromCage`, `FoughtTogether`, `FriendlyFire`, `SawMeFall`, `WitnessedCrime`, `TradedTogether`, `RecruitedTogether`, `SharedRoads`, `LostMutualFriend`, `UnresolvedExchange`.
+  `SavedMyLife`, `CarriedMeOut`, `PutMeToBed`, `FreedFromCage`, `FoughtTogether`, `FriendlyFire`, `SawMeFall`, `WitnessedCrime`, `TradedTogether`, `RecruitedTogether`, `SharedRoads`, `LostMutualFriend`, `UnresolvedExchange`, `GrewBolder`, `Hardened`, `WarmedUp`, `Humbled`, `SnappedAtAlly`, `FallenKin`, `PartedWays`.
 - `bool IsMemoryKindCovered(string memoryKind)`: case-insensitive check against `CoveredMemoryKinds()`.
 - `IReadOnlyList<string> CoveredTopics()`: live dialogue topics Living Voices speaks about:
   `PatchingUp`, `AfterBattle`, `RoadArrival`, `TavernChatter`, `Grief`, `CrimeReaction`, `CombatTaunt`, `AllyDown`.
@@ -26,7 +26,28 @@ int version = lvApi?.GetField("ApiVersion")?.GetValue(null) is int v ? v : 0;
 - `void NotifyHarmOrWrong(World world, ulong victimId, ulong culpritId, string detail = "")`: triggers `Protective` friend backlash and negative regard ripples by lasting IDs.
 - `IReadOnlyList<ulong> GetCloseFriends(World world, ulong targetId, int minWarmth = 35)`: lasting IDs of characters with at least `minWarmth` effective Warmth toward `targetId`.
 - `bool HasTrait(World world, ulong lastingId, string traitId)` / `bool RevealTrait(World world, ulong lastingId, string traitId)` / `bool NoteTraitActed(World world, ulong lastingId, string traitId, int steps = 1)`.
-- `bool RegisterDialoguePack(string jsonPath)` / `bool RegisterDialoguePackJson(string json, string sourceLabel = "external")` / `int RegisterDialogueFolder(string folderPath)`: load custom or override JSON dialogue packs. Register voices before the first character is rolled (at mod start), so characters can be given them.
+- `string GetKinRelationLabel(World world, ulong observerId, ulong targetId)`: returns the dynamic English kinship or found-family label for what `targetId` is to `observerId` (such as `"Sister"`, `"Uncle"`, `"Cousin"`, `"Clutchmate"`, `"Spouse"`, `"Mentor"`, or `""` when unrelated).
+- `string GetRomanceStageName(World world, ulong actorId, ulong targetId)`: returns the active romance stage name between two characters (`"None"`, `"Courting"`, `"Partners"`, `"Spouses"`, `"ExAmicable"`, `"ExBitter"`).
+- `bool IsLeader(World world, ulong lastingId)`: returns `true` when `lastingId` holds the sovereign `RankTier.Leader` rank.
+- `bool RegisterDialoguePack(string jsonPath)` / `bool RegisterDialoguePackJson(string json, string sourceLabel = "external")` / `int RegisterDialogueFolder(string folderPath)`: load custom or override JSON dialogue packs. Register voices and `speciesGroups` before the first character is rolled (at mod start), so characters can be given them.
+
+## Species kinship groups (`speciesGroups`)
+
+Kinship and romance rules are data-driven rather than hardcoding Kenshi race names. `dialogue/00-voices.json` declares the default `speciesGroups`, and any pack can add or override groups by `id` (or clear earlier ones with `"replaceSpeciesGroups": true`):
+
+```json
+{
+  "speciesGroups": [
+    { "id": "human", "label": "Human", "model": "lineage", "races": ["Greenlander", "Scorchlander"] },
+    { "id": "hiver", "label": "Hiver", "model": "clutch", "natalTerm": "Clutchmate", "organicRomance": false, "races": ["*Hive*"] },
+    { "id": "skeleton", "label": "Skeleton", "model": "synthetic", "organicRomance": false, "races": ["*Skeleton*", "P4 Unit", "Soldierbot", "Screamer*"] }
+  ]
+}
+```
+
+- `model`: `"lineage"` (full blood, adoptive, marriage, and in-law family tree within the same `id` group), `"clutch"` (hive/brood `natalTerm` ties instead of biological parents/uncles/cousins, plus adoptive/sworn/mentor ties), `"synthetic"` (robots: zero blood ties and zero romance, while supporting adoptive, sworn-sibling, and mentor/apprentice ties), or `"none"` (excluded).
+- Unlisted modded races infer automatically from engine race flags (`Race.IsRobot` -> `synthetic`, single-gender -> `clutch`, two-sex organic -> `lineage` per race).
+- Line `when` conditions also support boolean `"speakerLeader"`, `"listenerLeader"`, `"adoptive"`, `"vendetta"`, `"overprotective"`, and comma-separated list conditions `"kin"` (`Parent`, `Child`, `Sibling`, `Clutchmate`, `ExtendedKin`, `Spouse`, `SwornSibling`, `Mentor`, `Apprentice`) and `"romance"` (`Courting`, `Partners`, `Spouses`, `ExAmicable`, `ExBitter`).
 
 ## Dialogue packs and voices
 
@@ -53,6 +74,8 @@ Voice fields (defaults in brackets):
 | `defiantAsSlave` | Talks back as a slave [false] |
 | `sharpTerm` | What it calls someone it disrespects when pushing back [none] |
 | `petName`, `petNameRespected` | What it calls a warm, trusted friend, and one it also respects (`""` uses `petName`) [`pal`, `old friend`] |
+| `partnerTerm` | What an organic speaker calls a warm romantic partner or spouse (`"love"`, `"dear"`, or `""` for none) [none] |
+| `usesSiblingTerms`, `usesApprenticeTerms`, `usesMentorTerms` | Whether the voice occasionally adds informal kin address terms (`"bro"`/`"sis"` on binary-gendered organic siblings/sworn kin, `"kid"` on organic apprentices, `"mentor"` on mentors) [false] |
 | `usesNames` | Addresses people by name in friendly talk [false] |
 | `interjections` | Its own wording for the game's short stock lines, keyed by the game's exact text (`"Hey!": "Oi."`) [none] |
 

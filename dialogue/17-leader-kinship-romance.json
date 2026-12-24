@@ -1,0 +1,5895 @@
+{
+  "packId": "lv_leader_kinship_romance",
+  "version": "0.10.0",
+  "pools": {
+    "leader.from_sub.stoic": [
+      {
+        "id": "ldr_sub_sto_01",
+        "text": "Packs are secure and the watch rotation's set. Ready on your word.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_sto_02",
+        "text": "You've carried us through worse stretches than this. Say the word and we move.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_sto_03",
+        "text": "Orders understood. Returning to my post.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_sto_04",
+        "text": "Supplies tallied and weapons oiled. Ready whenever you give the signal.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.drywit": [
+      {
+        "id": "ldr_sub_dry_01",
+        "text": "Still in one piece, gear's accounted for, and nobody's wandered off. Call it a good watch.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_dry_02",
+        "text": "Heavy crown out here, keeping us alive. Doing a fine job of it so far.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_dry_03",
+        "text": "Message received. I'll see it done.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_dry_04",
+        "text": "Miracle of miracles, nobody wandered into a nest this leg. Your streak holds.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.prickly": [
+      {
+        "id": "ldr_sub_prk_01",
+        "text": "My gear's sharp and my sector's clear. Just point where we're cutting next.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_prk_02",
+        "text": "Don't take speeches from most people. From you, I'll listen.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_prk_03",
+        "text": "Heard you the first time. On it.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_prk_04",
+        "text": "Perimeter's quiet and my kit's ready. Say where we push next.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.warmhearted": [
+      {
+        "id": "ldr_sub_wrm_01",
+        "text": "Crew's holding steady. Make sure you take a moment to rest too.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_sub_wrm_02",
+        "text": "Folks walk taller with you out front. Thought you ought to hear it.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_wrm_03",
+        "text": "Understood. I'll tend to my share of the work.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_wrm_04",
+        "text": "Checked on the tired ones at the rear. Everyone's holding up under your pace.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.guarded": [
+      {
+        "id": "ldr_sub_grd_01",
+        "text": "Checked the approaches twice. Sightlines look clean for now.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_sub_grd_02",
+        "text": "Your calls haven't walked us into a blind trap yet. That's rare out here.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_grd_03",
+        "text": "Acknowledged. Keeping watch on the flank.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_grd_04",
+        "text": "High ground ahead looks clear of scouts. Waiting on your call.",
+        "stance": "Wary"
+      }
+    ],
+    "leader.from_sub.rattled": [
+      {
+        "id": "ldr_sub_rat_01",
+        "text": "Glad you're the one choosing the route... too many bad corners out here.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_sub_rat_02",
+        "text": "Long as you're calling the formation, I think we'll actually make it through.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_rat_03",
+        "text": "R-right away. Moving to position.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_rat_04",
+        "text": "Kept my eyes on the ridge like you asked. Nothing creeping up on us yet.",
+        "stance": "Wary"
+      }
+    ],
+    "leader.from_sub.blunt": [
+      {
+        "id": "ldr_sub_bln_01",
+        "text": "Gear's checked. Standing ready.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_bln_02",
+        "text": "Good command so far. We're backing you.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_bln_03",
+        "text": "Got it. Done.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_bln_04",
+        "text": "Loads balanced. Ready to march.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.brash": [
+      {
+        "id": "ldr_sub_brs_01",
+        "text": "Blades are ready whenever you want the front cracked open!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_brs_02",
+        "text": "Put me in the vanguard anytime. Nobody I'd rather charge for!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_brs_03",
+        "text": "Fine. Holding my mark as ordered.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_brs_04",
+        "text": "Say the word and we'll roll right over whatever's blocking the trail!",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.earnest": [
+      {
+        "id": "ldr_sub_ern_01",
+        "text": "Double-checked my kit so I won't let the line down when you call on us.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_sub_ern_02",
+        "text": "Proud to march under your lead. Just tell me where I'm needed most.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_ern_03",
+        "text": "Yes. I'll carry out my assignment cleanly.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_ern_04",
+        "text": "Finished my checks early so I'm free if you need an extra pair of hands.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.fatalist": [
+      {
+        "id": "ldr_sub_fat_01",
+        "text": "Sands haven't swallowed us yet. Must mean your plans still hold water.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_fat_02",
+        "text": "If somebody has to steer us through this graveyard, glad the wheel's in your hands.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_fat_03",
+        "text": "As commanded. Dust doesn't argue, and neither do I.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_fat_04",
+        "text": "Another mile survived under your helm. Beats the odds out here.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.smooth": [
+      {
+        "id": "ldr_sub_smo_01",
+        "text": "Everything on my end's running like oiled clockwork. At your disposal.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_smo_02",
+        "text": "A steady hand at the top makes all the difference out here. Well played.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_smo_03",
+        "text": "Quite clear. Consider it handled.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_smo_04",
+        "text": "Tracks behind us are cold and the road ahead's open. Smoothly run.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.eccentric": [
+      {
+        "id": "ldr_sub_ecc_01",
+        "text": "Wind's leaning your way again. Good omen for whoever's calling the march.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_ecc_02",
+        "text": "Your shadow walks straight even on crooked ground. Easy trail to follow.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_sub_ecc_03",
+        "text": "Noted and tallied. Stepping back to my square.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_sub_ecc_04",
+        "text": "Compass needle settles whenever you step up front. Curious little trick.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.clipped": [
+      {
+        "id": "ldr_sub_clp_01",
+        "text": "Understood. Carrying it out.",
+        "stance": "Neutral",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "ldr_sub_clp_02",
+        "text": "By your order.",
+        "stance": "Neutral",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "ldr_sub_clp_03",
+        "text": "Copy that. Moving now.",
+        "stance": "Neutral",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "ldr_sub_clp_04",
+        "text": "Nothing further to report. Back to work.",
+        "stance": "Neutral",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "ldr_sub_clp_05",
+        "text": "Clear enough. I know my post.",
+        "stance": "Neutral",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "ldr_sub_clp_06",
+        "text": "No questions. Getting it done.",
+        "stance": "Neutral",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "ldr_sub_clp_07",
+        "text": "As you say. Returning to duty.",
+        "stance": "Neutral",
+        "when": {
+          "maskStrain": true
+        }
+      },
+      {
+        "id": "ldr_sub_clp_08",
+        "text": "Heard and noted.",
+        "stance": "Neutral",
+        "when": {
+          "maskStrain": true
+        }
+      }
+    ],
+    "leader.from_sub.reply.stoic": [
+      {
+        "id": "ldr_sub_r_sto_01",
+        "text": "Understood. We'll keep the formation tight.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_r_sto_02",
+        "text": "Fair point. I'll tighten my sector right away.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_sto_03",
+        "text": "Good to hear. The line holds with you.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_sto_04",
+        "text": "Count on it. Moving out now.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.reply.drywit": [
+      {
+        "id": "ldr_sub_r_dry_01",
+        "text": "Sound plan. Beats improvising in the dust.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_r_dry_02",
+        "text": "Point taken. Consider that habit retired.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_dry_03",
+        "text": "Careful, praise like that might spoil us. We'll keep it up.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_dry_04",
+        "text": "Fair point. Adjusting my pace now.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.reply.prickly": [
+      {
+        "id": "ldr_sub_r_prk_01",
+        "text": "Right. I've got my end covered.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_r_prk_02",
+        "text": "Tch... fair enough. Won't happen twice.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_prk_03",
+        "text": "Hmph. Long as it gets results, I'm right behind you.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_prk_04",
+        "text": "Alright, alright, consider it handled.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.reply.warmhearted": [
+      {
+        "id": "ldr_sub_r_wrm_01",
+        "text": "Count on us. Everyone's pulling their weight.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_sub_r_wrm_02",
+        "text": "You're right. I'll sort it out quietly and make sure it sticks.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_wrm_03",
+        "text": "That'll lift spirits down the whole line.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_wrm_04",
+        "text": "Gladly. I'll keep everyone pulled together on my side.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.reply.guarded": [
+      {
+        "id": "ldr_sub_r_grd_01",
+        "text": "Copy. Keeping eyes on the perimeter while we move.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_r_grd_02",
+        "text": "Understood. Adjusting watch spacing now.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_grd_03",
+        "text": "Solid call. Keeps our blind spots shut.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_grd_04",
+        "text": "Understood. Keeping sharp eyes on the blind corners.",
+        "stance": "Wary"
+      }
+    ],
+    "leader.from_sub.reply.rattled": [
+      {
+        "id": "ldr_sub_r_rat_01",
+        "text": "Got it. Staying close to the mark you set.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_r_rat_02",
+        "text": "Sorry! Tightening up right now, promise.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_rat_03",
+        "text": "Hearing you say it makes the road feel half as grim.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_rat_04",
+        "text": "Got it - staying tight with the group just like you said.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.reply.blunt": [
+      {
+        "id": "ldr_sub_r_bln_01",
+        "text": "Clear. Will do.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_r_bln_02",
+        "text": "Fair. Fixing it now.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_bln_03",
+        "text": "Good. We keep pushing.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_bln_04",
+        "text": "Clear enough. On my way.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.reply.brash": [
+      {
+        "id": "ldr_sub_r_brs_01",
+        "text": "Say no more, I'm ready to roll!",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_r_brs_02",
+        "text": "Alright, alright, reining it in. Holding the line.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_brs_03",
+        "text": "Ha! That's the spirit that wins fights out here!",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_brs_04",
+        "text": "You got it! Watch how fast we clear this!",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.reply.earnest": [
+      {
+        "id": "ldr_sub_r_ern_01",
+        "text": "Right with you. Won't miss a beat.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_sub_r_ern_02",
+        "text": "Understood. Thank you for catching it early - I'll do better.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_ern_03",
+        "text": "Means a lot coming from you. We'll keep earning it!",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_ern_04",
+        "text": "Right away. Won't let your trust go to waste.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.reply.fatalist": [
+      {
+        "id": "ldr_sub_r_fat_01",
+        "text": "Good a road as any. Following your mark.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_r_fat_02",
+        "text": "Noted. Sloppiness buries crews fast; I'll mind my step.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_fat_03",
+        "text": "Rare day when things go cleanly. Might as well ride our luck.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_fat_04",
+        "text": "Good a plan as any under this sky. Seeing to it.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.reply.smooth": [
+      {
+        "id": "ldr_sub_r_smo_01",
+        "text": "By your word. Smooth and quiet from here.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_r_smo_02",
+        "text": "Fair correction. Consider the rough edge smoothed out.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_smo_03",
+        "text": "Always a pleasure working under someone with real vision.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_smo_04",
+        "text": "Leave it with me. Done before you have to ask twice.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.reply.eccentric": [
+      {
+        "id": "ldr_sub_r_ecc_01",
+        "text": "Compass needle's set. Marching to your drum.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_sub_r_ecc_02",
+        "text": "Ah, crooked knot on my part. Re-tying it straight.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        }
+      },
+      {
+        "id": "ldr_sub_r_ecc_03",
+        "text": "Even the crows stopped arguing. Good sign for our march.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        }
+      },
+      {
+        "id": "ldr_rep_ecc_04",
+        "text": "Heard the chime clear as glass. Stepping to it.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.patch.stoic": [
+      {
+        "id": "ldr_sub_p_sto_01",
+        "text": "Hold steady a moment. Can't afford our leader losing blood.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_sto_02",
+        "text": "Damage is sealed tight. Take a second before taking the front again.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.patch.drywit": [
+      {
+        "id": "ldr_sub_p_dry_01",
+        "text": "Allow me to wrap that up. Replacing a good leader's far too much paperwork.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_dry_02",
+        "text": "Patched up clean. Try letting the vanguard catch the next swing for you.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.patch.prickly": [
+      {
+        "id": "ldr_sub_p_prk_01",
+        "text": "Keep still while I bind that cut. Need you standing, not staggering.",
+        "stance": "Neutral",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_prk_02",
+        "text": "There, patched solid. Don't go dropping on us.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.from_sub.patch.warmhearted": [
+      {
+        "id": "ldr_sub_p_wrm_01",
+        "text": "Easy there, let me dress that wound properly. We need you whole.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_wrm_02",
+        "text": "All mended up. Lean on us while you get your footing back.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.patch.guarded": [
+      {
+        "id": "ldr_sub_p_grd_01",
+        "text": "Binding that gash fast while the flank's covered. Almost finished.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_grd_02",
+        "text": "Repairs are holding. Perimeter's quiet if you need a moment.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.patch.rattled": [
+      {
+        "id": "ldr_sub_p_rat_01",
+        "text": "H-hold still, got the dressing tight! Thought that hit caught you worse.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_rat_02",
+        "text": "Patched and holding! Please stay upright - we'd fall apart without you.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.patch.blunt": [
+      {
+        "id": "ldr_sub_p_bln_01",
+        "text": "Wound's bound tight. You're good to stand.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_bln_02",
+        "text": "Patched solid. Take the rear a minute if you need it.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.patch.brash": [
+      {
+        "id": "ldr_sub_p_brs_01",
+        "text": "Got that cut wrapped tight! Let the vanguard take the front hits next round.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_brs_02",
+        "text": "Fixed up and ready! Takes way more than that to drop our leader.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.patch.earnest": [
+      {
+        "id": "ldr_sub_p_ern_01",
+        "text": "Dressing's clean and snug. Please let the crew shield you while that mends.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_ern_02",
+        "text": "All patched up! Say the word if you need a guard on your shoulder.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.patch.fatalist": [
+      {
+        "id": "ldr_sub_p_fat_01",
+        "text": "Closed that wound up. Not ready to see what happens to us if you go down.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_fat_02",
+        "text": "Mended well enough. Wasteland missed its shot at you this time.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.patch.smooth": [
+      {
+        "id": "ldr_sub_p_smo_01",
+        "text": "Neat stitchwork, if I say so myself. Good as new in short order.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_smo_02",
+        "text": "All sealed up cleanly. Do let the rest of us earn our keep up front.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.from_sub.patch.eccentric": [
+      {
+        "id": "ldr_sub_p_ecc_01",
+        "text": "Wrapped tight so your lifeblood stays inside where it belongs.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "ldr_sub_p_ecc_02",
+        "text": "Seams are whole again. The keystone can't crack while the arch stands.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.stoic": [
+      {
+        "id": "ldr_top_sto_01",
+        "text": "Check your kit and watch the flanks. We move as one column.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_sto_02",
+        "text": "You've held your post cleanly every stretch. Keep setting that standard.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_sto_03",
+        "text": "Tighten your discipline. Drift out of line out here and someone pays for it.",
+        "stance": "Grumbling",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_sto_04",
+        "text": "Check your water and bindings while the trail's level. We push on shortly.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_sto_05",
+        "text": "Steady discipline back there. Keep that rhythm and we'll reach shelter intact.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.drywit": [
+      {
+        "id": "ldr_top_dry_01",
+        "text": "Eyes on the horizon and packs strapped down. Let's make this look professional.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_dry_02",
+        "text": "If half the crew worked as reliably as you, I'd actually get some rest.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_dry_03",
+        "text": "Less wandering, sharper watch. I'm not keen on writing your eulogy.",
+        "stance": "Wary",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_dry_04",
+        "text": "Try not to pick fights with anything taller than a garru before sundown.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_dry_05",
+        "text": "Look at that, everyone still carrying what they started with. Making me proud.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.prickly": [
+      {
+        "id": "ldr_top_prk_01",
+        "text": "Keep your weapon ready and your spacing clean. No sloppy gaps on my watch.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_prk_02",
+        "text": "Hmph. You actually pull your weight without needing to be told twice.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_prk_03",
+        "text": "Straighten up and mind your post. I don't carry dead weight.",
+        "stance": "Grumbling",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_prk_04",
+        "text": "Keep eyes on the ridges, not your boots. Surprises get people buried.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_top_prk_05",
+        "text": "Not bad on that last stretch. Keep proving you can hold your own.",
+        "stance": "Neutral"
+      }
+    ],
+    "leader.to_sub.warmhearted": [
+      {
+        "id": "ldr_top_wrm_01",
+        "text": "Check on your partner's water and straps before we set out. Nobody gets left behind.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_top_wrm_02",
+        "text": "Thank you for keeping everyone steady out here. Couldn't lead this crew without you.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_wrm_03",
+        "text": "Look at me - everyone's safety rests on your watch too. Focus up.",
+        "stance": "Wary",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_wrm_04",
+        "text": "Speak up early if a pack strap rubs or a wound pulls. Nobody suffers quiet on my watch.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_top_wrm_05",
+        "text": "Every one of you pulled through today. Catch your wind before the next leg.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.guarded": [
+      {
+        "id": "ldr_top_grd_01",
+        "text": "Keep noise low and watch the high ridges. Move when I give the sign.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_top_grd_02",
+        "text": "Good eyes on that last stretch. I trust you on the blind flank.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_grd_03",
+        "text": "Stop drifting forward. Stay inside cover until I clear the route.",
+        "stance": "Wary",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_grd_04",
+        "text": "Stagger your spacing through narrow ground. Never give an ambush one easy target.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_top_grd_05",
+        "text": "Good awareness back there. Spotted the trouble well before it closed in.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.rattled": [
+      {
+        "id": "ldr_top_rat_01",
+        "text": "Stay within sight of each other! No splitting off near blind gullies.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_top_rat_02",
+        "text": "Having you steady beside me makes calling these marches a whole lot easier.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_rat_03",
+        "text": "Don't wander off the line! One ambush out here and we're finished if we're scattered.",
+        "stance": "Wary",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_rat_04",
+        "text": "Stay within earshot of each other when dust rises. Stragglers disappear fast.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_top_rat_05",
+        "text": "We cleared that hazard without losing a soul. Keep sticking to the plan.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.blunt": [
+      {
+        "id": "ldr_top_bln_01",
+        "text": "Packs up. Keep formation.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_bln_02",
+        "text": "Solid work. Keep doing what you're doing.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_bln_03",
+        "text": "Focus on your job. No excuses.",
+        "stance": "Grumbling",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_bln_04",
+        "text": "Short halt. Check gear, then we move.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_bln_05",
+        "text": "Solid work back there. Keep it up.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.brash": [
+      {
+        "id": "ldr_top_brs_01",
+        "text": "Heads high and steel loose! Anybody crosses our column regrets it.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_brs_02",
+        "text": "Ha, look at you holding your ground! That's how my crew fights!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_brs_03",
+        "text": "Wake up and lock into formation! You're lagging behind my line.",
+        "stance": "Grumbling",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_brs_04",
+        "text": "Keep that fire in your stride! Half this wasteland steps aside when you walk bold!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ldr_top_brs_05",
+        "text": "Sharp swings and zero hesitation earlier - proud to lead fighters with teeth!",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.earnest": [
+      {
+        "id": "ldr_top_ern_01",
+        "text": "Watch each other's shoulders on this leg. We get everyone through together.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_top_ern_02",
+        "text": "You've been a rock for this squad. Thank you for standing firm.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_ern_03",
+        "text": "I need you focused on your post right now. The crew's counting on it.",
+        "stance": "Wary",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_ern_04",
+        "text": "Pass word up the line anytime someone needs help with a heavy load.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_top_ern_05",
+        "text": "Proud of how everyone stood together back there. That loyalty keeps us alive.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.fatalist": [
+      {
+        "id": "ldr_top_fat_01",
+        "text": "Keep the column tight. Stray sheep vanish fast in this waste.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_fat_02",
+        "text": "You make leading through this wasteland almost bearable. Keep close.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_fat_03",
+        "text": "Stop inviting trouble with careless spacing. Dust claims enough without volunteers.",
+        "stance": "Grumbling",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_fat_04",
+        "text": "Save spare strength for the last mile. Trouble always waits till legs go heavy.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_top_fat_05",
+        "text": "Cheated the buzzards one more day. Not a bad showing from this outfit.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.smooth": [
+      {
+        "id": "ldr_top_smo_01",
+        "text": "Keep your eyes sharp and your stride easy. We move on my signal.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_smo_02",
+        "text": "Clean, reliable work as ever. Makes command look effortless.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_smo_03",
+        "text": "Let's sharpen that watch, shall we? Sloppiness gets expensive out here.",
+        "stance": "Wary",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_smo_04",
+        "text": "Easy pace through the rough shale, people. Speed means nothing on a twisted ankle.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_smo_05",
+        "text": "Crisp timing back there. You make leading this crew look remarkably easy.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.to_sub.eccentric": [
+      {
+        "id": "ldr_top_ecc_01",
+        "text": "Hold the thread of the column taut. Loose knots catch on briars.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_top_ecc_02",
+        "text": "Your step keeps the whole wheel balanced. Glad you're on my spoke.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_top_ecc_03",
+        "text": "Your shadow's wandering out of step. Pull it back into the line.",
+        "stance": "Wary",
+        "when": {
+          "respect": "Low"
+        }
+      },
+      {
+        "id": "ldr_top_ecc_04",
+        "text": "Step where the gravel hums quiet. Loud stones invite hungry ears.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_top_ecc_05",
+        "text": "Every gear in our little machine turned right on cue. Splendid music.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.stoic": [
+      {
+        "id": "ldr_per_sto_01",
+        "text": "You take the left approach, I'll anchor the right. Clean split.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_sto_02",
+        "text": "Good sharing the weight of command with someone whose judgment holds.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_sto_03",
+        "text": "Your call on that last stretch left our rear wide open. Think twice next time.",
+        "stance": "Accusing",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_sto_04",
+        "text": "Let's compare supply counts at the next halt so neither detachment runs short.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_sto_05",
+        "text": "Steady judgment under pressure. Good having an equal who doesn't flinch.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.drywit": [
+      {
+        "id": "ldr_per_dry_01",
+        "text": "Two leaders and one map. Miracle we haven't marched in opposite directions yet.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_dry_02",
+        "text": "Must admit, splitting the headaches of command with you has its perks.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_dry_03",
+        "text": "Bold strategy back there. Next time try one that doesn't risk half the column.",
+        "stance": "Accusing",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_dry_04",
+        "text": "Your half takes the uphill wind, mine takes the rocks. Fair trade between bosses.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_dry_05",
+        "text": "Half expected two leaders to clash by noon, yet here we are running circles around trouble.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.prickly": [
+      {
+        "id": "ldr_per_prk_01",
+        "text": "Run your half clean and stay out of my calls, and we'll get along fine.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_prk_02",
+        "text": "Hmph. You're about the only other leader out here I'd trust on my flank.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_prk_03",
+        "text": "Don't pull rank on me. You don't give me orders, and that last call was sloppy.",
+        "stance": "Accusing",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_prk_04",
+        "text": "Call your side's targets fast when steel comes out so we don't double up.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_prk_05",
+        "text": "Can't argue with results. Your half held their ground sharp as mine.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.warmhearted": [
+      {
+        "id": "ldr_per_wrm_01",
+        "text": "Let's compare notes on the crew before we push on. Two sets of eyes miss less.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_per_wrm_02",
+        "text": "Command's a lonely post alone. Glad I get to share the helm with you.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_wrm_03",
+        "text": "We're equals here, so hear me plainly: pushing people that hard will break them.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_wrm_04",
+        "text": "If your side's running low on splints or water, take from ours. One crew in the end.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_per_wrm_05",
+        "text": "Having another leader to talk things over with takes half the weight off my shoulders.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.guarded": [
+      {
+        "id": "ldr_per_grd_01",
+        "text": "We split watch sectors down the ridge. Signal before shifting your half.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_per_grd_02",
+        "text": "Your tactical reads match mine. Makes coordinating this force clean.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_grd_03",
+        "text": "You moved your detachment without signaling. Keep gambling like that and we split routes.",
+        "stance": "Accusing",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_grd_04",
+        "text": "Keep a backup rally point agreed between the two of us in case dust splits the view.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_per_grd_05",
+        "text": "Not many commanders watch the blind approaches as carefully as I do. Respect.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.rattled": [
+      {
+        "id": "ldr_per_rat_01",
+        "text": "Let's agree on the fallback line first so our orders don't cross in a fight.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_per_rat_02",
+        "text": "Sharing command with you keeps my head level when the horizon goes bad.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_rat_03",
+        "text": "Don't wave off my scouts! My rank's equal to yours, and that ridge looks wrong.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_rat_04",
+        "text": "Tell me you didn't like the look of that pass either. Two cautious heads beat one.",
+        "stance": "Wary"
+      },
+      {
+        "id": "ldr_per_rat_05",
+        "text": "Knowing you're anchoring the other half keeps me from second-guessing every shadow.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.blunt": [
+      {
+        "id": "ldr_per_bln_01",
+        "text": "You call the vanguard, I'll call the rear. Simple.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_bln_02",
+        "text": "Good co-command. Neither of us wastes words.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_bln_03",
+        "text": "Bad call back there. I'm not rubber-stamping mistakes.",
+        "stance": "Accusing",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_bln_04",
+        "text": "Same objective, two angles. Let's move.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_bln_05",
+        "text": "Solid call on that last turn. Saved us miles.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.brash": [
+      {
+        "id": "ldr_per_brs_01",
+        "text": "Let's see whose wing clears their side of the road faster!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ldr_per_brs_02",
+        "text": "Ha! Two warleaders hitting together - nothing out here stands a chance!",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_brs_03",
+        "text": "Save the lecture! You don't outrank me, and your timid pacing's costing us ground.",
+        "stance": "Accusing",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_brs_04",
+        "text": "Loser of the next skirmish buys rounds at the next gate we march into!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "ldr_per_brs_05",
+        "text": "Nothing hits harder than two bosses leading from the front at full tilt!",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.earnest": [
+      {
+        "id": "ldr_per_ern_01",
+        "text": "If we keep our signals aligned, the whole crew gets twice the steadiness.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_per_ern_02",
+        "text": "Honored to lead alongside you. We keep each other honest out here.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_ern_03",
+        "text": "I respect your seat, not that call. Our people deserve better judgment than that.",
+        "stance": "Accusing",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_ern_04",
+        "text": "Tell me straight anytime you see a blind spot in my calls. Equals owe each other honesty.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "ldr_per_ern_05",
+        "text": "Our people trust the ground ahead because they see the two of us backing each other.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.fatalist": [
+      {
+        "id": "ldr_per_fat_01",
+        "text": "Two captains on one leaking boat. Let's at least bail in the same direction.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_fat_02",
+        "text": "If one of us catches an arrow, the column still has a head. Comforting thought.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_fat_03",
+        "text": "We share the crown, not a death wish. Stop gambling with our reserves.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_fat_04",
+        "text": "Shared command means half the blame when the sky inevitably drops acid on us.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_fat_05",
+        "text": "Against bleak odds, two steady captains beat one lone martyr every time.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.smooth": [
+      {
+        "id": "ldr_per_smo_01",
+        "text": "A partnership at the top works wonders, long as we keep our cues seamless.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_smo_02",
+        "text": "Co-leading with someone of your poise is genuinely refreshing.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_smo_03",
+        "text": "Between equals, that maneuver was amateurish. Do clean up your end.",
+        "stance": "Accusing",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_smo_04",
+        "text": "Your cue or mine on the next ridge? Always a pleasure sharing the stage.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_smo_05",
+        "text": "Seamless coordination back there. Anyone watching would think we'd rehearsed it.",
+        "stance": "Reassuring"
+      }
+    ],
+    "leader.peer.eccentric": [
+      {
+        "id": "ldr_per_ecc_01",
+        "text": "Two heads on the same hound. Let's bite the same quarry before we snarl.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_ecc_02",
+        "text": "Twin lanterns light twice the road without blinding each other.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "ldr_per_ecc_03",
+        "text": "Your drumbeat's clashing with mine, peer-captain. Pick a cleaner rhythm.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "ldr_per_ecc_04",
+        "text": "Two compasses pointing down the same canyon. Rare alignment out in the grit.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "ldr_per_ecc_05",
+        "text": "Our twin banners braid the wind neatly. Keeps the whole caravan in step.",
+        "stance": "Reassuring"
+      }
+    ],
+    "kin.ally_down.stoic": [
+      {
+        "id": "kin_dn_sto_01",
+        "text": "{subject}'s down! Form up on me, nobody touches my kin!",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_dn_sto_02",
+        "text": "Hold the line over {subject}! I'm getting them out!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.drywit": [
+      {
+        "id": "kin_dn_dry_01",
+        "text": "{subject} dropped! Back off them or lose an arm!",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_dn_dry_02",
+        "text": "Not losing {subject} here! Clear a path now!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.prickly": [
+      {
+        "id": "kin_dn_prk_01",
+        "text": "Get your blades off {subject}! You answer to me now!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "kin_dn_prk_02",
+        "text": "{subject}'s hit! Cover me while I haul them clear!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.warmhearted": [
+      {
+        "id": "kin_dn_wrm_01",
+        "text": "No, {subject}! Hang on, I'm coming right to you!",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_dn_wrm_02",
+        "text": "Shield {subject}! Don't let another strike land on them!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.guarded": [
+      {
+        "id": "kin_dn_grd_01",
+        "text": "{subject} went down! Close that gap and pull them back!",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_dn_grd_02",
+        "text": "Eyes on {subject}! Nobody gets past my guard!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.rattled": [
+      {
+        "id": "kin_dn_rat_01",
+        "text": "{subject}! No, no, get away from them!",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_dn_rat_02",
+        "text": "Somebody help me cover {subject}! Please don't let them die!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.blunt": [
+      {
+        "id": "kin_dn_bln_01",
+        "text": "{subject}'s down! Get off them!",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_dn_bln_02",
+        "text": "Guard {subject}! Coming through!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.brash": [
+      {
+        "id": "kin_dn_brs_01",
+        "text": "You dropped {subject}?! I'll split every last one of you!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "kin_dn_brs_02",
+        "text": "Stay down and rest, {subject} - I'm clearing the pile off you!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.earnest": [
+      {
+        "id": "kin_dn_ern_01",
+        "text": "Hold fast, {subject}! I won't let them take you!",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_dn_ern_02",
+        "text": "Lock shields around {subject}! That's family on the ground!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.fatalist": [
+      {
+        "id": "kin_dn_fat_01",
+        "text": "Not {subject}... the wasteland doesn't get them while I'm standing!",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_dn_fat_02",
+        "text": "{subject} fell! Push them back before the dust claims ours!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.smooth": [
+      {
+        "id": "kin_dn_smo_01",
+        "text": "Hands off {subject}! Touching mine just cost you everything!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "kin_dn_smo_02",
+        "text": "{subject}'s down - cover my flank while I pull them clear!",
+        "stance": "Wary"
+      }
+    ],
+    "kin.ally_down.eccentric": [
+      {
+        "id": "kin_dn_ecc_01",
+        "text": "{subject}'s thread slipped! Stand back, vultures, that soul's spoken for!",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_dn_ecc_02",
+        "text": "Circle tight over {subject}! The sand's not drinking our kin!",
+        "stance": "Wary"
+      }
+    ],
+    "vendetta.taunt.stoic": [
+      {
+        "id": "vnd_tnt_sto_01",
+        "text": "I remember what {enemy} did to mine. Collect your debt in steel!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_sto_02",
+        "text": "No mercy for {enemy}. This strike's for my kin!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.drywit": [
+      {
+        "id": "vnd_tnt_dry_01",
+        "text": "Been saving a sharp edge especially for {enemy}!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_dry_02",
+        "text": "Time to settle the family ledger against {enemy}!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.prickly": [
+      {
+        "id": "vnd_tnt_prk_01",
+        "text": "Harming mine was the worst mistake {enemy} ever made!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_prk_02",
+        "text": "Every cut against {enemy} pays back what they took from us!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.warmhearted": [
+      {
+        "id": "vnd_tnt_wrm_01",
+        "text": "You hurt my family - I won't let {enemy} hurt anyone else!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_wrm_02",
+        "text": "Standing here for the kin {enemy} wronged!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.guarded": [
+      {
+        "id": "vnd_tnt_grd_01",
+        "text": "Tracked {enemy} waiting for this opening. Pay up!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_grd_02",
+        "text": "Nobody from {enemy} walks away from our debt!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.rattled": [
+      {
+        "id": "vnd_tnt_rat_01",
+        "text": "Not running from {enemy} - not after what you did to mine!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_rat_02",
+        "text": "Hands aren't shaking now! Paying {enemy} back for my kin!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.blunt": [
+      {
+        "id": "vnd_tnt_bln_01",
+        "text": "Debt due against {enemy}. Paying in iron!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_bln_02",
+        "text": "For my kin. Down you go!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.brash": [
+      {
+        "id": "vnd_tnt_brs_01",
+        "text": "Come on! I've owed {enemy} a reckoning for my kin!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_brs_02",
+        "text": "Carving my family's answer straight through {enemy}!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.earnest": [
+      {
+        "id": "vnd_tnt_ern_01",
+        "text": "Swore I'd answer {enemy} for what happened to ours!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_ern_02",
+        "text": "Justice for my kin starts right here against {enemy}!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.fatalist": [
+      {
+        "id": "vnd_tnt_fat_01",
+        "text": "Graves are waiting for {enemy}. My kin sent the invitation!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_fat_02",
+        "text": "Ashes to ashes - settling our blood score against {enemy}!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.smooth": [
+      {
+        "id": "vnd_tnt_smo_01",
+        "text": "Regards from my kin. Time {enemy} paid the tab in full!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_smo_02",
+        "text": "Nothing personal? Wrong. Against {enemy}, it's entirely personal!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.taunt.eccentric": [
+      {
+        "id": "vnd_tnt_ecc_01",
+        "text": "The red ledger's open against {enemy}, and the ink's wet!",
+        "stance": "Accusing"
+      },
+      {
+        "id": "vnd_tnt_ecc_02",
+        "text": "Ghosts of mine pointed straight at {enemy}. Obliging them!",
+        "stance": "Accusing"
+      }
+    ],
+    "vendetta.afterbattle.stoic": [
+      {
+        "id": "vnd_bat_sto_01",
+        "text": "Debt's answered against {enemy}. Won't bring ours back, yet it had to be done.",
+        "stance": "Somber"
+      },
+      {
+        "id": "vnd_bat_sto_02",
+        "text": "Paid {enemy} back in full for harming our kin. Clean your blades.",
+        "stance": "Neutral"
+      }
+    ],
+    "vendetta.afterbattle.drywit": [
+      {
+        "id": "vnd_bat_dry_01",
+        "text": "Consider that an overdue receipt delivered straight to {enemy}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "vnd_bat_dry_02",
+        "text": "Settled our family score against {enemy}. Quieter in my head already.",
+        "stance": "Somber"
+      }
+    ],
+    "vendetta.afterbattle.prickly": [
+      {
+        "id": "vnd_bat_prk_01",
+        "text": "Good. Let word reach {enemy} what happens when anyone touches mine.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "vnd_bat_prk_02",
+        "text": "Owed {enemy} that beating for our kin. Debt's paid in dust.",
+        "stance": "Somber"
+      }
+    ],
+    "vendetta.afterbattle.warmhearted": [
+      {
+        "id": "vnd_bat_wrm_01",
+        "text": "Held my promise to ours. Folks from {enemy} won't harm this family again.",
+        "stance": "Somber"
+      },
+      {
+        "id": "vnd_bat_wrm_02",
+        "text": "We stood up for our own against {enemy}. Rest easy now.",
+        "stance": "Reassuring"
+      }
+    ],
+    "vendetta.afterbattle.guarded": [
+      {
+        "id": "vnd_bat_grd_01",
+        "text": "Crossed {enemy} off the blood ledger. Stay sharp in case stragglers circle back.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "vnd_bat_grd_02",
+        "text": "Long wait to answer {enemy} for our kin. Worth every mile.",
+        "stance": "Somber"
+      }
+    ],
+    "vendetta.afterbattle.rattled": [
+      {
+        "id": "vnd_bat_rat_01",
+        "text": "We actually beat {enemy} back... hope our kin would be proud.",
+        "stance": "Somber"
+      },
+      {
+        "id": "vnd_bat_rat_02",
+        "text": "Kept thinking of ours the whole fight against {enemy}. Glad it's done.",
+        "stance": "Reassuring"
+      }
+    ],
+    "vendetta.afterbattle.blunt": [
+      {
+        "id": "vnd_bat_bln_01",
+        "text": "Score settled against {enemy}. For our kin.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "vnd_bat_bln_02",
+        "text": "Paid {enemy} back. Nobody wrongs ours for free.",
+        "stance": "Somber"
+      }
+    ],
+    "vendetta.afterbattle.brash": [
+      {
+        "id": "vnd_bat_brs_01",
+        "text": "Look around! That's what {enemy} bought for hurting my family!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "vnd_bat_brs_02",
+        "text": "Told {enemy} we'd come collecting for ours, and collect we did!",
+        "stance": "Reassuring"
+      }
+    ],
+    "vendetta.afterbattle.earnest": [
+      {
+        "id": "vnd_bat_ern_01",
+        "text": "That was for the kin {enemy} hurt. Kept the oath I made.",
+        "stance": "Somber"
+      },
+      {
+        "id": "vnd_bat_ern_02",
+        "text": "Stood tall against {enemy} for our own. They weren't forgotten.",
+        "stance": "Reassuring"
+      }
+    ],
+    "vendetta.afterbattle.fatalist": [
+      {
+        "id": "vnd_bat_fat_01",
+        "text": "Blood answered blood against {enemy}. Dust settles even on old grudges.",
+        "stance": "Somber"
+      },
+      {
+        "id": "vnd_bat_fat_02",
+        "text": "Balanced the scale against {enemy}. Nothing left owing on that page.",
+        "stance": "Neutral"
+      }
+    ],
+    "vendetta.afterbattle.smooth": [
+      {
+        "id": "vnd_bat_smo_01",
+        "text": "Account closed against {enemy}, with interest. My kin's honor stands.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "vnd_bat_smo_02",
+        "text": "Not fond of grudges, yet {enemy} earned every ounce of that.",
+        "stance": "Somber"
+      }
+    ],
+    "vendetta.afterbattle.eccentric": [
+      {
+        "id": "vnd_bat_ecc_01",
+        "text": "Closed the red book on {enemy}. Wind sounds calmer already.",
+        "stance": "Somber"
+      },
+      {
+        "id": "vnd_bat_ecc_02",
+        "text": "The knot {enemy} tied in our family line's cut clean through.",
+        "stance": "Neutral"
+      }
+    ],
+    "kin.parent": [
+      {
+        "id": "kin_par_01",
+        "text": "Let me check your straps before we march. Humor your old parent a minute.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "kin_par_02",
+        "text": "Watching how steady you've grown out here makes every hard mile worth it.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_par_03",
+        "text": "You've got my stubborn streak, alright. Just use it to stay alive.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": false
+        }
+      },
+      {
+        "id": "kin_par_04",
+        "text": "Blood didn't make you mine, the road did. Couldn't ask for a better child.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true
+        }
+      },
+      {
+        "id": "kin_par_05",
+        "text": "Keep your guard up near the ridge, {listener}. No parent wants to outlive their own.",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_par_06",
+        "text": "Posture's cleaner than it used to be. You've learned well.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "kin_par_07",
+        "text": "Try not to take unnecessary hits. Raising you took far too much effort to waste.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "kin_par_08",
+        "text": "You don't have to like my warnings, just keep your head down and live through the march.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_par_09",
+        "text": "Save half that ration for the climb ahead. Old habit, checking on you.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "kin_par_10",
+        "text": "No matter how rough this world gets, you've always got shelter beside me.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "kin_par_11",
+        "text": "Chin up and shoulders loose. Taught you better than marching hunched over.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Prickly"
+        }
+      },
+      {
+        "id": "kin_par_12",
+        "text": "My chassis has weathered harsh trails, and keeping you intact remains my first directive.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true,
+          "adoptive": true
+        }
+      },
+      {
+        "id": "kin_par_13",
+        "text": "You handled yourself like a veteran back there. Couldn't hide my pride if I tried.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_par_14",
+        "text": "Check your boot soles at the halt. Walking lame out here turns dangerous fast.",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false
+        }
+      },
+      {
+        "id": "kin_par_15",
+        "text": "Funny watching you use my exact words when you think I'm not listening.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Smooth,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_par_16",
+        "text": "Don't rush ahead of the scouts! Making my heart jump ten times a mile.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "Rattled,Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "kin_par_17",
+        "text": "Roll your eyes all you want, my rules kept you alive long enough to complain.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_par_18",
+        "text": "Even when we're at odds, I'm still putting myself between you and cold steel.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_par_19",
+        "text": "Little sapling grew iron bark out in the sand. Marvelous thing to witness.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "kin_par_20",
+        "text": "Took you under my wing when the world threw you scraps, and look how tall you stand now.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true
+        }
+      }
+    ],
+    "kin.child": [
+      {
+        "id": "kin_chd_01",
+        "text": "Let me carry the heavier pack this stretch. My turn to pull extra weight.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "kin_chd_02",
+        "text": "Everything worth knowing about surviving out here, I picked up watching you.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_chd_03",
+        "text": "Stop hovering over my gear - you taught me how to cinch a pack yourself!",
+        "stance": "Neutral",
+        "when": {
+          "adoptive": false
+        }
+      },
+      {
+        "id": "kin_chd_04",
+        "text": "Taking me in out here saved my life. Won't ever forget that.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true
+        }
+      },
+      {
+        "id": "kin_chd_05",
+        "text": "I'm not a kid anymore, you know. Watch me hold the front clean!",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Brash,Prickly"
+        }
+      },
+      {
+        "id": "kin_chd_06",
+        "text": "Your blind side's covered. Take the breather you've earned.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "kin_chd_07",
+        "text": "I heard the advice. Let me walk my own pace without a lecture.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_chd_08",
+        "text": "Don't look so surprised when my footwork holds - had a decent teacher at home.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "kin_chd_09",
+        "text": "Quit checking every scrape on me - I know how to wrap a splint by now!",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Brash,Prickly,DryWit"
+        }
+      },
+      {
+        "id": "kin_chd_10",
+        "text": "You pulled me out of nowhere and raised me right, iron frame and all. I owe you everything.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true,
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "kin_chd_11",
+        "text": "My logic core still runs the survival lessons you drilled into me from the start.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true,
+          "robot": true
+        }
+      },
+      {
+        "id": "kin_chd_12",
+        "text": "Hope you saw that parry back there. Wanted to make sure you noticed.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Earnest,Brash,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_chd_13",
+        "text": "Take first shade at the halt. I'll handle the perimeter checks this turn.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "kin_chd_14",
+        "text": "Every time a storm rolls in I hear your old warnings in my head before you even speak.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Rattled,Fatalist,Eccentric"
+        }
+      },
+      {
+        "id": "kin_chd_15",
+        "text": "Stop treating every choice I make like a rookie mistake. I've earned some trust.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_chd_16",
+        "text": "We don't have to agree on everything for me to make sure you get back safe.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_chd_17",
+        "text": "Guess the family habit of walking straight into hard country skipped zero generations.",
+        "stance": "Neutral",
+        "when": {
+          "adoptive": false,
+          "voice": "DryWit,Smooth,Fatalist"
+        }
+      },
+      {
+        "id": "kin_chd_18",
+        "text": "Having you on the trail makes the ugliest ruins feel a whole lot less intimidating.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Rattled,Earnest"
+        }
+      },
+      {
+        "id": "kin_chd_19",
+        "text": "Chose me as yours in a world where most folk guard only themselves. Never taking that lightly.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true
+        }
+      },
+      {
+        "id": "kin_chd_20",
+        "text": "Footsteps still match yours stride for stride. Funny how old trail habits stick.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Eccentric,Stoic,Smooth"
+        }
+      }
+    ],
+    "kin.sibling": [
+      {
+        "id": "kin_sib_01",
+        "text": "Watch your left shoulder. Still dropping it the exact same way you always did.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "kin_sib_02",
+        "text": "Long as you're standing beside me, this whole wasteland feels half its size.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_sib_03",
+        "text": "Same stubborn blood in both of us. Pity whoever tries getting between us.",
+        "stance": "Neutral",
+        "when": {
+          "adoptive": false
+        }
+      },
+      {
+        "id": "kin_sib_04",
+        "text": "Grew up watching your back, blood or not. Nothing out here changes that.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true
+        }
+      },
+      {
+        "id": "kin_sib_05",
+        "text": "Try keeping up this stretch! I'm still the faster sibling and we both know it.",
+        "stance": "Bragging",
+        "when": {
+          "voice": "Brash,DryWit"
+        }
+      },
+      {
+        "id": "kin_sib_06",
+        "text": "Only family gets under my collar that fast. Keep six paces over on the march.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_sib_07",
+        "text": "You cover left, I've got right. Same drill we've run our whole lives.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "kin_sib_08",
+        "text": "Promise me you won't play hero alone out there. We make it home together.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "kin_sib_09",
+        "text": "Don't get yourself killed. Nobody else knows half the old stories.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Prickly,Fatalist"
+        }
+      },
+      {
+        "id": "kin_sib_10",
+        "text": "Still hoarding the dry side of the camp roll like when we were younger, huh?",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Smooth,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_sib_11",
+        "text": "Different beginnings, same household, same loyalty. Nobody touches my sibling.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true
+        }
+      },
+      {
+        "id": "kin_sib_12",
+        "text": "Counted three clean hits on my side and two on yours. Better step it up next round!",
+        "stance": "Bragging",
+        "when": {
+          "voice": "Brash,Prickly,DryWit"
+        }
+      },
+      {
+        "id": "kin_sib_13",
+        "text": "Don't pretend you aren't limping slightly. Let me take the lead scout turn.",
+        "stance": "Wary",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Stoic,Guarded,Earnest"
+        }
+      },
+      {
+        "id": "kin_sib_14",
+        "text": "Half a glance tells me what you're planning before you even draw steel.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_sib_15",
+        "text": "Shared a roof growing up, doesn't mean I have to put up with your bossiness out here.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low",
+          "indoors": true
+        }
+      },
+      {
+        "id": "kin_sib_16",
+        "text": "You know every way to test my patience, and I still won't let anything out there drop you.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_sib_17",
+        "text": "Two branches off the same root bend together when the gale hits.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "kin_sib_18",
+        "text": "If one of us stumbles on this trail, the other drags us both across the finish.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Blunt,Earnest,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_sib_19",
+        "text": "Adopted into an iron family or flesh, sibling duty doesn't rust.",
+        "stance": "Reassuring",
+        "when": {
+          "adoptive": true,
+          "robot": true
+        }
+      },
+      {
+        "id": "kin_sib_20",
+        "text": "Glad at least one face in this dust has known me since before all the bad miles.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Smooth,Warmhearted"
+        }
+      }
+    ],
+    "kin.clutchmate": [
+      {
+        "id": "kin_clt_01",
+        "text": "Same clutch, same dust road now. Funny how far we've walked from the hive.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "kin_clt_02",
+        "text": "No Queen humming in our heads out here, yet standing by my clutchmate still feels right.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_clt_03",
+        "text": "Check your leg joints for grit, {listener}. Clutchmates don't let each other limp.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "kin_clt_04",
+        "text": "Outsiders stare strangely sometimes. Stay close to your own clutch.",
+        "stance": "Wary"
+      },
+      {
+        "id": "kin_clt_05",
+        "text": "Free air tastes sharper when a clutchmate's walking the trail beside you!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Earnest,Warmhearted,Brash"
+        }
+      },
+      {
+        "id": "kin_clt_06",
+        "text": "Hive walls are gone, yet the clutch bond holds firmer than resin.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Guarded,Fatalist"
+        }
+      },
+      {
+        "id": "kin_clt_07",
+        "text": "Even back in the hive you clicked out of rhythm. Keep your spacing clean.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_clt_08",
+        "text": "Two stray drones from the same batch still refusing to expire. Remarkable batch.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Eccentric"
+        }
+      },
+      {
+        "id": "kin_clt_09",
+        "text": "Notice how loud non-hivers stomp on gravel? At least my clutchmate steps light.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Guarded,DryWit,Stoic"
+        }
+      },
+      {
+        "id": "kin_clt_10",
+        "text": "Out here we choose our own tasks and keep our own cats. Better deal for our clutch!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash,Smooth,DryWit"
+        }
+      },
+      {
+        "id": "kin_clt_11",
+        "text": "Quiet skies feel huge sometimes... good hearing a familiar voice from our hatch-batch.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "kin_clt_12",
+        "text": "Nobody peddling overpriced lanterns to us today, {listener}. We know every hive trick.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Smooth,Prickly"
+        }
+      },
+      {
+        "id": "kin_clt_13",
+        "text": "Resin huts behind us, open horizon ahead, and two of our clutch still unbroken.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Fatalist,Blunt"
+        }
+      },
+      {
+        "id": "kin_clt_14",
+        "text": "Quit crowding my elbow on the trail. Plenty of desert without bumping shells.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_clt_15",
+        "text": "Stubborn back in the tunnels and stubborn out here, yet I'm not letting my clutchmate drop.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_clt_16",
+        "text": "Two wandering reeds from the same river mud, humming our own tune now.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Eccentric"
+        }
+      },
+      {
+        "id": "kin_clt_17",
+        "text": "Your stride catches slightly on rough stone. Take a minute to clear grit from the joint.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Guarded,Stoic,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_clt_18",
+        "text": "Whatever made them cast us loose or sent us roaming, glad I didn't walk out alone.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_clt_19",
+        "text": "Same batch, sharp instincts. Point out targets and we drop them together.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Blunt,Brash,Prickly"
+        }
+      },
+      {
+        "id": "kin_clt_20",
+        "text": "We prove every mile that free clutchmates survive better than anyone predicted.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Earnest,Brash,Warmhearted"
+        }
+      }
+    ],
+    "kin.extended": [
+      {
+        "id": "kin_ext_01",
+        "text": "Good having family blood in the column. Keeps everyone accountable.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "kin_ext_02",
+        "text": "Our whole clan would stand taller seeing how well you handle yourself out here.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_ext_03",
+        "text": "Family's rare out in the wastes, {listener}. Watch your corners.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "kin_ext_04",
+        "text": "Try not to embarrass our branch of the family tree while everybody's watching.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "kin_ext_05",
+        "text": "Kin by blood or kin by marriage, we watch each other's backs all the same.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Blunt,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_ext_06",
+        "text": "Family ties mean I'll pull you out of a ditch, not that I agree with your judgment.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_ext_07",
+        "text": "Extended family's supposed to gather at feasts, not dodging blades in the sand, yet here we are.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Smooth,Fatalist"
+        }
+      },
+      {
+        "id": "kin_ext_08",
+        "text": "Keeping an eye out for our kin's honor out here. You carry the family name well.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Earnest,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_ext_09",
+        "text": "Don't tell the rest of the relatives half the stunts we've pulled on this road!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash,DryWit,Eccentric"
+        }
+      },
+      {
+        "id": "kin_ext_10",
+        "text": "Blood or marriage tied our branches together, and out here that counts for real backing.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_ext_11",
+        "text": "Checked our side of the camp. Relatives don't leave relatives short on gear.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Blunt,Guarded,Stoic"
+        }
+      },
+      {
+        "id": "kin_ext_12",
+        "text": "Family gatherings were tense enough back home without bringing old gripes onto the trail.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_ext_13",
+        "text": "We share family ties, not patience. Keep your end sharp and give me breathing room.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low",
+          "robot": false
+        }
+      },
+      {
+        "id": "kin_ext_14",
+        "text": "Even across branches of the family tree, irritation runs thick. Just focus on the road.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_ext_15",
+        "text": "Seeing another branch of the family surviving out here makes the world feel less empty.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "kin_ext_16",
+        "text": "You've got that unmistakable family glare whenever trouble shows up on the horizon.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Prickly,DryWit,Blunt"
+        }
+      },
+      {
+        "id": "kin_ext_17",
+        "text": "Wide roots hold a tree upright in a sandstorm. Good marching beside kin.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Eccentric,Stoic"
+        }
+      },
+      {
+        "id": "kin_ext_18",
+        "text": "If anybody asks, our side of the family always lands on our own two legs.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash,Smooth"
+        }
+      },
+      {
+        "id": "kin_ext_19",
+        "text": "Hard country weeds out weak ties fast. Ours held firm.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Guarded,Fatalist,Blunt"
+        }
+      },
+      {
+        "id": "kin_ext_20",
+        "text": "Always got an extra ration or repair bolt set aside for kin if your pack runs thin.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest,Smooth"
+        }
+      }
+    ],
+    "kin.spouse": [
+      {
+        "id": "kin_sps_01",
+        "text": "Long road ahead. Stay within arm's reach of me when the ground turns rough.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "kin_sps_02",
+        "text": "Doesn't matter which ruin or camp we stop in - home's wherever we're both standing.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_sps_03",
+        "text": "Married life in the wasteland: dust, sharp steel, and still nobody I'd trade you for.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "kin_sps_04",
+        "text": "Checked your pack latches already. Take first rest, I'll hold first watch.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "kin_sps_05",
+        "text": "Only someone married to you puts up with that stubborn streak. Watch your step.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_sps_06",
+        "text": "Catch my eye if the march wears on you. We carry the load together, always.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "kin_sps_07",
+        "text": "Know the sound of your footsteps in the dark better than my own heartbeat.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_sps_08",
+        "text": "Tightened that loose buckle on your pack before you woke up. Saved you the griping.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Prickly,DryWit"
+        }
+      },
+      {
+        "id": "kin_sps_09",
+        "text": "Most couples argue over chores; we argue over who draws the riskier night shift.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Smooth,Brash"
+        }
+      },
+      {
+        "id": "kin_sps_10",
+        "text": "Sit beside me when we make camp. Quiet company out of the wind beats everything.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "kin_sps_11",
+        "text": "Don't throw yourself at the front wave just to keep me clear - we fight side by side!",
+        "stance": "Wary",
+        "when": {
+          "voice": "Brash,Prickly,Earnest"
+        }
+      },
+      {
+        "id": "kin_sps_12",
+        "text": "Marriage vows didn't make you immune to bad calls. Listen when I flag danger.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_sps_13",
+        "text": "We're sour with each other today, fine, just don't take stupid risks while I'm mad at you.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_sps_14",
+        "text": "Even in a bleak ruin under acid clouds, sharing the road with my spouse beats any palace.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Fatalist,Eccentric,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_sps_15",
+        "text": "One nod across the fire tells me everything you're thinking. Years well spent.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Guarded,Smooth"
+        }
+      },
+      {
+        "id": "kin_sps_16",
+        "text": "Saved the cleanest water skin for you. Drink up before you try arguing about it.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Blunt,Prickly,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_sps_17",
+        "text": "Two rings of iron couldn't hold half as steady as the promise between us.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Earnest,Eccentric"
+        }
+      },
+      {
+        "id": "kin_sps_18",
+        "text": "Every time the dust settles after an ambush, seeing you upright is my whole relief.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Guarded,Stoic"
+        }
+      },
+      {
+        "id": "kin_sps_19",
+        "text": "Partner, confidant, and sharpest backup on the trail. Lucky bargain for me.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Smooth,DryWit"
+        }
+      },
+      {
+        "id": "kin_sps_20",
+        "text": "Whatever town or camp we build next, it's ours together.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Blunt,Brash"
+        }
+      }
+    ],
+    "kin.sworn": [
+      {
+        "id": "kin_swn_01",
+        "text": "Oath we swore out here binds tighter than chance blood ever could.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "kin_swn_02",
+        "text": "Sworn sibling beside me means I don't even need to look behind me.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_swn_03",
+        "text": "Different beginnings, same road, same oath. Keep your edge keen, {listener}.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "kin_swn_04",
+        "text": "Chassis weren't forged in one foundry, yet my oath locks me to your survival.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "kin_swn_05",
+        "text": "Didn't swear sibling oaths with you just to watch you slack off! Keep pace!",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Brash,Prickly"
+        }
+      },
+      {
+        "id": "kin_swn_06",
+        "text": "An oath's an oath even when we're grating on each other. I've still got your back.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_swn_07",
+        "text": "Chose my family with open eyes when we swore that pact. Best oath I ever gave.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_swn_08",
+        "text": "No shared blood required when an oath is written directly into permanent memory.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "kin_swn_09",
+        "text": "Different races, one sworn bond. Let outsiders stare if they don't understand loyalty.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Prickly"
+        }
+      },
+      {
+        "id": "kin_swn_10",
+        "text": "Swore we'd haul each other out of any crater this world digs for us. Still stands!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash,Earnest,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_swn_11",
+        "text": "Funny how two strays trading a promise in the dust outlasted half the clans around here.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Smooth,Fatalist"
+        }
+      },
+      {
+        "id": "kin_swn_12",
+        "text": "Swearing siblinghood didn't mean swearing to agree with stubborn nonsense. Think straight.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_swn_13",
+        "text": "Temper's frayed between us right now, sure, yet a sworn oath doesn't bend on bad days.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_swn_14",
+        "text": "My word binds my steel to your survival, sworn kin. Simple as iron.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "kin_swn_15",
+        "text": "When storms howl low, remembering our oath keeps fear from getting a grip.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Fatalist,Earnest"
+        }
+      },
+      {
+        "id": "kin_swn_16",
+        "text": "Two threads knotted by choice hold tighter than a whole loom spun by accident.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Eccentric"
+        }
+      },
+      {
+        "id": "kin_swn_17",
+        "text": "Your enemies are mine and your debts are halved. That's what sworn kin means.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Smooth,Prickly,Guarded"
+        }
+      },
+      {
+        "id": "kin_swn_18",
+        "text": "Even an iron bystander respects an oath kept without excuse across hard miles.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true,
+          "voice": "Stoic,Earnest,DryWit"
+        }
+      },
+      {
+        "id": "kin_swn_19",
+        "text": "Count on my blade beside yours whenever the road turns ugly, sworn sibling.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Brash,Earnest"
+        }
+      },
+      {
+        "id": "kin_swn_20",
+        "text": "Plenty of people talk brotherhood in bars; we proved ours out in the dirt.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Blunt,Prickly,Fatalist"
+        }
+      }
+    ],
+    "kin.mentor": [
+      {
+        "id": "kin_mnt_01",
+        "text": "Better balance on that last halt. Keep your weight centered before pivoting.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "kin_mnt_02",
+        "text": "Not much left I need to teach you. You're starting to read trouble fast as I do.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_mnt_03",
+        "text": "Watch how the dust shifts up ahead. Every lesson out here saves iron later.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "kin_mnt_04",
+        "text": "Look at you, keeping clean form without me barking once. Almost makes a mentor proud.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "kin_mnt_05",
+        "text": "Don't get cocky halfway through training. Wasteland punishes half-learned tricks.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_mnt_06",
+        "text": "Long seasons of combat telemetry aren't wasted if one apprentice remembers the angles.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "kin_mnt_07",
+        "text": "Drop your center of gravity half an inch before striking on loose sand.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "kin_mnt_08",
+        "text": "Your actuator timing's sharpened noticeably since our first drill together.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "kin_mnt_09",
+        "text": "Don't chase every feint! Let fools burn their own stamina swinging at air.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Prickly,Brash,DryWit"
+        }
+      },
+      {
+        "id": "kin_mnt_10",
+        "text": "Seeing you pull off that counter without panicking made every drill session worth it.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_mnt_11",
+        "text": "Good instincts today. Keep refining the small habits and you'll surpass me yet.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest,Smooth"
+        }
+      },
+      {
+        "id": "kin_mnt_12",
+        "text": "If you're going to ignore my pointers, at least stop blocking with your shoulder.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_mnt_13",
+        "text": "Sloppy recovery after heavy swings gets apprentices killed. Drill it again at camp.",
+        "stance": "Wary",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_mnt_14",
+        "text": "Save your flashiest moves for campfire stories; ugly, simple parries keep you alive.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Fatalist,Blunt"
+        }
+      },
+      {
+        "id": "kin_mnt_15",
+        "text": "Listen to the wind shift before checking the ridge. Your ears warn faster than eyes.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Eccentric,Guarded,Rattled"
+        }
+      },
+      {
+        "id": "kin_mnt_16",
+        "text": "Calibration holds true when the student learns which strikes not to throw.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "kin_mnt_17",
+        "text": "Take pride in how steady your hands stayed back there. Real growth.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Earnest,Warmhearted,Stoic"
+        }
+      },
+      {
+        "id": "kin_mnt_18",
+        "text": "Keep your repair tools sorted by reach so you aren't fumbling in the dark.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Guarded,Smooth,Stoic"
+        }
+      },
+      {
+        "id": "kin_mnt_19",
+        "text": "Hah! That last strike had my signature written all over it. Learning quick!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash,DryWit"
+        }
+      },
+      {
+        "id": "kin_mnt_20",
+        "text": "Wasteland's a cruel schoolhouse, so I teach hard now to keep you upright later.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Prickly,Fatalist,Stoic"
+        }
+      }
+    ],
+    "kin.apprentice": [
+      {
+        "id": "kin_app_01",
+        "text": "Tried keeping my wrist higher like you showed me. Felt cleaner on the draw.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "kin_app_02",
+        "text": "Wouldn't have survived half these fights if you hadn't drilled my guard first.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_app_03",
+        "text": "Tell me straight if my pacing slips. Want to do your teaching credit.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Earnest,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_app_04",
+        "text": "Admit it - that last parry looked almost as sharp as yours!",
+        "stance": "Bragging",
+        "when": {
+          "voice": "Brash,DryWit"
+        }
+      },
+      {
+        "id": "kin_app_05",
+        "text": "Watching your footwork on the uneven ground. Always another detail to catch.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "kin_app_06",
+        "text": "I remember the drill. Let me work it through without hovering over my shoulder.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_app_07",
+        "text": "Watched how you pivoted off uneven gravel earlier. Trying that on the next drill.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Guarded,Earnest"
+        }
+      },
+      {
+        "id": "kin_app_08",
+        "text": "Logged your parry cadence into memory. Efficiency climbed twelve percent already.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "kin_app_09",
+        "text": "Learning from an iron veteran beats guessing on my own any day. Thanks for the patience.",
+        "stance": "Reassuring",
+        "when": {
+          "listenerRobot": true
+        }
+      },
+      {
+        "id": "kin_app_10",
+        "text": "One of these days I'm beating you cleanly in a spar, just wait and see!",
+        "stance": "Bragging",
+        "when": {
+          "voice": "Brash,DryWit,Prickly"
+        }
+      },
+      {
+        "id": "kin_app_11",
+        "text": "Having a mentor who actually explains why a guard fails saved my neck twice this week.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "kin_app_12",
+        "text": "Got any trick for keeping dust from binding a weapon latch on long marches?",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Earnest,Warmhearted,Rattled"
+        }
+      },
+      {
+        "id": "kin_app_13",
+        "text": "You can correct my stance without barking at me in front of everyone.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_app_14",
+        "text": "Alright, the footwork tip worked. Doesn't mean I enjoy the lectures.",
+        "stance": "Grumbling",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "kin_app_15",
+        "text": "Kept my weight back on that feint just like you drilled, and their swing missed by a foot!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash,Earnest,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_app_16",
+        "text": "If I survive long enough to teach somebody else, half the lessons will sound just like you.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Smooth,Fatalist"
+        }
+      },
+      {
+        "id": "kin_app_17",
+        "text": "Sharpened both sets of gear at the halt. Least an apprentice owes for solid training.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Blunt,Earnest"
+        }
+      },
+      {
+        "id": "kin_app_18",
+        "text": "Used to freeze up when blades came out. Your drills gave my hands something steady to follow.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Warmhearted"
+        }
+      },
+      {
+        "id": "kin_app_19",
+        "text": "Studying how sparingly you move in a fight. Every step counts twice.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Eccentric,Smooth,Guarded"
+        }
+      },
+      {
+        "id": "kin_app_20",
+        "text": "Ready for the harder drills whenever you reckon I've earned them.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Blunt,Prickly,Stoic"
+        }
+      }
+    ],
+    "kin.overprotective": [
+      {
+        "id": "kin_ovp_01",
+        "text": "Saw you lingering around {subject}. Break their trust and you deal with me.",
+        "stance": "Wary",
+        "when": {
+          "trust": "Low"
+        }
+      },
+      {
+        "id": "kin_ovp_02",
+        "text": "Keep your intentions toward {subject} clean. Family's watching closer than you think.",
+        "stance": "Accusing",
+        "when": {
+          "trust": "Low"
+        }
+      },
+      {
+        "id": "kin_ovp_03",
+        "text": "Notice you and {subject} walking close lately. Treat them right out here.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "kin_ovp_04",
+        "text": "{subject} means the world to me. Watch their flank like your own life hangs on it.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Stoic,Prickly,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "kin_ovp_05",
+        "text": "If anyone's going to court {subject} in this wasteland, glad it's someone I trust.",
+        "stance": "Reassuring",
+        "when": {
+          "trust": "High"
+        }
+      },
+      {
+        "id": "kin_ovp_06",
+        "text": "{subject} smiles easier around you. Keep earning that and you've got my blessing.",
+        "stance": "Reassuring",
+        "when": {
+          "trust": "High"
+        }
+      },
+      {
+        "id": "kin_ovp_07",
+        "text": "Subtlety isn't your strong suit around {subject}, you know. Just don't make them regret it.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "kin_ovp_08",
+        "text": "Fair warning: break {subject}'s heart and there isn't a town far enough to hide in!",
+        "stance": "Wary",
+        "when": {
+          "voice": "Brash,Eccentric"
+        }
+      },
+      {
+        "id": "kin_ovp_09",
+        "text": "Don't think nobody noticed you making eyes at {subject}. Mind your manners.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Prickly,Blunt,Stoic"
+        }
+      },
+      {
+        "id": "kin_ovp_10",
+        "text": "Play games with {subject} and you'll answer to the whole family before sundown.",
+        "stance": "Accusing",
+        "when": {
+          "trust": "Low"
+        }
+      },
+      {
+        "id": "kin_ovp_11",
+        "text": "You've got a crooked reputation to outgrow before I relax around you and {subject}.",
+        "stance": "Wary",
+        "when": {
+          "trust": "Low"
+        }
+      },
+      {
+        "id": "kin_ovp_12",
+        "text": "{subject} talks brighter whenever you're nearby. Glad my kin picked somebody solid.",
+        "stance": "Reassuring",
+        "when": {
+          "trust": "High"
+        }
+      },
+      {
+        "id": "kin_ovp_13",
+        "text": "Took my measure of you on the road. You're good company for {subject}.",
+        "stance": "Reassuring",
+        "when": {
+          "trust": "High",
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "kin_ovp_14",
+        "text": "Word of advice: {subject} hates hollow flattery. Keep your promises plain and real.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Smooth,Fatalist"
+        }
+      },
+      {
+        "id": "kin_ovp_15",
+        "text": "Look after {subject} when fights get messy, and we'll stay on very friendly terms.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "kin_ovp_16",
+        "text": "My sensors register elevated hovering near {subject}. Ensure your conduct stays exemplary.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      }
+    ],
+    "romance.courting": [
+      {
+        "id": "rom_crt_01",
+        "text": "Saved the driest spot out of the wind for you. Figured you earned it.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rom_crt_02",
+        "text": "Not much for pretty speeches... just glad it's you walking this watch with me.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "rom_crt_03",
+        "text": "Keep catching my eye across the column like that and I might miss a rock.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "rom_crt_04",
+        "text": "Don't read too much into it - I just don't hate your company as much as everyone else's.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Prickly"
+        }
+      },
+      {
+        "id": "rom_crt_05",
+        "text": "Hard marches pass twice as quick whenever we end up paired on the flank.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Earnest,Warmhearted"
+        }
+      },
+      {
+        "id": "rom_crt_06",
+        "text": "Stick close to me next skirmish - want a front-row view of how well you move!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "rom_crt_07",
+        "text": "Funny thing... out in a place this bleak, talking with you makes the dark feel smaller.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Rattled,Fatalist"
+        }
+      },
+      {
+        "id": "rom_crt_08",
+        "text": "Even the dust settles gentler when your shadow falls next to mine.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Eccentric"
+        }
+      },
+      {
+        "id": "rom_crt_09",
+        "text": "Here, take half my water flask before the sun climbs higher.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rom_crt_10",
+        "text": "Let's take the next watch together if the schedule allows.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rom_crt_11",
+        "text": "Found an uncracked whetstone in the salvage and thought of you first. Take it.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Blunt,Prickly"
+        }
+      },
+      {
+        "id": "rom_crt_12",
+        "text": "Was hoping we'd draw the same patrol shift today. Don't let it go to your head.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,DryWit"
+        }
+      },
+      {
+        "id": "rom_crt_13",
+        "text": "Funny how ten dusty miles fly past when we're walking side by side.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Earnest,Smooth"
+        }
+      },
+      {
+        "id": "rom_crt_14",
+        "text": "Heart still jumps a little whenever you walk over after a skirmish.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Rattled,Earnest"
+        }
+      },
+      {
+        "id": "rom_crt_15",
+        "text": "Out of everyone in this rough country, your company's easily my favorite.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Smooth,Warmhearted"
+        }
+      },
+      {
+        "id": "rom_crt_16",
+        "text": "Checked the windward side of camp so your bedroll stays clear of drifting sand.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Guarded,Stoic"
+        }
+      },
+      {
+        "id": "rom_crt_17",
+        "text": "Suppose even a bleak wasteland owes two people one bright spark now and then.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Fatalist,Eccentric"
+        }
+      },
+      {
+        "id": "rom_crt_18",
+        "text": "Keep smiling like that on the march and I'll challenge every bandit between here and town!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Brash"
+        }
+      }
+    ],
+    "romance.partners": [
+      {
+        "id": "rom_prt_01",
+        "text": "Check in with me once the dust clears. Always count heads starting with yours.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rom_prt_02",
+        "text": "Cruel world out here, yet finding you in the middle of it beats every odd.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "rom_prt_03",
+        "text": "Your pack's balanced and your flank's mine. Nobody gets between us.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "rom_prt_04",
+        "text": "Look at us, surviving another stretch without losing our charm or each other.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "rom_prt_05",
+        "text": "World can burn down to salt flats long as you make it back to camp beside me.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Fatalist"
+        }
+      },
+      {
+        "id": "rom_prt_06",
+        "text": "Lean against my shoulder when we halt. You don't have to carry everything alone.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "rom_prt_07",
+        "text": "Best team on two legs out here - nobody fights sharper or looks finer!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Brash,Eccentric"
+        }
+      },
+      {
+        "id": "rom_prt_08",
+        "text": "Save a quiet minute for the two of us once the watch changes.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rom_prt_09",
+        "text": "Don't need long speeches between us. One look and I know you're alright.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "rom_prt_10",
+        "text": "Half the reason I fight this hard is making sure we both reach somewhere quiet one day.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "rom_prt_11",
+        "text": "You're stuck with me through dust storms and bad roads alike, so pace yourself.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Prickly,Smooth"
+        }
+      },
+      {
+        "id": "rom_prt_12",
+        "text": "Whenever the night watch drags cold, thinking of you makes the dark pass quicker.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "rom_prt_13",
+        "text": "Let me check that strap on your shoulder guard. Nobody hurts what's mine.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Guarded,Brash"
+        }
+      },
+      {
+        "id": "rom_prt_14",
+        "text": "Two lanterns burning side by side push the desert dark twice as far back.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "rom_prt_15",
+        "text": "Trade shifts with me if you're worn down. I've got enough energy for both of us!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Brash,Warmhearted"
+        }
+      },
+      {
+        "id": "rom_prt_16",
+        "text": "Out of all the gambles I've taken out here, choosing you paid off best.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Smooth,DryWit"
+        }
+      },
+      {
+        "id": "rom_prt_17",
+        "text": "Stay within sight when terrain breaks up. Easier keeping my focus when I see you.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "Guarded,Rattled,Stoic"
+        }
+      },
+      {
+        "id": "rom_prt_18",
+        "text": "Good fighting beside the one person who knows every corner of my heart.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Earnest,Warmhearted"
+        }
+      }
+    ],
+    "romance.spouses": [
+      {
+        "id": "rom_sps_01",
+        "text": "Every storm we weather together just proves we picked right.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rom_sps_02",
+        "text": "My vow holds in dust, iron, or quiet shelter. Always yours out here.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "rom_sps_03",
+        "text": "Still the best decision I ever made in a wasteland full of terrible ones.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "rom_sps_04",
+        "text": "Side by side, same as the day we bound our lives. Keep close.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "rom_sps_05",
+        "text": "Seeing you safe at the end of a march is all the fortune I'll ever ask.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "rom_sps_06",
+        "text": "Don't dare take a reckless swing without me beside you - we're a matched pair!",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Brash,Eccentric"
+        }
+      },
+      {
+        "id": "rom_sps_07",
+        "text": "Long after the fighting's done, you're still the person I want sitting across the fire.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "rom_sps_08",
+        "text": "Married out in the grit means sharing water, sharing burdens, and never backing down alone.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Blunt,Earnest"
+        }
+      },
+      {
+        "id": "rom_sps_09",
+        "text": "Still catch myself grinning like a fool when you outsmart trouble like that.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Smooth,Brash"
+        }
+      },
+      {
+        "id": "rom_sps_10",
+        "text": "Quit pretending you aren't tired. Rest your head a minute while the trail's quiet.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Prickly"
+        }
+      },
+      {
+        "id": "rom_sps_11",
+        "text": "Checked our packs twice. Married habit: guarding both our lives at once.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Guarded,Stoic"
+        }
+      },
+      {
+        "id": "rom_sps_12",
+        "text": "Even under bleak skies, walking bound to you makes survival mean something.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Fatalist,Rattled"
+        }
+      },
+      {
+        "id": "rom_sps_13",
+        "text": "Two halves of one compass, spinning true no matter how fierce the sand blows.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Eccentric"
+        }
+      },
+      {
+        "id": "rom_sps_14",
+        "text": "Nobody else gets to scold your reckless charges - that privilege is strictly mine!",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Brash,DryWit"
+        }
+      },
+      {
+        "id": "rom_sps_15",
+        "text": "Your steady hand in mine got us through worse seasons than this one.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Earnest,Warmhearted"
+        }
+      },
+      {
+        "id": "rom_sps_16",
+        "text": "Home isn't walls or deeds out here. It's wherever the two of us drop our packs.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Smooth,Blunt,Stoic"
+        }
+      },
+      {
+        "id": "rom_sps_17",
+        "text": "Promise you'll call out before pushing deep into a melee. My heart's riding with you.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "Rattled,Earnest,Guarded"
+        }
+      },
+      {
+        "id": "rom_sps_18",
+        "text": "Look at us, turning wasteland survival into a lifelong partnership.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Smooth,DryWit,Brash"
+        }
+      }
+    ],
+    "romance.ex_amicable": [
+      {
+        "id": "rom_exa_01",
+        "text": "Glad we parted ways cleanly enough to still trust each other on the road.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rom_exa_02",
+        "text": "Didn't work out between us, yet I'll always trust you in a tight spot.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rom_exa_03",
+        "text": "Better comrades than sweethearts, turns out. No hard feelings.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "rom_exa_04",
+        "text": "Past is settled. Good having a steady hand like yours in the squad.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "rom_exa_05",
+        "text": "Still wish good things for you out here, truly. Stay safe on that wing.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "rom_exa_06",
+        "text": "We closed that chapter without blood on the sand. Rare enough out here.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Fatalist,Brash,Eccentric"
+        }
+      },
+      {
+        "id": "rom_exa_07",
+        "text": "Funny how much easier we get along now that neither of us is trying to play romance.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Smooth,Brash"
+        }
+      },
+      {
+        "id": "rom_exa_08",
+        "text": "What we had taught me plenty, and keeping your friendship afterward means even more.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "rom_exa_09",
+        "text": "Clean history, zero grudges. I'll back your call in a fight anytime.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "rom_exa_10",
+        "text": "At least I already know every tell when you're hiding fatigue on a march.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Guarded,DryWit"
+        }
+      },
+      {
+        "id": "rom_exa_11",
+        "text": "Was worried things might turn awkward between us, so I'm relieved we stayed solid allies.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Rattled,Earnest"
+        }
+      },
+      {
+        "id": "rom_exa_12",
+        "text": "Not every flame needs to burn forever to leave good warmth behind.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "rom_exa_13",
+        "text": "We make ten times better trail partners than we ever did a couple, admit it.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Brash,DryWit"
+        }
+      },
+      {
+        "id": "rom_exa_14",
+        "text": "Still glad you're safe whenever the dust clears. Some care doesn't vanish.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Smooth"
+        }
+      },
+      {
+        "id": "rom_exa_15",
+        "text": "No drama, no sour looks, just two people who know each other well holding the line.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Blunt,Stoic"
+        }
+      },
+      {
+        "id": "rom_exa_16",
+        "text": "Out in a world full of ugly endings, parting as friends feels like a small victory.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Fatalist,Smooth,Earnest"
+        }
+      },
+      {
+        "id": "rom_exa_17",
+        "text": "You still drop your left guard when tired, by the way. Old observation.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Guarded,Prickly"
+        }
+      },
+      {
+        "id": "rom_exa_18",
+        "text": "Peace between old flames keeps the whole camp calmer.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Eccentric,Warmhearted"
+        }
+      }
+    ],
+    "romance.ex_bitter": [
+      {
+        "id": "rom_exb_01",
+        "text": "Keep it strictly about the march. Nothing personal left to discuss between us.",
+        "stance": "Wary",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rom_exb_02",
+        "text": "Hold your post and I'll hold mine. Six paces between us suits me fine.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false
+        }
+      },
+      {
+        "id": "rom_exb_03",
+        "text": "Save the charm for somebody who hasn't already seen how that story ends.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "rom_exb_04",
+        "text": "Eyes on the horizon, not on me. We're squadmates now, nothing more.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Blunt,Brash"
+        }
+      },
+      {
+        "id": "rom_exb_05",
+        "text": "I'll guard your blind side because the squad needs it. Leave the rest buried.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Guarded,Fatalist"
+        }
+      },
+      {
+        "id": "rom_exb_06",
+        "text": "Still stings too much pretending everything's easy. Let's just focus on the road.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Earnest,Rattled,Eccentric"
+        }
+      },
+      {
+        "id": "rom_exb_07",
+        "text": "Don't ask how I'm holding up. Save concern for someone who still buys it.",
+        "stance": "Accusing",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "rom_exb_08",
+        "text": "We share orders and a campfire when required. Everything else ended for good.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Blunt,Fatalist"
+        }
+      },
+      {
+        "id": "rom_exb_09",
+        "text": "Remarkable how two people can survive bandits together and still wreck everything else.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "voice": "DryWit,Fatalist"
+        }
+      },
+      {
+        "id": "rom_exb_10",
+        "text": "Take the far side of the watch circle. Hearing your voice grates enough already.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Brash"
+        }
+      },
+      {
+        "id": "rom_exb_11",
+        "text": "I won't let an enemy cut you down, just don't mistake duty for forgiveness.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "Stoic,Guarded,Earnest"
+        }
+      },
+      {
+        "id": "rom_exb_12",
+        "text": "Spare us both the nostalgia. That bridge burned down to ash.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "Smooth,DryWit,Blunt"
+        }
+      },
+      {
+        "id": "rom_exb_13",
+        "text": "Every time we end up on the same detail, the air turns heavy. Let's just work.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "voice": "Rattled,Warmhearted"
+        }
+      },
+      {
+        "id": "rom_exb_14",
+        "text": "Cracked glass doesn't pour clean water twice. Keep to your own side.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "Eccentric"
+        }
+      },
+      {
+        "id": "rom_exb_15",
+        "text": "Pass the supplies, report the scouts, and skip the small talk.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Blunt,Stoic,Guarded"
+        }
+      },
+      {
+        "id": "rom_exb_16",
+        "text": "Learned the hard way where your promises land when things get rough.",
+        "stance": "Accusing",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Fatalist,Earnest"
+        }
+      },
+      {
+        "id": "rom_exb_17",
+        "text": "Don't hover near me at camp. Plenty of other people to talk to.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "voice": "Brash,Rattled,Smooth"
+        }
+      },
+      {
+        "id": "rom_exb_18",
+        "text": "Keeping things strictly professional is the last courtesy left between us.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "Smooth,Stoic,DryWit"
+        }
+      }
+    ],
+    "bond.close_friend": [
+      {
+        "id": "bnd_cf_01",
+        "text": "Long leagues go smoother with an old friend keeping pace beside me.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bnd_cf_02",
+        "text": "Don't even need hand signals anymore. You read my move before I step.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bnd_cf_03",
+        "text": "Whatever waits over the next ridge, I'm glad you're the one beside me.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest,Smooth"
+        }
+      },
+      {
+        "id": "bnd_cf_04",
+        "text": "Still haven't gotten rid of me yet. Guess you're stuck with good company.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Brash,Eccentric"
+        }
+      },
+      {
+        "id": "bnd_cf_05",
+        "text": "Few people out here earn real trust. Yours was settled a long stretch back.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "bnd_cf_06",
+        "text": "Most crowds grate on my nerves. You're one of the rare exceptions.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Prickly,Fatalist,Rattled"
+        }
+      },
+      {
+        "id": "bnd_cf_07",
+        "text": "Through ambushes, bad weather, and lean marches, you've never once let me down.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest,Stoic"
+        }
+      },
+      {
+        "id": "bnd_cf_08",
+        "text": "If the whole wasteland turned against us tomorrow, I'd still stand easy beside you.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash,Stoic,Blunt"
+        }
+      },
+      {
+        "id": "bnd_cf_09",
+        "text": "You know all my worst habits and somehow still choose to walk next to me.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Smooth,Prickly"
+        }
+      },
+      {
+        "id": "bnd_cf_10",
+        "text": "Trust this deep takes hard miles to forge. Wouldn't trade it for a chest of cats.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Guarded,Stoic,Earnest"
+        }
+      },
+      {
+        "id": "bnd_cf_11",
+        "text": "Honestly don't think I'd have made it half this far without your backing.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Warmhearted,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_cf_12",
+        "text": "Two old stones tumbled smooth in the same rough riverbed.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Eccentric"
+        }
+      },
+      {
+        "id": "bnd_cf_13",
+        "text": "Say one word if you're in a bind and I'm dropping everything to back you.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Blunt,Brash,Prickly"
+        }
+      },
+      {
+        "id": "bnd_cf_14",
+        "text": "We've pulled each other out of enough scrapes to stop keeping count.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Smooth,Warmhearted"
+        }
+      },
+      {
+        "id": "bnd_cf_15",
+        "text": "Rare luxury out here, speaking freely without weighing every syllable first.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Guarded,Smooth,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_cf_16",
+        "text": "Best friend a wanderer could ask for under this mean sky.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Earnest,Warmhearted,Brash"
+        }
+      },
+      {
+        "id": "bnd_cf_17",
+        "text": "Don't go getting reckless on me. Good friends aren't replaceable.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Prickly,Rattled,Stoic"
+        }
+      },
+      {
+        "id": "bnd_cf_18",
+        "text": "Whatever road comes after this one, count me in beside you.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Blunt,Earnest,Eccentric"
+        }
+      }
+    ],
+    "bond.trusted_comrade": [
+      {
+        "id": "bnd_tc_01",
+        "text": "No need for sentiment. Your guard holds firm when steel comes out, and that's enough.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bnd_tc_02",
+        "text": "Solid discipline on that flank. I know my blind side's covered with you there.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bnd_tc_03",
+        "text": "We don't have to swap life stories to run a clean formation together.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Guarded,Prickly"
+        }
+      },
+      {
+        "id": "bnd_tc_04",
+        "text": "Reliable work as ever. Competence is rarer than cats in this wasteland.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Smooth,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_tc_05",
+        "text": "You always pull your full share on the march. Everyone notices solid backing.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "bnd_tc_06",
+        "text": "Strictly business between us, sure, and business runs sharp when you're on watch.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Brash,Rattled,Eccentric"
+        }
+      },
+      {
+        "id": "bnd_tc_07",
+        "text": "Never have to double-check a sector once you've cleared it. That's rare.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Guarded,Stoic,Blunt"
+        }
+      },
+      {
+        "id": "bnd_tc_08",
+        "text": "We keep things straightforward, and when blades come out your timing's rock solid.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Prickly,Blunt"
+        }
+      },
+      {
+        "id": "bnd_tc_09",
+        "text": "Not here to trade heart-to-hearts, yet I'd pick you for a hard detail every time.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Prickly,DryWit,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_tc_10",
+        "text": "Professional, steady, and zero panic under fire. Pleasure working alongside you.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Smooth,DryWit"
+        }
+      },
+      {
+        "id": "bnd_tc_11",
+        "text": "Knowing somebody dependable holds the other side lets me focus wholly on mine.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Earnest,Warmhearted"
+        }
+      },
+      {
+        "id": "bnd_tc_12",
+        "text": "Action proves trust out here, not idle chatter, and your record's spotless.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Blunt,Stoic,Guarded"
+        }
+      },
+      {
+        "id": "bnd_tc_13",
+        "text": "You pull heavy weight without making a show of it. Earned my respect clean.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash,Earnest"
+        }
+      },
+      {
+        "id": "bnd_tc_14",
+        "text": "Two cogs turning without friction don't need small talk to hold the wheel together.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Eccentric"
+        }
+      },
+      {
+        "id": "bnd_tc_15",
+        "text": "Out in country where promises break daily, your word actually holds.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Fatalist,Guarded"
+        }
+      },
+      {
+        "id": "bnd_tc_16",
+        "text": "Clear signals, steady nerve. Exactly what a survival crew needs.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Smooth"
+        }
+      },
+      {
+        "id": "bnd_tc_17",
+        "text": "Even without being close friends, I trust your judgment when trouble hits.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Rattled,DryWit"
+        }
+      },
+      {
+        "id": "bnd_tc_18",
+        "text": "Stand firm like you always do and this stretch won't give us trouble.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Brash,Prickly,Eccentric"
+        }
+      }
+    ],
+    "bond.friendly_rival": [
+      {
+        "id": "bnd_fr_01",
+        "text": "That puts me one ahead on the tally! Try keeping pace next skirmish!",
+        "stance": "Bragging"
+      },
+      {
+        "id": "bnd_fr_02",
+        "text": "Decent form back there. Still second best in this column, mind you.",
+        "stance": "Neutral"
+      },
+      {
+        "id": "bnd_fr_03",
+        "text": "Don't slack off now, I hate winning a contest when you make it easy.",
+        "stance": "Bragging",
+        "when": {
+          "voice": "Brash,DryWit,Smooth"
+        }
+      },
+      {
+        "id": "bnd_fr_04",
+        "text": "Clean strike earlier. Keeps my own edge sharp having somebody worth beating.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "bnd_fr_05",
+        "text": "Neck and neck again! Loser takes first watch at the next camp!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest,Eccentric"
+        }
+      },
+      {
+        "id": "bnd_fr_06",
+        "text": "Admit it, my timing beat yours by half a blink. Next round settles it.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Prickly,Fatalist,Rattled"
+        }
+      },
+      {
+        "id": "bnd_fr_07",
+        "text": "Saw that clean takedown earlier - don't think I'm letting you hold the lead for long!",
+        "stance": "Bragging",
+        "when": {
+          "voice": "Brash,Earnest"
+        }
+      },
+      {
+        "id": "bnd_fr_08",
+        "text": "Tied score after today's march. Next skirmish breaks the tie, fair and square.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,DryWit"
+        }
+      },
+      {
+        "id": "bnd_fr_09",
+        "text": "Hate admitting when you pull off a slick move, so take the compliment fast.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Prickly,Smooth"
+        }
+      },
+      {
+        "id": "bnd_fr_10",
+        "text": "Nothing keeps road boredom away like trying to outpace you every afternoon.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "DryWit,Warmhearted,Smooth"
+        }
+      },
+      {
+        "id": "bnd_fr_11",
+        "text": "You push my limits and I push yours. Whole squad gets stronger off our wager.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Earnest,Stoic,Warmhearted"
+        }
+      },
+      {
+        "id": "bnd_fr_12",
+        "text": "Two blades whetting each other strike twice the sparks.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_fr_13",
+        "text": "Checked your form back there looking for a flaw. Annoyingly solid.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Guarded,Prickly,DryWit"
+        }
+      },
+      {
+        "id": "bnd_fr_14",
+        "text": "Bet you five cats I spot the next patrol dust cloud before you do!",
+        "stance": "Bragging",
+        "when": {
+          "voice": "Brash,Smooth,Eccentric"
+        }
+      },
+      {
+        "id": "bnd_fr_15",
+        "text": "Thought you had me beat on stamina today until that last climb. Close one.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Blunt,Earnest"
+        }
+      },
+      {
+        "id": "bnd_fr_16",
+        "text": "Stay in top shape, alright? Beating you doesn't count unless you're at your best.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Prickly,Brash,Stoic"
+        }
+      },
+      {
+        "id": "bnd_fr_17",
+        "text": "Even when you edge ahead by one point, watching good skill at work is a treat.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Smooth,Warmhearted"
+        }
+      },
+      {
+        "id": "bnd_fr_18",
+        "text": "If the wasteland doesn't finish us, our little competition might last till we're grey.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Fatalist,DryWit"
+        }
+      }
+    ],
+    "bond.bitter_rival": [
+      {
+        "id": "bnd_br_01",
+        "text": "Can't stand your attitude, won't fault your steel. Just stay out of my swing arc.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bnd_br_02",
+        "text": "Don't mistake battlefield respect for friendship. Keep your distance off watch.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "bnd_br_03",
+        "text": "I'll outfight you on every ridge until you wipe that smug look off.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Prickly,Blunt,Brash"
+        }
+      },
+      {
+        "id": "bnd_br_04",
+        "text": "You handle a weapon well enough. Everything else between us stays strictly cold.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Guarded,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_br_05",
+        "text": "A pity someone so irritating happens to be competent in a fight.",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "DryWit,Smooth,Eccentric"
+        }
+      },
+      {
+        "id": "bnd_br_06",
+        "text": "I respect what you bring to a fight, even if we'll never see eye to eye.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "bnd_br_07",
+        "text": "Your personality sets my teeth on edge, yet I won't deny your blade work delivers.",
+        "stance": "Grumbling",
+        "when": {
+          "robot": false,
+          "voice": "Prickly,Blunt,Brash"
+        }
+      },
+      {
+        "id": "bnd_br_08",
+        "text": "I'm matching every mark you set out here just so I never hear you gloat.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Brash,Prickly,DryWit"
+        }
+      },
+      {
+        "id": "bnd_br_09",
+        "text": "We don't like each other, fine. Long as you pull expert weight in battle, we coexist.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "bnd_br_10",
+        "text": "Grudging credit where it's due: your tactical read back there was sharp.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Smooth,Guarded,Stoic"
+        }
+      },
+      {
+        "id": "bnd_br_11",
+        "text": "Don't expect warm chatter off duty. Outdoing you on the field is plenty interaction.",
+        "stance": "Wary",
+        "when": {
+          "voice": "DryWit,Fatalist,Prickly"
+        }
+      },
+      {
+        "id": "bnd_br_12",
+        "text": "Wish somebody less abrasive carried half your competence. Fate's sense of humor.",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "Fatalist,DryWit,Warmhearted"
+        }
+      },
+      {
+        "id": "bnd_br_13",
+        "text": "Two sharp stones grinding cold sparks - neither yields, neither dulls.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Eccentric"
+        }
+      },
+      {
+        "id": "bnd_br_14",
+        "text": "I'll back your maneuvers because they work, not because I'm fond of you.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Earnest,Stoic,Blunt"
+        }
+      },
+      {
+        "id": "bnd_br_15",
+        "text": "Stop smirking my way. Next fight proves whose discipline holds longer.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Prickly,Brash,Earnest"
+        }
+      },
+      {
+        "id": "bnd_br_16",
+        "text": "Intimidating how sharp you fight, even when we can barely stand talking.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Rattled,Warmhearted"
+        }
+      },
+      {
+        "id": "bnd_br_17",
+        "text": "Keep your pride and I'll keep mine. Just don't drop your standard when steel clashes.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Guarded,Smooth"
+        }
+      },
+      {
+        "id": "bnd_br_18",
+        "text": "Cold respect's all we'll ever share, and out here cold respect works well enough.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Blunt,Fatalist,Stoic"
+        }
+      }
+    ],
+    "bond.bitter_enemy": [
+      {
+        "id": "bnd_be_01",
+        "text": "Don't talk to me unless the line's under attack. We're not friends.",
+        "stance": "Accusing"
+      },
+      {
+        "id": "bnd_be_02",
+        "text": "Keep six paces clear of my pack and my back. I haven't forgotten a thing.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bnd_be_03",
+        "text": "Only banner discipline keeps my steel sheathed around you. Step off.",
+        "stance": "Accusing",
+        "when": {
+          "voice": "Prickly,Blunt,Brash"
+        }
+      },
+      {
+        "id": "bnd_be_04",
+        "text": "Save your voice. Shared orders don't erase bad blood.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Stoic,Guarded,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_be_05",
+        "text": "Spare me the pleasantries. We both know exactly what your word is worth.",
+        "stance": "Accusing",
+        "when": {
+          "voice": "DryWit,Smooth,Eccentric"
+        }
+      },
+      {
+        "id": "bnd_be_06",
+        "text": "Stay on your side of the camp. Trust broken that deep doesn't mend on talk.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "bnd_be_07",
+        "text": "Don't ever turn your back assuming we're square. Squad rules are all keeping peace.",
+        "stance": "Accusing",
+        "when": {
+          "voice": "Prickly,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "bnd_be_08",
+        "text": "Speak to me only if raiders are pouring over the ridge. Nothing else.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Stoic,Blunt,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_be_09",
+        "text": "Takes impressive nerve walking near me after everything you pulled.",
+        "stance": "Accusing",
+        "when": {
+          "voice": "DryWit,Smooth,Brash"
+        }
+      },
+      {
+        "id": "bnd_be_10",
+        "text": "I remember every slight, and zero miles of shared dust wash that ledger out.",
+        "stance": "Accusing",
+        "when": {
+          "voice": "Guarded,Fatalist,Prickly"
+        }
+      },
+      {
+        "id": "bnd_be_11",
+        "text": "Even looking your way turns my stomach cold. Stay well clear of me.",
+        "stance": "Wary",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "bnd_be_12",
+        "text": "Poisoned well water never turns sweet again. Walk your own edge of the trail.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_be_13",
+        "text": "One wrong move toward me or mine and discipline won't save you.",
+        "stance": "Accusing",
+        "when": {
+          "voice": "Brash,Blunt,Prickly"
+        }
+      },
+      {
+        "id": "bnd_be_14",
+        "text": "I don't forgive rot just because it wears the same squad colors.",
+        "stance": "Accusing",
+        "when": {
+          "voice": "Earnest,Stoic"
+        }
+      },
+      {
+        "id": "bnd_be_15",
+        "text": "Keep your hands where I can see them whenever you pass my post.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Guarded,Rattled"
+        }
+      },
+      {
+        "id": "bnd_be_16",
+        "text": "Don't waste fake civility on me. Mutual hatred's at least honest.",
+        "stance": "Accusing",
+        "when": {
+          "voice": "Smooth,DryWit"
+        }
+      },
+      {
+        "id": "bnd_be_17",
+        "text": "My threat registry marks you permanently hostile despite current faction alignment.",
+        "stance": "Wary",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "bnd_be_18",
+        "text": "End of the march can't come fast enough if it puts walls between us.",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "Fatalist,Rattled,Warmhearted"
+        }
+      }
+    ],
+    "bond.friend": [
+      {
+        "id": "bnd_frd_01",
+        "text": "Easy miles whenever we end up walking the same stretch of trail.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bnd_frd_02",
+        "text": "Glad you signed on with this crew. Good company's scarce out here.",
+        "stance": "Reassuring"
+      },
+      {
+        "id": "bnd_frd_03",
+        "text": "Saved a spot out of the wind for you at the halt.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest,Smooth"
+        }
+      },
+      {
+        "id": "bnd_frd_04",
+        "text": "You complain at all the right moments. Makes a long march entertaining.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Smooth,Eccentric"
+        }
+      },
+      {
+        "id": "bnd_frd_05",
+        "text": "Good having a friend nearby who doesn't panic when dust clouds kick up.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "bnd_frd_06",
+        "text": "Alright, I'll admit it - trails drag half as long when you're around.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Prickly,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_frd_07",
+        "text": "Stick with me on the next push! Always a better scrap with a friend beside me!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "bnd_frd_08",
+        "text": "Talking with you takes the edge off whenever these ruins look creepy.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled"
+        }
+      },
+      {
+        "id": "bnd_frd_09",
+        "text": "Let me know if your pack's sitting heavy. Happy to split the spare gear.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "bnd_frd_10",
+        "text": "Solid stride, decent sense of humor. Rare combination in the sand.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Stoic,Smooth"
+        }
+      },
+      {
+        "id": "bnd_frd_11",
+        "text": "You watch the left ridge, I'll take right. Easy rhythm between friends.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Blunt,Guarded"
+        }
+      },
+      {
+        "id": "bnd_frd_12",
+        "text": "Friendly footsteps turn even salt flats into passable company.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_frd_13",
+        "text": "Caught how quickly you backed me up earlier. Appreciate a real friend.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Earnest,Brash,Warmhearted"
+        }
+      },
+      {
+        "id": "bnd_frd_14",
+        "text": "Most drifters grate on a long march; you're still alright in my book.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Prickly,Blunt"
+        }
+      },
+      {
+        "id": "bnd_frd_15",
+        "text": "Swap trail stories with me when we camp. Beats staring at gravel.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Smooth,DryWit,Brash"
+        }
+      },
+      {
+        "id": "bnd_frd_16",
+        "text": "Easier staying steady on ugly ground when a friend's walking the same pace.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Rattled,Guarded,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_frd_17",
+        "text": "Count on me if your gear jams or trouble jumps out ahead.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Stoic,Blunt,Earnest"
+        }
+      },
+      {
+        "id": "bnd_frd_18",
+        "text": "Good luck finding friendlier company anywhere across three regions!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash,Eccentric,Warmhearted"
+        }
+      }
+    ],
+    "bond.disliked": [
+      {
+        "id": "bnd_dsl_01",
+        "text": "Keep it brief if you need something. Not in the mood for your company.",
+        "stance": "Grumbling"
+      },
+      {
+        "id": "bnd_dsl_02",
+        "text": "Plenty of space along this trail without walking right beside me.",
+        "stance": "Wary"
+      },
+      {
+        "id": "bnd_dsl_03",
+        "text": "Every habit of yours seems designed specifically to test patience.",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "DryWit,Smooth,Prickly"
+        }
+      },
+      {
+        "id": "bnd_dsl_04",
+        "text": "Stick to your tasks and I'll stick to mine. Less talking works better.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "bnd_dsl_05",
+        "text": "Tried finding common ground with you, and frankly I'm tired of trying.",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "bnd_dsl_06",
+        "text": "Give me room at the halt. Dust's irritating enough on its own today.",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "Prickly,Brash,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_dsl_07",
+        "text": "Something about your attitude always puts me on edge. Keep your distance.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Rattled,Guarded"
+        }
+      },
+      {
+        "id": "bnd_dsl_08",
+        "text": "Wrong notes scraping together every time we cross paths.",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "Eccentric"
+        }
+      },
+      {
+        "id": "bnd_dsl_09",
+        "text": "Report what matters for the march and save the commentary.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Blunt,Stoic"
+        }
+      },
+      {
+        "id": "bnd_dsl_10",
+        "text": "Do us both a favor and take the opposite end of camp at the halt.",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "DryWit,Prickly,Brash"
+        }
+      },
+      {
+        "id": "bnd_dsl_11",
+        "text": "We're under the same banner, not friends. Remember the difference.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Guarded,Smooth,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_dsl_12",
+        "text": "Hard enough marching through heat and grit without listening to you grate on.",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "Brash,Fatalist"
+        }
+      },
+      {
+        "id": "bnd_dsl_13",
+        "text": "Let's keep exchanges to single sentences until one of us improves.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Smooth,DryWit"
+        }
+      },
+      {
+        "id": "bnd_dsl_14",
+        "text": "I'll do my share alongside you, just don't expect warm smiles about it.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Earnest,Warmhearted,Stoic"
+        }
+      },
+      {
+        "id": "bnd_dsl_15",
+        "text": "Don't lean over my gear. Touch your own pack.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Prickly,Guarded,Blunt"
+        }
+      },
+      {
+        "id": "bnd_dsl_16",
+        "text": "Some people click on a trail and some rub like gravel in a boot.",
+        "stance": "Grumbling",
+        "when": {
+          "listenerRobot": false,
+          "voice": "Fatalist,DryWit,Eccentric"
+        }
+      },
+      {
+        "id": "bnd_dsl_17",
+        "text": "Just pass the watch handover and move along.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Blunt,Rattled,Stoic"
+        }
+      },
+      {
+        "id": "bnd_dsl_18",
+        "text": "Patience runs thin whenever you start talking. Keep moving.",
+        "stance": "Grumbling",
+        "when": {
+          "voice": "Brash,Prickly,Smooth"
+        }
+      }
+    ],
+    "memory.fallen_kin": [
+      {
+        "id": "mem_fkin_01",
+        "text": "Still catch myself turning to say something to {dead} before remembering.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "mem_fkin_02",
+        "text": "{dead} was family. Some absences stay heavy no matter how many miles pass.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "mem_fkin_03",
+        "text": "Kept {dead}'s old trail habit of checking the horizon twice before dusk.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Stoic,Guarded,Smooth"
+        }
+      },
+      {
+        "id": "mem_fkin_04",
+        "text": "Half the grit keeping me upright comes from refusing to let {dead}'s memory down.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Brash,Earnest,Prickly"
+        }
+      },
+      {
+        "id": "mem_fkin_05",
+        "text": "{dead} always had a dry remark ready for ugly stretches like this. Miss hearing it.",
+        "stance": "Somber",
+        "when": {
+          "voice": "DryWit,Smooth"
+        }
+      },
+      {
+        "id": "mem_fkin_06",
+        "text": "Losing kin carves a quiet hollow nothing out here ever quite fills. Rest easy, {dead}.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Fatalist,Warmhearted"
+        }
+      },
+      {
+        "id": "mem_fkin_07",
+        "text": "My memory archives retain every lesson and word {dead} shared with me.",
+        "stance": "Somber",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_fkin_08",
+        "text": "Don't talk lightly about loss around me. Burying {dead} cost enough.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Prickly,Blunt"
+        }
+      },
+      {
+        "id": "mem_fkin_09",
+        "text": "Whenever wind whistles low at camp, my thoughts drift back to {dead}.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Eccentric,Rattled"
+        }
+      },
+      {
+        "id": "mem_fkin_10",
+        "text": "Appreciate you walking steady beside me, {listener}. Reminds me of how {dead} stood.",
+        "stance": "Somber",
+        "when": {
+          "warmth": "High"
+        }
+      },
+      {
+        "id": "mem_fkin_11",
+        "text": "{dead} taught me not to fold when the world turns cruel. Holding to that.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Stoic,Earnest,Blunt"
+        }
+      },
+      {
+        "id": "mem_fkin_12",
+        "text": "Hardest moments aren't the ambushes, they're quiet halts where {dead} ought to be.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Warmhearted,Rattled,Fatalist"
+        }
+      },
+      {
+        "id": "mem_fkin_13",
+        "text": "Every clean victory we pull off out here feels like paying respect to {dead}.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Brash,Earnest"
+        }
+      },
+      {
+        "id": "mem_fkin_14",
+        "text": "Used to argue with {dead} over little things. Funny what you'd give for one more argument.",
+        "stance": "Somber",
+        "when": {
+          "voice": "DryWit,Prickly,Smooth"
+        }
+      },
+      {
+        "id": "mem_fkin_15",
+        "text": "Family bonds don't snap just because the sand claimed {dead}.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Guarded,Stoic,Eccentric"
+        }
+      },
+      {
+        "id": "mem_fkin_16",
+        "text": "Still carry a small keepsake of {dead}'s tucked safe inside my pack.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Warmhearted,Rattled,Smooth"
+        }
+      },
+      {
+        "id": "mem_fkin_17",
+        "text": "{dead} stood by me when nobody else cared. Won't let time blur that.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Guarded,Prickly,Fatalist"
+        }
+      },
+      {
+        "id": "mem_fkin_18",
+        "text": "Two footprints where four ought to march. Walking the rest for {dead} too.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Eccentric,Fatalist"
+        }
+      },
+      {
+        "id": "mem_fkin_19",
+        "text": "Survived things I shouldn't have, while {dead} didn't. Makes you guard what's left.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Guarded,Rattled,Stoic"
+        }
+      },
+      {
+        "id": "mem_fkin_20",
+        "text": "{dead} would tell us to quit staring at the ground and check our gear.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Blunt,DryWit,Brash"
+        }
+      },
+      {
+        "id": "mem_fkin_21",
+        "text": "Thank you for listening when I mention {dead}, {listener}. Means more than I say.",
+        "stance": "Somber",
+        "when": {
+          "warmth": "High",
+          "voice": "Stoic,Guarded,Prickly"
+        }
+      },
+      {
+        "id": "mem_fkin_22",
+        "text": "Even an iron chassis feels the missing weight where {dead} once walked.",
+        "stance": "Somber",
+        "when": {
+          "robot": true,
+          "voice": "Stoic,Fatalist,Eccentric"
+        }
+      },
+      {
+        "id": "mem_fkin_23",
+        "text": "Hoping wherever {dead} went has quieter skies than this borderland.",
+        "stance": "Somber",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Earnest,Smooth"
+        }
+      },
+      {
+        "id": "mem_fkin_24",
+        "text": "Every mile further we endure proves {dead}'s faith in me wasn't wasted.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Earnest,Brash,Stoic"
+        }
+      }
+    ],
+    "memory.parted_ways": [
+      {
+        "id": "mem_part_01",
+        "text": "Wonder which town {dead} ended up drifting into after parting ways with us.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "NotLow"
+        }
+      },
+      {
+        "id": "mem_part_02",
+        "text": "Camp's felt a head smaller since {dead} packed up and took another road.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Warmhearted,Earnest"
+        }
+      },
+      {
+        "id": "mem_part_03",
+        "text": "Half expect to spot {dead} haggling at the next trade counter we walk past.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Smooth,Brash"
+        }
+      },
+      {
+        "id": "mem_part_04",
+        "text": "Hope the trails treated {dead} decently after leaving our banner.",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Warmhearted,Earnest,Rattled"
+        }
+      },
+      {
+        "id": "mem_part_05",
+        "text": "People join up and people move on. Still, {dead} pulled solid weight while here.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Guarded"
+        }
+      },
+      {
+        "id": "mem_part_06",
+        "text": "Remember that habit {dead} had on long marches? Funny what sticks with you.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "DryWit,Warmhearted,Eccentric"
+        }
+      },
+      {
+        "id": "mem_part_07",
+        "text": "Can't say I miss the extra friction, yet camp's quieter since {dead} left.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low",
+          "voice": "Prickly,Blunt,DryWit"
+        }
+      },
+      {
+        "id": "mem_part_08",
+        "text": "{dead} chose a separate trail. Better a clean parting than sour loyalty.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Guarded,Fatalist"
+        }
+      },
+      {
+        "id": "mem_part_09",
+        "text": "Still catch myself counting one extra ration before remembering {dead} moved on.",
+        "stance": "Neutral",
+        "when": {
+          "robot": false,
+          "voice": "Warmhearted,Rattled,Earnest"
+        }
+      },
+      {
+        "id": "mem_part_10",
+        "text": "My roster log marks {dead} departed, though our shared patrols remain on file.",
+        "stance": "Neutral",
+        "when": {
+          "robot": true
+        }
+      },
+      {
+        "id": "mem_part_11",
+        "text": "Bet {dead}'s out there right now telling exaggerated stories about our crew!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash,DryWit,Smooth"
+        }
+      },
+      {
+        "id": "mem_part_12",
+        "text": "Roads braid and unbraid out here. Maybe our tracks cross {dead}'s again someday.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Eccentric,Fatalist,Smooth"
+        }
+      },
+      {
+        "id": "mem_part_13",
+        "text": "Hope {dead} kept the guard lessons sharp out there alone.",
+        "stance": "Wary",
+        "when": {
+          "voice": "Guarded,Stoic,Prickly"
+        }
+      },
+      {
+        "id": "mem_part_14",
+        "text": "Hard watching familiar faces drift away, even when {dead} walked off alive.",
+        "stance": "Somber",
+        "when": {
+          "voice": "Rattled,Warmhearted,Fatalist"
+        }
+      },
+      {
+        "id": "mem_part_15",
+        "text": "{dead} moved on, we stayed. Simple enough - hope fortune favors both sides.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Blunt,Earnest"
+        }
+      },
+      {
+        "id": "mem_part_16",
+        "text": "At least {dead} walked out on two legs instead of being carried. Rare mercy here.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Fatalist,DryWit,Guarded"
+        }
+      },
+      {
+        "id": "mem_part_17",
+        "text": "Marching order shifted a little after {dead} left, though we adjusted quick.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Stoic,Blunt,Smooth"
+        }
+      },
+      {
+        "id": "mem_part_18",
+        "text": "Hmph. {dead} never listened much anyway, hope stubbornness keeps 'em alive out there.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Prickly,Brash"
+        }
+      },
+      {
+        "id": "mem_part_19",
+        "text": "Good knowing {dead}'s still out under the same sky somewhere, making a living.",
+        "stance": "Reassuring",
+        "when": {
+          "warmth": "High",
+          "voice": "Warmhearted,Earnest,Smooth"
+        }
+      },
+      {
+        "id": "mem_part_20",
+        "text": "Quiet toast of water to {dead}, wherever that stray trail led.",
+        "stance": "Reassuring",
+        "when": {
+          "robot": false,
+          "voice": "Smooth,DryWit,Eccentric"
+        }
+      },
+      {
+        "id": "mem_part_21",
+        "text": "Less bickering around the packs since {dead} took off, I'll grant that much.",
+        "stance": "Neutral",
+        "when": {
+          "warmth": "Low"
+        }
+      },
+      {
+        "id": "mem_part_22",
+        "text": "Next caravan trader we meet, I'm half tempted to ask if {dead} passed through.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Earnest,Warmhearted,Rattled"
+        }
+      },
+      {
+        "id": "mem_part_23",
+        "text": "If {dead} runs into bandits out there, pity the bandits!",
+        "stance": "Reassuring",
+        "when": {
+          "voice": "Brash"
+        }
+      },
+      {
+        "id": "mem_part_24",
+        "text": "Every crew sheds feathers on long winds; {dead} caught another breeze.",
+        "stance": "Neutral",
+        "when": {
+          "voice": "Eccentric"
+        }
+      }
+    ]
+  }
+}

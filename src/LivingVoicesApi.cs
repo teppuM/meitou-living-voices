@@ -17,7 +17,7 @@ public static class LivingVoicesApi
     /// <summary>
     /// Monotonic API version for reflection callers. Increments when members are added; existing signatures and semantics stay stable.
     /// </summary>
-    public const int ApiVersion = 1;
+    public const int ApiVersion = 2;
 
     static readonly ConditionalWeakTable<World, LivingVoicesSystem> s_systems = [];
     static readonly string[] s_coveredMemoryKinds =
@@ -39,6 +39,9 @@ public static class LivingVoicesApi
         nameof(MemoryKind.Hardened),
         nameof(MemoryKind.WarmedUp),
         nameof(MemoryKind.Humbled),
+        nameof(MemoryKind.SnappedAtAlly),
+        nameof(MemoryKind.FallenKin),
+        nameof(MemoryKind.PartedWays),
     ];
     static readonly string[] s_coveredTopics =
     [
@@ -180,6 +183,39 @@ public static class LivingVoicesApi
             return false;
         sys.RecordExternalEvent(world, observerId, targetId, dWarmth, dTrust, dRespect, kind, detail ?? "", strength);
         return true;
+    }
+
+    /// <summary>
+    /// Returns the dynamically resolved kinship label of <paramref name="targetId"/> relative to <paramref name="observerId"/>
+    /// (for example, "Sister", "Father", "Clutchmate", "Sworn Brother", "Mentor", or "" when unrelated).
+    /// </summary>
+    public static string GetKinRelationLabel(World world, ulong observerId, ulong targetId)
+    {
+        if (world is null || observerId == 0 || targetId == 0 || !s_systems.TryGetValue(world, out var sys)) return "";
+        var res = sys.Kinship.Resolve(observerId, targetId);
+        if (!res.Any) return "";
+        var sp = sys.GetSpeciesInfo(world, targetId);
+        return res.LabelForTarget(sys.GetKinSex(world, targetId), sys.Kinship.IsDeceased(targetId), sp.NatalTerm);
+    }
+
+    /// <summary>
+    /// Returns the active romance stage name between two characters ("None", "Courting", "Partners", "Spouses", "ExAmicable", "ExBitter").
+    /// </summary>
+    public static string GetRomanceStageName(World world, ulong a, ulong b) =>
+        world is not null && s_systems.TryGetValue(world, out var sys)
+            ? sys.Kinship.GetRomanceStage(a, b).ToString()
+            : nameof(RomanceStage.None);
+
+    /// <summary>
+    /// True when <paramref name="lastingId"/> holds the sovereign <see cref="RankTier.Leader"/> effective rank.
+    /// </summary>
+    public static bool IsLeader(World world, ulong lastingId)
+    {
+        if (world is null || lastingId == 0 || !s_systems.TryGetValue(world, out var sys)) return false;
+        var cid = world.LastingIds.Find(new LastingId(lastingId));
+        if (!cid.IsNone && world.Characters.TryResolveNext(cid, out int slot) && world.Characters.Cold(slot) is { } cold)
+            return sys.EffectiveRankTier(world, cold, sys.GetPersonality(lastingId)) == RankTier.Leader;
+        return sys.GetPersonality(lastingId)?.Rank == RankTier.Leader;
     }
 
     /// <summary>

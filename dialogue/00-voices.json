@@ -1,6 +1,47 @@
 {
   "packId": "lv_voices",
-  "version": "0.8.0",
+  "version": "0.10.0",
+  "speciesGroups": [
+    {
+      "id": "human",
+      "label": "Human",
+      "model": "lineage",
+      "races": [
+        "Greenlander",
+        "Scorchlander"
+      ]
+    },
+    {
+      "id": "shek",
+      "label": "Shek",
+      "model": "lineage",
+      "races": [
+        "Shek"
+      ]
+    },
+    {
+      "id": "hiver",
+      "label": "Hiver",
+      "model": "clutch",
+      "natalTerm": "Clutchmate",
+      "organicRomance": false,
+      "races": [
+        "*Hive*"
+      ]
+    },
+    {
+      "id": "skeleton",
+      "label": "Skeleton",
+      "model": "synthetic",
+      "organicRomance": false,
+      "races": [
+        "*Skeleton*",
+        "P4 Unit",
+        "Soldierbot",
+        "Screamer*"
+      ]
+    }
+  ],
   "silentRaces": [
     "Deadhive*",
     "18915-small_changes_otto.mod",
@@ -22,13 +63,13 @@
     {
       "id": "Stoic", "label": "Stoic", "centre": [-5, 35, 25, -45],
       "rollWeights": { "Honorable": 5, "Smart": 2, "Brave": 3, "Kind": 2, "Normal": 2, "default": 1 },
-      "petNameRespected": "chief", "usesNames": true,
+      "petNameRespected": "chief", "usesApprenticeTerms": true, "usesNames": true,
       "interjections": { "Hey!": "Hold.", "Hey.": "Hold.", "Watch it!": "Mind your footing.", "Watch out!": "Mind your footing.", "Thanks.": "My thanks.", "Thank you.": "My thanks." }
     },
     {
       "id": "DryWit", "label": "Dry Wit", "centre": [5, 10, 20, 20],
       "rollWeights": { "Traitorous": 3, "Smart": 5, "Kind": 3, "Normal": 5, "Maniacal": 2, "default": 1 },
-      "tauntMinBoldness": -100, "usesNames": true,
+      "tauntMinBoldness": -100, "partnerTerm": "dear", "usesSiblingTerms": true, "usesApprenticeTerms": true, "usesNames": true,
       "interjections": { "Hey!": "Well, look here.", "Hey.": "Well, look here.", "Watch it!": "Try not to trip over yourself.", "Watch out!": "Try not to trip over yourself.", "Thanks.": "Look at you, being helpful.", "Thank you.": "Look at you, being helpful." }
     },
     {
@@ -40,7 +81,8 @@
     {
       "id": "Warmhearted", "label": "Warmhearted", "centre": [55, 5, -10, 35],
       "rollWeights": { "Honorable": 3, "Dumb": 3, "Kind": 5, "Normal": 3, "default": 1 },
-      "kindToSlaves": true, "staysOpenWithColdFactions": true, "petName": "friend", "usesNames": true,
+      "kindToSlaves": true, "staysOpenWithColdFactions": true, "petName": "friend", "partnerTerm": "love",
+      "usesSiblingTerms": true, "usesApprenticeTerms": true, "usesMentorTerms": true, "usesNames": true,
       "interjections": { "Thanks.": "Much obliged, truly.", "Thank you.": "Much obliged, truly." }
     },
     {
@@ -56,13 +98,14 @@
     {
       "id": "Blunt", "label": "Blunt", "centre": [-15, 20, 15, -55],
       "rollWeights": { "Honorable": 2, "Dumb": 5, "Brave": 2, "Cruel": 3, "default": 1 },
-      "tauntMinBoldness": -100,
+      "tauntMinBoldness": -100, "usesApprenticeTerms": true,
       "interjections": { "Hey!": "Oi.", "Hey.": "Oi.", "Watch it!": "Eyes open!", "Watch out!": "Eyes open!", "Thanks.": "Appreciated.", "Thank you.": "Appreciated." }
     },
     {
       "id": "Brash", "label": "Brash", "centre": [5, 60, 50, 45],
       "rollWeights": { "Dumb": 2, "Brave": 5, "Cruel": 2, "Maniacal": 5, "default": 1 },
       "tauntMinBoldness": -100, "defiesSuperiorsWhenDisrespected": true, "defiantAsSlave": true, "sharpTerm": "fool",
+      "usesSiblingTerms": true, "usesApprenticeTerms": true, "usesMentorTerms": true,
       "interjections": { "Hey!": "Oi.", "Hey.": "Oi.", "Watch it!": "Eyes open!", "Watch out!": "Eyes open!" }
     },
     {

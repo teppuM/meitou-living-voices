@@ -88,7 +88,8 @@ internal static class CharacterEditorHooks
         new("Recruit", "Recruit") { Description = "Junior member." },
         new("Member", "Member") { Description = "Full squad member." },
         new("Officer", "Officer") { Description = "Squad officer." },
-        new("Commander", "Commander") { Description = "Top leader." },
+        new("Commander", "Commander") { Description = "Senior field commander." },
+        new("Leader", "Leader") { Description = "Sovereign leader: no subordinate commands, lectures, or chides them; co-leaders speak as equals." },
     ];
 
     static readonly string[] EditorTraitIds = BuildEditorTraitIds();
@@ -337,6 +338,7 @@ internal static class CharacterEditorHooks
             3 => RankTier.Member,
             4 => RankTier.Officer,
             5 => RankTier.Commander,
+            6 => RankTier.Leader,
             _ => null,
         };
     }
@@ -447,10 +449,11 @@ internal static class CharacterEditorHooks
 
         if (ModLooks.Int(look, LivingVoicesSystem.ModId, KeyAxesMode, 0) == 1)
         {
-            int w = Math.Clamp(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyWarmth, profile.Warmth), -100, 100);
-            int b = Math.Clamp(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyBoldness, profile.Boldness), -100, 100);
-            int p = Math.Clamp(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyPride, profile.Pride), -100, 100);
-            int c = Math.Clamp(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyCadence, profile.Cadence), -100, 100);
+            // Untouched sliders in the editor display 0 (their default value), so missing keys resolve to 0 rather than the prior roll.
+            int w = Math.Clamp(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyWarmth, 0), -100, 100);
+            int b = Math.Clamp(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyBoldness, 0), -100, 100);
+            int p = Math.Clamp(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyPride, 0), -100, 100);
+            int c = Math.Clamp(ModLooks.Int(look, LivingVoicesSystem.ModId, KeyCadence, 0), -100, 100);
             if (profile.Warmth != w || profile.Boldness != b || profile.Pride != p || profile.Cadence != c)
             {
                 profile.Warmth = w;

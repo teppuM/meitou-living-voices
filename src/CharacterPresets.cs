@@ -40,11 +40,15 @@ public static class CharacterPresets
 
         int loadedFiles = 0;
         int loadedEntries = 0;
+        int loadedKin = 0;
+        CanonicalKinPresets.Reset();
         foreach (var file in files)
         {
             try
             {
-                loadedEntries += LoadJson(File.ReadAllText(file));
+                string raw = File.ReadAllText(file);
+                loadedEntries += LoadJson(raw);
+                loadedKin += CanonicalKinPresets.LoadJson(raw);
                 loadedFiles++;
             }
             catch (Exception ex)
@@ -53,7 +57,7 @@ public static class CharacterPresets
             }
         }
         if (loadedFiles > 0)
-            log?.Invoke($"[LivingVoices] Loaded {loadedEntries} unique character preset(s) from {loadedFiles} file(s).");
+            log?.Invoke($"[LivingVoices] Loaded {loadedEntries} unique character preset(s) and {loadedKin} canonical kin link(s) from {loadedFiles} file(s).");
     }
 
     public static int LoadJson(string json)

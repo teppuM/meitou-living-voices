@@ -93,6 +93,11 @@ public sealed class DialogueCondition
     public bool? HighAuthority { get; init; }
     public bool? DefianceReady { get; init; }
     public bool? UnderStress { get; init; }
+    public bool? SpeakerLeader { get; init; }
+    public bool? ListenerLeader { get; init; }
+    public bool? Adoptive { get; init; }
+    public bool? Vendetta { get; init; }
+    public bool? Overprotective { get; init; }
     // Game hours, from HoursFrom up to (not including) HoursTo, wrapping past midnight when From > To; -1 = any.
     public sbyte HoursFrom { get; init; } = -1;
     public sbyte HoursTo { get; init; } = -1;
@@ -121,6 +126,8 @@ public sealed class DialogueCondition
     public byte ScarWeatheredMask { get; init; } // 0 = any; bit (1 << (int)FormativeScarKind)
     public byte ValueMask { get; init; } // 0 = any; bit (1 << (int)ValueDomain), requires speaker weight >= 25
     public byte RegisterMask { get; init; } // 0 = any; bit (1 << (int)VocabularyRegister)
+    public ushort KinMask { get; init; } // 0 = any; bit (1 << (int)KinDialogueSlot)
+    public byte RomanceMask { get; init; } // 0 = any; bit (1 << (int)RomanceStage)
     public const byte RankSuperior = 1, RankSubordinate = 2, RankPeer = 4;
     public const byte RelAllied = 1, RelHostile = 2, RelNeutral = 4;
 
@@ -234,7 +241,15 @@ public sealed class DialogueCondition
         if (SubjectLostLimb.HasValue && SubjectLostLimb.Value != ctx.SubjectLostLimb) return false;
         if (RoomFormal.HasValue && RoomFormal.Value != roomFormal) return false;
         if (RoomGuarded.HasValue && RoomGuarded.Value != roomGuarded) return false;
+        if (SpeakerLeader.HasValue && SpeakerLeader.Value != ctx.SpeakerIsLeader) return false;
+        if (ListenerLeader.HasValue && ListenerLeader.Value != ctx.ListenerIsLeader) return false;
+        if (Adoptive.HasValue && Adoptive.Value != ctx.KinAdoptive) return false;
+        if (Vendetta.HasValue && Vendetta.Value != ctx.HasVendetta) return false;
+        if (Overprotective.HasValue && Overprotective.Value != ctx.OverprotectiveKin) return false;
         if (HoursFrom >= 0 && !InHours(ctx.Hour, HoursFrom, HoursTo)) return false;
+
+        if (KinMask != 0 && (ctx.Kin == KinDialogueSlot.None || (KinMask & (1 << (int)ctx.Kin)) == 0)) return false;
+        if (RomanceMask != 0 && (ctx.Romance == RomanceStage.None || (RomanceMask & (1 << (int)ctx.Romance)) == 0)) return false;
 
         if (WeatherMask != 0 && (WeatherMask & (1 << (int)ctx.Weather)) == 0) return false;
         if (ActivityMask != 0 && (ActivityMask & (1 << (int)ctx.Activity)) == 0) return false;
@@ -523,6 +538,27 @@ public static class DialogueLibrary
         if (dto.ReplaceVoices) VoiceRegistry.RemoveAll();
         if (dto.ReplaceSilentRaces || dto.SilentRaces is not null || dto.UnmuteRaces is not null)
             VoiceRegistry.ApplySilentRaces(dto.SilentRaces, dto.UnmuteRaces, dto.ReplaceSilentRaces);
+        if (dto.ReplaceSpeciesGroups || dto.ReplaceAll)
+            SpeciesRegistry.ClearGroups();
+        if (dto.SpeciesGroups is { Count: > 0 })
+        {
+            foreach (var sg in dto.SpeciesGroups)
+            {
+                if (sg is null || string.IsNullOrWhiteSpace(sg.Id) || sg.Races is not { Count: > 0 }) continue;
+                if (!SpeciesRegistry.TryParseModel(sg.Model, out var model)) continue;
+                var races = sg.Races.Where(r => !string.IsNullOrWhiteSpace(r)).Select(r => r.Trim()).ToArray();
+                if (races.Length == 0) continue;
+                SpeciesRegistry.Declare(new SpeciesGroupDef
+                {
+                    Id = sg.Id.Trim(),
+                    Label = string.IsNullOrWhiteSpace(sg.Label) ? sg.Id.Trim() : sg.Label.Trim(),
+                    Model = model,
+                    Races = races,
+                    OrganicRomance = sg.OrganicRomance ?? (model == SpeciesKinModel.Lineage),
+                    NatalTerm = sg.NatalTerm?.Trim() ?? "",
+                });
+            }
+        }
         if (dto.ReplacePlaces || dto.Regions is not null || dto.Wealth is not null)
             WorldPlaces.Apply(dto.Regions, dto.Wealth, dto.ReplacePlaces);
         if (dto.RemoveCharacterSets is { Count: > 0 } || dto.CharacterSets is { Count: > 0 })
@@ -783,6 +819,11 @@ public static class DialogueLibrary
             HighAuthority = d.HighAuthority,
             DefianceReady = d.DefianceReady,
             UnderStress = d.UnderStress,
+            SpeakerLeader = d.SpeakerLeader,
+            ListenerLeader = d.ListenerLeader,
+            Adoptive = d.Adoptive,
+            Vendetta = d.Vendetta,
+            Overprotective = d.Overprotective,
             HoursFrom = ParseHours(d.Hours).From,
             HoursTo = ParseHours(d.Hours).To,
             WeatherMask = ParseWeatherMask(d.Weather),
@@ -807,7 +848,44 @@ public static class DialogueLibrary
             ScarWeatheredMask = ParseScarMask(d.ScarWeathered),
             ValueMask = ParseValueMask(d.Value),
             RegisterMask = ParseRegisterMask(d.Register),
+            KinMask = ParseKinMask(d.Kin),
+            RomanceMask = ParseRomanceMask(d.Romance),
         };
+    }
+
+    static ushort ParseKinMask(string? spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec)) return 0;
+        ushort mask = 0;
+        foreach (string tok in spec.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (tok.Equals("any", StringComparison.OrdinalIgnoreCase))
+            {
+                for (int i = 1; i <= (int)KinDialogueSlot.Apprentice; i++)
+                    mask |= (ushort)(1 << i);
+            }
+            else if (Enum.TryParse<KinDialogueSlot>(tok, ignoreCase: true, out var k) && k != KinDialogueSlot.None)
+            {
+                mask |= (ushort)(1 << (int)k);
+            }
+        }
+        return mask;
+    }
+
+    static byte ParseRomanceMask(string? spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec)) return 0;
+        byte mask = 0;
+        foreach (string tok in spec.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            if (tok.Equals("active", StringComparison.OrdinalIgnoreCase))
+                mask |= (1 << (int)RomanceStage.Courting) | (1 << (int)RomanceStage.Partners) | (1 << (int)RomanceStage.Spouses);
+            else if (tok.Equals("ex", StringComparison.OrdinalIgnoreCase))
+                mask |= (1 << (int)RomanceStage.ExAmicable) | (1 << (int)RomanceStage.ExBitter);
+            else if (Enum.TryParse<RomanceStage>(tok, ignoreCase: true, out var r) && r != RomanceStage.None)
+                mask |= (byte)(1 << (int)r);
+        }
+        return mask;
     }
 
     static LexiconEntry? CompileLexiconEntry(LexiconEntryDto le)
@@ -1012,6 +1090,8 @@ public static class DialogueLibrary
         public bool ReplaceSilentRaces { get; set; }
         public List<string>? SilentRaces { get; set; }
         public List<string>? UnmuteRaces { get; set; }
+        public bool ReplaceSpeciesGroups { get; set; }
+        public List<SpeciesGroupDto>? SpeciesGroups { get; set; }
         public List<CharacterSetDto>? CharacterSets { get; set; }
         public List<string>? RemoveCharacterSets { get; set; }
         public bool ReplacePlaces { get; set; }
@@ -1061,6 +1141,16 @@ public static class DialogueLibrary
         public Dictionary<string, List<LexiconEntryDto>>? Lexicon { get; set; }
     }
 
+    sealed class SpeciesGroupDto
+    {
+        public string? Id { get; set; }
+        public string? Label { get; set; }
+        public string? Model { get; set; }
+        public List<string>? Races { get; set; }
+        public bool? OrganicRomance { get; set; }
+        public string? NatalTerm { get; set; }
+    }
+
     sealed class LineEntryDto
     {
         public string? Id { get; set; }
@@ -1101,6 +1191,11 @@ public static class DialogueLibrary
         public bool? HighAuthority { get; set; }
         public bool? DefianceReady { get; set; }
         public bool? UnderStress { get; set; }
+        public bool? SpeakerLeader { get; set; }
+        public bool? ListenerLeader { get; set; }
+        public bool? Adoptive { get; set; }
+        public bool? Vendetta { get; set; }
+        public bool? Overprotective { get; set; }
         public string? Hours { get; set; }
         public string? Weather { get; set; }
         public string? Activity { get; set; }
@@ -1124,5 +1219,7 @@ public static class DialogueLibrary
         public string? ScarWeathered { get; set; }
         public string? Value { get; set; }
         public string? Register { get; set; }
+        public string? Kin { get; set; }
+        public string? Romance { get; set; }
     }
 }

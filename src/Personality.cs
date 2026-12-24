@@ -61,6 +61,7 @@ public enum RankTier : byte
     Officer = 3,
     Commander = 4,
     Slave = 5,
+    Leader = 6,
 }
 
 /// <summary>
@@ -344,6 +345,7 @@ public sealed class PersonalityProfile
         RankTier.Member => "Member",
         RankTier.Officer => "Officer",
         RankTier.Commander => "Commander",
+        RankTier.Leader => "Leader",
         _ => "Auto",
     };
 

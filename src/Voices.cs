@@ -57,6 +57,14 @@ public sealed class VoiceDef
     public string PetName { get; internal set; } = "pal";
     /// <summary>Pet name for a warm, trusted friend it also respects ("" falls back to <see cref="PetName"/>).</summary>
     public string PetNameRespected { get; internal set; } = "old friend";
+    /// <summary>Endearment for a committed romantic partner or spouse when organic ("love", "dear", or "" for none).</summary>
+    public string PartnerTerm { get; internal set; } = "";
+    /// <summary>Uses informal sibling/sworn-sibling address terms ("bro" / "sis") when speaking to binary-gendered organic kin.</summary>
+    public bool UsesSiblingTerms { get; internal set; }
+    /// <summary>Uses informal apprentice address ("kid") when mentoring an organic apprentice.</summary>
+    public bool UsesApprenticeTerms { get; internal set; }
+    /// <summary>Uses informal mentor address ("mentor") when speaking warmly to a mentor.</summary>
+    public bool UsesMentorTerms { get; internal set; }
     /// <summary>Addresses people by name in friendly talk.</summary>
     public bool UsesNames { get; internal set; }
     /// <summary>Replacements for the game's own short interjections, keyed by the game's exact text.</summary>
@@ -101,6 +109,7 @@ public static class VoiceRegistry
         s_all.Clear();
         s_byId.Clear();
         s_silentRaces.Clear();
+        SpeciesRegistry.Reset();
         Changed();
     }
 
@@ -361,6 +370,10 @@ public static class VoiceRegistry
             SharpTerm = d.SharpTerm?.Trim() ?? "",
             PetName = d.PetName?.Trim() ?? "pal",
             PetNameRespected = d.PetNameRespected?.Trim() ?? "old friend",
+            PartnerTerm = d.PartnerTerm?.Trim() ?? "",
+            UsesSiblingTerms = d.UsesSiblingTerms ?? false,
+            UsesApprenticeTerms = d.UsesApprenticeTerms ?? false,
+            UsesMentorTerms = d.UsesMentorTerms ?? false,
             UsesNames = d.UsesNames ?? false,
         };
         if (d.Centre is { Length: 4 } c)
@@ -441,6 +454,10 @@ internal sealed class VoiceDto
     public string? SharpTerm { get; set; }
     public string? PetName { get; set; }
     public string? PetNameRespected { get; set; }
+    public string? PartnerTerm { get; set; }
+    public bool? UsesSiblingTerms { get; set; }
+    public bool? UsesApprenticeTerms { get; set; }
+    public bool? UsesMentorTerms { get; set; }
     public bool? UsesNames { get; set; }
     public Dictionary<string, string>? Interjections { get; set; }
 }

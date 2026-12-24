@@ -66,7 +66,7 @@ public sealed partial class LivingVoicesSystem
                 bond.ApplySignal(SignalClass.Costly, dWarmth: -4, dTrust: -6, dRespect: -3, world.GameHours, signalTag: 10, mods: ModsFor(world, vLid, aLid));
                 bond.AddMemory(MemoryKind.FriendlyFire, world.GameHours, "", strength: 4);
                 if (bond.Trust <= -30)
-                    vProf.AcquireScar(FormativeScarKind.BetrayalHardened, DialogueName(attacker, aLid), world.GameHours);
+                    vProf.AcquireScar(FormativeScarKind.BetrayalHardened, CanonicalName(attacker, aLid), world.GameHours);
             }
             if (ChronicleBridge.IsActive)
                 ChronicleBridge.RecordNotableEvent(
@@ -87,13 +87,14 @@ public sealed partial class LivingVoicesSystem
             _recentFight[vLid] = (attacker.Faction, world.Tick);
         }
 
-        // Heavy hit on a hostile enemy: personality-gated combat taunt bark.
+        // Heavy hit on a hostile enemy: personality-gated combat taunt bark (pass victim.Faction directly so opening strikes and faction switches match).
         float totalDamage = hit.Damage.Cut + hit.Damage.Blunt + hit.Damage.Pierce;
         if (totalDamage >= 25f && attacker.Faction != victim.Faction && _data.Relations.IsHostile(attacker.Faction, victim.Faction)
             && (attacker.IsPlayer || victim.IsPlayer))
         {
             TryCombatBark(world, hit.Attacker, aSlot, attacker, DialogueTopic.CombatTaunt,
-                enemyName: SquadRegistry.IsAnimal(victim) ? "" : FactionName(victim.Faction));
+                enemyName: SquadRegistry.IsAnimal(victim) ? "" : FactionName(victim.Faction),
+                enemyFaction: SquadRegistry.IsAnimal(victim) ? -1 : victim.Faction);
         }
 
         // Player-faction character striking an enemy: credit shared battle with nearby player-faction allies who also fought this enemy faction.
@@ -188,7 +189,7 @@ public sealed partial class LivingVoicesSystem
             if (bond.EffectiveTrust >= 25)
                 pProf.WeatherScar(FormativeScarKind.BetrayalHardened);
             else if (bond.Warmth <= -15)
-                pProf.AcquireScar(FormativeScarKind.MercyTouched, DialogueName(medic, mLid), world.GameHours);
+                pProf.AcquireScar(FormativeScarKind.MercyTouched, CanonicalName(medic, mLid), world.GameHours);
             if (ChronicleBridge.IsActive)
                 ChronicleBridge.RecordNotableEvent(
                     world, _data, "lv_saved_life", pPos, patient.StatusTown,
@@ -287,6 +288,7 @@ public sealed partial class LivingVoicesSystem
         var pos = table.Next[slot].Position;
         int closestAllySlot = -1;
         float closestD2 = 120f * 120f;
+        bool closestIsKin = false;
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } ally || SquadRegistry.IsAnimal(ally)) continue;
@@ -298,10 +300,16 @@ public sealed partial class LivingVoicesSystem
             TryGetOrCreateBond(world, aLid, vLid)?.AddMemory(MemoryKind.SawMeFall, world.GameHours, "", strength: 3);
             _dirty = true;
 
-            if (d2 < closestD2 && ally.Medical is { Dead: false, Incapacitated: false })
+            if (ally.Medical is { Dead: false, Incapacitated: false } && d2 <= 150f * 150f)
             {
-                closestD2 = d2;
-                closestAllySlot = i;
+                bool isKin = _kinship.Resolve(aLid, vLid).IsCloseKin
+                    || _kinship.GetRomanceStage(aLid, vLid) is RomanceStage.Courting or RomanceStage.Partners or RomanceStage.Spouses;
+                if ((isKin && !closestIsKin) || (isKin == closestIsKin && d2 < closestD2))
+                {
+                    closestIsKin = isKin;
+                    closestD2 = d2;
+                    closestAllySlot = i;
+                }
             }
         }
 
@@ -336,6 +344,8 @@ public sealed partial class LivingVoicesSystem
         SetTransientMood(vLid, MoodKind.Grim, world.Tick + MoodDurationTicks * 2);
         vProf.AcquireScar(FormativeScarKind.LimbLost, string.IsNullOrWhiteSpace(change.PartName) ? "limb" : change.PartName, world.GameHours);
         if (victim.InCombat) Grow(world, vLid, slot, PersonalityGrowth.Axis.Pride, -40);
+        if (_recentFight.TryGetValue(vLid, out var limbEnemy) && world.Tick - limbEnemy.Tick <= 1800 && limbEnemy.EnemyFaction >= 0)
+            RecordKinVendettaIfHarmByEnemy(world, vLid, CanonicalName(victim, vLid), limbEnemy.EnemyFaction, VendettaCause.Maimed);
 
         var pos = table.Next[slot].Position;
         if (ChronicleBridge.IsActive)
@@ -349,6 +359,7 @@ public sealed partial class LivingVoicesSystem
         }
         int closestAllySlot = -1;
         float closestD2 = 140f * 140f;
+        bool closestIsKin = false;
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (i == slot || !table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } ally || SquadRegistry.IsAnimal(ally)) continue;
@@ -365,10 +376,16 @@ public sealed partial class LivingVoicesSystem
             TryGetOrCreateBond(world, aLid, vLid)?.AddMemory(MemoryKind.SawMeFall, world.GameHours, change.PartName, strength: 6);
             _dirty = true;
 
-            if (d2 < closestD2 && ally.Medical is { Dead: false, Incapacitated: false })
+            if (ally.Medical is { Dead: false, Incapacitated: false } && d2 <= 150f * 150f)
             {
-                closestD2 = d2;
-                closestAllySlot = i;
+                bool isKin = _kinship.Resolve(aLid, vLid).IsCloseKin
+                    || _kinship.GetRomanceStage(aLid, vLid) is RomanceStage.Courting or RomanceStage.Partners or RomanceStage.Spouses;
+                if ((isKin && !closestIsKin) || (isKin == closestIsKin && d2 < closestD2))
+                {
+                    closestIsKin = isKin;
+                    closestD2 = d2;
+                    closestAllySlot = i;
+                }
             }
         }
 
@@ -398,12 +415,49 @@ public sealed partial class LivingVoicesSystem
         if (!table.TryResolveNext(death.Victim, out int slot) || table.Cold(slot) is not { LastingId.IsNone: false } deadCold) return;
 
         ulong deadLid = deadCold.LastingId.Value;
-        string deadName = DialogueName(deadCold, deadLid);
+        string canonicalDeadName = CanonicalName(deadCold, deadLid);
+        string spokenDeadName = DialogueName(deadCold, deadLid);
+        if (!string.IsNullOrWhiteSpace(deadCold.Name))
+            _knownNames[deadLid] = deadCold.Name;
+        if (_kinship.HasAnyKinOrPartnerLink(deadLid))
+            _kinship.MarkDeceased(deadLid);
+        if (_recentFight.TryGetValue(deadLid, out var deathEnemy) && world.Tick - deathEnemy.Tick <= 1800 && deathEnemy.EnemyFaction >= 0)
+            RecordKinVendettaIfHarmByEnemy(world, deadLid, canonicalDeadName, deathEnemy.EnemyFaction, VendettaCause.Killed);
+
         var mourners = new List<(ulong Lid, CharacterId Id, int Slot, CharacterCold Cold)>();
+        var mournerSet = new HashSet<ulong>();
+        var bereavedKinSet = new HashSet<ulong>();
+
+        // Put surviving close kin and romantic partners first in the mourning queue so they lead the grief exchange.
+        var kinRels = _kinship.AllRelativesOf(deadLid, _profiles.Keys);
+        for (int ki = 0; ki < kinRels.Count; ki++)
+        {
+            ulong kLid = kinRels[ki].TargetId;
+            var kc = world.LastingIds.Find(new LastingId(kLid));
+            if (kc.IsNone || !table.TryResolveNext(kc, out int ks) || !table.Next[ks].Alive || table.Cold(ks) is not { } kcold) continue;
+            if (!mournerSet.Add(kLid)) continue;
+            bereavedKinSet.Add(kLid);
+            SetTransientMood(kLid, MoodKind.Grim, world.Tick + MoodDurationTicks * 5);
+            mourners.Add((kLid, kc, ks, kcold));
+        }
+        foreach (ulong pLid in new[] { _kinship.GetActivePartnerOrSpouse(deadLid), _kinship.GetCourtingTarget(deadLid) })
+        {
+            if (pLid != 0 && mournerSet.Add(pLid))
+            {
+                var pc = world.LastingIds.Find(new LastingId(pLid));
+                if (!pc.IsNone && table.TryResolveNext(pc, out int ps) && table.Next[ps].Alive && table.Cold(ps) is { } pcold)
+                {
+                    bereavedKinSet.Add(pLid);
+                    SetTransientMood(pLid, MoodKind.Grim, world.Tick + MoodDurationTicks * 5);
+                    mourners.Add((pLid, pc, ps, pcold));
+                }
+            }
+        }
 
         foreach (var ((obs, tgt), bond) in _bonds)
         {
-            if (tgt != deadLid || bond.Warmth < 10) continue;
+            if (tgt != deadLid || (bond.Warmth < 10 && bond.Trust < 15 && bond.Respect < 20)) continue;
+            if (!mournerSet.Add(obs)) continue;
             var oc = world.LastingIds.Find(new LastingId(obs));
             if (oc.IsNone || !table.TryResolveNext(oc, out int os) || !table.Next[os].Alive || table.Cold(os) is not { } ocold) continue;
             SetTransientMood(obs, MoodKind.Grim, world.Tick + MoodDurationTicks * 3);
@@ -417,8 +471,10 @@ public sealed partial class LivingVoicesSystem
         for (int i = 0; i < mourners.Count; i++)
             for (int j = i + 1; j < mourners.Count; j++)
             {
-                TryGetOrCreateBond(world, mourners[i].Lid, mourners[j].Lid)?.AddMemory(MemoryKind.LostMutualFriend, world.GameHours, deadName, strength: 7);
-                TryGetOrCreateBond(world, mourners[j].Lid, mourners[i].Lid)?.AddMemory(MemoryKind.LostMutualFriend, world.GameHours, deadName, strength: 7);
+                var memI = bereavedKinSet.Contains(mourners[i].Lid) ? MemoryKind.FallenKin : MemoryKind.LostMutualFriend;
+                var memJ = bereavedKinSet.Contains(mourners[j].Lid) ? MemoryKind.FallenKin : MemoryKind.LostMutualFriend;
+                TryGetOrCreateBond(world, mourners[i].Lid, mourners[j].Lid)?.AddMemory(memI, world.GameHours, canonicalDeadName, strength: memI == MemoryKind.FallenKin ? 9 : 7);
+                TryGetOrCreateBond(world, mourners[j].Lid, mourners[i].Lid)?.AddMemory(memJ, world.GameHours, canonicalDeadName, strength: memJ == MemoryKind.FallenKin ? 9 : 7);
             }
 
         if (mourners.Count > 0)
@@ -429,10 +485,10 @@ public sealed partial class LivingVoicesSystem
                 ChronicleBridge.RecordNotableEvent(
                     world, _data, "lv_mourning", table.Next[slot].Position, deadCold.StatusTown,
                     deadCold.Faction, deadCold.Faction, importance: 2,
-                    $"{deadName} died, mourned by {mourners.Count} {allyWord}.",
+                    $"{spokenDeadName} died, mourned by {mourners.Count} {allyWord}.",
                     $"death:{world.Tick}:{deadLid}");
             }
-            StartGroupExchange(world, mourners[0].Id, mourners[0].Slot, mourners[0].Cold, DialogueTopic.Grief, force: false, deadName: deadName,
+            StartGroupExchange(world, mourners[0].Id, mourners[0].Slot, mourners[0].Cold, DialogueTopic.Grief, force: false, deadName: spokenDeadName,
                 deadIsFemale: deadCold.Appearance?.Female == true);
         }
         _dirty = true;
@@ -589,10 +645,23 @@ public sealed partial class LivingVoicesSystem
     /// </summary>
     public void RecruitChanged(World world, in RecruitChange change)
     {
-        if (!change.Joined) return;
         var table = world.Characters;
         if (!table.TryResolveNext(change.Character, out int slot) || table.Cold(slot) is not { } recruit || SquadRegistry.IsAnimal(recruit))
             return;
+
+        if (!change.Joined)
+        {
+            if (recruit.Medical is { Dead: true }) return;
+            ulong depLid = world.LastingIds.GetOrGive(change.Character).Value;
+            string depName = CanonicalName(recruit, depLid);
+            if (!string.IsNullOrWhiteSpace(recruit.Name))
+            {
+                _knownNames[depLid] = depName;
+                _knownSex[depLid] = ResolveKinSexOf(recruit);
+                RecordPersonDeparted(world, depLid, depName, departedFaction: recruit.Faction);
+            }
+            return;
+        }
 
         ulong rLid = world.LastingIds.GetOrGive(change.Character).Value;
         EnsureProfile(world, rLid, recruit);
