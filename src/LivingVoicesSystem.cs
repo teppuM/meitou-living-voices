@@ -22,34 +22,34 @@ namespace LivingVoices;
 public sealed record TriggerBanterCommand(CharacterId Speaker, DialogueTopic Topic) : SimCommand;
 
 /// <summary>Adjusts directional regard from <paramref name="ObserverId"/> toward <paramref name="TargetId"/> (testing / sandbox).</summary>
-public sealed record AdjustRegardCommand(ulong ObserverId, ulong TargetId, int Warmth, int Trust, int Respect) : SimCommand;
+public sealed record AdjustRegardCommand(ulong ObserverId, ulong TargetId, int Warmth, int Trust, int Respect) : SimCommand, IPausedCommand;
 
 /// <summary>Adds a topic-gated shared memory from <paramref name="ObserverId"/> toward <paramref name="TargetId"/> (testing / sandbox).</summary>
-public sealed record AddMemoryCommand(ulong ObserverId, ulong TargetId, MemoryKind Kind, string Detail = "") : SimCommand;
+public sealed record AddMemoryCommand(ulong ObserverId, ulong TargetId, MemoryKind Kind, string Detail = "") : SimCommand, IPausedCommand;
 
 /// <summary>Reveals every hidden trait across all profiled characters (testing / inspection).</summary>
-public sealed record RevealAllTraitsCommand : SimCommand;
+public sealed record RevealAllTraitsCommand : SimCommand, IPausedCommand;
 
 /// <summary>Reveals hidden traits on one character (from the inspector's "Reveal hidden" button).</summary>
-public sealed record RevealCharacterTraitsCommand(ulong LastingId) : SimCommand;
+public sealed record RevealCharacterTraitsCommand(ulong LastingId) : SimCommand, IPausedCommand;
 
 /// <summary>Adds or removes one trait on <paramref name="Character"/> (testing / sandbox).</summary>
-public sealed record SetTraitCommand(CharacterId Character, string TraitId, bool Add, bool Reveal = true) : SimCommand;
+public sealed record SetTraitCommand(CharacterId Character, string TraitId, bool Add, bool Reveal = true) : SimCommand, IPausedCommand;
 
 /// <summary>Sets the hierarchy rank tier on <paramref name="Character"/> (or by <paramref name="LastingId"/> from the inspector).</summary>
-public sealed record SetRankCommand(CharacterId Character, RankTier Rank, ulong LastingId = 0) : SimCommand;
+public sealed record SetRankCommand(CharacterId Character, RankTier Rank, ulong LastingId = 0) : SimCommand, IPausedCommand;
 
 /// <summary>Sets the default hierarchy rank for all Auto-ranked characters in <paramref name="Faction"/> (-1 = player faction).</summary>
-public sealed record SetFactionBaseRankCommand(int Faction, RankTier Rank) : SimCommand;
+public sealed record SetFactionBaseRankCommand(int Faction, RankTier Rank) : SimCommand, IPausedCommand;
 
 /// <summary>Sets the default hierarchy rank for all Auto-ranked characters in <paramref name="SquadId"/> (overrides faction base).</summary>
-public sealed record SetSquadBaseRankCommand(int SquadId, RankTier Rank) : SimCommand;
+public sealed record SetSquadBaseRankCommand(int SquadId, RankTier Rank) : SimCommand, IPausedCommand;
 
 /// <summary>Responds to the one-time first-load preset migration prompt (<paramref name="Apply"/> true patches unedited characters, false keeps existing profiles).</summary>
-public sealed record ApplyPresetMigrationCommand(bool Apply) : SimCommand;
+public sealed record ApplyPresetMigrationCommand(bool Apply) : SimCommand, IPausedCommand;
 
 /// <summary>Clears earned dyadic monikers across bonds (useful when trimming legacy premature nicknames).</summary>
-public sealed record ClearMonikersCommand : SimCommand;
+public sealed record ClearMonikersCommand : SimCommand, IPausedCommand;
 
 /// <summary>Pending one-time migration summary shown to the host on the first load of an older save.</summary>
 public sealed record MigrationPromptView(int SilentRaceCount, IReadOnlyList<string> PresetNames);
@@ -145,6 +145,21 @@ public sealed record LivingVoicesView(
     /// <summary>Viewer's own faction index on a joined multiplayer client (-1 on host/standalone).</summary>
     public int ViewerFaction { get; init; } = -1;
 
+    /// <summary>True when the local viewer is single-player, seat 0, admin with ControlNpcs, or owns the primary host faction.</summary>
+    public bool ViewerIsHost { get; init; } = true;
+
+    /// <summary>True strictly for local single-player / seat 0 or the FactionRole.Owner of the primary host faction (never co-leaders or moderators).</summary>
+    public bool ViewerIsPrimaryOwner { get; init; } = true;
+
+    /// <summary>True once a joined client has decoded at least one LivingVoicesView from the server in the current epoch (always true locally).</summary>
+    public bool HasServerView { get; init; } = true;
+
+    /// <summary>True when the local viewer leads their own faction (Owner or Leader) or is host/single-player.</summary>
+    public bool ViewerLeadsFaction { get; init; } = true;
+
+    /// <summary>True when the local viewer is single-player, seat 0, or an admin with ControlNpcs active.</summary>
+    public bool ViewerControlsNpcs { get; init; } = true;
+
     public static readonly LivingVoicesView Empty = new(
         new Dictionary<CharacterId, CharacterProfileView>(),
         new Dictionary<ulong, CharacterProfileView>(),
@@ -160,6 +175,7 @@ public sealed record LivingVoicesView(
 /// </summary>
 public sealed partial class LivingVoicesSystem :
     ITickSystem,
+    IPausedCommandHandler,
     ISnapshotSource,
     IModSaveData,
     IWorldReady,
@@ -176,7 +192,7 @@ public sealed partial class LivingVoicesSystem :
     IRecruitObserver
 {
     public const string ModId = "living_voices";
-    const int SaveVersion = 10;
+    const int SaveVersion = 11;
     public const int CurrentPresetRevision = 2;
     const int ScanEvery = 60;
     const int DecayEvery = 600;
@@ -248,6 +264,10 @@ public sealed partial class LivingVoicesSystem :
     // The view last handed to the snapshot (multiplayer), and the tick it was handed over.
     LivingVoicesView? _netView;
     long _netViewTick = long.MinValue;
+    bool _forceNetPublish;
+    readonly SortedDictionary<ulong, int> _knownFaction = [];
+    bool _loadedVersion11KnownFaction;
+    readonly List<(ulong Actor, ulong Target, DialogueTopic Topic)> _deferredPairExchanges = [];
     int _presetRevision = CurrentPresetRevision;
     bool _migrationScanned;
     MigrationPromptView? _pendingMigration;
@@ -283,6 +303,12 @@ public sealed partial class LivingVoicesSystem :
 
     internal BondRecord? GetBond(ulong observerId, ulong targetId)
         => _bonds.TryGetValue((observerId, targetId), out var b) ? b : null;
+
+    internal int KnownFactionOf(ulong lastingId)
+        => _knownFaction.TryGetValue(lastingId, out int f) ? f : -1;
+
+    static int EffectiveFactionOf(World world, CharacterCold cold)
+        => NetPlay.SideOf(world, cold) is int side and >= 0 ? side : cold.Faction;
 
     internal bool HasTrait(ulong lastingId, string traitId)
         => _profiles.TryGetValue(lastingId, out var p) && p.HasTrait(traitId);
@@ -432,62 +458,87 @@ public sealed partial class LivingVoicesSystem :
 
     public void Inputs(World world, IReadOnlyList<SimCommand> commands)
     {
+        bool handledAny = false;
         foreach (var cmd in commands)
         {
             switch (cmd)
             {
                 case TriggerBanterCommand b:
+                    handledAny = true;
                     ApplyTriggerBanter(world, b);
                     break;
                 case AdjustRegardCommand r:
+                    handledAny = true;
                     ApplyAdjustRegard(world, r);
                     break;
                 case AddMemoryCommand m:
+                    handledAny = true;
                     ApplyAddMemory(world, m);
                     break;
                 case RevealAllTraitsCommand ra:
+                    handledAny = true;
                     ApplyRevealAllTraits(world, NetPlay.SenderFaction(world, ra));
                     break;
                 case RevealCharacterTraitsCommand rc:
+                    handledAny = true;
                     ApplyRevealCharacterTraits(rc.LastingId);
                     break;
                 case SetTraitCommand st:
+                    handledAny = true;
                     ApplySetTrait(world, st);
                     break;
                 case SetRankCommand sr:
+                    handledAny = true;
                     ApplySetRank(world, sr);
                     break;
                 case SetFactionBaseRankCommand fbr:
+                    handledAny = true;
                     ApplySetFactionBaseRank(world, fbr);
                     break;
                 case SetSquadBaseRankCommand sbr:
+                    handledAny = true;
                     ApplySetSquadBaseRank(world, sbr);
                     break;
                 case ApplyPresetMigrationCommand pm:
+                    handledAny = true;
                     ApplyPresetMigration(world, pm.Apply);
                     break;
                 case ClearMonikersCommand cm:
+                    handledAny = true;
                     ApplyClearMonikers(world, NetPlay.SenderFaction(world, cm));
                     break;
                 case SetKinLinkCommand skl:
+                    handledAny = true;
                     ApplySetKinLink(world, skl);
                     break;
                 case RemoveKinLinkCommand rkl:
+                    handledAny = true;
                     ApplyRemoveKinLink(world, rkl);
                     break;
                 case SetRomanceModeCommand srm:
+                    handledAny = true;
                     ApplySetRomanceMode(world, srm);
                     break;
                 case SetRomancePreferenceCommand srp:
+                    handledAny = true;
                     ApplySetRomancePreference(world, srp);
                     break;
                 case RomanceActionCommand rac:
+                    handledAny = true;
                     ApplyRomanceAction(world, rac);
                     break;
                 case SetBondPresetCommand sbp:
+                    handledAny = true;
                     ApplySetBondPreset(world, sbp);
                     break;
             }
+        }
+        // Rebuild and publish immediately after UI/console commands so single-player and multiplayer windows update on the next frame (even while paused).
+        if (handledAny && _dirty)
+        {
+            _dirty = false;
+            View = BuildView(world);
+            _forceNetPublish = true;
         }
     }
 
@@ -676,9 +727,11 @@ public sealed partial class LivingVoicesSystem :
             CharacterId cid = cmd.Character;
             if (cid.IsNone)
             {
+                int senderFac = NetPlay.SenderFaction(world, cmd);
                 for (int i = 0; i < table.Next.Length; i++)
                 {
-                    if (!table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } c || SquadRegistry.IsAnimal(c)) continue;
+                    if (!table.Next[i].Alive || table.Cold(i) is not { } c || SquadRegistry.IsAnimal(c)) continue;
+                    if (senderFac >= 0 ? c.Faction != senderFac : !c.IsPlayer) continue;
                     cid = table.IdOf(i);
                     break;
                 }
@@ -768,9 +821,11 @@ public sealed partial class LivingVoicesSystem :
         CharacterId cid = cmd.Character;
         if (cid.IsNone)
         {
+            int senderFac = NetPlay.SenderFaction(world, cmd);
             for (int i = 0; i < table.Next.Length; i++)
             {
-                if (!table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } c || SquadRegistry.IsAnimal(c)) continue;
+                if (!table.Next[i].Alive || table.Cold(i) is not { } c || SquadRegistry.IsAnimal(c)) continue;
+                if (senderFac >= 0 ? c.Faction != senderFac : !c.IsPlayer) continue;
                 cid = table.IdOf(i);
                 break;
             }
@@ -809,10 +864,12 @@ public sealed partial class LivingVoicesSystem :
         CharacterId speaker = cmd.Speaker;
         if (speaker.IsNone)
         {
-            // Fall back to first living non-animal player-faction humanoid.
+            int senderFac = NetPlay.SenderFaction(world, cmd);
+            // Fall back to first living non-animal player-faction humanoid of the sender's faction.
             for (int i = 0; i < table.Next.Length; i++)
             {
-                if (!table.Next[i].Alive || table.Cold(i) is not { IsPlayer: true } c || SquadRegistry.IsAnimal(c)) continue;
+                if (!table.Next[i].Alive || table.Cold(i) is not { } c || SquadRegistry.IsAnimal(c)) continue;
+                if (senderFac >= 0 ? c.Faction != senderFac : !c.IsPlayer) continue;
                 speaker = table.IdOf(i);
                 break;
             }
@@ -862,6 +919,15 @@ public sealed partial class LivingVoicesSystem :
 
     public void SlowWorld(World world)
     {
+        if (_deferredPairExchanges.Count > 0)
+        {
+            for (int i = 0; i < _deferredPairExchanges.Count; i++)
+            {
+                var (a, b, topic) = _deferredPairExchanges[i];
+                ExecutePairExchangeIfNearby(world, a, b, topic);
+            }
+            _deferredPairExchanges.Clear();
+        }
         if (_speech.Step(world, _dialogue, turn => RecordInterruptedExchange(world, turn))) _dirty = true;
 
         if (world.Tick % ScanEvery == 0)
@@ -946,11 +1012,15 @@ public sealed partial class LivingVoicesSystem :
                     _knownNames[nLid] = cold.Name;
                 _knownSex[nLid] = ResolveKinSexOf(cold);
                 _speciesCache[nLid] = ResolveSpeciesOf(cold);
+                int nFac = EffectiveFactionOf(world, cold);
+                if (nFac >= 0) _knownFaction[nLid] = nFac;
             }
             if (!cold.IsPlayer && !IsPlayed(world, cold.Faction)) continue;
 
             var cid = table.IdOf(i);
             ulong lid = world.LastingIds.GetOrGive(cid).Value;
+            int cFac = EffectiveFactionOf(world, cold);
+            if (cFac >= 0) _knownFaction[lid] = cFac;
             int pickedBase = CharacterEditorHooks.PickedBasePersonality(cold);
             if (pickedBase > 0 && cold.Personality != pickedBase)
                 cold.Personality = pickedBase;
@@ -1053,14 +1123,15 @@ public sealed partial class LivingVoicesSystem :
     internal static long MoneyOf(World world, int faction) => NetPlay.MoneyOf(world, faction);
 
     /// <summary>
-    /// Whether the character <paramref name="lastingId"/> is in the world and on the played faction <paramref name="faction"/> (the
-    /// engine's rule, <see cref="NetPlay.SideOf"/>).
+    /// Whether the character <paramref name="lastingId"/> is on the played faction <paramref name="faction"/> (the
+    /// engine's rule, <see cref="NetPlay.SideOf"/>, falling back to <see cref="_knownFaction"/> when unloaded or suspended).
     /// </summary>
-    static bool IsOfFaction(World world, ulong lastingId, int faction)
+    bool IsOfFaction(World world, ulong lastingId, int faction)
     {
         var cid = world.LastingIds.Find(new LastingId(lastingId));
-        return !cid.IsNone && world.Characters.TryResolveNext(cid, out int slot) && world.Characters.Cold(slot) is { } c
-            && NetPlay.SideOf(world, c) == faction;
+        if (!cid.IsNone && world.Characters.TryResolveNext(cid, out int slot) && world.Characters.Cold(slot) is { } c)
+            return NetPlay.SideOf(world, c) == faction;
+        return _knownFaction.TryGetValue(lastingId, out int kf) && kf == faction && IsPlayed(world, kf);
     }
 
     /// <summary>
@@ -1073,10 +1144,11 @@ public sealed partial class LivingVoicesSystem :
         // Nobody joined (a game of one's own, or a server before its first player): nothing to send.
         if (NetPlay.SeatCount(world) <= 1) return null;
         var view = View;
-        if (_netView is null || (!ReferenceEquals(view, _netView) && world.Tick - _netViewTick >= NetPlay.PublishEveryTicks))
+        if (_netView is null || _forceNetPublish || (!ReferenceEquals(view, _netView) && world.Tick - _netViewTick >= NetPlay.PublishEveryTicks))
         {
             _netView = view;
             _netViewTick = world.Tick;
+            _forceNetPublish = false;
         }
         return _netView;
     }
@@ -2092,6 +2164,8 @@ public sealed partial class LivingVoicesSystem :
     {
         if (IsNamedIndividual(cold) && !string.IsNullOrWhiteSpace(cold.Name))
             _knownNames[lid] = cold.Name;
+        int eFac = EffectiveFactionOf(world, cold);
+        if (eFac >= 0) _knownFaction[lid] = eFac;
         bool isRobot = cold.Race?.IsRobot ?? false;
         if (_profiles.TryGetValue(lid, out var existing))
         {
@@ -2303,7 +2377,9 @@ public sealed partial class LivingVoicesSystem :
             string scarsSummary = profile.Scars.Count == 0
                 ? ""
                 : string.Join(", ", profile.Scars.Select(s => FormativeScar.Label(s.Kind, s.State)));
-            int facIdx = cold?.Faction ?? -1;
+            int facIdx = cold is not null
+                ? EffectiveFactionOf(world, cold)
+                : (_knownFaction.TryGetValue(lid, out int cachedFac) ? cachedFac : -1);
             int sqId = cold?.SquadId ?? -1;
             string sqName = cold is not null && sqId >= 0 && world.Squads.Find(sqId) is { Name: { Length: > 0 } sn } ? sn : "";
             RankTier effRank = cold is not null
@@ -2315,7 +2391,9 @@ public sealed partial class LivingVoicesSystem :
 
             SpeciesInfo spInfo = cold is not null ? ResolveSpeciesOf(cold) : PeekSpeciesInfo(world, lid);
             KinSex sexInfo = cold is not null ? ResolveKinSexOf(cold) : PeekKinSex(world, lid);
-            bool isPlayerFac = cold is not null && (cold.IsPlayer || IsPlayed(world, cold.Faction));
+            bool isPlayerFac = cold is not null
+                ? (cold.IsPlayer || IsPlayed(world, cold.Faction))
+                : (facIdx >= 0 && IsPlayed(world, facIdx));
             bool isTownRes = FiefdomBridge.IsAttached && FiefdomBridge.IsTownResidentSafe(world, lid);
             bool romLocked = IsRomanceLocked(cold, lid);
             var romPref = _kinship.GetPreference(lid);
@@ -2397,6 +2475,7 @@ public sealed partial class LivingVoicesSystem :
         _lastTraitActDay.Clear();
         _speciesCache.Clear();
         _uniqueCache.Clear();
+        _forceNetPublish = false;
         _dnProbed = false;
         _dnSystem = null;
         _dnUsedNames = null;
@@ -2411,11 +2490,27 @@ public sealed partial class LivingVoicesSystem :
             _romanceModeInitialized = false;
             _initialKinStepDone = false;
             PendingSettlerBatch.Clear();
+            _deferredPairExchanges.Clear();
+            _knownFaction.Clear();
+            _loadedVersion11KnownFaction = false;
         }
         else
         {
             _migrationScanned = false;
         }
+        if (!_loadedVersion11KnownFaction)
+        {
+            _knownFaction.Clear();
+            var readyTable = world.Characters;
+            for (int i = 0; i < readyTable.Next.Length; i++)
+            {
+                if (readyTable.Cold(i) is not { LastingId.IsNone: false } rc || SquadRegistry.IsAnimal(rc)) continue;
+                if (!IsNamedIndividual(rc) && !rc.IsPlayer && !IsPlayed(world, rc.Faction)) continue;
+                int rFac = EffectiveFactionOf(world, rc);
+                if (rFac >= 0) _knownFaction[rc.LastingId.Value] = rFac;
+            }
+        }
+        _loadedVersion11KnownFaction = false;
         foreach (var (lid, p) in _profiles)
             p.EnsureIndividuality(world.Seed, lid);
         _dirty = true;
@@ -2502,6 +2597,20 @@ public sealed partial class LivingVoicesSystem :
             w.Write(batch.Settlers.Count);
             for (int i = 0; i < batch.Settlers.Count; i++) w.Write(batch.Settlers[i]);
         }
+        w.Write(_deferredPairExchanges.Count);
+        for (int i = 0; i < _deferredPairExchanges.Count; i++)
+        {
+            var (da, db, dTopic) = _deferredPairExchanges[i];
+            w.Write(da);
+            w.Write(db);
+            w.Write((byte)dTopic);
+        }
+        w.Write(_knownFaction.Count);
+        foreach (var (klid, kfac) in _knownFaction)
+        {
+            w.Write(klid);
+            w.Write(kfac);
+        }
     }
 
     public void Read(Stream stream)
@@ -2511,6 +2620,10 @@ public sealed partial class LivingVoicesSystem :
         _knownSex.Clear();
         _speciesCache.Clear();
         _uniqueCache.Clear();
+        _knownFaction.Clear();
+        _loadedVersion11KnownFaction = false;
+        _deferredPairExchanges.Clear();
+        _forceNetPublish = false;
         _kinship.Clear();
         _worldRomanceMode = RomanceMode.Off;
         _romanceModeInitialized = false;
@@ -2585,7 +2698,12 @@ public sealed partial class LivingVoicesSystem :
                 ulong lid = r.ReadUInt64();
                 _knownSex[lid] = (KinSex)r.ReadByte();
             }
-            _kinship.Read(r);
+            var knownReals = new HashSet<ulong>(_profiles.Count + _knownNames.Count + _knownSex.Count);
+            foreach (ulong k in _profiles.Keys) knownReals.Add(k);
+            foreach (ulong k in _knownNames.Keys) knownReals.Add(k);
+            foreach (ulong k in _knownSex.Keys) knownReals.Add(k);
+            foreach (var (obs, tgt) in _bonds.Keys) { knownReals.Add(obs); knownReals.Add(tgt); }
+            _kinship.Read(r, version, knownReals);
             if (r.BaseStream.Position < r.BaseStream.Length)
             {
                 _initialKinStepDone = r.ReadBoolean();
@@ -2597,6 +2715,28 @@ public sealed partial class LivingVoicesSystem :
                     var settlers = new List<ulong>(sc);
                     for (int i = 0; i < sc; i++) settlers.Add(r.ReadUInt64());
                     PendingSettlerBatch[tk] = (bTick, settlers);
+                }
+            }
+            if (version >= 11 && r.BaseStream.Position < r.BaseStream.Length)
+            {
+                for (int n = r.ReadInt32(); n > 0; n--)
+                {
+                    ulong da = r.ReadUInt64();
+                    ulong db = r.ReadUInt64();
+                    var dTopic = (DialogueTopic)r.ReadByte();
+                    if (da != 0 && db != 0 && Enum.IsDefined(dTopic))
+                        _deferredPairExchanges.Add((da, db, dTopic));
+                }
+                if (r.BaseStream.Position < r.BaseStream.Length)
+                {
+                    for (int n = r.ReadInt32(); n > 0; n--)
+                    {
+                        ulong klid = r.ReadUInt64();
+                        int kfac = r.ReadInt32();
+                        if (klid != 0 && kfac >= 0)
+                            _knownFaction[klid] = kfac;
+                    }
+                    _loadedVersion11KnownFaction = true;
                 }
             }
         }
@@ -2669,6 +2809,20 @@ public sealed partial class LivingVoicesSystem :
             hasher.Add(batch.Tick);
             hasher.Add(batch.Settlers.Count);
             for (int i = 0; i < batch.Settlers.Count; i++) hasher.Add(batch.Settlers[i]);
+        }
+        hasher.Add(_deferredPairExchanges.Count);
+        for (int i = 0; i < _deferredPairExchanges.Count; i++)
+        {
+            var (da, db, dTopic) = _deferredPairExchanges[i];
+            hasher.Add(da);
+            hasher.Add(db);
+            hasher.Add((int)dTopic);
+        }
+        hasher.Add(_knownFaction.Count);
+        foreach (var (klid, kfac) in _knownFaction)
+        {
+            hasher.Add(klid);
+            hasher.Add(kfac);
         }
     }
 

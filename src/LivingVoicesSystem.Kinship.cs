@@ -19,22 +19,22 @@ public enum RomanceCommandKind : byte
 }
 
 /// <summary>Configures a non-romantic social standing preset (friends, comrades, rivals, enemies, or neutral reset) between two characters.</summary>
-public sealed record SetBondPresetCommand(ulong ActorId, ulong TargetId, BondPresetKind Preset) : SimCommand;
+public sealed record SetBondPresetCommand(ulong ActorId, ulong TargetId, BondPresetKind Preset) : SimCommand, IPausedCommand;
 
 /// <summary>Configures a family, clutchmate, adoptive, spouse, sworn-sibling, or mentor/apprentice tie between two characters.</summary>
-public sealed record SetKinLinkCommand(ulong ActorId, ulong TargetId, KinLinkAction Action) : SimCommand;
+public sealed record SetKinLinkCommand(ulong ActorId, ulong TargetId, KinLinkAction Action) : SimCommand, IPausedCommand;
 
 /// <summary>Removes any direct kinship, clutchmate, spouse, sworn-sibling, or mentorship tie between two characters.</summary>
-public sealed record RemoveKinLinkCommand(ulong ActorId, ulong TargetId) : SimCommand;
+public sealed record RemoveKinLinkCommand(ulong ActorId, ulong TargetId) : SimCommand, IPausedCommand;
 
 /// <summary>Sets the world-wide opt-in romance mode (host-only in multiplayer; defaults to Off).</summary>
-public sealed record SetRomanceModeCommand(RomanceMode Mode) : SimCommand;
+public sealed record SetRomanceModeCommand(RomanceMode Mode) : SimCommand, IPausedCommand;
 
 /// <summary>Sets a character's personal romance preference / availability.</summary>
-public sealed record SetRomancePreferenceCommand(ulong LastingId, RomancePreference Preference) : SimCommand;
+public sealed record SetRomancePreferenceCommand(ulong LastingId, RomancePreference Preference) : SimCommand, IPausedCommand;
 
 /// <summary>Nudges two characters toward courtship, configures a romantic stage directly, cools off, or breaks them apart.</summary>
-public sealed record RomanceActionCommand(ulong ActorId, ulong TargetId, RomanceCommandKind Action) : SimCommand;
+public sealed record RomanceActionCommand(ulong ActorId, ulong TargetId, RomanceCommandKind Action) : SimCommand, IPausedCommand;
 
 /// <summary>Immutable UI view of one derived family or found-family tie on a character's profile.</summary>
 public sealed record KinRelationView(
@@ -190,6 +190,14 @@ public sealed partial class LivingVoicesSystem
         return false;
     }
 
+    internal bool IsRomanceLockedId(World world, ulong lid)
+    {
+        if (lid == 0) return false;
+        var cid = world.LastingIds.Find(new LastingId(lid));
+        CharacterCold? cold = !cid.IsNone && world.Characters.TryResolveNext(cid, out int slot) ? world.Characters.Cold(slot) : null;
+        return IsRomanceLocked(cold, lid);
+    }
+
     static bool PreferencesCompatible(KinSex sexA, RomancePreference prefA, KinSex sexB, RomancePreference prefB)
     {
         if (prefA == RomancePreference.NotInterested || prefB == RomancePreference.NotInterested) return false;
@@ -210,6 +218,11 @@ public sealed partial class LivingVoicesSystem
     void ApplySetKinLink(World world, SetKinLinkCommand cmd)
     {
         if (cmd.ActorId == 0 || cmd.TargetId == 0 || cmd.ActorId == cmd.TargetId) return;
+        if (cmd.Action == KinLinkAction.Spouse && (IsRomanceLockedId(world, cmd.ActorId) || IsRomanceLockedId(world, cmd.TargetId)))
+        {
+            NoteUiFeedback(world, cmd, "Canonical character: romance locked.");
+            return;
+        }
         var spA = GetSpeciesInfo(world, cmd.ActorId);
         var spB = GetSpeciesInfo(world, cmd.TargetId);
         if (!_kinship.TryApplyLink(cmd.Action, cmd.ActorId, cmd.TargetId, in spA, in spB, world.GameHours, out string err))
@@ -326,7 +339,6 @@ public sealed partial class LivingVoicesSystem
         if (!Enum.IsDefined(cmd.Mode)) return;
         _worldRomanceMode = cmd.Mode;
         _romanceModeInitialized = true;
-        LivingVoicesMod.SyncRomanceSettingsToUserConfig(cmd.Mode);
         NoteUiFeedback(world, cmd, "Romance mode set to {2}.", "", RomanceModeLabel(cmd.Mode), translateArg2: true);
         Log($"World romance mode set to {cmd.Mode}.");
     }
@@ -334,6 +346,11 @@ public sealed partial class LivingVoicesSystem
     void ApplySetRomancePreference(World world, SetRomancePreferenceCommand cmd)
     {
         if (cmd.LastingId == 0 || !Enum.IsDefined(cmd.Preference)) return;
+        if (IsRomanceLockedId(world, cmd.LastingId))
+        {
+            NoteUiFeedback(world, cmd, "Canonical character: romance locked.");
+            return;
+        }
         _kinship.SetPreference(cmd.LastingId, cmd.Preference);
         NoteUiFeedback(world, cmd, "Updated romance preference for {1}.", NameOfLasting(world, cmd.LastingId));
         _dirty = true;
@@ -406,6 +423,11 @@ public sealed partial class LivingVoicesSystem
         if (_worldRomanceMode == RomanceMode.Off)
         {
             NoteUiFeedback(world, cmd, "Turn Romance on in Mod Settings (or the Romance header menu) first.");
+            return;
+        }
+        if (IsRomanceLockedId(world, cmd.ActorId) || IsRomanceLockedId(world, cmd.TargetId))
+        {
+            NoteUiFeedback(world, cmd, "Canonical character: romance locked.");
             return;
         }
         if (!SpeciesInfo.CanRomance(in spA, in spB, organic: false))
@@ -541,6 +563,13 @@ public sealed partial class LivingVoicesSystem
     }
 
     void TriggerPairExchangeIfNearby(World world, ulong actorLid, ulong targetLid, DialogueTopic topic)
+    {
+        // Defer spoken reaction into SlowWorld so IPausedCommand execution between ticks stays pure state mutation.
+        if (_deferredPairExchanges.Count < 8)
+            _deferredPairExchanges.Add((actorLid, targetLid, topic));
+    }
+
+    void ExecutePairExchangeIfNearby(World world, ulong actorLid, ulong targetLid, DialogueTopic topic)
     {
         var cidA = world.LastingIds.Find(new LastingId(actorLid));
         var cidB = world.LastingIds.Find(new LastingId(targetLid));

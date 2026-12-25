@@ -1,7 +1,9 @@
 using System.IO;
+using System.Reflection;
 using Meitou.Modding;
 using Meitou.Simulation;
 using Meitou.Simulation.Network;
+using Meitou.Simulation.Player;
 
 namespace LivingVoices;
 
@@ -12,6 +14,20 @@ namespace LivingVoices;
 /// </summary>
 internal static class LivingVoicesNet
 {
+    static readonly Func<PlayerSeat, bool>? s_seatControlNpcs = BuildBoolGetter<PlayerSeat>("ControlNpcs");
+    static readonly Func<SeatView, bool>? s_viewerControlNpcs = BuildBoolGetter<SeatView>("ControlNpcs");
+
+    static Func<T, bool>? BuildBoolGetter<T>(string propName) where T : class
+    {
+        var prop = typeof(T).GetProperty(propName, BindingFlags.Public | BindingFlags.Instance);
+        if (prop is null || prop.PropertyType != typeof(bool) || prop.GetMethod is not { } getter) return null;
+        try { return (Func<T, bool>)Delegate.CreateDelegate(typeof(Func<T, bool>), getter); }
+        catch { return null; }
+    }
+
+    static bool HasAdminControlNpcs(PlayerSeat seat) => s_seatControlNpcs?.Invoke(seat) ?? false;
+    static bool HasAdminControlNpcs(SeatView viewer) => s_viewerControlNpcs?.Invoke(viewer) ?? false;
+
     public static void Register(ModContext context)
     {
         // Each check also refuses values no interface of the mod sends (an unknown topic, memory kind, rank or trait, an
@@ -19,9 +35,9 @@ internal static class LivingVoicesNet
         context.RegisterCommand("trigger-banter", new TriggerBanterCodec(),
             (w, c) => Enum.IsDefined(c.Topic) && MayTouch(w, c, c.Speaker));
         context.RegisterCommand("adjust-regard", new AdjustRegardCodec(),
-            (w, c) => c.TargetId != 0 && MayTouch(w, c, c.ObserverId));
+            (w, c) => MayEditPair(w, c, c.ObserverId, c.TargetId));
         context.RegisterCommand("add-memory", new AddMemoryCodec(),
-            (w, c) => c.TargetId != 0 && Enum.IsDefined(c.Kind) && (c.Detail?.Length ?? 0) <= NetPlay.MaxMemoryDetail && MayTouch(w, c, c.ObserverId));
+            (w, c) => Enum.IsDefined(c.Kind) && (c.Detail?.Length ?? 0) <= NetPlay.MaxMemoryDetail && MayEditPair(w, c, c.ObserverId, c.TargetId));
         context.RegisterCommand("reveal-all", new RevealAllCodec(), (w, c) => MayTouchWholeFaction(w, c, -1));
         context.RegisterCommand("reveal-character", new RevealCharacterCodec(), (w, c) => MayTouch(w, c, c.LastingId));
         context.RegisterCommand("set-trait", new SetTraitCodec(),
@@ -33,26 +49,82 @@ internal static class LivingVoicesNet
         context.RegisterCommand("set-squad-base-rank", new SetSquadBaseRankCodec(),
             (w, c) => Enum.IsDefined(c.Rank) && MayTouchSquad(w, c, c.SquadId));
         context.RegisterCommand("apply-preset-migration", new ApplyPresetMigrationCodec(),
-            (w, c) => SeatOf(w, c) is { Id: 0 });
+            (w, c) => IsHostOrPrimaryOwner(w, c));
         context.RegisterCommand("clear-monikers", new ClearMonikersCodec(),
             (w, c) => MayTouchWholeFaction(w, c, -1));
         context.RegisterCommand("set-kin-link", new SetKinLinkCodec(),
-            (w, c) => Enum.IsDefined(c.Action) && c.ActorId != 0 && c.TargetId != 0 && c.ActorId != c.TargetId
-                && MayTouch(w, c, c.ActorId) && MayTouch(w, c, c.TargetId));
+            (w, c) => Enum.IsDefined(c.Action) && MayEditPair(w, c, c.ActorId, c.TargetId));
         context.RegisterCommand("remove-kin-link", new RemoveKinLinkCodec(),
-            (w, c) => c.ActorId != 0 && c.TargetId != 0 && c.ActorId != c.TargetId
-                && MayTouch(w, c, c.ActorId) && MayTouch(w, c, c.TargetId));
+            (w, c) => MayEditPair(w, c, c.ActorId, c.TargetId, PairRemovalKind.SeverLinkOrUnloaded));
         context.RegisterCommand("set-romance-mode", new SetRomanceModeCodec(),
-            (w, c) => Enum.IsDefined(c.Mode) && SeatOf(w, c) is { Id: 0 });
+            (w, c) => Enum.IsDefined(c.Mode) && IsHostOrPrimaryOwner(w, c));
         context.RegisterCommand("set-romance-pref", new SetRomancePrefCodec(),
             (w, c) => Enum.IsDefined(c.Preference) && c.LastingId != 0 && MayTouch(w, c, c.LastingId));
         context.RegisterCommand("romance-action", new RomanceActionCodec(),
-            (w, c) => Enum.IsDefined(c.Action) && c.ActorId != 0 && c.TargetId != 0 && c.ActorId != c.TargetId
-                && MayTouch(w, c, c.ActorId) && MayTouch(w, c, c.TargetId));
+            (w, c) => Enum.IsDefined(c.Action)
+                && MayEditPair(w, c, c.ActorId, c.TargetId,
+                    c.Action is RomanceCommandKind.CoolOff or RomanceCommandKind.BreakApart
+                        ? PairRemovalKind.SeverLinkOrUnloaded
+                        : PairRemovalKind.None));
         context.RegisterCommand("set-bond-preset", new SetBondPresetCodec(),
-            (w, c) => Enum.IsDefined(c.Preset) && c.ActorId != 0 && c.TargetId != 0 && c.ActorId != c.TargetId
-                && MayTouch(w, c, c.ActorId) && MayTouch(w, c, c.TargetId));
+            (w, c) => Enum.IsDefined(c.Preset)
+                && MayEditPair(w, c, c.ActorId, c.TargetId,
+                    c.Preset == BondPresetKind.NeutralAcquaintances
+                        ? PairRemovalKind.UnloadedTargetOnly
+                        : PairRemovalKind.None));
         context.RegisterSnapshotExtra("view", new ViewCodec());
+    }
+
+    enum PairRemovalKind : byte
+    {
+        None = 0,
+        UnloadedTargetOnly = 1,
+        SeverLinkOrUnloaded = 2,
+    }
+
+    readonly record struct ViewerFlags(int Faction, bool IsHost, bool IsPrimaryOwner, bool LeadsFaction, bool ControlsNpcs);
+
+    static ViewerFlags InspectViewer(WorldSnapshot snapshot)
+    {
+        var viewer = snapshot.Viewer;
+        int seatId = viewer.SeatId;
+        int faction = viewer.Faction;
+        bool ctrlNpcs = seatId == 0 || HasAdminControlNpcs(viewer);
+        bool isOwner = seatId == 0;
+        bool leads = ctrlNpcs;
+        if (seatId > 0)
+        {
+            var players = snapshot.Players;
+            for (int i = 0; i < players.Count; i++)
+            {
+                if (players[i].Seat == seatId)
+                {
+                    isOwner = players[i].Role == FactionRole.Owner;
+                    leads = ctrlNpcs || players[i].Role != FactionRole.Member;
+                    break;
+                }
+            }
+        }
+        bool isPrimaryFac = false;
+        var hfs = snapshot.HumanFactions;
+        if (hfs.Count == 0)
+        {
+            isPrimaryFac = seatId == 0;
+        }
+        else
+        {
+            for (int i = 0; i < hfs.Count; i++)
+            {
+                if (!hfs[i].Clan)
+                {
+                    isPrimaryFac = faction >= 0 && faction == hfs[i].Index;
+                    break;
+                }
+            }
+        }
+        bool isPrimaryOwner = seatId == 0 || (isOwner && isPrimaryFac);
+        bool isHost = ctrlNpcs || isPrimaryOwner;
+        return new ViewerFlags(faction, isHost, isPrimaryOwner, leads, ctrlNpcs);
     }
 
     /// <summary>
@@ -62,14 +134,23 @@ internal static class LivingVoicesNet
     public static void PickUp(WorldSnapshot? snapshot)
     {
         if (snapshot is null) return;
-        int faction = snapshot.Viewer.Faction;
+        var flags = InspectViewer(snapshot);
+        bool isJoinedClient = snapshot.Viewer.SeatId > 0;
+        if (isJoinedClient && snapshot.Epoch != s_lastRemoteEpoch)
+        {
+            s_lastRemoteEpoch = snapshot.Epoch;
+            s_lastPicked = null;
+            s_tookOnce = false;
+            s_framesWithout = 0;
+        }
+
         var extras = snapshot.Extras;
         for (int i = 0; i < extras.Count; i++)
         {
             if (extras[i] is not LivingVoicesView view) continue;
             if (!view.Remote) return; // this machine's own world published it, and its system set the view already
-            var shown = snapshot.Viewer.SeatId == 0 || view.PendingMigration is null ? view : view with { PendingMigration = null };
-            Take(shown, view, faction, "the snapshot's extras");
+            var shown = flags.IsHost || view.PendingMigration is null ? view : view with { PendingMigration = null };
+            Take(shown, view, flags, "the snapshot's extras");
             return;
         }
         // The engine documents filling a replica's Extras from the blobs, but does not do it yet (its Decode has no caller), so
@@ -78,7 +159,7 @@ internal static class LivingVoicesNet
         for (int i = 0; i < blobs.Count; i++)
         {
             if (blobs[i] is not { Key: ViewKey } blob) continue;
-            if (ReferenceEquals(blob.Payload, s_lastPicked) && faction == s_lastFaction) return;
+            if (ReferenceEquals(blob.Payload, s_lastPicked) && flags == s_lastFlags) return;
             LivingVoicesView decoded;
             try
             {
@@ -92,12 +173,31 @@ internal static class LivingVoicesNet
                 s_lastPicked = blob.Payload;
                 return;
             }
-            var shownBlob = snapshot.Viewer.SeatId == 0 || decoded.PendingMigration is null ? decoded : decoded with { PendingMigration = null };
-            Take(shownBlob, blob.Payload, faction, "the snapshot's mod blobs");
+            var shownBlob = flags.IsHost || decoded.PendingMigration is null ? decoded : decoded with { PendingMigration = null };
+            Take(shownBlob, blob.Payload, flags, "the snapshot's mod blobs");
             return;
         }
+        if (isJoinedClient && (!LivingVoicesSystem.View.Remote || !s_tookOnce))
+        {
+            // Before the server's first LivingVoicesView blob arrives, immediately mark View as a remote placeholder so no stale
+            // single-player view or default ViewerIsHost=true flag leaks into UI or host-settings sync.
+            if (!LivingVoicesSystem.View.Remote || flags != s_lastFlags)
+            {
+                s_lastFlags = flags;
+                LivingVoicesSystem.View = LivingVoicesView.Empty with
+                {
+                    Remote = true,
+                    HasServerView = false,
+                    ViewerFaction = flags.Faction,
+                    ViewerIsHost = flags.IsHost,
+                    ViewerIsPrimaryOwner = flags.IsPrimaryOwner,
+                    ViewerLeadsFaction = flags.LeadsFaction,
+                    ViewerControlsNpcs = flags.ControlsNpcs,
+                };
+            }
+        }
         // A joined game (no world of its own running the mod) that has seen no view for a while says what its snapshots hold.
-        if (!s_tookOnce && snapshot.Viewer.SeatId > 0 && ++s_framesWithout == 600)
+        if (!s_tookOnce && isJoinedClient && ++s_framesWithout == 600)
         {
             var keys = new List<string>(blobs.Count);
             for (int i = 0; i < blobs.Count; i++) keys.Add(blobs[i].Key);
@@ -106,20 +206,30 @@ internal static class LivingVoicesNet
     }
 
     static int s_framesWithout;
+    static long s_lastRemoteEpoch = long.MinValue;
 
     const string ViewKey = LivingVoicesSystem.ModId + ":view";
     static readonly ViewCodec s_codec = new();
     static object? s_lastPicked;
-    static int s_lastFaction = int.MinValue;
+    static ViewerFlags s_lastFlags = new(int.MinValue, false, false, false, false);
     static bool s_readFailed, s_tookOnce;
     static string? s_lastFrom;
 
-    static void Take(LivingVoicesView view, object source, int faction, string from)
+    static void Take(LivingVoicesView view, object source, ViewerFlags flags, string from)
     {
-        if (ReferenceEquals(source, s_lastPicked) && faction == s_lastFaction) return;
+        if (ReferenceEquals(source, s_lastPicked) && flags == s_lastFlags) return;
         s_lastPicked = source;
-        s_lastFaction = faction;
-        LivingVoicesSystem.View = NetPlay.OwnChatter(view, faction);
+        s_lastFlags = flags;
+        var tagged = view with
+        {
+            HasServerView = true,
+            ViewerFaction = flags.Faction,
+            ViewerIsHost = flags.IsHost,
+            ViewerIsPrimaryOwner = flags.IsPrimaryOwner,
+            ViewerLeadsFaction = flags.LeadsFaction,
+            ViewerControlsNpcs = flags.ControlsNpcs,
+        };
+        LivingVoicesSystem.View = NetPlay.OwnChatter(tagged, flags.Faction);
         s_tookOnce = true;
         // Logged when the source changes (the first frames may come before the engine decodes the extras), so the log says which one a game uses.
         if (from != s_lastFrom)
@@ -129,28 +239,47 @@ internal static class LivingVoicesNet
         }
     }
 
-    static Meitou.Simulation.Player.PlayerSeat? SeatOf(World world, SimCommand command) => world.Players.SeatOf(command);
+    static PlayerSeat? SeatOf(World world, SimCommand command) => world.Players.SeatOf(command);
 
     /// <summary>
-    /// Whether the command's sender may change <paramref name="character"/>: seat 0 (the host and the world) any character, every
-    /// other player only one of their own faction's, in a squad they may command. A command naming nobody falls back to "the first
-    /// player character" on the server, which is seat 0's business, so a joined player must name someone.
+    /// True when <paramref name="command"/> comes from local seat 0, an admin seat with <c>ControlNpcs</c>, or the <c>Owner</c> of the primary host faction
+    /// (on a dedicated/hosted server, the host joins as seat 1+ as Owner of Factions[0], distinct from promoted Co-op Leaders).
+    /// </summary>
+    static bool IsHostOrPrimaryOwner(World world, SimCommand command)
+    {
+        if (SeatOf(world, command) is not { } seat) return false;
+        if (seat.Id == 0 || HasAdminControlNpcs(seat)) return true;
+        return world.Players.Factions.Count > 0
+            && seat.Faction == world.Players.Factions[0]
+            && seat.Faction.Roles.Owner == seat.MemberKey;
+    }
+
+    /// <summary>
+    /// Whether the command's sender may change <paramref name="character"/>: seat 0 / admin with ControlNpcs any character, primary host owner any character of
+    /// their own faction or non-clan world NPCs (never rival human clans), every other player one of their own faction's in a squad they control (or an independent town squad).
     /// </summary>
     static bool MayTouch(World world, SimCommand command, CharacterId character)
     {
         if (SeatOf(world, command) is not { } seat) return false;
-        if (seat.Id == 0) return true;
+        if (seat.Id == 0 || HasAdminControlNpcs(seat)) return true;
         var table = world.Characters;
         if (character.IsNone || !table.TryResolveNext(character, out int slot) || table.Cold(slot) is not { } cold) return false;
-        // Their own faction's, in a squad their clan lets them command (the engine's rule for orders).
-        return SideOf(world, cold) is { } side && side == seat.Faction && seat.Faction.Roles.MayControl(cold.SquadId, seat.MemberKey);
+        var side = SideOf(world, cold);
+        if (side == seat.Faction)
+        {
+            if (seat.Faction.Roles.Owner == seat.MemberKey) return true;
+            if (cold.SquadId >= 0 && world.Squads.Find(cold.SquadId) is { Independent: true }) return true;
+            return seat.Faction.Roles.MayControl(cold.SquadId, seat.MemberKey);
+        }
+        // Primary host owner may also inspect and edit non-clan world NPCs (just like single-player), without overriding rival human clans.
+        return side is null && IsHostOrPrimaryOwner(world, command);
     }
 
     /// <summary>
     /// The played faction <paramref name="cold"/> is on (the engine's own rule: the one at its faction index, else the first for a
     /// player character of no played faction), or null for anyone else.
     /// </summary>
-    internal static Meitou.Simulation.Player.PlayerFaction? SideOf(World world, CharacterCold cold)
+    internal static PlayerFaction? SideOf(World world, CharacterCold cold)
     {
         var players = world.Players;
         return players.Of(cold.Faction) ?? (cold.IsPlayer && players.Factions.Count > 0 ? players.Factions[0] : null);
@@ -159,22 +288,53 @@ internal static class LivingVoicesNet
     static bool MayTouch(World world, SimCommand command, ulong lastingId)
     {
         if (SeatOf(world, command) is not { } seat) return false;
-        if (seat.Id == 0) return true;
+        if (seat.Id == 0 || HasAdminControlNpcs(seat)) return lastingId != 0;
         if (lastingId == 0) return false;
         return MayTouch(world, command, world.LastingIds.Find(new LastingId(lastingId)));
+    }
+
+    /// <summary>
+    /// Permission check for two-character social commands (family links, bond standings, romance):
+    /// the sender must control <paramref name="actorId"/>; <paramref name="targetId"/> may be any member of the sender's own shared faction
+    /// (including co-op teammates' squads and Fiefdom town residents) or any non-clan world NPC (never a rival human clan's character unless
+    /// ControlNpcs is active or severing an existing kin/romance tie).
+    /// </summary>
+    static bool MayEditPair(World world, SimCommand command, ulong actorId, ulong targetId, PairRemovalKind removal = PairRemovalKind.None)
+    {
+        if (actorId == 0 || targetId == 0 || actorId == targetId) return false;
+        if (SeatOf(world, command) is not { } seat) return false;
+        if (seat.Id == 0 || HasAdminControlNpcs(seat)) return true;
+        if (!MayTouch(world, command, actorId)) return false;
+        if (removal == PairRemovalKind.SeverLinkOrUnloaded) return true;
+
+        var targetCid = world.LastingIds.Find(new LastingId(targetId));
+        if (targetCid.IsNone || !world.Characters.TryResolveNext(targetCid, out int slot) || world.Characters.Cold(slot) is not { } targetCold)
+        {
+            if (removal == PairRemovalKind.None) return false;
+            if (LivingVoicesApi.SystemOf(world)?.KnownFactionOf(targetId) is int kf and >= 0
+                && world.Players.Of(kf) is { } kSide && kSide != seat.Faction)
+                return false;
+            return true;
+        }
+        var targetSide = SideOf(world, targetCold);
+        return targetSide is null || targetSide == seat.Faction;
     }
 
     static bool MayTouchWholeFaction(World world, SimCommand command, int faction)
     {
         if (SeatOf(world, command) is not { } seat) return false;
-        if (seat.Id == 0) return true;
-        if (faction >= 0 && faction != seat.Faction.Index) return false;
+        if (seat.Id == 0 || HasAdminControlNpcs(seat)) return true;
+        if (faction >= 0 && faction != seat.Faction.Index)
+            return world.Players.Of(faction) is null && IsHostOrPrimaryOwner(world, command);
+        if (seat.Faction.Roles.Owner == seat.MemberKey) return true;
         // In co-op mode where roles restrict squad control, require control over every active squad of the shared faction.
         var table = world.Characters;
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (!table.Next[i].Alive || table.Cold(i) is not { } cold) continue;
-            if (SideOf(world, cold) == seat.Faction && !seat.Faction.Roles.MayControl(cold.SquadId, seat.MemberKey))
+            if (SideOf(world, cold) == seat.Faction
+                && !(cold.SquadId >= 0 && world.Squads.Find(cold.SquadId) is { Independent: true })
+                && !seat.Faction.Roles.MayControl(cold.SquadId, seat.MemberKey))
                 return false;
         }
         return true;
@@ -183,9 +343,11 @@ internal static class LivingVoicesNet
     static bool MayTouchSquad(World world, SimCommand command, int squadId)
     {
         if (SeatOf(world, command) is not { } seat) return false;
-        if (seat.Id == 0) return squadId >= 0;
+        if (seat.Id == 0 || HasAdminControlNpcs(seat)) return squadId >= 0;
         if (squadId < 0 || world.Squads.Find(squadId) is not { } sq) return false;
-        return sq.Faction == seat.Faction.Index && seat.Faction.Roles.MayControl(squadId, seat.MemberKey);
+        if (sq.Faction == seat.Faction.Index)
+            return seat.Faction.Roles.Owner == seat.MemberKey || sq.Independent || seat.Faction.Roles.MayControl(squadId, seat.MemberKey);
+        return world.Players.Of(sq.Faction) is null && IsHostOrPrimaryOwner(world, command);
     }
 
     /// <summary>
@@ -697,7 +859,13 @@ internal static class LivingVoicesNet
                     r.ReadBoolean(),
                     r.ReadInt32());
             }
-            return new LivingVoicesView(byChar, byLid, log, profileCount, bondCount, pendingMigration, romanceMode, statusFeedback, romanceModeInitialized, statusNotice) { Remote = true };
+            return new LivingVoicesView(byChar, byLid, log, profileCount, bondCount, pendingMigration, romanceMode, statusFeedback, romanceModeInitialized, statusNotice)
+            {
+                Remote = true,
+                ViewerIsHost = false,
+                ViewerLeadsFaction = false,
+                ViewerControlsNpcs = false,
+            };
         }
     }
 }

@@ -90,7 +90,7 @@ public sealed class LivingVoicesUi : IUiExtension
         var view = LivingVoicesSystem.View;
         if (view.ByLastingId.TryGetValue(lastingId, out var pv))
         {
-            if (!MatchesRosterFilter(pv, s_rosterFilter))
+            if (!MatchesRosterFilter(view, pv, s_rosterFilter))
                 s_rosterFilter = 3; // All
             s_rosterFilterInitialized = true;
         }
@@ -134,10 +134,11 @@ public sealed class LivingVoicesUi : IUiExtension
         s_lastSeenWorldTarget = picked;
 
         if (!s_open || !s_followSelection || s_dropdown is not null || picked.IsNone) return;
-        if (LivingVoicesSystem.View.ByCharacter.TryGetValue(picked, out var pv))
+        var curView = LivingVoicesSystem.View;
+        if (curView.ByCharacter.TryGetValue(picked, out var pv))
         {
             s_focusLastingId = pv.LastingId;
-            if (!MatchesRosterFilter(pv, s_rosterFilter))
+            if (!MatchesRosterFilter(curView, pv, s_rosterFilter))
                 s_rosterFilter = 3;
         }
     }
@@ -533,15 +534,15 @@ public sealed class LivingVoicesUi : IUiExtension
                 if (!v.ByLastingId.TryGetValue(actorLid, out var actor) || !CanEditCharacter(v, actor)) return [];
                 var alreadyLinked = actor.KinList.Select(static k => k.TargetId).ToHashSet();
                 var list = new List<DropdownOption>();
-                foreach (var p in SortedRoster(v.ByLastingId.Values))
+                foreach (var p in SortedRoster(v, v.ByLastingId.Values))
                 {
                     if (p.LastingId == actorLid || p.SpeciesModel == SpeciesKinModel.None) continue;
-                    if (v.Remote && !CanEditCharacter(v, p)) continue;
+                    if (!CanLinkTarget(v, p)) continue;
                     // Relatives and mentors already linked to this character sit on the Family & Kin tab behind this popup.
                     if (alreadyLinked.Contains(p.LastingId)) continue;
                     string sub = $"{LvText.T(p.SpeciesLabel)} · {LvText.T(PersonalityProfile.VoiceLabel(p.Voice))}";
-                    string grp = p.IsPlayerFaction && !p.IsTownResident ? LvText.T("Your Squads")
-                        : p.IsTownResident ? LvText.T("Townspeople")
+                    string grp = IsOwnRosterFaction(v, p) && !p.IsTownResident ? LvText.T("Your Squads")
+                        : IsOwnRosterFaction(v, p) && p.IsTownResident ? LvText.T("Townspeople")
                         : LvText.T("Other Named Characters");
                     list.Add(new DropdownOption(p.LastingId.ToString(CultureInfo.InvariantCulture), p.Name, sub, grp));
                 }
@@ -605,7 +606,10 @@ public sealed class LivingVoicesUi : IUiExtension
                         LvText.T("Adoptive siblings"),
                         LvText.T("Raised together as siblings by adoption"), adoptGrp));
                 }
-                if (SpeciesInfo.CanRomance(in spA, in spB, organic: false))
+                if (SpeciesInfo.CanRomance(in spA, in spB, organic: false)
+                    && !a.RomanceLocked && !b.RomanceLocked
+                    && a.RomancePref != RomancePreference.NotInterested
+                    && b.RomancePref != RomancePreference.NotInterested)
                 {
                     opts.Add(new(nameof(KinLinkAction.Spouse),
                         LvText.T("Married spouses"),
@@ -764,10 +768,10 @@ public sealed class LivingVoicesUi : IUiExtension
                 var bondByTarget = actor.Bonds.ToDictionary(static b => b.TargetId);
                 var kinByTarget = actor.KinList.ToDictionary(static k => k.TargetId, static k => k.Label);
                 var opts = new List<DropdownOption>();
-                foreach (var p in SortedRoster(v.ByLastingId.Values))
+                foreach (var p in SortedRoster(v, v.ByLastingId.Values))
                 {
                     if (p.LastingId == actorLid) continue;
-                    if (v.Remote && !CanEditCharacter(v, p)) continue;
+                    if (!CanLinkTarget(v, p)) continue;
                     var subParts = new List<string>(4) { LvText.T(p.SpeciesLabel), LvText.T(PersonalityProfile.VoiceLabel(p.Voice)) };
                     if (kinByTarget.TryGetValue(p.LastingId, out string? kl) && kl.Length > 0)
                         subParts.Add(LvText.KinLabel(kl));
@@ -778,8 +782,8 @@ public sealed class LivingVoicesUi : IUiExtension
                         if (eb.Standing != SocialStanding.None)
                             subParts.Add(LvText.T(BondRecord.StandingLabel(eb.Standing)));
                     }
-                    string grp = p.IsPlayerFaction && !p.IsTownResident ? LvText.T("Your Squads")
-                        : p.IsTownResident ? LvText.T("Townspeople")
+                    string grp = IsOwnRosterFaction(v, p) && !p.IsTownResident ? LvText.T("Your Squads")
+                        : IsOwnRosterFaction(v, p) && p.IsTownResident ? LvText.T("Townspeople")
                         : LvText.T("Other Named Characters");
                     opts.Add(new DropdownOption(p.LastingId.ToString(CultureInfo.InvariantCulture), p.Name, string.Join(" · ", subParts), grp));
                 }
@@ -939,7 +943,7 @@ public sealed class LivingVoicesUi : IUiExtension
         float left = Math.Max(8f, (vr.Width - winW) * 0.5f);
         float top = Math.Max(8f, (vr.Height - winH) * 0.5f);
 
-        var root = new UiNode(keys.Node("mig-root")) { Placement = P(vr.Width, vr.Height, 0f, 0f), Pickable = false };
+        var root = new UiNode(keys.Node("mig-root")) { Placement = P(vr.Width, vr.Height, 0f, 0f), Pickable = false, Layer = UiOverlayLayer.Popup };
         var panel = new UiNode(keys.Node("mig-panel")) { Placement = P(winW, winH, left, top), Style = keys.Panel };
 
         var header = new UiNode(keys.Node("mig-header")) { Placement = P(winW - 16f, 34f, 8f, 8f), Style = keys.HeaderBar };
@@ -995,7 +999,7 @@ public sealed class LivingVoicesUi : IUiExtension
     static UiNode BuildWindow(UiFrameContext frame, Keys keys)
     {
         var view = LivingVoicesSystem.View;
-        if (!view.Remote && view.PendingMigration is { } mig)
+        if (view.ViewerIsHost && view.PendingMigration is { } mig)
             return BuildMigrationPrompt(frame, keys, mig);
 
         if (!s_open)
@@ -1004,14 +1008,14 @@ public sealed class LivingVoicesUi : IUiExtension
         // Pick sensible initial roster filter when opening for the first time.
         if (!s_rosterFilterInitialized && view.ByLastingId.Count > 0)
         {
-            bool anySquad = view.ByLastingId.Values.Any(p => p.IsPlayerFaction && !p.IsTownResident);
+            bool anySquad = view.ByLastingId.Values.Any(p => IsOwnRosterFaction(view, p) && !p.IsTownResident);
             s_rosterFilter = anySquad ? 0 : 3;
             s_rosterFilterInitialized = true;
         }
 
         CharacterProfileView? focus = s_focusLastingId != 0 && view.ByLastingId.TryGetValue(s_focusLastingId, out var found)
             ? found
-            : SortedRoster(view.ByLastingId.Values).FirstOrDefault();
+            : SortedRoster(view, view.ByLastingId.Values).FirstOrDefault();
         if (focus is not null) s_focusLastingId = focus.LastingId;
 
         var vr = LayoutView(frame);
@@ -1023,8 +1027,8 @@ public sealed class LivingVoicesUi : IUiExtension
         var pos = s_winPos is { } saved ? ClampWindowPos(saved, winW, winH, vr.Width, vr.Height) : s_lastWinDefault;
         if (s_winPos.HasValue) s_winPos = pos;
 
-        // Non-modal container: clicks outside the floating window go straight to the 3D world!
-        var panel = new UiNode(keys.Node("panel")) { Placement = P(winW, winH, pos.X, pos.Y), Style = keys.Panel };
+        // Non-modal container on Popup layer so opening via Fiefdom's Traits -> Inspect button appears in front of Fiefdom's window.
+        var panel = new UiNode(keys.Node("panel")) { Placement = P(winW, winH, pos.X, pos.Y), Style = keys.Panel, Layer = UiOverlayLayer.Popup };
 
         // Draggable header bar; interactive buttons are placed directly on panel above header so clicking them never starts a drag.
         const float pad = 8f, hdrH = 34f;
@@ -1106,18 +1110,21 @@ public sealed class LivingVoicesUi : IUiExtension
 
     #region Left Column: Searchable Roster Sidebar
 
-    static bool MatchesRosterFilter(CharacterProfileView p, int filter) => filter switch
+    static bool IsOwnRosterFaction(LivingVoicesView view, CharacterProfileView p) =>
+        (!view.Remote || view.ViewerFaction < 0) ? p.IsPlayerFaction : (p.Faction == view.ViewerFaction);
+
+    static bool MatchesRosterFilter(LivingVoicesView view, CharacterProfileView p, int filter) => filter switch
     {
-        0 => p.IsPlayerFaction && !p.IsTownResident,
-        1 => p.IsTownResident,
-        2 => !p.IsPlayerFaction && !p.IsTownResident,
+        0 => IsOwnRosterFaction(view, p) && !p.IsTownResident,
+        1 => IsOwnRosterFaction(view, p) && p.IsTownResident,
+        2 => !IsOwnRosterFaction(view, p),
         _ => true,
     };
 
-    static List<CharacterProfileView> SortedRoster(IEnumerable<CharacterProfileView> all) =>
-        all.OrderByDescending(static p => p.EffectiveRank == RankTier.Leader)
-           .ThenByDescending(static p => p.IsPlayerFaction && !p.IsTownResident)
-           .ThenByDescending(static p => p.IsTownResident)
+    static List<CharacterProfileView> SortedRoster(LivingVoicesView view, IEnumerable<CharacterProfileView> all) =>
+        all.OrderByDescending(p => IsOwnRosterFaction(view, p) && p.EffectiveRank == RankTier.Leader)
+           .ThenByDescending(p => IsOwnRosterFaction(view, p) && !p.IsTownResident)
+           .ThenByDescending(p => IsOwnRosterFaction(view, p) && p.IsTownResident)
            .ThenBy(static p => p.Name, StringComparer.OrdinalIgnoreCase)
            .ThenBy(static p => p.LastingId)
            .ToList();
@@ -1154,8 +1161,8 @@ public sealed class LivingVoicesUi : IUiExtension
         int nSquad = 0, nTown = 0, nOthers = 0;
         foreach (var p in view.ByLastingId.Values)
         {
-            if (p.IsTownResident) nTown++;
-            else if (p.IsPlayerFaction) nSquad++;
+            if (IsOwnRosterFaction(view, p) && p.IsTownResident) nTown++;
+            else if (IsOwnRosterFaction(view, p)) nSquad++;
             else nOthers++;
         }
         bool showTownPill = FiefdomBridge.IsAttached || nTown > 0;
@@ -1183,14 +1190,14 @@ public sealed class LivingVoicesUi : IUiExtension
         };
 
         string q = s_rosterSearch.Trim();
-        var sorted = SortedRoster(view.ByLastingId.Values);
+        var sorted = SortedRoster(view, view.ByLastingId.Values);
         var focusKinMap = focus?.KinList.ToDictionary(static k => k.TargetId, static k => k.Label) ?? [];
 
         int shown = 0;
         for (int i = 0; i < sorted.Count; i++)
         {
             var p = sorted[i];
-            if (!MatchesRosterFilter(p, s_rosterFilter)) continue;
+            if (!MatchesRosterFilter(view, p, s_rosterFilter)) continue;
             string spShown = LvText.T(p.SpeciesLabel);
             string rkRaw = PersonalityProfile.RankLabel(p.EffectiveRank);
             string rkShown = LvText.T(rkRaw);
@@ -1325,24 +1332,25 @@ public sealed class LivingVoicesUi : IUiExtension
             Text = tBonds, Action = keys.Do, Argument = "subtab:2",
         });
 
-        if (!view.Remote)
+        float contentTop = 83f;
+        if (view.ViewerIsHost)
         {
             string romBtnText = LvText.T("Romance: {1} v", LvText.T(LivingVoicesSystem.RomanceModeLabel(view.RomanceMode)));
-            float romBtnW = ButtonW(romBtnText, 146f);
-            if (18f + w0 + w1 + w2 + romBtnW <= w - 8f)
+            float romBtnW = Math.Min(ButtonW(romBtnText, 146f), Math.Max(132f, w - 12f));
+            bool fitsInline = 18f + w0 + w1 + w2 + romBtnW <= w - 8f;
+            var romPlacement = fitsInline
+                ? P(romBtnW, 23f, Right: 6f, Top: subTop)
+                : P(romBtnW, 23f, 6f, subTop + 26f);
+            if (!fitsInline) contentTop += 26f;
+            card.Children.Add(new UiNode(keys.Node("rom-mode-btn"), UiNodeKind.Button)
             {
-                card.Children.Add(new UiNode(keys.Node("rom-mode-btn"), UiNodeKind.Button)
-                {
-                    Placement = P(romBtnW, 23f, Right: 6f, Top: subTop),
-                    Style = view.RomanceMode != RomanceMode.Off ? keys.SmallChosen : keys.Small,
-                    Text = romBtnText,
-                    Tooltip = LvText.T("Opt-in romance setting (Off by default; synced with Mod Settings)."),
-                    Action = keys.Do, Argument = "dd-rommode",
-                });
-            }
+                Placement = romPlacement,
+                Style = view.RomanceMode != RomanceMode.Off ? keys.SmallChosen : keys.Small,
+                Text = romBtnText,
+                Tooltip = LvText.T("Opt-in romance setting (Off by default; synced with Mod Settings)."),
+                Action = keys.Do, Argument = "dd-rommode",
+            });
         }
-
-        float contentTop = 83f;
         string shownStatusFb = FormatStatusNotice(view);
         if (!string.IsNullOrEmpty(shownStatusFb))
         {
@@ -1365,7 +1373,7 @@ public sealed class LivingVoicesUi : IUiExtension
         else if (s_subTab == 2)
             BuildBondsSubTab(scroll, keys, view, focus, w - 24f);
         else
-            BuildProfileSubTab(scroll, keys, focus, w - 24f);
+            BuildProfileSubTab(scroll, keys, view, focus, w - 24f);
 
         card.Children.Add(scroll);
     }
@@ -1374,8 +1382,9 @@ public sealed class LivingVoicesUi : IUiExtension
 
     #region Sub-Tab 0: Profile
 
-    static void BuildProfileSubTab(UiNode scroll, Keys keys, CharacterProfileView focus, float innerW)
+    static void BuildProfileSubTab(UiNode scroll, Keys keys, LivingVoicesView view, CharacterProfileView focus, float innerW)
     {
+        bool canEdit = CanEditCharacter(view, focus);
         bool voiceKnown = (focus.Known & ProfileKnowledge.VoiceAndVocabulary) != 0;
         bool stressKnown = (focus.Known & ProfileKnowledge.StressStyle) != 0;
         bool axesKnown = (focus.Known & ProfileKnowledge.AxesAndValues) != 0;
@@ -1399,6 +1408,7 @@ public sealed class LivingVoicesUi : IUiExtension
             Text = FitChars(rankLabel, 28),
             Tooltip = LvText.T("Choose this character's personal hierarchy rank (including sovereign Leader)."),
             Action = keys.Do, Argument = $"dd-rank:{focus.LastingId}",
+            Enabled = canEdit,
         });
 
         if (focus.Faction >= 0)
@@ -1412,6 +1422,7 @@ public sealed class LivingVoicesUi : IUiExtension
                 Text = FitChars(facText, 24),
                 Tooltip = LvText.T("Default rank for Auto-ranked members of this faction."),
                 Action = keys.Do, Argument = $"dd-facrank:{focus.LastingId}",
+                Enabled = canEdit && (!view.Remote || view.ViewerControlsNpcs || view.ViewerLeadsFaction || !IsOwnRosterFaction(view, focus)),
             });
 
             if (focus.SquadId >= 0 && focus.SquadName.Length > 0)
@@ -1424,6 +1435,7 @@ public sealed class LivingVoicesUi : IUiExtension
                     Text = FitChars(sqText, 24),
                     Tooltip = LvText.T("Default rank for Auto-ranked members of squad '{1}'.", focus.SquadName),
                     Action = keys.Do, Argument = $"dd-sqrank:{focus.LastingId}",
+                    Enabled = canEdit,
                 });
             }
         }
@@ -1603,6 +1615,7 @@ public sealed class LivingVoicesUi : IUiExtension
                 {
                     Placement = P(bw, 22f, tx, ty), Style = keys.Small,
                     Text = lbl, Action = keys.Do, Argument = $"speak:{(int)topics[i].Topic}",
+                    Enabled = canEdit,
                 });
                 tx += bw + 4f;
             }
@@ -1614,6 +1627,7 @@ public sealed class LivingVoicesUi : IUiExtension
             {
                 Placement = P(ButtonW(revText, 180f), 22f, 6f, revTop), Style = keys.Small,
                 Text = revText, Action = keys.Do, Argument = $"reveal:{focus.LastingId}",
+                Enabled = canEdit,
             });
             scroll.Children.Add(sbBox);
         }
@@ -1741,13 +1755,14 @@ public sealed class LivingVoicesUi : IUiExtension
                 });
 
                 view.ByLastingId.TryGetValue(k.TargetId, out var kTargetPv);
-                bool canEditPair = canEditFocus && (!view.Remote || (kTargetPv is not null && CanEditCharacter(view, kTargetPv)));
+                bool canEditPair = canEditFocus;
+                bool canSetStanding = canEditFocus && !k.Deceased && (kTargetPv is null || CanLinkTarget(view, kTargetPv));
 
                 string remText = LvText.T("Remove tie");
                 float remW = ButtonW(remText, 86f);
                 string setMore = LvText.T("Set... v");
                 float setW = ButtonW(setMore, 64f);
-                bool showSetBtn = canEditPair && !k.Deceased;
+                bool showSetBtn = canSetStanding;
                 float rightReserve = !canEditPair ? 12f : (remW + 12f + (showSetBtn ? setW + 4f : 0f));
                 float availRelW = Math.Max(110f, innerW - 178f - rightReserve);
                 int maxRelCols = ColsForPx(availRelW);
@@ -1900,7 +1915,7 @@ public sealed class LivingVoicesUi : IUiExtension
         {
             var b = ordered[i];
             view.ByLastingId.TryGetValue(b.TargetId, out var targetPv);
-            bool canEditPair = canEditFocus && (!view.Remote || (targetPv is not null && CanEditCharacter(view, targetPv)));
+            bool canEditPair = canEditFocus && (targetPv is null || CanLinkTarget(view, targetPv));
             bool canShowRomBtns = canEditPair && romanceOn && PairEligibleForRomanceMenu(focus, targetPv, b);
             float rightBtnsReserve = !canEditPair ? 12f : MeasureBondButtonsReserve(b, canShowRomBtns);
             float availTagsW = Math.Max(92f, innerW - 164f - rightBtnsReserve);
@@ -2157,7 +2172,16 @@ public sealed class LivingVoicesUi : IUiExtension
     #region Formatting & Layout Helpers
 
     static bool CanEditCharacter(LivingVoicesView view, CharacterProfileView p) =>
-        !view.Remote || (view.ViewerFaction >= 0 && p.Faction == view.ViewerFaction);
+        !view.Remote
+        || view.ViewerControlsNpcs
+        || (view.ViewerIsHost && (!p.IsPlayerFaction || p.Faction == view.ViewerFaction))
+        || (view.ViewerFaction >= 0 && p.Faction == view.ViewerFaction);
+
+    static bool CanLinkTarget(LivingVoicesView view, CharacterProfileView p) =>
+        !view.Remote
+        || view.ViewerControlsNpcs
+        || !p.IsPlayerFaction
+        || (view.ViewerFaction >= 0 && p.Faction == view.ViewerFaction);
 
     static string FormatStatusNotice(LivingVoicesView view)
     {

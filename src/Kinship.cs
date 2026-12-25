@@ -556,13 +556,14 @@ public sealed class RomanceLink
 /// </summary>
 public sealed class KinshipGraph
 {
-    public const ulong VirtualNodeMask = 1UL << 62;
     public const int MaxParentsPerNode = 2;
     public const int MaxVendettasPerCharacter = 4;
 
     static readonly IComparer<(ulong A, ulong B)> OrderedPairComparer = Comparer<(ulong A, ulong B)>.Create(
         static (x, y) => x.A != y.A ? x.A.CompareTo(y.A) : x.B.CompareTo(y.B));
 
+    // Explicitly tracked unseen ancestor nodes (never inferred via a bitmask on ulong, since MeitouClient's LastingId uses all 32 upper bits for _prefix).
+    readonly SortedSet<ulong> _virtualNodes = [];
     // ChildNodeId (real or virtual) -> up to 2 sorted ParentEdges.
     readonly SortedDictionary<ulong, List<ParentEdge>> _parents = [];
     // Derived reverse index (ParentNodeId -> sorted ChildNodeIds), kept in sync on mutations and Read.
@@ -591,13 +592,14 @@ public sealed class KinshipGraph
     ulong _nextVirtualSeq = 1;
     uint _nextClutchId = 1;
 
-    public static bool IsVirtualNode(ulong id) => (id & VirtualNodeMask) != 0;
+    public bool IsVirtualNode(ulong id) => id != 0 && _virtualNodes.Contains(id);
 
     public int LinkCount => _parents.Count + _clutches.Count + _spouses.Count / 2 + _swornKin.Count + _mentorships.Count;
     public int RomanceCount => _romances.Count;
 
     public void Clear()
     {
+        _virtualNodes.Clear();
         _parents.Clear();
         _children.Clear();
         _clutches.Clear();
@@ -1097,7 +1099,19 @@ public sealed class KinshipGraph
 
     #region Graph Mutations (Link, Remove, Romance, Breakup)
 
-    ulong AllocVirtualNode() => VirtualNodeMask | (_nextVirtualSeq++);
+    ulong AllocVirtualNode()
+    {
+        // Real MeitouClient LastingIds always carry a non-zero 32-bit counter in bits 0..31 (_next >= 1), and unit-test IDs carry 0 in bits 32..63;
+        // shifting _nextVirtualSeq into bits 32..63 with bits 0..31 == 0 avoids colliding with either, while _virtualNodes tracks membership explicitly.
+        ulong cand;
+        do
+        {
+            cand = (_nextVirtualSeq++) << 32;
+        }
+        while (cand == 0 || _virtualNodes.Contains(cand) || _parents.ContainsKey(cand) || _children.ContainsKey(cand));
+        _virtualNodes.Add(cand);
+        return cand;
+    }
 
     bool HasActiveRomanticHistory(ulong a, ulong b) =>
         AreSpouses(a, b) || (GetRomance(a, b) is { Stage: RomanceStage.Courting or RomanceStage.Partners or RomanceStage.Spouses });
@@ -1317,6 +1331,7 @@ public sealed class KinshipGraph
 
         var copy = kids.ToArray();
         _children.Remove(virtualNode);
+        _virtualNodes.Remove(virtualNode);
         for (int i = 0; i < copy.Length; i++)
         {
             ulong kid = copy[i];
@@ -1329,6 +1344,7 @@ public sealed class KinshipGraph
                 AddChildIndex(realParentId, kid);
             }
         }
+        PruneOrphanVirtualNodes();
         return true;
     }
 
@@ -1414,10 +1430,16 @@ public sealed class KinshipGraph
         ulong parentB = EnsureOneParentNodeForCousin(b);
         if (parentA == 0 || parentB == 0 || parentA == parentB)
         {
+            PruneOrphanVirtualNodes();
             error = "Could not link parent branches for cousin relationship.";
             return false;
         }
-        return TryMakeSiblings(parentA, parentB, isAdoptive: false, out error);
+        if (!TryMakeSiblings(parentA, parentB, isAdoptive: false, out error))
+        {
+            PruneOrphanVirtualNodes();
+            return false;
+        }
+        return true;
     }
 
     ulong EnsureOneParentNodeForCousin(ulong childId)
@@ -1710,14 +1732,7 @@ public sealed class KinshipGraph
         while (progress)
         {
             progress = false;
-            var vNodes = new HashSet<ulong>();
-            foreach (var (child, ps) in _parents)
-            {
-                if (IsVirtualNode(child)) vNodes.Add(child);
-                for (int i = 0; i < ps.Count; i++)
-                    if (IsVirtualNode(ps[i].ParentId)) vNodes.Add(ps[i].ParentId);
-            }
-            foreach (ulong v in vNodes)
+            foreach (ulong v in _virtualNodes.ToArray())
             {
                 int kids = _children.TryGetValue(v, out var ch) ? ch.Count : 0;
                 int pars = _parents.TryGetValue(v, out var pr) ? pr.Count : 0;
@@ -1734,6 +1749,7 @@ public sealed class KinshipGraph
                         foreach (var pe in pList.ToArray())
                             RemoveParentEdge(pe.ParentId, v);
                     }
+                    _virtualNodes.Remove(v);
                     progress = true;
                 }
             }
@@ -1843,9 +1859,12 @@ public sealed class KinshipGraph
 
         w.Write(_rolledGroups.Count);
         foreach (string gk in _rolledGroups) w.Write(gk);
+
+        w.Write(_virtualNodes.Count);
+        foreach (ulong v in _virtualNodes) w.Write(v);
     }
 
-    public void Read(BinaryReader r)
+    public void Read(BinaryReader r, int saveVersion = 11, IReadOnlySet<ulong>? knownRealIds = null)
     {
         Clear();
         _nextVirtualSeq = r.ReadUInt64();
@@ -1934,6 +1953,76 @@ public sealed class KinshipGraph
 
         for (int n = r.ReadInt32(); n > 0; n--)
             _rolledGroups.Add(r.ReadString());
+
+        if (saveVersion >= 11 && r.BaseStream.Position < r.BaseStream.Length)
+        {
+            for (int n = r.ReadInt32(); n > 0; n--)
+            {
+                ulong v = r.ReadUInt64();
+                if (v != 0) _virtualNodes.Add(v);
+            }
+            PruneOrphanVirtualNodes();
+        }
+        else
+        {
+            // Migrate SaveVersion 10 virtual nodes (0x4000_0000_0000_0000 | seq where 1 <= seq < _nextVirtualSeq)
+            // without touching any real LastingId whose 32-bit _prefix had bit 62 set, and remap them to V11 (seq << 32) virtual IDs.
+            ulong legacyBound = _nextVirtualSeq;
+            var allReals = new HashSet<ulong>();
+            if (knownRealIds is not null)
+                foreach (ulong rid in knownRealIds) allReals.Add(rid);
+            foreach (ulong k in _clutches.Keys) allReals.Add(k);
+            foreach (var (a, b) in _spouses) { allReals.Add(a); allReals.Add(b); }
+            foreach (var (a, list) in _lateSpouses) { allReals.Add(a); for (int i = 0; i < list.Count; i++) allReals.Add(list[i]); }
+            foreach (var (a, b) in _swornKin) { allReals.Add(a); allReals.Add(b); }
+            foreach (var (m, ap) in _mentorships) { allReals.Add(m); allReals.Add(ap); }
+            foreach (var ((a, b), _) in _romances) { allReals.Add(a); allReals.Add(b); }
+            foreach (ulong k in _preferences.Keys) allReals.Add(k);
+            foreach (var (k, list) in _vendettas) { allReals.Add(k); for (int i = 0; i < list.Count; i++) allReals.Add(list[i].VictimLastingId); }
+            foreach (ulong d in _deceased) allReals.Add(d);
+
+            bool IsLegacyV10Virtual(ulong id) =>
+                (id >> 32) == 0x4000_0000u && (uint)id > 0 && (ulong)(uint)id < legacyBound && !allReals.Contains(id);
+
+            var legacyVNodes = new SortedSet<ulong>();
+            foreach (var (child, edges) in _parents)
+            {
+                if (IsLegacyV10Virtual(child)) legacyVNodes.Add(child);
+                for (int i = 0; i < edges.Count; i++)
+                    if (IsLegacyV10Virtual(edges[i].ParentId)) legacyVNodes.Add(edges[i].ParentId);
+            }
+
+            if (legacyVNodes.Count > 0)
+            {
+                _nextVirtualSeq = 1;
+                var remap = new Dictionary<ulong, ulong>(legacyVNodes.Count);
+                foreach (ulong oldV in legacyVNodes)
+                    remap[oldV] = AllocVirtualNode();
+
+                var snapshotParents = _parents.ToArray();
+                _parents.Clear();
+                _children.Clear();
+                for (int s = 0; s < snapshotParents.Length; s++)
+                {
+                    ulong newChild = remap.TryGetValue(snapshotParents[s].Key, out ulong rc) ? rc : snapshotParents[s].Key;
+                    var oldEdges = snapshotParents[s].Value;
+                    var newEdges = new List<ParentEdge>(oldEdges.Count);
+                    for (int i = 0; i < oldEdges.Count; i++)
+                    {
+                        ulong newPar = remap.TryGetValue(oldEdges[i].ParentId, out ulong rp) ? rp : oldEdges[i].ParentId;
+                        newEdges.Add(new ParentEdge(newPar, oldEdges[i].IsAdoptive));
+                        AddChildIndex(newPar, newChild);
+                    }
+                    newEdges.Sort(static (x, y) => x.ParentId.CompareTo(y.ParentId));
+                    if (newEdges.Count > 0) _parents[newChild] = newEdges;
+                }
+                PruneOrphanVirtualNodes();
+            }
+            else
+            {
+                _nextVirtualSeq = 1;
+            }
+        }
     }
 
     public void Hash(ref StateHasher hasher)
@@ -2017,6 +2106,9 @@ public sealed class KinshipGraph
 
         hasher.Add(_rolledGroups.Count);
         foreach (string gk in _rolledGroups) hasher.Add(Rng.StableHash(gk));
+
+        hasher.Add(_virtualNodes.Count);
+        foreach (ulong v in _virtualNodes) hasher.Add(v);
     }
 
     #endregion

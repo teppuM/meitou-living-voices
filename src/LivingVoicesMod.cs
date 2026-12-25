@@ -37,7 +37,11 @@ public sealed class LivingVoicesMod : IMod
 {
     internal static ModSettingsGroup? SettingsGroup { get; private set; }
     static RomanceMode s_lastObservedSettingsMode = RomanceMode.Off;
-    static int s_syncedWorldEpoch = -1;
+    static RomanceMode s_lastServerRomanceMode = RomanceMode.Off;
+    static long s_syncedWorldEpoch = long.MinValue;
+    static bool s_syncedRemote;
+    static RomanceMode? s_pendingSentMode;
+    static int s_pendingFrames;
 
     static RomanceMode DesiredModeFromSettings() =>
         !LivingVoicesSystem.Settings.RomanceEnabled
@@ -51,6 +55,9 @@ public sealed class LivingVoicesMod : IMod
         LivingVoicesSystem.Settings.RomanceEnabled = enabled;
         LivingVoicesSystem.Settings.OrganicRomance = organic;
         s_lastObservedSettingsMode = mode;
+        s_lastServerRomanceMode = mode;
+        s_pendingSentMode = null;
+        s_pendingFrames = 0;
         if (SettingsGroup is { } g)
         {
             g.Settings.FirstOrDefault(s => s.Key == nameof(LivingVoicesSettings.RomanceEnabled))?.Set(enabled);
@@ -62,32 +69,83 @@ public sealed class LivingVoicesMod : IMod
     {
         if (snapshot is null) return;
         var view = LivingVoicesSystem.View;
-        if (view.Remote) return;
+        if (!view.ViewerIsPrimaryOwner) return;
+        if (!view.Remote && LivingVoicesSystem.WorldReadyEpoch == 0) return;
+        if (view.Remote && !view.HasServerView) return;
 
-        int worldEpoch = LivingVoicesSystem.WorldReadyEpoch;
+        long worldEpoch = view.Remote ? snapshot.Epoch : LivingVoicesSystem.WorldReadyEpoch;
+        if (worldEpoch <= 0) return;
+
         var settingsMode = DesiredModeFromSettings();
-        if (s_syncedWorldEpoch != worldEpoch)
+        if (s_syncedWorldEpoch != worldEpoch || s_syncedRemote != view.Remote)
         {
             s_syncedWorldEpoch = worldEpoch;
+            s_syncedRemote = view.Remote;
+            s_pendingSentMode = null;
+            s_pendingFrames = 0;
             if (view.RomanceModeInitialized)
             {
                 // Loaded a save that already stores its romance mode: reflect it in Mod Settings so we don't clobber the save.
                 SyncRomanceSettingsToUserConfig(view.RomanceMode);
                 return;
             }
-            // Fresh world (or pre-0.10.0 save): if user enabled Romance in Mod Settings before starting, apply via SimCommand.
+            // Fresh world (or pre-0.10.0 save): always dispatch once so _romanceModeInitialized becomes true in world state and saves.
             s_lastObservedSettingsMode = settingsMode;
-            if (settingsMode != view.RomanceMode)
-                LivingVoicesUi.Send(new SetRomanceModeCommand(settingsMode) { Tick = 0 });
+            s_lastServerRomanceMode = view.RomanceMode;
+            s_pendingSentMode = settingsMode;
+            s_pendingFrames = 0;
+            LivingVoicesUi.Send(new SetRomanceModeCommand(settingsMode) { Tick = 0 });
             return;
         }
 
-        // Mid-game Mod Settings toggle by the host: dispatch deterministic SetRomanceModeCommand!
+        if (s_pendingSentMode is { } pending)
+        {
+            // If the host clicked another Mod Settings checkbox while the previous command is still in flight
+            // (e.g. ticking RomanceEnabled and then OrganicRomance), immediately send the updated mode.
+            if (settingsMode != s_lastObservedSettingsMode)
+            {
+                s_lastObservedSettingsMode = settingsMode;
+                s_pendingSentMode = settingsMode;
+                s_pendingFrames = 0;
+                LivingVoicesUi.Send(new SetRomanceModeCommand(settingsMode) { Tick = 0 });
+                return;
+            }
+            if (view.RomanceMode == pending && view.RomanceModeInitialized)
+            {
+                s_lastServerRomanceMode = view.RomanceMode;
+                s_pendingSentMode = null;
+                s_pendingFrames = 0;
+                return;
+            }
+            if (++s_pendingFrames <= 180)
+            {
+                s_lastServerRomanceMode = view.RomanceMode;
+                return;
+            }
+            s_pendingSentMode = null;
+            s_pendingFrames = 0;
+            SyncRomanceSettingsToUserConfig(view.RomanceMode);
+            return;
+        }
+
+        // If the server's RomanceMode changed (e.g. via the remote host UI dropdown or `lv romance`), mirror it into local Mod Settings.
+        if (view.RomanceMode != s_lastServerRomanceMode)
+        {
+            SyncRomanceSettingsToUserConfig(view.RomanceMode);
+            return;
+        }
+
+        // Mid-game Mod Settings toggle by the primary host owner: dispatch deterministic SetRomanceModeCommand!
         if (settingsMode != s_lastObservedSettingsMode)
         {
             s_lastObservedSettingsMode = settingsMode;
+            s_lastServerRomanceMode = view.RomanceMode;
             if (settingsMode != view.RomanceMode)
+            {
+                s_pendingSentMode = settingsMode;
+                s_pendingFrames = 0;
                 LivingVoicesUi.Send(new SetRomanceModeCommand(settingsMode) { Tick = 0 });
+            }
         }
     }
 
@@ -132,7 +190,7 @@ public sealed class LivingVoicesMod : IMod
         if (context.HasDependency("fiefdom"))
             FiefdomBridge.TryAttach(context);
         string fiefdomNote = FiefdomBridge.IsAttached ? "Fiefdom bridge active" : "standalone (Fiefdom not loaded)";
-        context.Log($"[LivingVoices] Initialized (v0.10.0, save format 10; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs{(SpokenLanguage.LineCount > 0 ? $" ({SpokenLanguage.LineCount} in {SpokenLanguage.Code})" : "")}, {LexiconLibrary.ConceptCount} lexicon concepts / {LexiconLibrary.EntryCount} entries, {LexiconLibrary.MonikerCount} monikers, {fiefdomNote}).");
+        context.Log($"[LivingVoices] Initialized (v0.10.1, save format 11; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs{(SpokenLanguage.LineCount > 0 ? $" ({SpokenLanguage.LineCount} in {SpokenLanguage.Code})" : "")}, {LexiconLibrary.ConceptCount} lexicon concepts / {LexiconLibrary.EntryCount} entries, {LexiconLibrary.MonikerCount} monikers, {fiefdomNote}).");
     }
 
     // The frame callback's pick-up of the server's view faulted once (logged once).
@@ -202,7 +260,7 @@ public sealed class LivingVoicesMod : IMod
                         bool rem = parts[1].Equals("remove", StringComparison.OrdinalIgnoreCase);
                         if (!add && !rem) return "Usage: lv trait <add|remove> <trait_id>";
                         string tid = parts[2].ToLowerInvariant();
-                        var sel = cmd.Selected.Count > 0 ? cmd.Selected[0] : CharacterId.None;
+                        var sel = cmd.Selected.Count > 0 ? cmd.Selected[0] : (ResolveConsoleSingle(view, cmd.Selected)?.Id ?? CharacterId.None);
                         cmd.Enqueue(new SetTraitCommand(sel, tid, add, Reveal: true) { Tick = cmd.Tick });
                         return $"Queued trait {(add ? "add" : "remove")} '{tid}'.";
                     }
@@ -210,7 +268,7 @@ public sealed class LivingVoicesMod : IMod
                     case "banter":
                     {
                         DialogueTopic topic = parts.Count > 1 ? ParseTopic(parts[1]) : DialogueTopic.TavernChatter;
-                        var sel = cmd.Selected.Count > 0 ? cmd.Selected[0] : CharacterId.None;
+                        var sel = cmd.Selected.Count > 0 ? cmd.Selected[0] : (ResolveConsoleSingle(view, cmd.Selected)?.Id ?? CharacterId.None);
                         cmd.Enqueue(new TriggerBanterCommand(sel, topic) { Tick = cmd.Tick });
                         return $"Triggered {topic} exchange.";
                     }
@@ -244,28 +302,32 @@ public sealed class LivingVoicesMod : IMod
                     {
                         if (parts.Count < 4 || !int.TryParse(parts[1], out int w) || !int.TryParse(parts[2], out int t) || !int.TryParse(parts[3], out int r))
                             return "Usage: lv regard <warmth> <trust> <respect>";
-                        var list = view.ByLastingId.Values.Take(2).ToList();
-                        if (list.Count < 2) return "Need at least 2 profiled characters to set regard.";
-                        cmd.Enqueue(new AdjustRegardCommand(list[0].LastingId, list[1].LastingId, w, t, r) { Tick = cmd.Tick });
-                        return $"Queued regard {list[0].Name} -> {list[1].Name}: W={w}, T={t}, R={r}.";
+                        var (a, b) = ResolveConsolePair(view, cmd.Selected, null, null);
+                        if (a is null || b is null) return "Need at least 2 profiled characters to set regard.";
+                        cmd.Enqueue(new AdjustRegardCommand(a.LastingId, b.LastingId, w, t, r) { Tick = cmd.Tick });
+                        return $"Queued regard {a.Name} -> {b.Name}: W={w}, T={t}, R={r}.";
                     }
 
                     case "memory":
                     {
                         MemoryKind kind = parts.Count > 1 && Enum.TryParse<MemoryKind>(parts[1], ignoreCase: true, out var parsed)
                             ? parsed : MemoryKind.SavedMyLife;
-                        var list = view.ByLastingId.Values.Take(2).ToList();
-                        if (list.Count < 2) return "Need at least 2 profiled characters to add a memory.";
-                        cmd.Enqueue(new AddMemoryCommand(list[0].LastingId, list[1].LastingId, kind, "") { Tick = cmd.Tick });
-                        return $"Queued memory {kind} on {list[0].Name} -> {list[1].Name}.";
+                        var (a, b) = ResolveConsolePair(view, cmd.Selected, null, null);
+                        if (a is null || b is null) return "Need at least 2 profiled characters to add a memory.";
+                        cmd.Enqueue(new AddMemoryCommand(a.LastingId, b.LastingId, kind, "") { Tick = cmd.Tick });
+                        return $"Queued memory {kind} on {a.Name} -> {b.Name}.";
                     }
 
                     case "rank":
                     {
                         if (parts.Count < 2 || !Enum.TryParse<RankTier>(parts[1], ignoreCase: true, out var rank))
-                            return "Usage: lv rank <auto|slave|recruit|member|officer|commander>";
-                        var sel = cmd.Selected.Count > 0 ? cmd.Selected[0] : CharacterId.None;
-                        cmd.Enqueue(new SetRankCommand(sel, rank) { Tick = cmd.Tick });
+                            return "Usage: lv rank <auto|slave|recruit|member|officer|commander|leader>";
+                        var pv = ResolveConsoleSingle(view, cmd.Selected);
+                        var sel = cmd.Selected.Count > 0 ? cmd.Selected[0] : (pv?.Id ?? CharacterId.None);
+                        ulong targetLid = cmd.Selected.Count > 0
+                            ? (view.ByCharacter.TryGetValue(sel, out var spv) ? spv.LastingId : 0)
+                            : (pv?.LastingId ?? 0);
+                        cmd.Enqueue(new SetRankCommand(sel, rank, targetLid) { Tick = cmd.Tick });
                         return $"Queued rank {rank}.";
                     }
 
@@ -284,8 +346,7 @@ public sealed class LivingVoicesMod : IMod
                     {
                         if (parts.Count < 2 || !Enum.TryParse<RankTier>(parts[1], ignoreCase: true, out var rank))
                             return "Usage: lv squadrank <auto|slave|recruit|member|officer|commander>";
-                        var sel = cmd.Selected.Count > 0 ? cmd.Selected[0] : CharacterId.None;
-                        var pv = !sel.IsNone && view.ByCharacter.TryGetValue(sel, out var found) ? found : view.ByLastingId.Values.FirstOrDefault();
+                        var pv = ResolveConsoleSingle(view, cmd.Selected);
                         if (pv is null || pv.SquadId < 0) return "Select a character in a squad first.";
                         cmd.Enqueue(new SetSquadBaseRankCommand(pv.SquadId, rank) { Tick = cmd.Tick });
                         return $"Queued squad base rank {rank} for '{pv.SquadName}'.";
@@ -311,6 +372,30 @@ public sealed class LivingVoicesMod : IMod
                         if (a is null || b is null) return "Need two profiled characters.";
                         cmd.Enqueue(new RemoveKinLinkCommand(a.LastingId, b.LastingId) { Tick = cmd.Tick });
                         return $"Queued removing kin link between {a.Name} and {b.Name}.";
+                    }
+
+                    case "kinlist":
+                    {
+                        CharacterProfileView? pv = null;
+                        if (parts.Count > 1)
+                        {
+                            string q = string.Join(' ', parts.Skip(1)).Trim();
+                            pv = view.ByLastingId.Values.FirstOrDefault(p => p.Name.Equals(q, StringComparison.OrdinalIgnoreCase))
+                                ?? view.ByLastingId.Values.FirstOrDefault(p => p.Name.Contains(q, StringComparison.OrdinalIgnoreCase));
+                        }
+                        else if (cmd.Selected.Count > 0)
+                        {
+                            view.ByCharacter.TryGetValue(cmd.Selected[0], out pv);
+                        }
+                        pv ??= view.ByLastingId.Values.FirstOrDefault();
+                        if (pv is null) return "No profiled characters yet.";
+                        string kinPart = pv.KinList.Count == 0
+                            ? "none"
+                            : string.Join(", ", pv.KinList.Select(k => $"{k.TargetName}={k.Label}({k.Kind}{(k.Deceased ? ",dead" : "")})"));
+                        string bondPart = pv.Bonds.Count == 0
+                            ? "none"
+                            : string.Join(", ", pv.Bonds.Select(b => $"{b.TargetName}:{b.Standing}/{b.Romance}(W{b.Warmth})"));
+                        return $"{pv.Name} (#{pv.LastingId}, fac={pv.Faction}, rank={pv.EffectiveRank}, remote={view.Remote}, host={view.ViewerIsHost}, leads={view.ViewerLeadsFaction}, viewerFac={view.ViewerFaction}, romMode={view.RomanceMode}): kin=[{kinPart}] | bonds=[{bondPart}] | fb=\"{view.StatusFeedback}\"";
                     }
 
                     case "romance":
@@ -390,6 +475,21 @@ public sealed class LivingVoicesMod : IMod
             });
     }
 
+    static bool IsOwnConsoleTarget(LivingVoicesView view, CharacterProfileView p) =>
+        !view.Remote || view.ViewerControlsNpcs
+            ? p.IsPlayerFaction
+            : (view.ViewerFaction >= 0 && p.Faction == view.ViewerFaction);
+
+    static CharacterProfileView? ResolveConsoleSingle(LivingVoicesView view, IReadOnlyList<CharacterId> selected)
+    {
+        if (selected.Count > 0 && !selected[0].IsNone && view.ByCharacter.TryGetValue(selected[0], out var selPv))
+            return selPv;
+        return view.ByLastingId.Values.FirstOrDefault(p => !p.Id.IsNone && IsOwnConsoleTarget(view, p))
+            ?? view.ByLastingId.Values.FirstOrDefault(p => IsOwnConsoleTarget(view, p))
+            ?? view.ByLastingId.Values.FirstOrDefault(p => !p.Id.IsNone)
+            ?? view.ByLastingId.Values.FirstOrDefault();
+    }
+
     static (CharacterProfileView? A, CharacterProfileView? B) ResolveConsolePair(
         LivingVoicesView view,
         IReadOnlyList<CharacterId> selected,
@@ -413,9 +513,12 @@ public sealed class LivingVoicesMod : IMod
             return (sa, sb);
         if (a is not null)
         {
-            var other = view.ByLastingId.Values.FirstOrDefault(p => p.LastingId != a.LastingId);
+            var other = view.ByLastingId.Values.FirstOrDefault(p => p.LastingId != a.LastingId && IsOwnConsoleTarget(view, p))
+                ?? view.ByLastingId.Values.FirstOrDefault(p => p.LastingId != a.LastingId);
             return (a, other);
         }
+        var ownTwo = view.ByLastingId.Values.Where(p => IsOwnConsoleTarget(view, p)).Take(2).ToList();
+        if (ownTwo.Count >= 2) return (ownTwo[0], ownTwo[1]);
         var firstTwo = view.ByLastingId.Values.Take(2).ToList();
         return firstTwo.Count >= 2 ? (firstTwo[0], firstTwo[1]) : (null, null);
     }
