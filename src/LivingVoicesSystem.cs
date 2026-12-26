@@ -71,7 +71,8 @@ public sealed record BondView(
     RomanceStage Romance = RomanceStage.None,
     bool Nudged = false,
     bool BlocksRomance = false,
-    SocialStanding Standing = SocialStanding.None);
+    SocialStanding Standing = SocialStanding.None,
+    bool TargetFallen = false);
 
 /// <summary>Immutable snapshot of one profiled character for the UI thread.</summary>
 public sealed record CharacterProfileView(
@@ -198,6 +199,8 @@ public sealed partial class LivingVoicesSystem :
     const int DecayEvery = 600;
     const int ChatterEvery = 450; // 15 seconds between ambient group checks
     const int ViewRefreshEvery = 120;
+    // A changed view is rebuilt at most twice a second (a fight changes it every tick); window and console edits rebuild at once.
+    const int ViewChangedGap = 15;
     const long SpeakerCooldownTicks = 900; // 30 seconds per speaker baseline
     const long AmbientGlobalCooldownTicks = 3600; // 120 game seconds default (overridden by Settings.AmbientCooldownSeconds)
     const long AfterBattleCooldownTicks = 1800; // 60 seconds between organic after-battle exchanges
@@ -265,6 +268,8 @@ public sealed partial class LivingVoicesSystem :
     LivingVoicesView? _netView;
     long _netViewTick = long.MinValue;
     bool _forceNetPublish;
+    // The tick of the last view rebuild (derived; never saved or hashed).
+    long _viewBuiltTick = long.MinValue / 2;
     readonly SortedDictionary<ulong, int> _knownFaction = [];
     bool _loadedVersion11KnownFaction;
     readonly List<(ulong Actor, ulong Target, DialogueTopic Topic)> _deferredPairExchanges = [];
@@ -917,8 +922,66 @@ public sealed partial class LivingVoicesSystem :
 
     #region SlowWorld & ambient exchanges
 
+    /// <summary>
+    /// What each part of the slow step costs, for the console's <c>lv perf</c>. Written only by the simulation thread: a few clock
+    /// reads a tick, nothing else.
+    /// </summary>
+    internal static class Perf
+    {
+        public enum Part { Step, Speech, Scan, Bonds, Family, Town, Chatter, View }
+
+        static readonly string[] s_names = ["slow step", "speech", "character scan", "bond decay", "family and romance", "town traits", "chatter", "view rebuild"];
+        static readonly long[] s_count = new long[8];
+        static readonly long[] s_ticks = new long[8];
+        static readonly long[] s_worst = new long[8];
+
+        public static long Now => System.Diagnostics.Stopwatch.GetTimestamp();
+
+        /// <summary>Counts the time since <paramref name="since"/> toward <paramref name="part"/>; returns the clock, to time the next part from.</summary>
+        public static long Add(Part part, long since)
+        {
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            long took = now - since;
+            int i = (int)part;
+            s_count[i]++;
+            s_ticks[i] += took;
+            if (took > s_worst[i]) s_worst[i] = took;
+            return now;
+        }
+
+        public static void Reset()
+        {
+            Array.Clear(s_count);
+            Array.Clear(s_ticks);
+            Array.Clear(s_worst);
+        }
+
+        public static string Report()
+        {
+            var text = new System.Text.StringBuilder();
+            double perMs = 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            for (int i = 0; i < s_names.Length; i++)
+            {
+                long count = s_count[i];
+                if (count == 0) continue;
+                if (text.Length > 0) text.Append(" | ");
+                text.Append(FormattableString.Invariant(
+                    $"{s_names[i]}: {count} times, average {s_ticks[i] * perMs / count:0.000} ms, worst {s_worst[i] * perMs:0.000} ms"));
+            }
+            return text.Length > 0 ? text.ToString() : "nothing timed yet";
+        }
+    }
+
     public void SlowWorld(World world)
     {
+        long started = Perf.Now;
+        SlowStep(world);
+        Perf.Add(Perf.Part.Step, started);
+    }
+
+    void SlowStep(World world)
+    {
+        long clock = Perf.Now;
         if (_deferredPairExchanges.Count > 0)
         {
             for (int i = 0; i < _deferredPairExchanges.Count; i++)
@@ -929,27 +992,38 @@ public sealed partial class LivingVoicesSystem :
             _deferredPairExchanges.Clear();
         }
         if (_speech.Step(world, _dialogue, turn => RecordInterruptedExchange(world, turn))) _dirty = true;
+        clock = Perf.Add(Perf.Part.Speech, clock);
 
         if (world.Tick % ScanEvery == 0)
         {
             ScanCharacters(world);
+            clock = Perf.Add(Perf.Part.Scan, clock);
             if (!_initialKinStepDone)
             {
                 _initialKinStepDone = true;
                 StepKinshipAndSocialArcs(world);
+                clock = Perf.Add(Perf.Part.Family, clock);
             }
             if (world.Tick % DecayEvery == 0)
             {
                 DecayBonds(world);
+                clock = Perf.Add(Perf.Part.Bonds, clock);
                 StepKinshipAndSocialArcs(world);
+                clock = Perf.Add(Perf.Part.Family, clock);
                 if (FiefdomBridge.IsAttached)
+                {
                     FiefdomBridge.StepTownTraits(world, this);
+                    clock = Perf.Add(Perf.Part.Town, clock);
+                }
             }
             if (world.Tick % ChatterEvery == 0)
+            {
                 TryAmbientChatter(world);
+                Perf.Add(Perf.Part.Chatter, clock);
+            }
         }
 
-        if (_dirty || world.Tick % ViewRefreshEvery == 0)
+        if ((_dirty && world.Tick - _viewBuiltTick >= ViewChangedGap) || world.Tick % ViewRefreshEvery == 0)
         {
             _dirty = false;
             View = BuildView(world);
@@ -1002,9 +1076,16 @@ public sealed partial class LivingVoicesSystem :
         // Ensure player-faction humanoids have persistent profiles, cache deterministic names/sex for loaded named NPCs, and watch for shared road arrivals.
         if (!_migrationScanned)
             ScanPresetMigration(world);
+        bool anyDeceased = _kinship.AnyDeceased;
         for (int i = 0; i < table.Next.Length; i++)
         {
             if (!table.Next[i].Alive || table.Cold(i) is not { } cold || SquadRegistry.IsAnimal(cold)) continue;
+            // Someone the mod holds as dead is on their feet again (a cheat, a mod or the console brought them back): take the death back.
+            if (anyDeceased && !cold.LastingId.IsNone && cold.Medical is { Dead: false } && _kinship.MarkRevived(cold.LastingId.Value))
+            {
+                Log($"{cold.Name} is alive again: no longer held as fallen.");
+                _dirty = true;
+            }
             if (!cold.LastingId.IsNone && IsNamedIndividual(cold))
             {
                 ulong nLid = cold.LastingId.Value;
@@ -2304,6 +2385,15 @@ public sealed partial class LivingVoicesSystem :
 
     LivingVoicesView BuildView(World world)
     {
+        long started = Perf.Now;
+        _viewBuiltTick = world.Tick;
+        var view = BuildViewNow(world);
+        Perf.Add(Perf.Part.View, started);
+        return view;
+    }
+
+    LivingVoicesView BuildViewNow(World world)
+    {
         var byChar = new Dictionary<CharacterId, CharacterProfileView>();
         var byLid = new Dictionary<ulong, CharacterProfileView>();
         var names = new Dictionary<ulong, string>();
@@ -2320,30 +2410,43 @@ public sealed partial class LivingVoicesSystem :
 
         // Index bonds per observer for fast view construction (strictly read-only: never mutate hashed _knownNames or _knownSex here).
         var bondsByObserver = new Dictionary<ulong, List<BondView>>();
+        bool romanceOn = _worldRomanceMode != RomanceMode.Off;
+        bool anyFallen = _kinship.AnyDeceased;
+        ulong standingObs = 0;
+        PersonalityProfile? standingObsProf = null;
         foreach (var ((obs, tgt), bond) in _bonds)
         {
             string? tgtName = namedNames.TryGetValue(tgt, out var n) ? n
                 : (_knownNames.TryGetValue(tgt, out var kn) ? kn : null);
             if (string.IsNullOrWhiteSpace(tgtName)) continue;
             if (!bondsByObserver.TryGetValue(obs, out var list)) bondsByObserver[obs] = list = [];
-            var mems = new List<string>(bond.Memories.Count);
-            foreach (var m in bond.Memories)
-                mems.Add(string.IsNullOrEmpty(m.Detail) ? SharedMemory.Label(m.Kind) : $"{SharedMemory.Label(m.Kind)} ({m.Detail})");
-            var kinRes = _kinship.Resolve(obs, tgt);
-            var tgtSp = PeekSpeciesInfo(world, tgt);
-            string kinLabel = kinRes.Any ? kinRes.LabelForTarget(PeekKinSex(world, tgt), _kinship.IsDeceased(tgt), tgtSp.NatalTerm) : "";
-            var romStage = (_worldRomanceMode != RomanceMode.Off || _kinship.AreSpouses(obs, tgt))
-                ? _kinship.GetRomanceStage(obs, tgt)
-                : RomanceStage.None;
-            bool nudged = _worldRomanceMode != RomanceMode.Off && _kinship.IsPairNudged(obs, tgt, world.GameHours);
-            bool blocksRom = _kinship.BlocksRomance(obs, tgt);
-            _profiles.TryGetValue(obs, out var obsProfForStanding);
+            bool tgtFallen = anyFallen && _kinship.IsDeceased(tgt);
+            string kinLabel = "";
+            var romStage = RomanceStage.None;
+            bool nudged = false;
+            bool blocksRom = false;
+            // Most bonds are between people with no family or romance record in common: nothing to look up for those.
+            if (_kinship.MayShareAnyTie(obs, tgt))
+            {
+                var kinRes = _kinship.Resolve(obs, tgt);
+                if (kinRes.Any)
+                    kinLabel = kinRes.LabelForTarget(PeekKinSex(world, tgt), tgtFallen, PeekSpeciesInfo(world, tgt).NatalTerm);
+                if (romanceOn || _kinship.AreSpouses(obs, tgt))
+                    romStage = _kinship.GetRomanceStage(obs, tgt);
+                nudged = romanceOn && _kinship.IsPairNudged(obs, tgt, world.GameHours);
+                blocksRom = _kinship.BlocksRomance(obs, tgt);
+            }
+            // The bonds come sorted by observer, so one profile lookup serves all of an observer's bonds.
+            if (obs != standingObs)
+            {
+                standingObs = obs;
+                _profiles.TryGetValue(obs, out standingObsProf);
+            }
             _profiles.TryGetValue(tgt, out var tgtProfForStanding);
-            var standing = bond.ResolveStanding(obsProfForStanding, tgtProfForStanding);
-            list.Add(new BondView(tgt, tgtName, bond.EffectiveWarmth, bond.EffectiveTrust, bond.EffectiveRespect, bond.RegardSummary(), mems, bond.Moniker, kinLabel, romStage, nudged, blocksRom, standing));
+            var standing = bond.ResolveStanding(standingObsProf, tgtProfForStanding);
+            list.Add(new BondView(tgt, tgtName, bond.EffectiveWarmth, bond.EffectiveTrust, bond.EffectiveRespect, bond.RegardSummary(), bond.MemoryTexts(), bond.Moniker, kinLabel, romStage, nudged, blocksRom, standing, tgtFallen));
         }
 
-        var allProfileKeys = _profiles.Keys.ToArray();
         foreach (var (lid, profile) in _profiles)
         {
             var cid = world.LastingIds.Find(new LastingId(lid));
@@ -2398,7 +2501,7 @@ public sealed partial class LivingVoicesSystem :
             bool romLocked = IsRomanceLocked(cold, lid);
             var romPref = _kinship.GetPreference(lid);
 
-            var rawRels = _kinship.AllRelativesOf(lid, allProfileKeys);
+            var rawRels = _kinship.AllRelativesOf(lid);
             var kinViews = new List<KinRelationView>(rawRels.Count);
             for (int ki = 0; ki < rawRels.Count; ki++)
             {

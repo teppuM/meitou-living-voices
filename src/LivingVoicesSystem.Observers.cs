@@ -408,6 +408,13 @@ public sealed partial class LivingVoicesSystem
     /// <summary>
     /// Tracks deaths: allies who had warm regard for the deceased feel grief and share a LostMutualFriend memory.
     /// </summary>
+    bool AnyBondToward(ulong lid)
+    {
+        foreach (var (key, _) in _bonds)
+            if (key.Target == lid) return true;
+        return false;
+    }
+
     public void Died(World world, in CharacterDeath death)
     {
         if (death.Victim.IsNone) return;
@@ -419,7 +426,8 @@ public sealed partial class LivingVoicesSystem
         string spokenDeadName = DialogueName(deadCold, deadLid);
         if (!string.IsNullOrWhiteSpace(deadCold.Name))
             _knownNames[deadLid] = deadCold.Name;
-        if (_kinship.HasAnyKinOrPartnerLink(deadLid))
+        // Held as fallen: anyone with family or a partner, and anyone somebody holds a bond toward (the window can hide them).
+        if (_kinship.HasAnyKinOrPartnerLink(deadLid) || AnyBondToward(deadLid))
             _kinship.MarkDeceased(deadLid);
         if (_recentFight.TryGetValue(deadLid, out var deathEnemy) && world.Tick - deathEnemy.Tick <= 1800 && deathEnemy.EnemyFaction >= 0)
             RecordKinVendettaIfHarmByEnemy(world, deadLid, canonicalDeadName, deathEnemy.EnemyFaction, VendettaCause.Killed);
@@ -429,7 +437,7 @@ public sealed partial class LivingVoicesSystem
         var bereavedKinSet = new HashSet<ulong>();
 
         // Put surviving close kin and romantic partners first in the mourning queue so they lead the grief exchange.
-        var kinRels = _kinship.AllRelativesOf(deadLid, _profiles.Keys);
+        var kinRels = _kinship.AllRelativesOf(deadLid);
         for (int ki = 0; ki < kinRels.Count; ki++)
         {
             ulong kLid = kinRels[ki].TargetId;

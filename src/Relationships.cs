@@ -357,10 +357,51 @@ public sealed class BondRecord
     public static string TrustWord(RegardBand b) => b switch { RegardBand.Low => "Suspicious", RegardBand.High => "Trusting", _ => "Neutral" };
     public static string RespectWord(RegardBand b) => b switch { RegardBand.Low => "Contempt", RegardBand.High => "Reverent", _ => "Neutral" };
 
+    // The summary and memory texts as last built, and what they were built from (derived, for the view rebuild on the simulation
+    // thread; never saved or hashed). A regard that has not moved and memories that have not changed cost no new text.
+    string? _summary;
+    int _summaryOf = -1;
+    string[]? _memoryTexts;
+    SharedMemory[]? _memoryTextsOf;
+
     public string RegardSummary()
     {
-        string grace = (GraceWarmth != 0 || GraceTrust != 0 || GraceRespect != 0) ? " [grace]" : "";
-        return $"{WarmthWord(WarmthBand)} ({EffectiveWarmth:+0;-0;0}) | {TrustWord(TrustBand)} ({EffectiveTrust:+0;-0;0}) | {RespectWord(RespectBand)} ({EffectiveRespect:+0;-0;0}){grace}";
+        bool hasGrace = GraceWarmth != 0 || GraceTrust != 0 || GraceRespect != 0;
+        int of = ((EffectiveWarmth + 100) << 17) | ((EffectiveTrust + 100) << 9) | ((EffectiveRespect + 100) << 1) | (hasGrace ? 1 : 0);
+        if (_summary is { } held && _summaryOf == of) return held;
+        string grace = hasGrace ? " [grace]" : "";
+        string built = $"{WarmthWord(WarmthBand)} ({EffectiveWarmth:+0;-0;0}) | {TrustWord(TrustBand)} ({EffectiveTrust:+0;-0;0}) | {RespectWord(RespectBand)} ({EffectiveRespect:+0;-0;0}){grace}";
+        _summary = built;
+        _summaryOf = of;
+        return built;
+    }
+
+    /// <summary>
+    /// Each memory as the views list it: its label, with the detail in brackets when it has one. The same list is handed out
+    /// until a memory is added, replaced or dropped (memory records are replaced, never changed), so treat it as read-only.
+    /// </summary>
+    public IReadOnlyList<string> MemoryTexts()
+    {
+        int count = Memories.Count;
+        if (count == 0) return [];
+        if (_memoryTexts is { } held && _memoryTextsOf is { } of && of.Length == count)
+        {
+            bool same = true;
+            for (int i = 0; i < count; i++)
+                if (!ReferenceEquals(of[i], Memories[i])) { same = false; break; }
+            if (same) return held;
+        }
+        var texts = new string[count];
+        var from = new SharedMemory[count];
+        for (int i = 0; i < count; i++)
+        {
+            var m = Memories[i];
+            from[i] = m;
+            texts[i] = string.IsNullOrEmpty(m.Detail) ? SharedMemory.Label(m.Kind) : $"{SharedMemory.Label(m.Kind)} ({m.Detail})";
+        }
+        _memoryTexts = texts;
+        _memoryTextsOf = from;
+        return texts;
     }
 
     /// <summary>

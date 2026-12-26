@@ -1214,10 +1214,10 @@ public sealed partial class LivingVoicesSystem
         if (!HasSharedActionMemory(bondAB)) return;
 
         // Cap organic mentorships to 1 active mentor per apprentice and 1 organic apprentice per mentor.
-        var existingMentorRels = _kinship.AllRelativesOf(mentor.Lid, []);
+        var existingMentorRels = _kinship.AllRelativesOf(mentor.Lid);
         for (int r = 0; r < existingMentorRels.Count; r++)
             if (existingMentorRels[r].Resolution.Kind == KinRelationKind.Apprentice) return;
-        var existingAppRels = _kinship.AllRelativesOf(apprentice.Lid, []);
+        var existingAppRels = _kinship.AllRelativesOf(apprentice.Lid);
         for (int r = 0; r < existingAppRels.Count; r++)
             if (existingAppRels[r].Resolution.Kind == KinRelationKind.Mentor) return;
 
@@ -1348,7 +1348,7 @@ public sealed partial class LivingVoicesSystem
         if (cause == VendettaCause.Killed)
             _kinship.MarkDeceased(victimLid);
 
-        var rels = _kinship.AllRelativesOf(victimLid, _profiles.Keys);
+        var rels = _kinship.AllRelativesOf(victimLid);
         // Also check courting/partners who are not married spouses in AllRelativesOf.
         ulong partner = _kinship.GetActivePartnerOrSpouse(victimLid);
         ulong courting = _kinship.GetCourtingTarget(victimLid);

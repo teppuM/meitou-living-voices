@@ -68,6 +68,9 @@ public sealed class LivingVoicesUi : IUiExtension
     static bool s_sandboxOpen;
     static bool s_chatterFocusOnly;
     static bool s_chatterShowTraces;
+    // Who the Bonds tab lists: only the character's own faction, and without the fallen.
+    static bool s_bondsSquadmatesOnly;
+    static bool s_bondsHideFallen;
 
     static Vector2? s_winPos;
     static Vector2? s_dragOrigin;
@@ -367,6 +370,12 @@ public sealed class LivingVoicesUi : IUiExtension
                 break;
             case "log-trace":
                 s_chatterShowTraces = !s_chatterShowTraces;
+                break;
+            case "bonds-mates":
+                s_bondsSquadmatesOnly = !s_bondsSquadmatesOnly;
+                break;
+            case "bonds-fallen":
+                s_bondsHideFallen = !s_bondsHideFallen;
                 break;
             case "focus":
                 if (ulong.TryParse(value, out ulong lid) && lid != 0)
@@ -1902,8 +1911,56 @@ public sealed class LivingVoicesUi : IUiExtension
             return;
         }
 
+        // Who the list shows: everyone, or only the character's own faction, with or without the fallen.
+        var shownBonds = new List<BondView>(focus.Bonds.Count);
+        for (int i = 0; i < focus.Bonds.Count; i++)
+        {
+            var bond = focus.Bonds[i];
+            if (s_bondsHideFallen && bond.TargetFallen) continue;
+            if (s_bondsSquadmatesOnly
+                && !(focus.Faction >= 0 && view.ByLastingId.TryGetValue(bond.TargetId, out var mate) && mate.Faction == focus.Faction))
+                continue;
+            shownBonds.Add(bond);
+        }
+        var filterBar = new UiNode(keys.Node("bond-filter-bar")) { Placement = P(UiLength.Fill, 28f), Style = keys.InnerCard };
+        string matesText = LvText.T("Squadmates only");
+        float matesW = ButtonW(matesText, 128f);
+        filterBar.Children.Add(new UiNode(keys.Node("bond-filter-mates"), UiNodeKind.Button)
+        {
+            Placement = P(matesW, 22f, 6f, 3f), Style = s_bondsSquadmatesOnly ? keys.SmallChosen : keys.Small,
+            Text = matesText, Tooltip = LvText.T("List only bonds with this character's own faction."),
+            Action = keys.Do, Argument = "bonds-mates",
+        });
+        string fallenText = LvText.T("Hide the fallen");
+        float fallenW = ButtonW(fallenText, 120f);
+        filterBar.Children.Add(new UiNode(keys.Node("bond-filter-fallen"), UiNodeKind.Button)
+        {
+            Placement = P(fallenW, 22f, 12f + matesW, 3f), Style = s_bondsHideFallen ? keys.SmallChosen : keys.Small,
+            Text = fallenText, Tooltip = LvText.T("Leave out bonds with people who have died."),
+            Action = keys.Do, Argument = "bonds-fallen",
+        });
+        if (shownBonds.Count != focus.Bonds.Count)
+        {
+            float countW = Math.Max(60f, innerW - matesW - fallenW - 30f);
+            filterBar.Children.Add(new UiNode(keys.Node("bond-filter-count"), UiNodeKind.Label)
+            {
+                Placement = P(countW, 22f, Right: 8f, Top: 4f), Style = keys.RightText,
+                Text = HexDim + Esc(FitChars(LvText.T("Showing {1} of {2}", shownBonds.Count, focus.Bonds.Count), ColsForPx(countW))),
+            });
+        }
+        scroll.Children.Add(filterBar);
+        if (shownBonds.Count == 0)
+        {
+            scroll.Children.Add(new UiNode(keys.Node("bonds-filtered-out"), UiNodeKind.Label)
+            {
+                Placement = P(UiLength.Fill, 24f), Style = keys.Note,
+                Text = "  " + LvText.T("No bonds match these filters."),
+            });
+            return;
+        }
+
         // Order active spouses/partners/courting first, then nudged/exes when romance is on, then kin, then notable standings, then by total magnitude.
-        var ordered = focus.Bonds
+        var ordered = shownBonds
             .OrderByDescending(static b => b.Romance is RomanceStage.Spouses or RomanceStage.Partners or RomanceStage.Courting)
             .ThenByDescending(b => romanceOn && (b.Nudged || b.Romance is RomanceStage.ExAmicable or RomanceStage.ExBitter))
             .ThenByDescending(static b => b.KinLabel.Length > 0)

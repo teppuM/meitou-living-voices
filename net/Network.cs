@@ -562,7 +562,7 @@ internal static class LivingVoicesNet
     /// </summary>
     internal sealed class ViewCodec : ISnapshotExtraCodec<LivingVoicesView>
     {
-        const byte Format = 5;
+        const byte Format = 6;
         LivingVoicesView? _lastView;
         byte[]? _lastBytes;
         int _largestLogged;
@@ -648,6 +648,7 @@ internal static class LivingVoicesNet
                     w.Write((byte)b.Romance);
                     w.Write(b.Nudged);
                     w.Write(b.BlocksRomance);
+                    w.Write(b.TargetFallen);
                     w.Write((byte)b.Standing);
                     w.Write(b.Memories.Count);
                     foreach (var m in b.Memories) w.Write(m ?? "");
@@ -782,11 +783,12 @@ internal static class LivingVoicesNet
                     var rom = (RomanceStage)r.ReadByte();
                     bool nudged = r.ReadBoolean();
                     bool blocksRom = r.ReadBoolean();
+                    bool fallen = r.ReadBoolean();
                     var standing = (SocialStanding)r.ReadByte();
                     int mc = r.ReadInt32();
                     var mems = new List<string>(mc);
                     for (int m = 0; m < mc; m++) mems.Add(r.ReadString());
-                    bonds.Add(new BondView(target, targetName, bw, bt, br, regard, mems, moniker, kinLabel, rom, nudged, blocksRom, standing));
+                    bonds.Add(new BondView(target, targetName, bw, bt, br, regard, mems, moniker, kinLabel, rom, nudged, blocksRom, standing, fallen));
                 }
                 int kc = r.ReadInt32();
                 var kin = new List<KinRelationView>(kc);

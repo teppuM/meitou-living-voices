@@ -190,7 +190,7 @@ public sealed class LivingVoicesMod : IMod
         if (context.HasDependency("fiefdom"))
             FiefdomBridge.TryAttach(context);
         string fiefdomNote = FiefdomBridge.IsAttached ? "Fiefdom bridge active" : "standalone (Fiefdom not loaded)";
-        context.Log($"[LivingVoices] Initialized (v0.10.1, save format 11; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs{(SpokenLanguage.LineCount > 0 ? $" ({SpokenLanguage.LineCount} in {SpokenLanguage.Code})" : "")}, {LexiconLibrary.ConceptCount} lexicon concepts / {LexiconLibrary.EntryCount} entries, {LexiconLibrary.MonikerCount} monikers, {fiefdomNote}).");
+        context.Log($"[LivingVoices] Initialized (v0.10.2, save format 11; {VoiceRegistry.Active.Count} voices, 38 traits, {CharacterPresets.Count} unique preset keys, {DialogueLibrary.TotalLineCount} dialogue lines across {DialogueLibrary.PackCount} packs{(SpokenLanguage.LineCount > 0 ? $" ({SpokenLanguage.LineCount} in {SpokenLanguage.Code})" : "")}, {LexiconLibrary.ConceptCount} lexicon concepts / {LexiconLibrary.EntryCount} entries, {LexiconLibrary.MonikerCount} monikers, {fiefdomNote}).");
     }
 
     // The frame callback's pick-up of the server's view faulted once (logged once).
@@ -200,7 +200,7 @@ public sealed class LivingVoicesMod : IMod
     {
         context.AddConsoleCommand(
             "lv",
-            "lv <status|voices|inspect|traits|reveal|trait <add|remove> <id>|banter [topic]|log|close|trace|regard <w> <t> <r>|memory <kind>>",
+            "lv <status|perf [reset]|voices|inspect|traits|reveal|trait <add|remove> <id>|banter [topic]|log|close|trace|regard <w> <t> <r>|memory <kind>>",
             "Inspect and test Living Voices personalities, traits, directional bonds, shared memories, and dynamic dialogue exchanges.",
             cmd =>
             {
@@ -212,6 +212,17 @@ public sealed class LivingVoicesMod : IMod
                 {
                     case "status":
                         return $"Living Voices: {view.ProfileCount} profiles, {view.BondCount} bonds, Romance={LivingVoicesSystem.RomanceModeLabel(view.RomanceMode)}, {view.ChatterLog.Count} chatter lines logged, {DialogueLibrary.TotalLineCount} templates in {DialogueLibrary.PackCount} packs ({DialogueLibrary.PoolCount} pools).";
+
+                    case "perf":
+                    {
+                        // What the mod's own work costs each tick; `lv perf reset` starts the count again.
+                        if (parts.Count > 1 && parts[1].Equals("reset", StringComparison.OrdinalIgnoreCase))
+                        {
+                            LivingVoicesSystem.Perf.Reset();
+                            return "Living Voices timing reset.";
+                        }
+                        return $"Living Voices timing ({view.ProfileCount} profiles, {view.BondCount} bonds): {LivingVoicesSystem.Perf.Report()}";
+                    }
 
                     case "voices":
                     {
@@ -394,7 +405,7 @@ public sealed class LivingVoicesMod : IMod
                             : string.Join(", ", pv.KinList.Select(k => $"{k.TargetName}={k.Label}({k.Kind}{(k.Deceased ? ",dead" : "")})"));
                         string bondPart = pv.Bonds.Count == 0
                             ? "none"
-                            : string.Join(", ", pv.Bonds.Select(b => $"{b.TargetName}:{b.Standing}/{b.Romance}(W{b.Warmth})"));
+                            : string.Join(", ", pv.Bonds.Select(b => $"{b.TargetName}:{b.Standing}/{b.Romance}(W{b.Warmth}{(b.TargetFallen ? ",fallen" : "")})"));
                         return $"{pv.Name} (#{pv.LastingId}, fac={pv.Faction}, rank={pv.EffectiveRank}, remote={view.Remote}, host={view.ViewerIsHost}, leads={view.ViewerLeadsFaction}, viewerFac={view.ViewerFaction}, romMode={view.RomanceMode}): kin=[{kinPart}] | bonds=[{bondPart}] | fb=\"{view.StatusFeedback}\"";
                     }
 

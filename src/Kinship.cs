@@ -592,12 +592,210 @@ public sealed class KinshipGraph
     ulong _nextVirtualSeq = 1;
     uint _nextClutchId = 1;
 
+    #region Family groups (lookup index)
+
+    /// <summary>
+    /// The lookup index over the graph, derived from the tables above (never saved or hashed) and rebuilt on the first lookup after an
+    /// edit. A family group is one connected piece of the graph over every tie <see cref="Resolve"/> follows (parent edges through
+    /// unseen ancestors, clutches, spouses and late spouses, sworn kin, mentorships): two characters in different groups, or in none,
+    /// are never related, so <see cref="Resolve"/>, <see cref="BlocksRomance"/> and <see cref="AllRelativesOf"/> answer those without
+    /// walking the graph. The one way to ask "who could be related to this character": never scan every character or every profile.
+    /// </summary>
+    sealed class LookupIndex(
+        Dictionary<ulong, int> groupOf,
+        ulong[][] realMembers,
+        HashSet<ulong> linked,
+        Dictionary<ulong, ulong[]> romancePartners)
+    {
+        // Node (real or unseen) -> its family group.
+        public readonly Dictionary<ulong, int> GroupOf = groupOf;
+        // Family group -> its real characters, ascending.
+        public readonly ulong[][] RealMembers = realMembers;
+        // Characters holding a family, clutch, spouse, sworn or mentor record of their own.
+        public readonly HashSet<ulong> Linked = linked;
+        // Character -> everyone they share a romance record with (any stage, a nudge included), ascending.
+        public readonly Dictionary<ulong, ulong[]> RomancePartners = romancePartners;
+    }
+
+    readonly object _indexLock = new();
+    // Null when an edit has made it stale.
+    LookupIndex? _index;
+    // Above zero while an edit runs: the tables are mid-change, so lookups walk them directly.
+    int _editing;
+
+    void BeginEdit()
+    {
+        lock (_indexLock)
+        {
+            _editing++;
+            _index = null;
+        }
+    }
+
+    void EndEdit()
+    {
+        lock (_indexLock)
+        {
+            _editing--;
+            _index = null;
+        }
+    }
+
+    /// <summary>The current index, or null while an edit runs (the caller then walks the tables).</summary>
+    LookupIndex? Index()
+    {
+        var index = System.Threading.Volatile.Read(ref _index);
+        if (index is not null) return index;
+        lock (_indexLock)
+        {
+            if (_editing > 0) return null;
+            return _index ??= BuildIndex();
+        }
+    }
+
+    LookupIndex BuildIndex()
+    {
+        // Union-find over every node that holds a tie.
+        var root = new Dictionary<ulong, ulong>();
+        var linked = new HashSet<ulong>();
+
+        ulong Find(ulong x)
+        {
+            if (!root.TryGetValue(x, out ulong p))
+            {
+                root[x] = x;
+                return x;
+            }
+            if (p == x) return x;
+            ulong top = p;
+            while (root[top] != top) top = root[top];
+            while (root[x] != top)
+            {
+                ulong next = root[x];
+                root[x] = top;
+                x = next;
+            }
+            return top;
+        }
+
+        void Union(ulong a, ulong b)
+        {
+            if (a == 0 || b == 0) return;
+            ulong ra = Find(a), rb = Find(b);
+            if (ra != rb) root[ra < rb ? rb : ra] = ra < rb ? ra : rb;
+        }
+
+        foreach (var (child, edges) in _parents)
+        {
+            linked.Add(child);
+            for (int i = 0; i < edges.Count; i++) Union(child, edges[i].ParentId);
+        }
+        foreach (var (parent, kids) in _children)
+            if (kids.Count > 0) linked.Add(parent);
+
+        Dictionary<uint, ulong>? clutchFirst = null;
+        foreach (var (lid, clutch) in _clutches)
+        {
+            linked.Add(lid);
+            if (clutch == 0) continue;
+            if ((clutchFirst ??= []).TryGetValue(clutch, out ulong first)) Union(first, lid);
+            else clutchFirst[clutch] = lid;
+        }
+        foreach (var (a, b) in _spouses)
+        {
+            linked.Add(a);
+            Union(a, b);
+        }
+        foreach (var (owner, late) in _lateSpouses)
+        {
+            linked.Add(owner);
+            for (int i = 0; i < late.Count; i++) Union(owner, late[i]);
+        }
+        foreach (var (a, b) in _swornKin)
+        {
+            linked.Add(a);
+            linked.Add(b);
+            Union(a, b);
+        }
+        foreach (var (mentor, apprentice) in _mentorships)
+        {
+            linked.Add(mentor);
+            linked.Add(apprentice);
+            Union(mentor, apprentice);
+        }
+
+        var groupOf = new Dictionary<ulong, int>(root.Count);
+        var groupOfRoot = new Dictionary<ulong, int>();
+        var members = new List<List<ulong>>();
+        foreach (ulong node in root.Keys.ToArray())
+        {
+            ulong top = Find(node);
+            if (!groupOfRoot.TryGetValue(top, out int group))
+            {
+                groupOfRoot[top] = group = members.Count;
+                members.Add([]);
+            }
+            groupOf[node] = group;
+            if (!IsVirtualNode(node)) members[group].Add(node);
+        }
+        var realMembers = new ulong[members.Count][];
+        for (int i = 0; i < members.Count; i++)
+        {
+            members[i].Sort();
+            realMembers[i] = [.. members[i]];
+        }
+
+        var partnerLists = new Dictionary<ulong, List<ulong>>();
+        foreach (var (a, b) in _romances.Keys)
+        {
+            if (!partnerLists.TryGetValue(a, out var la)) partnerLists[a] = la = [];
+            la.Add(b);
+            if (!partnerLists.TryGetValue(b, out var lb)) partnerLists[b] = lb = [];
+            lb.Add(a);
+        }
+        var romancePartners = new Dictionary<ulong, ulong[]>(partnerLists.Count);
+        foreach (var (lid, list) in partnerLists)
+        {
+            list.Sort();
+            romancePartners[lid] = [.. list];
+        }
+
+        return new LookupIndex(groupOf, realMembers, linked, romancePartners);
+    }
+
+    /// <summary>
+    /// False only when the two share neither a family group nor a romance record: then no relation, romance stage, nudge or
+    /// romance block holds between them, and a caller listing many pairs can skip every lookup for this one.
+    /// </summary>
+    public bool MayShareAnyTie(ulong a, ulong b)
+    {
+        if (Index() is not { } index) return true;
+        if (index.GroupOf.TryGetValue(a, out int ga) && index.GroupOf.TryGetValue(b, out int gb) && ga == gb) return true;
+        return index.RomancePartners.TryGetValue(a, out var partners) && Array.BinarySearch(partners, b) >= 0;
+    }
+
+    /// <summary>False only when the index proves the two share no family group, so no tie of any kind can join them.</summary>
+    bool MayBeRelated(ulong a, ulong b)
+    {
+        if (Index() is not { } index) return true;
+        return index.GroupOf.TryGetValue(a, out int ga) && index.GroupOf.TryGetValue(b, out int gb) && ga == gb;
+    }
+
+    #endregion
+
     public bool IsVirtualNode(ulong id) => id != 0 && _virtualNodes.Contains(id);
 
     public int LinkCount => _parents.Count + _clutches.Count + _spouses.Count / 2 + _swornKin.Count + _mentorships.Count;
     public int RomanceCount => _romances.Count;
 
     public void Clear()
+    {
+        BeginEdit();
+        try { ClearTables(); }
+        finally { EndEdit(); }
+    }
+
+    void ClearTables()
     {
         _virtualNodes.Clear();
         _parents.Clear();
@@ -618,6 +816,30 @@ public sealed class KinshipGraph
 
     public bool IsDeceased(ulong lid) => _deceased.Contains(lid);
     public void MarkDeceased(ulong lid) { if (lid != 0 && !IsVirtualNode(lid)) _deceased.Add(lid); }
+    public bool AnyDeceased => _deceased.Count > 0;
+
+    /// <summary>
+    /// Takes back a death: the character is alive again (revived by a cheat, a mod or the console). Their family ties read as
+    /// living from here on, and a marriage that was set aside as a late spouse's when the widow remarried is over for good.
+    /// False when they were not marked dead.
+    /// </summary>
+    public bool MarkRevived(ulong lid)
+    {
+        if (!_deceased.Contains(lid)) return false;
+        BeginEdit();
+        try
+        {
+            _deceased.Remove(lid);
+            _lateSpouses.Remove(lid);
+            List<ulong>? emptied = null;
+            foreach (var (owner, list) in _lateSpouses)
+                if (list.Remove(lid) && list.Count == 0) (emptied ??= []).Add(owner);
+            if (emptied is not null)
+                foreach (ulong owner in emptied) _lateSpouses.Remove(owner);
+            return true;
+        }
+        finally { EndEdit(); }
+    }
 
     public bool TryMarkGroupRolled(string groupKey) =>
         !string.IsNullOrEmpty(groupKey) && _rolledGroups.Add(groupKey);
@@ -706,6 +928,18 @@ public sealed class KinshipGraph
         if (lid == 0) return 0;
         if (_spouses.TryGetValue(lid, out ulong sp) && sp != 0 && !_deceased.Contains(sp))
             return sp;
+        if (Index() is { } index)
+        {
+            // Ascending partner ids is the order the romance table itself lists one character's records in.
+            if (!index.RomancePartners.TryGetValue(lid, out var partners)) return 0;
+            for (int i = 0; i < partners.Length; i++)
+            {
+                ulong other = partners[i];
+                if (GetRomance(lid, other) is { Stage: RomanceStage.Partners or RomanceStage.Spouses } && !_deceased.Contains(other))
+                    return other;
+            }
+            return 0;
+        }
         foreach (var ((a, b), link) in _romances)
         {
             if (link.Stage is not (RomanceStage.Partners or RomanceStage.Spouses)) continue;
@@ -718,6 +952,17 @@ public sealed class KinshipGraph
     public ulong GetCourtingTarget(ulong lid)
     {
         if (lid == 0) return 0;
+        if (Index() is { } index)
+        {
+            if (!index.RomancePartners.TryGetValue(lid, out var partners)) return 0;
+            for (int i = 0; i < partners.Length; i++)
+            {
+                ulong other = partners[i];
+                if (GetRomance(lid, other) is { Stage: RomanceStage.Courting } && !_deceased.Contains(other))
+                    return other;
+            }
+            return 0;
+        }
         foreach (var ((a, b), link) in _romances)
         {
             if (link.Stage != RomanceStage.Courting) continue;
@@ -730,6 +975,14 @@ public sealed class KinshipGraph
     public bool HasAnyKinOrPartnerLink(ulong lid)
     {
         if (lid == 0) return false;
+        if (Index() is { } index)
+        {
+            if (index.Linked.Contains(lid)) return true;
+            if (!index.RomancePartners.TryGetValue(lid, out var partners)) return false;
+            for (int i = 0; i < partners.Length; i++)
+                if (GetRomance(lid, partners[i]) is { } held && held.Stage != RomanceStage.None) return true;
+            return false;
+        }
         if (_parents.ContainsKey(lid) || (_children.TryGetValue(lid, out var ch) && ch.Count > 0)) return true;
         if (_clutches.ContainsKey(lid) || _spouses.ContainsKey(lid) || _lateSpouses.ContainsKey(lid)) return true;
         foreach (var (a, b) in _swornKin) if (a == lid || b == lid) return true;
@@ -856,7 +1109,14 @@ public sealed class KinshipGraph
     {
         if (observerId == 0 || targetId == 0 || observerId == targetId)
             return KinResolution.None;
+        if (!MayBeRelated(observerId, targetId))
+            return KinResolution.None;
+        return ResolveByWalking(observerId, targetId);
+    }
 
+    /// <summary>The full walk behind <see cref="Resolve"/>, for two distinct characters; it never reads the index.</summary>
+    internal KinResolution ResolveByWalking(ulong observerId, ulong targetId)
+    {
         // 1. Married spouses (including late spouses).
         if (AreSpouses(observerId, targetId))
             return new KinResolution(KinRelationKind.Spouse);
@@ -982,24 +1242,32 @@ public sealed class KinshipGraph
     /// Returns every real character <c>targetId</c> (living or remembered deceased) who holds a non-None kinship or found-family
     /// relationship with <paramref name="observerId"/>, derived across the full graph.
     /// </summary>
-    public List<(ulong TargetId, KinResolution Resolution)> AllRelativesOf(ulong observerId, IEnumerable<ulong> candidateRealIds)
+    public List<(ulong TargetId, KinResolution Resolution)> AllRelativesOf(ulong observerId)
     {
         var results = new List<(ulong TargetId, KinResolution Resolution)>();
         if (observerId == 0 || IsVirtualNode(observerId)) return results;
 
-        var seen = new HashSet<ulong> { observerId };
-        foreach (ulong cand in candidateRealIds)
+        if (Index() is { } index)
         {
-            if (cand == 0 || IsVirtualNode(cand) || !seen.Add(cand)) continue;
-            var res = Resolve(observerId, cand);
-            if (res.Any) results.Add((cand, res));
+            // A relative is always in the observer's own family group; nobody outside it needs a look.
+            if (!index.GroupOf.TryGetValue(observerId, out int group)) return results;
+            var members = index.RealMembers[group];
+            for (int i = 0; i < members.Length; i++)
+            {
+                if (members[i] == observerId) continue;
+                var res = ResolveByWalking(observerId, members[i]);
+                if (res.Any) results.Add((members[i], res));
+            }
         }
-        // Also check any deceased/off-screen real IDs directly present in the graph tables.
-        foreach (ulong extra in CollectAllGraphRealIds())
+        else
         {
-            if (!seen.Add(extra)) continue;
-            var res = Resolve(observerId, extra);
-            if (res.Any) results.Add((extra, res));
+            // Mid-edit: every real character the tables name.
+            foreach (ulong extra in CollectAllGraphRealIds())
+            {
+                if (extra == observerId) continue;
+                var res = ResolveByWalking(observerId, extra);
+                if (res.Any) results.Add((extra, res));
+            }
         }
         results.Sort(static (x, y) =>
         {
@@ -1009,7 +1277,7 @@ public sealed class KinshipGraph
         return results;
     }
 
-    HashSet<ulong> CollectAllGraphRealIds()
+    internal HashSet<ulong> CollectAllGraphRealIds()
     {
         var ids = new HashSet<ulong>();
         foreach (var (child, ps) in _parents)
@@ -1037,7 +1305,8 @@ public sealed class KinshipGraph
     public bool BlocksRomance(ulong a, ulong b)
     {
         if (a == 0 || b == 0 || a == b) return true;
-        var res = Resolve(a, b);
+        if (!MayBeRelated(a, b)) return false;
+        var res = ResolveByWalking(a, b);
         if (res.Kind == KinRelationKind.Spouse) return false; // already married to each other
         if (res.Any) return true;
         return SharesAncestorWithin(a, b, maxDepth: 5);
@@ -1117,6 +1386,20 @@ public sealed class KinshipGraph
         AreSpouses(a, b) || (GetRomance(a, b) is { Stage: RomanceStage.Courting or RomanceStage.Partners or RomanceStage.Spouses });
 
     public bool TryApplyLink(
+        KinLinkAction action,
+        ulong actorId,
+        ulong targetId,
+        in SpeciesInfo actorSpecies,
+        in SpeciesInfo targetSpecies,
+        double nowHours,
+        out string error)
+    {
+        BeginEdit();
+        try { return ApplyLink(action, actorId, targetId, in actorSpecies, in targetSpecies, nowHours, out error); }
+        finally { EndEdit(); }
+    }
+
+    bool ApplyLink(
         KinLinkAction action,
         ulong actorId,
         ulong targetId,
@@ -1226,7 +1509,7 @@ public sealed class KinshipGraph
                     error = "The chosen character already has an active partner or spouse.";
                     return false;
                 }
-                SetMarried(actorId, targetId, nowHours);
+                Marry(actorId, targetId, nowHours);
                 return true;
 
             case KinLinkAction.SwornSibling:
@@ -1500,6 +1783,13 @@ public sealed class KinshipGraph
 
     public void SetMarried(ulong a, ulong b, double nowHours)
     {
+        BeginEdit();
+        try { Marry(a, b, nowHours); }
+        finally { EndEdit(); }
+    }
+
+    void Marry(ulong a, ulong b, double nowHours)
+    {
         // Archive any deceased prior spouse into _lateSpouses so remarrying after widowhood preserves history.
         ArchivePriorDeceasedSpouse(a, b);
         ArchivePriorDeceasedSpouse(b, a);
@@ -1536,6 +1826,13 @@ public sealed class KinshipGraph
 
     public bool SetRomanceStage(ulong a, ulong b, RomanceStage stage, double nowHours, out string error)
     {
+        BeginEdit();
+        try { return ChangeRomanceStage(a, b, stage, nowHours, out error); }
+        finally { EndEdit(); }
+    }
+
+    bool ChangeRomanceStage(ulong a, ulong b, RomanceStage stage, double nowHours, out string error)
+    {
         error = "";
         if (a == 0 || b == 0 || a == b) { error = "Invalid pair."; return false; }
         if (stage != RomanceStage.None && BlocksRomance(a, b))
@@ -1559,7 +1856,7 @@ public sealed class KinshipGraph
 
         if (stage == RomanceStage.Spouses)
         {
-            SetMarried(a, b, nowHours);
+            Marry(a, b, nowHours);
             return true;
         }
 
@@ -1586,6 +1883,13 @@ public sealed class KinshipGraph
 
     public bool NudgePair(ulong a, ulong b, double nowHours, double durationHours, out string error)
     {
+        BeginEdit();
+        try { return Nudge(a, b, nowHours, durationHours, out error); }
+        finally { EndEdit(); }
+    }
+
+    bool Nudge(ulong a, ulong b, double nowHours, double durationHours, out string error)
+    {
         error = "";
         if (a == 0 || b == 0 || a == b) { error = "Invalid pair."; return false; }
         if (BlocksRomance(a, b))
@@ -1611,6 +1915,13 @@ public sealed class KinshipGraph
     /// clutchmate, spouse, sworn sibling, or mentorship) and prunes any orphaned virtual nodes.
     /// </summary>
     public bool RemoveLink(ulong a, ulong b)
+    {
+        BeginEdit();
+        try { return Unlink(a, b); }
+        finally { EndEdit(); }
+    }
+
+    bool Unlink(ulong a, ulong b)
     {
         if (a == 0 || b == 0 || a == b) return false;
         bool changed = false;
@@ -1866,7 +2177,14 @@ public sealed class KinshipGraph
 
     public void Read(BinaryReader r, int saveVersion = 11, IReadOnlySet<ulong>? knownRealIds = null)
     {
-        Clear();
+        BeginEdit();
+        try { ReadTables(r, saveVersion, knownRealIds); }
+        finally { EndEdit(); }
+    }
+
+    void ReadTables(BinaryReader r, int saveVersion, IReadOnlySet<ulong>? knownRealIds)
+    {
+        ClearTables();
         _nextVirtualSeq = r.ReadUInt64();
         _nextClutchId = r.ReadUInt32();
 
