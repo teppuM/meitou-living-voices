@@ -272,6 +272,7 @@ public sealed partial class LivingVoicesSystem :
     long _viewBuiltTick = long.MinValue / 2;
     readonly SortedDictionary<ulong, int> _knownFaction = [];
     bool _loadedVersion11KnownFaction;
+    bool _loadedFromRead;
     readonly List<(ulong Actor, ulong Target, DialogueTopic Topic)> _deferredPairExchanges = [];
     int _presetRevision = CurrentPresetRevision;
     bool _migrationScanned;
@@ -2586,7 +2587,30 @@ public sealed partial class LivingVoicesSystem :
         _lastUiNotice = null;
         _lastUiFeedbackTick = -10000;
         _pendingMigration = null;
-        if (!fromSave)
+
+        bool loadedBeforeReady = _loadedFromRead;
+        _loadedFromRead = false;
+        bool isImport = world.Start.Kind == WorldStartKind.Import;
+        bool importedHadData = false;
+
+        if (isImport)
+        {
+            if (!loadedBeforeReady)
+            {
+                TryReadFromImportedSave(world.Start.SaveFolder);
+                _loadedFromRead = false;
+            }
+
+            bool hasAnyPersisted = _profiles.Count > 0 || _bonds.Count > 0
+                || _kinship.LinkCount > 0 || _kinship.RomanceCount > 0 || _knownNames.Count > 0;
+            if (hasAnyPersisted)
+            {
+                ReconcileAfterImport(world);
+                importedHadData = true;
+            }
+        }
+
+        if (!fromSave || (isImport && !importedHadData))
         {
             _presetRevision = CurrentPresetRevision;
             _migrationScanned = true;
@@ -2597,9 +2621,27 @@ public sealed partial class LivingVoicesSystem :
             _knownFaction.Clear();
             _loadedVersion11KnownFaction = false;
         }
-        else
+        else if (!isImport)
         {
             _migrationScanned = false;
+            // world.Tick restarts from 0 on load: drop stale future tick values from an earlier session's tick clock.
+            if (_lastSpokeTick.Count > 0)
+            {
+                List<ulong>? staleTicks = null;
+                foreach (var (lid, t) in _lastSpokeTick)
+                    if (t > world.Tick) (staleTicks ??= []).Add(lid);
+                if (staleTicks is not null)
+                    for (int i = 0; i < staleTicks.Count; i++) _lastSpokeTick.Remove(staleTicks[i]);
+            }
+            if (_transientMoods.Count > 0)
+            {
+                long maxReasonable = world.Tick + 3600L * 24;
+                List<ulong>? staleMoods = null;
+                foreach (var (lid, m) in _transientMoods)
+                    if (m.UntilTick > maxReasonable) (staleMoods ??= []).Add(lid);
+                if (staleMoods is not null)
+                    for (int i = 0; i < staleMoods.Count; i++) _transientMoods.Remove(staleMoods[i]);
+            }
         }
         if (!_loadedVersion11KnownFaction)
         {
@@ -2845,6 +2887,7 @@ public sealed partial class LivingVoicesSystem :
         }
         _migrationScanned = false;
         _pendingMigration = null;
+        _loadedFromRead = true;
         _dirty = true;
     }
 

@@ -1756,14 +1756,25 @@ public sealed class LivingVoicesUi : IUiExtension
                 {
                     Placement = P(UiLength.Fill, 28f), Style = i % 2 == 0 ? keys.RowEven : keys.RowOdd,
                 };
-                row.Children.Add(new UiNode(keys.Node($"kin-who-{s}-{i}"), UiNodeKind.Button)
-                {
-                    Placement = P(164f, 22f, 6f, 3f), Style = keys.Small,
-                    Text = Esc(FitChars(k.TargetName, 20)),
-                    Action = keys.Do, Argument = $"focus:{k.TargetId}",
-                });
-
                 view.ByLastingId.TryGetValue(k.TargetId, out var kTargetPv);
+                if (kTargetPv is not null)
+                {
+                    row.Children.Add(new UiNode(keys.Node($"kin-who-{s}-{i}"), UiNodeKind.Button)
+                    {
+                        Placement = P(164f, 22f, 6f, 3f), Style = keys.Small,
+                        Text = Esc(FitChars(k.TargetName, 20)),
+                        Action = keys.Do, Argument = $"focus:{k.TargetId}",
+                    });
+                }
+                else
+                {
+                    row.Children.Add(new UiNode(keys.Node($"kin-who-{s}-{i}"), UiNodeKind.Label)
+                    {
+                        Placement = P(164f, 22f, 10f, 3f), Style = keys.Note,
+                        Text = HexDim + Esc(FitChars(k.TargetName, 20)),
+                    });
+                }
+
                 bool canEditPair = canEditFocus;
                 bool canSetStanding = canEditFocus && !k.Deceased && (kTargetPv is null || CanLinkTarget(view, kTargetPv));
 
@@ -1972,7 +1983,7 @@ public sealed class LivingVoicesUi : IUiExtension
         {
             var b = ordered[i];
             view.ByLastingId.TryGetValue(b.TargetId, out var targetPv);
-            bool canEditPair = canEditFocus && (targetPv is null || CanLinkTarget(view, targetPv));
+            bool canEditPair = canEditFocus && !b.TargetFallen && (targetPv is null || CanLinkTarget(view, targetPv));
             bool canShowRomBtns = canEditPair && romanceOn && PairEligibleForRomanceMenu(focus, targetPv, b);
             float rightBtnsReserve = !canEditPair ? 12f : MeasureBondButtonsReserve(b, canShowRomBtns);
             float availTagsW = Math.Max(92f, innerW - 164f - rightBtnsReserve);
@@ -2009,13 +2020,24 @@ public sealed class LivingVoicesUi : IUiExtension
                 Placement = P(UiLength.Fill, cardH), Style = i % 2 == 0 ? keys.RowEven : keys.RowOdd,
             };
 
-            // Top line: target button + kin/standing/romance/moniker badges + unified Set / Romance buttons
-            row.Children.Add(new UiNode(keys.Node($"bond-btn-{i}"), UiNodeKind.Button)
+            // Top line: target button (or dimmed label for remembered fallen whose profile was pruned) + tags + unified Set / Romance buttons
+            if (targetPv is not null)
             {
-                Placement = P(150f, 21f, 6f, 4f), Style = keys.Small,
-                Text = Esc(FitChars(b.TargetName, 18)),
-                Action = keys.Do, Argument = $"focus:{b.TargetId}",
-            });
+                row.Children.Add(new UiNode(keys.Node($"bond-btn-{i}"), UiNodeKind.Button)
+                {
+                    Placement = P(150f, 21f, 6f, 4f), Style = keys.Small,
+                    Text = Esc(FitChars(b.TargetName, 18)),
+                    Action = keys.Do, Argument = $"focus:{b.TargetId}",
+                });
+            }
+            else
+            {
+                row.Children.Add(new UiNode(keys.Node($"bond-btn-{i}"), UiNodeKind.Label)
+                {
+                    Placement = P(150f, 21f, 10f, 4f), Style = keys.Note,
+                    Text = HexDim + Esc(FitChars(b.TargetName, 18)),
+                });
+            }
 
             for (int tl = 0; tl < tagLines.Count; tl++)
             {

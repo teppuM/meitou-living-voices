@@ -2087,6 +2087,537 @@ public sealed class KinshipGraph
 
     #endregion
 
+    #region Import Reconciliation
+
+    public readonly record struct ImportPruneResult(
+        int BridgedAncestors,
+        int KeptDeceased,
+        int RemappedVendettas,
+        int DroppedVendettas,
+        int ClearedRolledGroups);
+
+    /// <summary>
+    /// Returns every already-deceased real character (not among <paramref name="survivors"/>) that at least one surviving
+    /// character still remembers via kinship, marriage, romance, vendetta, or a surviving bond.
+    /// </summary>
+    public HashSet<ulong> CollectRetainedDeceased(IReadOnlySet<ulong> survivors, IReadOnlySet<ulong>? deceasedBondTargets = null)
+    {
+        var retained = new HashSet<ulong>();
+        if (_deceased.Count == 0 || survivors.Count == 0) return retained;
+
+        if (deceasedBondTargets is not null)
+        {
+            foreach (ulong tgt in deceasedBondTargets)
+                if (_deceased.Contains(tgt) && !survivors.Contains(tgt))
+                    retained.Add(tgt);
+        }
+
+        foreach (ulong s in survivors)
+        {
+            if (_vendettas.TryGetValue(s, out var vlist))
+            {
+                for (int i = 0; i < vlist.Count; i++)
+                {
+                    ulong vid = vlist[i].VictimLastingId;
+                    if (_deceased.Contains(vid) && !survivors.Contains(vid))
+                        retained.Add(vid);
+                }
+            }
+            var rels = AllRelativesOf(s);
+            for (int i = 0; i < rels.Count; i++)
+            {
+                ulong tid = rels[i].TargetId;
+                if (_deceased.Contains(tid) && !survivors.Contains(tid))
+                    retained.Add(tid);
+            }
+        }
+
+        foreach (var ((a, b), link) in _romances)
+        {
+            if (link.Stage == RomanceStage.None) continue;
+            if (survivors.Contains(a) && _deceased.Contains(b) && !survivors.Contains(b)) retained.Add(b);
+            else if (survivors.Contains(b) && _deceased.Contains(a) && !survivors.Contains(a)) retained.Add(a);
+        }
+
+        return retained;
+    }
+
+    /// <summary>
+    /// Collects surviving-to-non-surviving living ties before import pruning so the system can convert significant
+    /// lost connections into <see cref="MemoryKind.PartedWays"/> memories.
+    /// </summary>
+    public List<(ulong SurvivorId, ulong GoneId, int Priority)> CollectLostTies(
+        IReadOnlySet<ulong> survivors,
+        IReadOnlySet<ulong> keepReal)
+    {
+        var best = new Dictionary<(ulong Survivor, ulong Gone), int>();
+
+        void Consider(ulong survivor, ulong gone, int priority)
+        {
+            if (survivor == 0 || gone == 0 || survivor == gone) return;
+            if (!survivors.Contains(survivor) || keepReal.Contains(gone) || IsVirtualNode(gone)) return;
+            if (!best.TryGetValue((survivor, gone), out int cur) || priority > cur)
+                best[(survivor, gone)] = priority;
+        }
+
+        var orderedSurvivors = new List<ulong>(survivors);
+        orderedSurvivors.Sort();
+        for (int i = 0; i < orderedSurvivors.Count; i++)
+        {
+            ulong s = orderedSurvivors[i];
+            var rels = AllRelativesOf(s);
+            for (int r = 0; r < rels.Count; r++)
+            {
+                var (tid, res) = rels[r];
+                if (keepReal.Contains(tid) || IsVirtualNode(tid)) continue;
+                int prio = res.Kind switch
+                {
+                    KinRelationKind.Spouse => 100,
+                    KinRelationKind.Parent or KinRelationKind.Child or KinRelationKind.Sibling
+                        or KinRelationKind.HalfSibling or KinRelationKind.Clutchmate => 90,
+                    KinRelationKind.SwornSibling or KinRelationKind.Mentor or KinRelationKind.Apprentice => 85,
+                    _ => 70,
+                };
+                Consider(s, tid, prio);
+            }
+        }
+
+        foreach (var ((a, b), link) in _romances)
+        {
+            int prio = link.Stage switch
+            {
+                RomanceStage.Spouses => 100,
+                RomanceStage.Partners => 95,
+                RomanceStage.Courting => 80,
+                RomanceStage.ExAmicable or RomanceStage.ExBitter => 55,
+                _ => 0,
+            };
+            if (prio <= 0) continue;
+            if (survivors.Contains(a) && !keepReal.Contains(b)) Consider(a, b, prio);
+            if (survivors.Contains(b) && !keepReal.Contains(a)) Consider(b, a, prio);
+        }
+
+        var list = new List<(ulong SurvivorId, ulong GoneId, int Priority)>(best.Count);
+        foreach (var ((s, g), p) in best) list.Add((s, g, p));
+        list.Sort(static (x, y) =>
+        {
+            int c = x.SurvivorId.CompareTo(y.SurvivorId);
+            if (c != 0) return c;
+            c = y.Priority.CompareTo(x.Priority);
+            return c != 0 ? c : x.GoneId.CompareTo(y.GoneId);
+        });
+        return list;
+    }
+
+    /// <summary>
+    /// Reconciles the kinship, romance, and vendetta tables after a save import:
+    /// non-surviving living NPCs sitting between surviving relatives in the parent-child tree are converted into unseen
+    /// virtual ancestor nodes (preserving sibling, cousin, aunt/uncle, and grandparent relationships) while dead-end
+    /// non-surviving entries and stale squad-roll keys are pruned cleanly.
+    /// </summary>
+    public ImportPruneResult PruneForImport(
+        IReadOnlySet<ulong> survivors,
+        IReadOnlySet<ulong> retainDeceased,
+        Func<int, string, int>? remapEnemyFaction = null,
+        IReadOnlySet<ulong>? deceasedBondTargets = null)
+    {
+        BeginEdit();
+        try
+        {
+            var keepReal = new HashSet<ulong>(survivors);
+            foreach (ulong d in retainDeceased) keepReal.Add(d);
+
+            // 1. Replace non-surviving living nodes in _parents/_children with unseen virtual bridge nodes, then prune orphans.
+            var goneInTree = new SortedSet<ulong>();
+            foreach (var (child, edges) in _parents)
+            {
+                if (!IsVirtualNode(child) && !keepReal.Contains(child)) goneInTree.Add(child);
+                for (int i = 0; i < edges.Count; i++)
+                {
+                    ulong pid = edges[i].ParentId;
+                    if (!IsVirtualNode(pid) && !keepReal.Contains(pid)) goneInTree.Add(pid);
+                }
+            }
+
+            int bridgedKept = 0;
+            if (goneInTree.Count > 0)
+            {
+                var bridgeMap = new Dictionary<ulong, ulong>(goneInTree.Count);
+                foreach (ulong gone in goneInTree)
+                    bridgeMap[gone] = AllocVirtualNode();
+
+                var snapshotParents = _parents.ToArray();
+                _parents.Clear();
+                _children.Clear();
+                for (int s = 0; s < snapshotParents.Length; s++)
+                {
+                    ulong newChild = bridgeMap.TryGetValue(snapshotParents[s].Key, out ulong rc) ? rc : snapshotParents[s].Key;
+                    var oldEdges = snapshotParents[s].Value;
+                    var newEdges = new List<ParentEdge>(oldEdges.Count);
+                    for (int i = 0; i < oldEdges.Count; i++)
+                    {
+                        ulong newPar = bridgeMap.TryGetValue(oldEdges[i].ParentId, out ulong rp) ? rp : oldEdges[i].ParentId;
+                        if (newPar == 0 || newPar == newChild) continue;
+                        bool dup = false;
+                        for (int k = 0; k < newEdges.Count; k++)
+                        {
+                            if (newEdges[k].ParentId == newPar)
+                            {
+                                if (newEdges[k].IsAdoptive && !oldEdges[i].IsAdoptive)
+                                    newEdges[k] = new ParentEdge(newPar, false);
+                                dup = true;
+                                break;
+                            }
+                        }
+                        if (!dup)
+                        {
+                            newEdges.Add(new ParentEdge(newPar, oldEdges[i].IsAdoptive));
+                            AddChildIndex(newPar, newChild);
+                        }
+                    }
+                    newEdges.Sort(static (x, y) => x.ParentId.CompareTo(y.ParentId));
+                    if (newEdges.Count > 0) _parents[newChild] = newEdges;
+                }
+
+                PruneOrphanVirtualNodes();
+                foreach (ulong v in bridgeMap.Values)
+                    if (_virtualNodes.Contains(v)) bridgedKept++;
+            }
+            else
+            {
+                PruneOrphanVirtualNodes();
+            }
+
+            // 2. Clutches: keep only members in keepReal, and drop any clutch reduced to a single lone survivor.
+            var dropClutches = new List<ulong>();
+            foreach (ulong lid in _clutches.Keys)
+                if (!keepReal.Contains(lid)) dropClutches.Add(lid);
+            for (int i = 0; i < dropClutches.Count; i++) _clutches.Remove(dropClutches[i]);
+
+            var clutchCounts = new Dictionary<uint, int>();
+            foreach (uint cid in _clutches.Values)
+                clutchCounts[cid] = clutchCounts.GetValueOrDefault(cid) + 1;
+            var loneClutches = new List<ulong>();
+            foreach (var (lid, cid) in _clutches)
+                if (clutchCounts.GetValueOrDefault(cid) < 2) loneClutches.Add(lid);
+            for (int i = 0; i < loneClutches.Count; i++) _clutches.Remove(loneClutches[i]);
+
+            // 3. Spouses & late spouses (strict symmetry).
+            var dropSpouses = new List<ulong>();
+            foreach (var (a, b) in _spouses)
+                if (!keepReal.Contains(a) || !keepReal.Contains(b)) dropSpouses.Add(a);
+            for (int i = 0; i < dropSpouses.Count; i++) _spouses.Remove(dropSpouses[i]);
+
+            var asymmetric = new List<ulong>();
+            foreach (var (a, b) in _spouses)
+                if (!_spouses.TryGetValue(b, out ulong back) || back != a) asymmetric.Add(a);
+            for (int i = 0; i < asymmetric.Count; i++) _spouses.Remove(asymmetric[i]);
+
+            var dropLateOwners = new List<ulong>();
+            foreach (var (owner, list) in _lateSpouses)
+            {
+                if (!keepReal.Contains(owner)) { dropLateOwners.Add(owner); continue; }
+                list.RemoveAll(id => !keepReal.Contains(id));
+                if (list.Count == 0) dropLateOwners.Add(owner);
+            }
+            for (int i = 0; i < dropLateOwners.Count; i++) _lateSpouses.Remove(dropLateOwners[i]);
+
+            // 4. Sworn kin, mentorships, and romances.
+            var dropSworn = new List<(ulong, ulong)>();
+            foreach (var pair in _swornKin)
+                if (!keepReal.Contains(pair.A) || !keepReal.Contains(pair.B)) dropSworn.Add(pair);
+            for (int i = 0; i < dropSworn.Count; i++) _swornKin.Remove(dropSworn[i]);
+
+            var dropMentors = new List<(ulong, ulong)>();
+            foreach (var pair in _mentorships)
+                if (!keepReal.Contains(pair.Mentor) || !keepReal.Contains(pair.Apprentice)) dropMentors.Add(pair);
+            for (int i = 0; i < dropMentors.Count; i++) _mentorships.Remove(dropMentors[i]);
+
+            var dropRom = new List<(ulong, ulong)>();
+            foreach (var pair in _romances.Keys)
+                if (!keepReal.Contains(pair.A) || !keepReal.Contains(pair.B)) dropRom.Add(pair);
+            for (int i = 0; i < dropRom.Count; i++) _romances.Remove(dropRom[i]);
+
+            // 5. Preferences (only living/surviving characters need preferences).
+            var dropPrefs = new List<ulong>();
+            foreach (ulong lid in _preferences.Keys)
+                if (!survivors.Contains(lid)) dropPrefs.Add(lid);
+            for (int i = 0; i < dropPrefs.Count; i++) _preferences.Remove(dropPrefs[i]);
+
+            // 6. Vendettas: keep only surviving owners, remap EnemyFaction by EnemyFactionName, and deduplicate.
+            int remappedVendettas = 0;
+            int droppedVendettas = 0;
+            var survivingVendettaVictims = new HashSet<ulong>();
+            var dropVendOwners = new List<ulong>();
+            foreach (var (owner, list) in _vendettas)
+            {
+                if (!survivors.Contains(owner))
+                {
+                    droppedVendettas += list.Count;
+                    dropVendOwners.Add(owner);
+                    continue;
+                }
+                if (remapEnemyFaction is not null)
+                {
+                    var seenKeys = new HashSet<(int Fac, ulong Victim)>();
+                    for (int i = list.Count - 1; i >= 0; i--)
+                    {
+                        var v = list[i];
+                        int nextFac = remapEnemyFaction(v.EnemyFaction, v.EnemyFactionName);
+                        if (nextFac < 0 || !seenKeys.Add((nextFac, v.VictimLastingId)))
+                        {
+                            list.RemoveAt(i);
+                            droppedVendettas++;
+                        }
+                        else
+                        {
+                            if (nextFac != v.EnemyFaction)
+                            {
+                                list[i] = v with { EnemyFaction = nextFac };
+                                remappedVendettas++;
+                            }
+                            survivingVendettaVictims.Add(v.VictimLastingId);
+                        }
+                    }
+                    if (list.Count == 0) dropVendOwners.Add(owner);
+                }
+                else
+                {
+                    for (int i = 0; i < list.Count; i++)
+                        survivingVendettaVictims.Add(list[i].VictimLastingId);
+                }
+            }
+            for (int i = 0; i < dropVendOwners.Count; i++) _vendettas.Remove(dropVendOwners[i]);
+
+            // 7. Deceased: re-verify after Steps 1-6 so a deceased in-law whose bridging living spouse vanished, or a deceased
+            // victim whose modded-faction vendetta was dropped, does not leak as an orphaned ghost.
+            var stillLinkedToSurvivor = new HashSet<ulong>();
+            foreach (ulong s in survivors)
+            {
+                var rels = AllRelativesOf(s);
+                for (int i = 0; i < rels.Count; i++) stillLinkedToSurvivor.Add(rels[i].TargetId);
+            }
+            foreach (var ((a, b), link) in _romances)
+            {
+                if (link.Stage == RomanceStage.None) continue;
+                if (survivors.Contains(a)) stillLinkedToSurvivor.Add(b);
+                if (survivors.Contains(b)) stillLinkedToSurvivor.Add(a);
+            }
+
+            var keptDead = new SortedSet<ulong>();
+            foreach (ulong d in retainDeceased)
+            {
+                if (d == 0 || IsVirtualNode(d)) continue;
+                bool referenced = stillLinkedToSurvivor.Contains(d)
+                    || survivingVendettaVictims.Contains(d)
+                    || (deceasedBondTargets is not null && deceasedBondTargets.Contains(d));
+                if (referenced) keptDead.Add(d);
+            }
+            foreach (ulong d in _deceased)
+                if (survivors.Contains(d) && !IsVirtualNode(d)) keptDead.Add(d);
+
+            // If any previously retained deceased character lost its only link (e.g. deceased mother-in-law via vanished spouse),
+            // also strip any dangling parent/child edges touching it so no orphan nodes remain.
+            var orphanedDead = new List<ulong>();
+            foreach (ulong d in retainDeceased)
+                if (!keptDead.Contains(d) && !survivors.Contains(d)) orphanedDead.Add(d);
+            if (orphanedDead.Count > 0)
+            {
+                for (int i = 0; i < orphanedDead.Count; i++)
+                {
+                    ulong od = orphanedDead[i];
+                    if (_parents.TryGetValue(od, out var pList))
+                    {
+                        foreach (var pe in pList.ToArray()) RemoveParentEdge(pe.ParentId, od);
+                    }
+                    if (_children.TryGetValue(od, out var cList))
+                    {
+                        foreach (ulong ch in cList.ToArray()) RemoveParentEdge(od, ch);
+                    }
+                    _clutches.Remove(od);
+                    _spouses.Remove(od);
+                    _lateSpouses.Remove(od);
+                }
+                PruneOrphanVirtualNodes();
+            }
+
+            _deceased.Clear();
+            foreach (ulong d in keptDead) _deceased.Add(d);
+
+            // 8. Clear pre-import squad roll keys so newly spawned NPC squads in the imported world roll naturally.
+            int clearedRolled = _rolledGroups.Count;
+            _rolledGroups.Clear();
+
+            return new ImportPruneResult(bridgedKept, _deceased.Count, remappedVendettas, droppedVendettas, clearedRolled);
+        }
+        finally { EndEdit(); }
+    }
+
+    /// <summary>
+    /// Collision-safe remap of real character IDs in every table according to <paramref name="map"/> (fallback for
+    /// MeitouClient builds older than 0.31.0 that did not carry <c>character-ids.json</c> across an import).
+    /// Any unmapped real ID that collides with a target value in <paramref name="map"/> is automatically displaced to a
+    /// fresh non-colliding ID so parent/child symmetry and spouse symmetry can never be corrupted.
+    /// </summary>
+    public void RemapIds(IReadOnlyDictionary<ulong, ulong> map)
+    {
+        if (map.Count == 0) return;
+        BeginEdit();
+        try
+        {
+            var effective = BuildCollisionSafeMap(map);
+            ulong Map(ulong id) => !IsVirtualNode(id) && effective.TryGetValue(id, out ulong next) ? next : id;
+
+            var snapParents = _parents.ToArray();
+            _parents.Clear();
+            _children.Clear();
+            for (int s = 0; s < snapParents.Length; s++)
+            {
+                ulong child = Map(snapParents[s].Key);
+                if (!_parents.TryGetValue(child, out var list))
+                    _parents[child] = list = new List<ParentEdge>(snapParents[s].Value.Count);
+                for (int i = 0; i < snapParents[s].Value.Count; i++)
+                {
+                    ulong par = Map(snapParents[s].Value[i].ParentId);
+                    if (par == 0 || par == child) continue;
+                    bool dup = false;
+                    for (int k = 0; k < list.Count; k++)
+                    {
+                        if (list[k].ParentId == par)
+                        {
+                            if (list[k].IsAdoptive && !snapParents[s].Value[i].IsAdoptive)
+                                list[k] = new ParentEdge(par, false);
+                            dup = true;
+                            break;
+                        }
+                    }
+                    if (!dup)
+                    {
+                        list.Add(new ParentEdge(par, snapParents[s].Value[i].IsAdoptive));
+                        AddChildIndex(par, child);
+                    }
+                }
+                list.Sort(static (x, y) => x.ParentId.CompareTo(y.ParentId));
+                if (list.Count == 0) _parents.Remove(child);
+            }
+
+            var snapClutches = _clutches.ToArray();
+            _clutches.Clear();
+            foreach (var (lid, cid) in snapClutches) _clutches[Map(lid)] = cid;
+
+            var snapSpouses = _spouses.ToArray();
+            _spouses.Clear();
+            foreach (var (a, b) in snapSpouses)
+            {
+                ulong ma = Map(a), mb = Map(b);
+                if (ma != 0 && mb != 0 && ma != mb) _spouses[ma] = mb;
+            }
+
+            var snapLate = _lateSpouses.ToArray();
+            _lateSpouses.Clear();
+            foreach (var (owner, list) in snapLate)
+            {
+                ulong mo = Map(owner);
+                var mapped = new List<ulong>(list.Count);
+                for (int i = 0; i < list.Count; i++)
+                {
+                    ulong ml = Map(list[i]);
+                    if (ml != 0 && ml != mo && !mapped.Contains(ml)) mapped.Add(ml);
+                }
+                mapped.Sort();
+                if (mapped.Count > 0) _lateSpouses[mo] = mapped;
+            }
+
+            var snapSworn = _swornKin.ToArray();
+            _swornKin.Clear();
+            foreach (var (a, b) in snapSworn)
+            {
+                ulong ma = Map(a), mb = Map(b);
+                if (ma != mb) _swornKin.Add(ma < mb ? (ma, mb) : (mb, ma));
+            }
+
+            var snapMentors = _mentorships.ToArray();
+            _mentorships.Clear();
+            foreach (var (m, ap) in snapMentors)
+            {
+                ulong mm = Map(m), ma = Map(ap);
+                if (mm != ma) _mentorships.Add((mm, ma));
+            }
+
+            var snapRom = _romances.ToArray();
+            _romances.Clear();
+            foreach (var ((a, b), link) in snapRom)
+            {
+                ulong ma = Map(a), mb = Map(b);
+                if (ma != mb) _romances[ma < mb ? (ma, mb) : (mb, ma)] = link;
+            }
+
+            var snapPrefs = _preferences.ToArray();
+            _preferences.Clear();
+            foreach (var (lid, pref) in snapPrefs) _preferences[Map(lid)] = pref;
+
+            var snapVend = _vendettas.ToArray();
+            _vendettas.Clear();
+            foreach (var (lid, list) in snapVend)
+            {
+                var mapped = new List<VendettaRecord>(list.Count);
+                for (int i = 0; i < list.Count; i++)
+                    mapped.Add(list[i] with { VictimLastingId = Map(list[i].VictimLastingId) });
+                _vendettas[Map(lid)] = mapped;
+            }
+
+            var snapDead = _deceased.ToArray();
+            _deceased.Clear();
+            foreach (ulong d in snapDead) _deceased.Add(Map(d));
+        }
+        finally { EndEdit(); }
+    }
+
+    Dictionary<ulong, ulong> BuildCollisionSafeMap(IReadOnlyDictionary<ulong, ulong> map)
+    {
+        var effective = new Dictionary<ulong, ulong>(map.Count);
+        var reserved = new HashSet<ulong>();
+        foreach (var (k, v) in map)
+        {
+            effective[k] = v;
+            reserved.Add(k);
+            reserved.Add(v);
+        }
+
+        var allReal = new SortedSet<ulong>();
+        void Note(ulong id) { if (id != 0 && !IsVirtualNode(id)) allReal.Add(id); }
+
+        foreach (var (child, edges) in _parents)
+        {
+            Note(child);
+            for (int i = 0; i < edges.Count; i++) Note(edges[i].ParentId);
+        }
+        foreach (ulong lid in _clutches.Keys) Note(lid);
+        foreach (var (a, b) in _spouses) { Note(a); Note(b); }
+        foreach (var (o, list) in _lateSpouses) { Note(o); for (int i = 0; i < list.Count; i++) Note(list[i]); }
+        foreach (var (a, b) in _swornKin) { Note(a); Note(b); }
+        foreach (var (m, a) in _mentorships) { Note(m); Note(a); }
+        foreach (var (a, b) in _romances.Keys) { Note(a); Note(b); }
+        foreach (ulong lid in _preferences.Keys) Note(lid);
+        foreach (var (lid, list) in _vendettas) { Note(lid); for (int i = 0; i < list.Count; i++) Note(list[i].VictimLastingId); }
+        foreach (ulong d in _deceased) Note(d);
+
+        var targetSet = new HashSet<ulong>(map.Values);
+        ulong nextDisplaced = 0xFFFF_FFFE_0000_0001UL;
+        foreach (ulong id in allReal)
+        {
+            if (effective.ContainsKey(id) || !targetSet.Contains(id)) continue;
+            while (reserved.Contains(nextDisplaced) || allReal.Contains(nextDisplaced) || IsVirtualNode(nextDisplaced))
+                nextDisplaced++;
+            effective[id] = nextDisplaced;
+            reserved.Add(nextDisplaced);
+            nextDisplaced++;
+        }
+        return effective;
+    }
+
+    #endregion
+
     #region Serialization and Determinism Hashing
 
     public void Write(BinaryWriter w)
