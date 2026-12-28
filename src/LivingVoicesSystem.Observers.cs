@@ -127,7 +127,6 @@ public sealed partial class LivingVoicesSystem
                     int w1 = (mods1.ObserverCold || mods1.ClashScore > 0) ? 0 : 1;
                     fb1.ApplySignal(SignalClass.Costly, w1, 1, 2, world.GameHours, graceTrust: 3, signalTag: 11, mods: mods1);
                     fb1.AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
-                    TryEarnMoniker(world, aLid, allyLid, fb1, MemoryKind.FoughtTogether, ally.Race?.IsRobot ?? false);
                 }
                 if (TryGetOrCreateBond(world, allyLid, aLid) is { } fb2)
                 {
@@ -135,7 +134,6 @@ public sealed partial class LivingVoicesSystem
                     int w2 = (mods2.ObserverCold || mods2.ClashScore > 0) ? 0 : 1;
                     fb2.ApplySignal(SignalClass.Costly, w2, 1, 2, world.GameHours, graceTrust: 3, signalTag: 11, mods: mods2);
                     fb2.AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
-                    TryEarnMoniker(world, allyLid, aLid, fb2, MemoryKind.FoughtTogether, attacker.Race?.IsRobot ?? false);
                 }
                 _dirty = true;
             }
@@ -181,10 +179,11 @@ public sealed partial class LivingVoicesSystem
         if (TryGetOrCreateBond(world, pLid, mLid) is { } bond)
         {
             bond.Acquainted = true;
+            if (TryGetOrCreateBond(world, mLid, pLid) is { } medicBond)
+                medicBond.Acquainted = true;
             bond.ApplySignal(SignalClass.Costly, dWarmth: 6, dTrust: 8, dRespect: 4, world.GameHours,
                 graceWarmth: 12, graceTrust: 14, graceRespect: 6, signalTag: 12, mods: ModsFor(world, pLid, mLid));
             bond.AddMemory(MemoryKind.SavedMyLife, world.GameHours, "", strength: 6);
-            TryEarnMoniker(world, pLid, mLid, bond, MemoryKind.SavedMyLife, medic.Race?.IsRobot ?? false);
             // Counter-experience: being patched up by a trusted ally weathers BetrayalHardened rather than deleting it.
             if (bond.EffectiveTrust >= 25)
                 pProf.WeatherScar(FormativeScarKind.BetrayalHardened);
@@ -234,7 +233,6 @@ public sealed partial class LivingVoicesSystem
             bond.ApplySignal(SignalClass.Costly, dWarmth: 8, dTrust: 10, dRespect: 6, world.GameHours,
                 graceWarmth: 14, graceTrust: 16, graceRespect: 8, signalTag: 13, mods: ModsFor(world, vLid, cLid));
             bond.AddMemory(MemoryKind.CarriedMeOut, world.GameHours, "", strength: 7);
-            TryEarnMoniker(world, vLid, cLid, bond, MemoryKind.CarriedMeOut, carrier.Race?.IsRobot ?? false);
         }
         if (ChronicleBridge.IsActive)
             ChronicleBridge.RecordNotableEvent(

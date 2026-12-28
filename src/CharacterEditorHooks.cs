@@ -304,16 +304,21 @@ internal static class CharacterEditorHooks
     /// Clears manual Living Voices editor overrides (voice, culture, axes, traits) on <paramref name="cold"/>'s look record
     /// when the player chooses to patch that character to an updated canonical preset or silent race rule.
     /// </summary>
-    internal static void ClearPresetOverrides(CharacterCold cold)
+    internal static void ClearPresetOverrides(CharacterCold cold, bool keepRank = false)
     {
         var look = cold.Appearance?.Loadout?.Appearance.Record;
         if (look is null) return;
-        string[] strKeys = [KeyVoice, KeyVoiceId, KeyCulture, KeyTrait1, KeyTrait2, KeyTrait3];
-        string[] intKeys = [KeyVoice, KeyCulture, KeyAxesMode, KeyWarmth, KeyBoldness, KeyPride, KeyCadence, KeyTraitsMode, KeyTrait1, KeyTrait2, KeyTrait3];
+        string[] strKeys = [KeyVoice, KeyVoiceId, KeyCulture, KeyRegister, KeyStress, KeyTrait1, KeyTrait2, KeyTrait3];
+        string[] intKeys = [KeyVoice, KeyCulture, KeyRegister, KeyStress, KeyAxesMode, KeyWarmth, KeyBoldness, KeyPride, KeyCadence, KeyTraitsMode, KeyTrait1, KeyTrait2, KeyTrait3];
         foreach (string k in strKeys)
             look.Strings.Remove(ModLooks.KeyOf(LivingVoicesSystem.ModId, k));
         foreach (string k in intKeys)
             look.Ints.Remove(ModLooks.KeyOf(LivingVoicesSystem.ModId, k));
+        if (!keepRank)
+        {
+            look.Strings.Remove(ModLooks.KeyOf(LivingVoicesSystem.ModId, KeyRank));
+            look.Ints.Remove(ModLooks.KeyOf(LivingVoicesSystem.ModId, KeyRank));
+        }
     }
 
     static CultureTag? PickedCulture(FcsRecord look)

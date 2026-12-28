@@ -131,17 +131,18 @@ public sealed record SharedMemory(MemoryKind Kind, double GameHours, string Deta
 
     /// <summary>
     /// Strict topic relevance gate (Checklist Rule 1): only returns true when <paramref name="kind"/> naturally fits <paramref name="topic"/>.
+    /// Active emergencies (PatchingUp, CrimeReaction) never get hijacked by general reminiscences or unfinished-argument prompts.
     /// </summary>
     public static bool FitsTopic(MemoryKind kind, DialogueTopic topic) => topic switch
     {
-        DialogueTopic.PatchingUp => kind is MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.PutMeToBed or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.SnappedAtAlly,
-        DialogueTopic.AfterBattle => kind is MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.UnresolvedExchange or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly or MemoryKind.LostMutualFriend or MemoryKind.FallenKin,
-        DialogueTopic.RoadArrival => kind is MemoryKind.SharedRoads or MemoryKind.RecruitedTogether or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly or MemoryKind.LostMutualFriend or MemoryKind.FallenKin or MemoryKind.PartedWays,
-        DialogueTopic.TavernChatter => kind is MemoryKind.UnresolvedExchange or MemoryKind.SharedRoads or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.RecruitedTogether or MemoryKind.FreedFromCage or MemoryKind.SavedMyLife or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly or MemoryKind.LostMutualFriend or MemoryKind.FallenKin or MemoryKind.PartedWays,
-        DialogueTopic.Grief => kind is MemoryKind.LostMutualFriend or MemoryKind.FallenKin or MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.SharedRoads,
-        DialogueTopic.CrimeReaction => kind is MemoryKind.WitnessedCrime or MemoryKind.UnresolvedExchange or MemoryKind.FreedFromCage or MemoryKind.FriendlyFire,
-        DialogueTopic.CombatTaunt => kind is MemoryKind.FoughtTogether or MemoryKind.FriendlyFire or MemoryKind.WitnessedCrime,
-        DialogueTopic.AllyDown => kind is MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.FoughtTogether or MemoryKind.SawMeFall,
+        DialogueTopic.PatchingUp => false,
+        DialogueTopic.AfterBattle => kind is MemoryKind.FoughtTogether or MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.PutMeToBed or MemoryKind.FriendlyFire or MemoryKind.SawMeFall or MemoryKind.UnresolvedExchange or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly or MemoryKind.LostMutualFriend or MemoryKind.FallenKin,
+        DialogueTopic.RoadArrival => kind is MemoryKind.SharedRoads or MemoryKind.RecruitedTogether or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.PutMeToBed or MemoryKind.WitnessedCrime or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly or MemoryKind.LostMutualFriend or MemoryKind.FallenKin or MemoryKind.PartedWays,
+        DialogueTopic.TavernChatter => kind is MemoryKind.UnresolvedExchange or MemoryKind.SharedRoads or MemoryKind.FoughtTogether or MemoryKind.TradedTogether or MemoryKind.RecruitedTogether or MemoryKind.FreedFromCage or MemoryKind.SavedMyLife or MemoryKind.CarriedMeOut or MemoryKind.PutMeToBed or MemoryKind.FriendlyFire or MemoryKind.WitnessedCrime or MemoryKind.GrewBolder or MemoryKind.Hardened or MemoryKind.WarmedUp or MemoryKind.Humbled or MemoryKind.SnappedAtAlly or MemoryKind.LostMutualFriend or MemoryKind.FallenKin or MemoryKind.PartedWays,
+        DialogueTopic.Grief => kind is MemoryKind.LostMutualFriend or MemoryKind.FallenKin,
+        DialogueTopic.CrimeReaction => false,
+        DialogueTopic.CombatTaunt => false,
+        DialogueTopic.AllyDown => false,
         _ => false,
     };
 }
@@ -775,7 +776,7 @@ public sealed class BondRecord
             w.Write(m.Strength);
         }
         w.Write(Acquainted);
-        w.Write(Moniker ?? "");
+        w.Write("");
         w.Write(FriendlyRival);
     }
 
@@ -807,7 +808,7 @@ public sealed class BondRecord
             bond.Memories.Add(new SharedMemory((MemoryKind)r.ReadByte(), r.ReadDouble(), r.ReadString(), r.ReadInt32()));
         bond.Acquainted = saveVersion >= 4 ? r.ReadBoolean() : true;
         if (saveVersion >= 8)
-            bond.Moniker = r.ReadString();
+            _ = r.ReadString(); // Consume and discard retired legacy moniker while preserving format 8..11 stream offsets.
         if (saveVersion >= 10)
             bond.FriendlyRival = r.ReadBoolean();
         return bond;
@@ -826,7 +827,7 @@ public sealed class BondRecord
         hasher.Add((int)RecentSignalTag);
         hasher.Add(RecentSignalCount);
         hasher.Add(Acquainted);
-        hasher.Add(Rng.StableHash(Moniker ?? ""));
+        hasher.Add(Rng.StableHash(""));
         hasher.Add(FriendlyRival);
         hasher.Add(Memories.Count);
         foreach (var m in Memories)

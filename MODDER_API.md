@@ -73,10 +73,8 @@ Voice fields (defaults in brackets):
 | `staysOpenWithColdFactions` | Still introduces itself to strangers from a cold faction (such a voice never uses `intro.hold.<id>` unless it also holds back) [false] |
 | `defiantAsSlave` | Talks back as a slave [false] |
 | `sharpTerm` | What it calls someone it disrespects when pushing back [none] |
-| `petName`, `petNameRespected` | What it calls a warm, trusted friend, and one it also respects (`""` uses `petName`) [`pal`, `old friend`] |
-| `partnerTerm` | What an organic speaker calls a warm romantic partner or spouse (`"love"`, `"dear"`, or `""` for none) [none] |
-| `usesSiblingTerms`, `usesApprenticeTerms`, `usesMentorTerms` | Whether the voice occasionally adds informal kin address terms (`"bro"`/`"sis"` on binary-gendered organic siblings/sworn kin, `"kid"` on organic apprentices, `"mentor"` on mentors) [false] |
-| `usesNames` | Addresses people by name in friendly talk [false] |
+| `petName`, `petNameRespected`, `partnerTerm`, `usesSiblingTerms`, `usesApprenticeTerms`, `usesMentorTerms` | Legacy buddy/partner/kin pet-name suffix fields; retired (accepted for JSON compatibility, default `""` / `false`, not spoken) |
+| `usesNames` | Addresses people by name on ~10% of friendly opener lines (never on reply turns) [false] |
 | `interjections` | Its own wording for the game's short stock lines, keyed by the game's exact text (`"Hey!": "Oi."`) [none] |
 
 ## Lines in other languages
@@ -92,11 +90,11 @@ MyMod/translations/fr_FR/20-my-pack.json
 { "language": "fr_FR", "packId": "my_pack", "properStarts": ["Admag"], "lines": { "my_line_01": "Salle calme.", "my_line_02": "On va à {town} ?" } }
 ```
 
-- `lines` maps a line's id (or a moniker's id) to its text. A line without a text stays English. Which line is spoken never depends on the language, so saves and multiplayer are unaffected; in a shared game everyone reads the host's language.
+- `lines` maps a line's id to its text. A line without a text stays English. Which line is spoken never depends on the language, so saves and multiplayer are unaffected; in a shared game everyone reads the host's language.
 - A text must use the same event names (`{town}`, `{enemy}`, `{dead}`, `{crime}`) as its English line, or it is refused and the log says so. `{listener}`, `{speaker}` and the other names work as in English. `{lex:...}` words are not used: write the word itself.
 - `{me:beau|belle}` picks a word by the speaker's sex and `{you:beau|belle}` by the listener's, male first; `{subject:...|...}` and `{dead:...|...}` do the same for the person the line names. In memory lines (`memory.*`) the dead person's sex is not known and the male form is used.
 - `{town:in}`, `{town:to}` and `{town:from}` give the town with its preposition, and other forms (`{town:gen}`) or faction cases (`{enemy:gen}`, `{hunter:gen}`) work the same way, from the tables below. Without an entry the plain name is used.
-- Optional tables in the same language folder, each adding to what is loaded: `words.json` (`crimes` and `fallbacks`), `terms.json` (the English address term, such as `pal`, to its translation), `towns.json` (`towns`: the town's shown name to its forms; `other`: a pattern per form for every other town, with `{name}`) and `factions.json` (the faction's shown name to its forms, `name` being the form with its article). In French and Spanish a `de`, `a` or `à` written right before `{enemy}` or `{hunter}` is joined with that article where the language does (`du`, `des`, `au`, `aux`, `del`, `al`), so a text writes `de {enemy}` and never the joined word itself.
+- Optional tables in the same language folder, each adding to what is loaded: `words.json` (`crimes` and `fallbacks`), `terms.json` (the English sharp or rank address term, such as `idiot` or `Leader`, to its translation), `towns.json` (`towns`: the town's shown name to its forms; `other`: a pattern per form for every other town, with `{name}`) and `factions.json` (the faction's shown name to its forms, `name` being the form with its article). In French and Spanish a `de`, `a` or `à` written right before `{enemy}` or `{hunter}` is joined with that article where the language does (`du`, `des`, `au`, `aux`, `del`, `al`), so a text writes `de {enemy}` and never the joined word itself.
 
 This works for a folder or a file registered through the calls above. A pack registered as a JSON string stays English.
 

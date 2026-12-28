@@ -5,12 +5,12 @@
     "tavern.stoic.open": [
       {
         "id": "x11_tav_sto_o_01",
-        "text": "Whetstone and an oiled rag. Best use of a quiet halt.",
+        "text": "Good time to oil the weapons.",
         "stance": "Neutral"
       },
       {
         "id": "x11_tav_sto_o_02",
-        "text": "Watch how locals walk in {town}. Tells you how safe the roads run.",
+        "text": "Look how people walk in {town}... tells you plenty.",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -18,7 +18,7 @@
       },
       {
         "id": "x11_tav_sto_o_03",
-        "text": "Stout boots outlast flashy plate.",
+        "text": "Good boots beat shiny armor any day.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -26,7 +26,7 @@
       },
       {
         "id": "x11_tav_sto_o_04",
-        "text": "Keep spare wraps dry in your pack. Damp linen rots quick.",
+        "text": "Keep spare bandages dry in your pack.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -34,7 +34,7 @@
       },
       {
         "id": "x11_tav_sto_o_05",
-        "text": "Heavy timber overhead. Whoever raised this place built against storms.",
+        "text": "Solid beams overhead... built to take a storm.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -42,7 +42,7 @@
       },
       {
         "id": "x11_tav_sto_o_06",
-        "text": "Quiet benches get earned on hard roads.",
+        "text": "Dry roof for once. Rest while we can.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -50,7 +50,7 @@
       },
       {
         "id": "x11_tav_sto_o_07",
-        "text": "Listen twice as much as you talk in {town}.",
+        "text": "Listen more than you talk in {town}.",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -58,7 +58,7 @@
       },
       {
         "id": "x11_tav_sto_o_08",
-        "text": "Check crossbow latches and bolt quivers while the light holds.",
+        "text": "Crossbow bolts counted before dark?",
         "stance": "Neutral",
         "when": {
           "night": false
@@ -66,7 +66,7 @@
       },
       {
         "id": "x11_tav_sto_o_09",
-        "text": "Good steady work lately, {listener}. Doesn't go unnoticed.",
+        "text": "Steady work lately, {listener}.",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
@@ -74,7 +74,7 @@
       },
       {
         "id": "x11_tav_sto_o_10",
-        "text": "Long stretch behind us. Ease off the tension awhile.",
+        "text": "Rough stretch back there... sit down awhile.",
         "stance": "Reassuring",
         "when": {
           "mood": "Weary,Wounded"
@@ -84,32 +84,44 @@
     "tavern.stoic.reply": [
       {
         "id": "x11_tav_sto_r_01",
-        "text": "Practical. Suits me.",
-        "stance": "Neutral"
+        "text": "No objection here.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x11_tav_sto_r_02",
-        "text": "Sound judgment. Let's hold to it.",
-        "stance": "Reassuring"
+        "text": "Sound plan.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x11_tav_sto_r_03",
-        "text": "Plain truth.",
+        "text": "... True enough.",
         "stance": "Neutral"
       },
       {
         "id": "x11_tav_sto_r_04",
-        "text": "No rush. Use the halt cleanly.",
-        "stance": "Reassuring"
+        "text": "No rush. Rest up.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x11_tav_sto_r_05",
-        "text": "Right. Keep our kit sorted.",
-        "stance": "Neutral"
+        "text": "Right. Check your gear first.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x11_tav_sto_r_06",
-        "text": "Trust your call on that, {listener}.",
+        "text": "Your call.",
         "stance": "Reassuring",
         "when": {
           "trust": "High"
@@ -119,22 +131,22 @@
     "wilds.stoic.open": [
       {
         "id": "x11_wld_sto_o_01",
-        "text": "Keep your center low crossing loose shale.",
+        "text": "Watch your footing on this loose rock.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_sto_o_02",
-        "text": "Wind shifts hard before a dust front. Watch the horizon.",
+        "text": "Wind's shifting... dust front on the way?",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_sto_o_03",
-        "text": "Broken iron markers still point true if you read the rust.",
+        "text": "Old iron road posts still mark the way.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_sto_o_04",
-        "text": "Lock into a steady breathing cadence and steep hills flatten.",
+        "text": "Pace your breathing on the climb.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -142,17 +154,17 @@
       },
       {
         "id": "x11_wld_sto_o_05",
-        "text": "Silent country rarely stays silent long. Hands free.",
+        "text": "Too quiet out here... keep your hands free.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_sto_o_06",
-        "text": "Every crest hides another basin. Keep your stride.",
+        "text": "Just another dry basin ahead.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_sto_o_07",
-        "text": "Good discipline on this march, {listener}.",
+        "text": "Holding a good pace.",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
@@ -162,34 +174,34 @@
     "wilds.stoic.reply": [
       {
         "id": "x11_wld_sto_r_01",
-        "text": "Pace for pace. Holding steady.",
+        "text": "Still with you.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_sto_r_02",
-        "text": "Eyes on the crest.",
+        "text": "Watching the high rocks.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_sto_r_03",
-        "text": "Sharp catch. Staying tight.",
+        "text": "No complaints on my end.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_wld_sto_r_04",
-        "text": "Clean sightline on my flank.",
+        "text": "Clear on my side.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_sto_r_05",
-        "text": "We'll cover the ground. No hurry, no lag.",
+        "text": "No straggling.",
         "stance": "Neutral"
       }
     ],
     "tavern.drywit.open": [
       {
         "id": "x11_tav_dry_o_01",
-        "text": "Do {town}'s guards practice that sour scowl in polished steel?",
+        "text": "Do {town}'s guards practice scowling, or is it natural?",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -197,7 +209,7 @@
       },
       {
         "id": "x11_tav_dry_o_02",
-        "text": "Nothing says high living like gnawing dried gristle till your jaw locks.",
+        "text": "Dried gristle flaps again... living like kings.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -205,7 +217,7 @@
       },
       {
         "id": "x11_tav_dry_o_03",
-        "text": "My pack weighs roughly one small garru. Great for the spine, allegedly.",
+        "text": "My pack feels like an entire garru crawled inside it.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -213,7 +225,7 @@
       },
       {
         "id": "x11_tav_dry_o_04",
-        "text": "Every stall in {town} swears rusted scrap is ancient masterwork.",
+        "text": "Every trader in {town} swears their junk is ancient tech...",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -221,7 +233,7 @@
       },
       {
         "id": "x11_tav_dry_o_05",
-        "text": "At least the stools in here aren't actively trying to chew our legs.",
+        "text": "At least the floorboards in here aren't chasing us.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -229,7 +241,7 @@
       },
       {
         "id": "x11_tav_dry_o_06",
-        "text": "If we survive to retire, let's open a bar with level floors.",
+        "text": "Ever notice not a single bar out here has a level floor?",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -237,16 +249,17 @@
       },
       {
         "id": "x11_tav_dry_o_07",
-        "text": "Remarkable how every drifter in a bar turns undefeated after two mugs.",
+        "text": "Amazing how every drifter in a bar goes undefeated after two mugs...",
         "stance": "Neutral",
         "when": {
           "indoors": true,
-          "robot": false
+          "robot": false,
+          "inTown": true
         }
       },
       {
         "id": "x11_tav_dry_o_08",
-        "text": "Fond of stout roofs, personally. Stops the sky dropping surprises.",
+        "text": "Big fan of roofs, personally.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -254,7 +267,7 @@
       },
       {
         "id": "x11_tav_dry_o_09",
-        "text": "Look at us, {listener}: battered, dusty, and still outliving expectations.",
+        "text": "Look at us, still too stubborn to die...",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -262,7 +275,7 @@
       },
       {
         "id": "x11_tav_dry_o_10",
-        "text": "Careful, {listener}, keep standing that straight and folks'll think we're respectable.",
+        "text": "Slouch a bit, {listener}, people might think we're respectable.",
         "stance": "Neutral",
         "when": {
           "roomFormal": true
@@ -272,35 +285,39 @@
     "tavern.drywit.reply": [
       {
         "id": "x11_tav_dry_r_01",
-        "text": "Words to live by, or at least limp home by.",
+        "text": "... Words to limp home by.",
         "stance": "Neutral"
       },
       {
         "id": "x11_tav_dry_r_02",
-        "text": "You've clearly pondered this deeper than I dared.",
+        "text": "You've thought about that way too much.",
         "stance": "Neutral"
       },
       {
         "id": "x11_tav_dry_r_03",
-        "text": "Glowing praise, by wasteland standards.",
-        "stance": "Neutral"
+        "text": "High praise, coming from you...",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x11_tav_dry_r_04",
-        "text": "I'll scratch that onto our growing list of survival rules.",
+        "text": "Sure... what could possibly go wrong?",
         "stance": "Reassuring"
       },
       {
         "id": "x11_tav_dry_r_05",
-        "text": "Fair trade. Beats leaking blood into the gravel.",
+        "text": "Beats bleeding in a ditch, I suppose.",
         "stance": "Reassuring",
         "when": {
-          "robot": false
+          "robot": false,
+          "prevStance": "Neutral,Reassuring"
         }
       },
       {
         "id": "x11_tav_dry_r_06",
-        "text": "Sharp as ever, {listener}.",
+        "text": "Sharp as ever.",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
@@ -310,35 +327,36 @@
     "wilds.drywit.open": [
       {
         "id": "x11_wld_dry_o_01",
-        "text": "Fresh wasteland breeze: ninety parts alkali dust, zero parts shade.",
+        "text": "Lovely breeze... ninety percent dust and zero shade.",
         "stance": "Neutral",
         "when": {
-          "robot": false
+          "robot": false,
+          "night": false
         }
       },
       {
         "id": "x11_wld_dry_o_02",
-        "text": "Half expecting one of these boulders to stand up and demand gate tax.",
+        "text": "Half expecting one of these rocks to demand a gate tax.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_dry_o_03",
-        "text": "Stunning vista, if your favorite color happens to be brown.",
+        "text": "If anybody collects ugly rocks, today's our lucky day.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_dry_o_04",
-        "text": "Whoever littered giant rusted girders across this basin had dreadful manners.",
+        "text": "Charming country. Really makes you miss town guards...",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_dry_o_05",
-        "text": "Get turned around out here and the horizon looks identical every way.",
+        "text": "Either these hills all look identical or we're walking in a loop.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_dry_o_06",
-        "text": "Today's trail ration: grit, washed down with warm canteen water.",
+        "text": "Dry chewsticks and road grit... delicious.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -346,7 +364,7 @@
       },
       {
         "id": "x11_wld_dry_o_07",
-        "text": "At least my joints don't cramp, even if they whine on steep climbs.",
+        "text": "At least I don't get blisters... just sand in every joint.",
         "stance": "Neutral",
         "when": {
           "robot": true
@@ -356,12 +374,12 @@
     "wilds.drywit.reply": [
       {
         "id": "x11_wld_dry_r_01",
-        "text": "Truly, nobles envy our glamorous marches.",
+        "text": "Living the dream...",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_dry_r_02",
-        "text": "Just keep swinging boots forward till walls show up.",
+        "text": "Can we complain after my feet stop aching?",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -369,24 +387,24 @@
       },
       {
         "id": "x11_wld_dry_r_03",
-        "text": "Hard to argue with cold wasteland math.",
+        "text": "I don't care either way, honestly...",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_dry_r_04",
-        "text": "Spoken like someone who's walked too many leagues.",
+        "text": "Spoken like somebody sick of walking through gravel.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_wld_dry_r_05",
-        "text": "If we reach shelter intact, remind me to celebrate quietly.",
+        "text": "Tap my shoulder if an actual town ever turns up...",
         "stance": "Neutral"
       }
     ],
     "tavern.prickly.open": [
       {
         "id": "x11_tav_pri_o_01",
-        "text": "Every stool in here shrieks like a kicked bonedog.",
+        "text": "Does every floorboard in here have to creak?",
         "stance": "Grumbling",
         "when": {
           "indoors": true
@@ -394,7 +412,7 @@
       },
       {
         "id": "x11_tav_pri_o_02",
-        "text": "{town}'s guards strut around like they bought the dirt.",
+        "text": "{town}'s guards walk around like they own the sky.",
         "stance": "Grumbling",
         "when": {
           "inTown": true
@@ -402,7 +420,7 @@
       },
       {
         "id": "x11_tav_pri_o_03",
-        "text": "Half {town}'s stalls hawk scrap I wouldn't strip off a corpse.",
+        "text": "Half {town}'s shops sell junk I wouldn't take off a corpse.",
         "stance": "Grumbling",
         "when": {
           "inTown": true
@@ -410,15 +428,16 @@
       },
       {
         "id": "x11_tav_pri_o_04",
-        "text": "Quit eyeing my blade and watch your own table.",
+        "text": "Quit staring at my gear and mind your own pack.",
         "stance": "Grumbling",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "warmth": "Low"
         }
       },
       {
         "id": "x11_tav_pri_o_05",
-        "text": "Only thing worse than marching through dust is sitting in a room thick with it.",
+        "text": "Great, trading outdoor dust for indoor dust...",
         "stance": "Grumbling",
         "when": {
           "indoors": true
@@ -426,7 +445,7 @@
       },
       {
         "id": "x11_tav_pri_o_06",
-        "text": "Sort the packs quick so we're not breathing stale tavern smoke.",
+        "text": "Sort the packs quick, this room reeks.",
         "stance": "Grumbling",
         "when": {
           "indoors": true,
@@ -435,7 +454,7 @@
       },
       {
         "id": "x11_tav_pri_o_07",
-        "text": "Don't crowd my shoulder when someone twitchy's in earshot.",
+        "text": "Why are you crowding my shoulder?",
         "stance": "Wary",
         "when": {
           "roomGuarded": true
@@ -443,7 +462,7 @@
       },
       {
         "id": "x11_tav_pri_o_08",
-        "text": "You pull your weight, {listener}. Can't say that for half this town.",
+        "text": "At least you pull your share, unlike half this town.",
         "stance": "Neutral",
         "when": {
           "respect": "High",
@@ -454,7 +473,7 @@
     "tavern.prickly.reply": [
       {
         "id": "x11_tav_pri_r_01",
-        "text": "Fine by me. Just don't drag your feet.",
+        "text": "Fine. Just don't drag your feet.",
         "stance": "Grumbling",
         "when": {
           "robot": false
@@ -462,22 +481,28 @@
       },
       {
         "id": "x11_tav_pri_r_02",
-        "text": "Hmph. Heard worse ideas, I guess.",
-        "stance": "Neutral"
+        "text": "... Hmph. Heard worse ideas.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x11_tav_pri_r_03",
-        "text": "Whatever. Pack fast and move.",
-        "stance": "Grumbling"
+        "text": "Whatever. Pack up.",
+        "stance": "Grumbling",
+        "when": {
+          "prevStance": "Neutral,Grumbling"
+        }
       },
       {
         "id": "x11_tav_pri_r_04",
-        "text": "Not arguing when you're talking plain sense.",
+        "text": "Yeah, yeah, I know.",
         "stance": "Neutral"
       },
       {
         "id": "x11_tav_pri_r_05",
-        "text": "Coming from you, {listener}, I'll take that.",
+        "text": "Coming from you... fine.",
         "stance": "Neutral",
         "when": {
           "respect": "High"
@@ -487,35 +512,36 @@
     "wilds.prickly.open": [
       {
         "id": "x11_wld_pri_o_01",
-        "text": "Loose scree rolling under every third step. Miserable trail.",
+        "text": "Loose gravel under every step. Bloody miserable.",
         "stance": "Grumbling"
       },
       {
         "id": "x11_wld_pri_o_02",
-        "text": "Crosswind howls through these rocks like it holds a grudge.",
+        "text": "This wind's getting on my nerves...",
         "stance": "Grumbling"
       },
       {
         "id": "x11_wld_pri_o_03",
-        "text": "Zero shade, warm water, and not a road marker in sight.",
+        "text": "No shade, warm water, and dust in my teeth.",
         "stance": "Grumbling",
         "when": {
-          "robot": false
+          "robot": false,
+          "night": false
         }
       },
       {
         "id": "x11_wld_pri_o_04",
-        "text": "Keep moving. Not squatting in open scrub if walls're reachable.",
+        "text": "Are we walking or squatting in open dirt?",
         "stance": "Grumbling"
       },
       {
         "id": "x11_wld_pri_o_05",
-        "text": "Swear every ridge climbs steeper than the one before.",
+        "text": "How is every hill steeper than the last one?",
         "stance": "Grumbling"
       },
       {
         "id": "x11_wld_pri_o_06",
-        "text": "Everything aches and we're still leagues out.",
+        "text": "My back's killing me and we're still nowhere...",
         "stance": "Grumbling",
         "when": {
           "robot": false,
@@ -526,22 +552,22 @@
     "wilds.prickly.reply": [
       {
         "id": "x11_wld_pri_r_01",
-        "text": "Yeah, heard you the first time. Marching.",
+        "text": "Yeah, yeah, no need to repeat it.",
         "stance": "Grumbling"
       },
       {
         "id": "x11_wld_pri_r_02",
-        "text": "Eyes down the trail then.",
+        "text": "Eyes forward, then.",
         "stance": "Grumbling"
       },
       {
         "id": "x11_wld_pri_r_03",
-        "text": "Good. Spare the chatter and push.",
+        "text": "Save the chatter and walk.",
         "stance": "Grumbling"
       },
       {
         "id": "x11_wld_pri_r_04",
-        "text": "Fair enough, {listener}. Keep pace.",
+        "text": "Fair enough.",
         "stance": "Neutral",
         "when": {
           "warmth": "High"
@@ -551,7 +577,7 @@
     "tavern.warmhearted.open": [
       {
         "id": "x11_tav_war_o_01",
-        "text": "Good seeing ordinary folk getting by in {town}, rough as things are.",
+        "text": "Nice seeing regular folks getting by in {town}.",
         "stance": "Reassuring",
         "when": {
           "inTown": true
@@ -559,16 +585,17 @@
       },
       {
         "id": "x11_tav_war_o_02",
-        "text": "Order something hot while there's a real counter in front of us.",
+        "text": "Anyone want something hot while we're stopped?",
         "stance": "Reassuring",
         "when": {
           "indoors": true,
-          "robot": false
+          "robot": false,
+          "inTown": true
         }
       },
       {
         "id": "x11_tav_war_o_03",
-        "text": "Relief hearing heavy packs thump onto solid floorboards.",
+        "text": "Good dropping these packs on a real floor...",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -576,7 +603,7 @@
       },
       {
         "id": "x11_tav_war_o_04",
-        "text": "Every time our whole crew walks into {town} standing, count it lucky.",
+        "text": "Whole crew walked into {town} in one piece. I'll take it.",
         "stance": "Reassuring",
         "when": {
           "inTown": true
@@ -584,7 +611,7 @@
       },
       {
         "id": "x11_tav_war_o_05",
-        "text": "Hope the next stretch treats us half as kind as this room.",
+        "text": "Take five minutes, everyone's earned a breather.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -592,7 +619,7 @@
       },
       {
         "id": "x11_tav_war_o_06",
-        "text": "Look after blistered heels while we're halted. Sound boots save lives.",
+        "text": "Check your boots for blisters before we head out again.",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -600,7 +627,7 @@
       },
       {
         "id": "x11_tav_war_o_07",
-        "text": "Take it easy awhile, {listener}. You've carried plenty for all of us.",
+        "text": "Take five minutes, you've been hauling nonstop...",
         "stance": "Reassuring",
         "when": {
           "mood": "Weary,Wounded"
@@ -608,7 +635,7 @@
       },
       {
         "id": "x11_tav_war_o_08",
-        "text": "Having someone as steady as you around keeps everyone standing, {listener}.",
+        "text": "Glad we've got you along.",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
@@ -618,7 +645,7 @@
     "tavern.warmhearted.reply": [
       {
         "id": "x11_tav_war_r_01",
-        "text": "Right with you! Good catching our breath.",
+        "text": "Good catching our breath for once.",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -626,12 +653,12 @@
       },
       {
         "id": "x11_tav_war_r_02",
-        "text": "Glad you're watching out for the crew.",
+        "text": "Appreciate you looking out.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_tav_war_r_03",
-        "text": "Lifts my heart hearing you say that, {listener}.",
+        "text": "Thanks... needed that.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High",
@@ -640,12 +667,15 @@
       },
       {
         "id": "x11_tav_war_r_04",
-        "text": "Count me in. Let's rest up properly.",
-        "stance": "Reassuring"
+        "text": "Sounds good. Let's rest a bit.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x11_tav_war_r_05",
-        "text": "Always easier halting where folks trust each other.",
+        "text": "Easier resting with people you actually trust.",
         "stance": "Reassuring",
         "when": {
           "trust": "High"
@@ -655,12 +685,12 @@
     "wilds.warmhearted.open": [
       {
         "id": "x11_wld_war_o_01",
-        "text": "Look how wide the basin opens from this crest.",
+        "text": "Clear view from up here, at least.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_wld_war_o_02",
-        "text": "Hold an easy pace and call out if anybody needs water.",
+        "text": "Speak up if anybody's running low on water, alright?",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -668,22 +698,22 @@
       },
       {
         "id": "x11_wld_war_o_03",
-        "text": "Harsh land, sure, yet there's quiet beauty across those ridges.",
+        "text": "Ugly country, sure... quiet when the wind drops, though.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_wld_war_o_04",
-        "text": "Fine marching weather whenever nothing's chasing us.",
+        "text": "Good walking weather whenever nothing's chasing us.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_wld_war_o_05",
-        "text": "Keep within arm's reach. Nobody walks alone on our trail.",
+        "text": "Nobody lag behind, alright?",
         "stance": "Reassuring"
       },
       {
         "id": "x11_wld_war_o_06",
-        "text": "Hang on a little further. We'll find clean ground to rest.",
+        "text": "Hang in there... we'll find somewhere flat to rest soon.",
         "stance": "Reassuring",
         "when": {
           "mood": "Weary,Wounded"
@@ -693,17 +723,17 @@
     "wilds.warmhearted.reply": [
       {
         "id": "x11_wld_war_r_01",
-        "text": "Right beside you. Holding steady!",
+        "text": "Got your back out here.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_wld_war_r_02",
-        "text": "Makes long leagues feel half as heavy.",
+        "text": "Decent company helps, honestly.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_wld_war_r_03",
-        "text": "Glad to walk any trail with you, {listener}.",
+        "text": "Glad you're out here with us.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -711,22 +741,23 @@
       },
       {
         "id": "x11_wld_war_r_04",
-        "text": "We've got each other's backs out here.",
+        "text": "We'll manage. Just stick close.",
         "stance": "Reassuring"
       }
     ],
     "tavern.guarded.open": [
       {
         "id": "x11_tav_gua_o_01",
-        "text": "Clock who hugs the doorway and who watches from dark corners.",
+        "text": "Guy by the door keeps looking at our packs...",
         "stance": "Wary",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "roomGuarded": true
         }
       },
       {
         "id": "x11_tav_gua_o_02",
-        "text": "Tuck a spare field wrap inside your boot, not buried in your pack.",
+        "text": "Keep a spare bandage in your pocket, not buried in your bag.",
         "stance": "Wary",
         "when": {
           "robot": false
@@ -734,7 +765,7 @@
       },
       {
         "id": "x11_tav_gua_o_03",
-        "text": "{town}'s got trade streets and knife alleys. Know which one you're on.",
+        "text": "Stick to the main street in {town}, skip the back alleys.",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -742,7 +773,7 @@
       },
       {
         "id": "x11_tav_gua_o_04",
-        "text": "Read the gate guards' shoulders. Slouched means calm; stiff means raids.",
+        "text": "Gate guards look jumpy... keep our heads down.",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -750,12 +781,12 @@
       },
       {
         "id": "x11_tav_gua_o_05",
-        "text": "Never set your weapon past arm's reach.",
+        "text": "Keep your weapon within reach.",
         "stance": "Wary"
       },
       {
         "id": "x11_tav_gua_o_06",
-        "text": "Decent roof. Still keeping my armor buckled.",
+        "text": "Solid roof or not, my armor stays on.",
         "stance": "Wary",
         "when": {
           "indoors": true
@@ -763,7 +794,7 @@
       },
       {
         "id": "x11_tav_gua_o_07",
-        "text": "Careful what you say aloud. Don't trust every ear nearby.",
+        "text": "Don't blab where we're headed in front of strangers...",
         "stance": "Wary",
         "when": {
           "roomGuarded": true
@@ -773,25 +804,26 @@
     "tavern.guarded.reply": [
       {
         "id": "x11_tav_gua_r_01",
-        "text": "Sound habit. Mine's right by my knee.",
+        "text": "Way ahead of you.",
         "stance": "Wary"
       },
       {
         "id": "x11_tav_gua_r_02",
-        "text": "Agreed. {town} stays calm till the second it doesn't.",
+        "text": "Yeah... {town} stays quiet right up till it doesn't.",
         "stance": "Wary",
         "when": {
-          "inTown": true
+          "inTown": true,
+          "prevStance": "Neutral,Reassuring,Wary"
         }
       },
       {
         "id": "x11_tav_gua_r_03",
-        "text": "Sharp thinking. Stay ready.",
+        "text": "Don't unpack too much.",
         "stance": "Wary"
       },
       {
         "id": "x11_tav_gua_r_04",
-        "text": "Noted. Watching the door.",
+        "text": "Watching the door.",
         "stance": "Wary",
         "when": {
           "indoors": true
@@ -799,7 +831,7 @@
       },
       {
         "id": "x11_tav_gua_r_05",
-        "text": "Trust your instincts on this, {listener}.",
+        "text": "If you say so, I trust your gut.",
         "stance": "Reassuring",
         "when": {
           "trust": "High"
@@ -809,32 +841,32 @@
     "wilds.guarded.open": [
       {
         "id": "x11_wld_gua_o_01",
-        "text": "Read dust plumes across the flat. Garru plod slow; raiders kick high.",
+        "text": "Dust cloud out there... garru move slow, bandits don't.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_gua_o_02",
-        "text": "Never walk a fresh track blind without reading what left it.",
+        "text": "Fresh tracks across the dirt. Look recent to you?",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_gua_o_03",
-        "text": "Keep your sword hand unencumbered over broken rock.",
+        "text": "Keep your weapon hand free through these rocks.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_gua_o_04",
-        "text": "Dead-quiet gullies make textbook ambush chutes. Scan high.",
+        "text": "Hate gullies this narrow... prime spot for an ambush.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_gua_o_05",
-        "text": "Skirt downwind of camp smoke till we see whose banner's planted.",
+        "text": "Camp smoke ahead. Stay downwind till we see who it is.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_gua_o_06",
-        "text": "Don't straggle when half the crew's already limping.",
+        "text": "Stay tight, half of us are already limping...",
         "stance": "Wary",
         "when": {
           "mood": "Wounded,Weary"
@@ -844,29 +876,29 @@
     "wilds.guarded.reply": [
       {
         "id": "x11_wld_gua_r_01",
-        "text": "Scanning the high shelf.",
+        "text": "Keep your voice down out here.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_gua_r_02",
-        "text": "Good call. Holding clean intervals.",
+        "text": "Don't bunch up.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_gua_r_03",
-        "text": "Eyes sharp. Moving.",
+        "text": "Eyes open. Don't get sloppy.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_gua_r_04",
-        "text": "I've got rear watch, {listener}.",
+        "text": "Got the back.",
         "stance": "Wary"
       }
     ],
     "tavern.rattled.open": [
       {
         "id": "x11_tav_rat_o_01",
-        "text": "Could sit in this quiet corner forever and never miss open sand.",
+        "text": "Can we just stay in this corner for a week...?",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -874,7 +906,7 @@
       },
       {
         "id": "x11_tav_rat_o_02",
-        "text": "Are we dead certain we packed enough wraps before stepping back out?",
+        "text": "Are we sure we bought enough med kits?",
         "stance": "Wary",
         "when": {
           "robot": false
@@ -882,7 +914,7 @@
       },
       {
         "id": "x11_tav_rat_o_03",
-        "text": "{town}'s street noise is loud, sure, yet at least it's not howling beasts.",
+        "text": "{town}'s loud, sure, still beats beak things outside...",
         "stance": "Reassuring",
         "when": {
           "inTown": true
@@ -890,7 +922,7 @@
       },
       {
         "id": "x11_tav_rat_o_04",
-        "text": "Every dropped mug in here makes my heart skip a beat.",
+        "text": "Every time a floorboard pops in here, I jump...",
         "stance": "Wary",
         "when": {
           "indoors": true,
@@ -899,7 +931,7 @@
       },
       {
         "id": "x11_tav_rat_o_05",
-        "text": "Thankful for thick beams overhead and a heavy latch on that door.",
+        "text": "Does that door actually lock, or...?",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -907,7 +939,7 @@
       },
       {
         "id": "x11_tav_rat_o_06",
-        "text": "Somebody in here's giving us bad looks. Let's keep quiet.",
+        "text": "That guy in the corner keeps glaring at us...",
         "stance": "Wary",
         "when": {
           "indoors": true,
@@ -918,7 +950,7 @@
     "tavern.rattled.reply": [
       {
         "id": "x11_tav_rat_r_01",
-        "text": "Yeah, you're right. Trying to unclench my jaw.",
+        "text": "Right... breathe. Unclenching my jaw.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -926,7 +958,7 @@
       },
       {
         "id": "x11_tav_rat_r_02",
-        "text": "Alright, holding steady. We're behind walls.",
+        "text": "At least there's walls here...",
         "stance": "Reassuring",
         "when": {
           "inSettlement": true
@@ -934,12 +966,12 @@
       },
       {
         "id": "x11_tav_rat_r_03",
-        "text": "Sound plan. No rush stepping back into the wastes.",
+        "text": "No rush heading back out there, right?",
         "stance": "Reassuring"
       },
       {
         "id": "x11_tav_rat_r_04",
-        "text": "Long as you're calm, {listener}, I'll manage.",
+        "text": "Long as you aren't panicking...",
         "stance": "Reassuring",
         "when": {
           "trust": "High"
@@ -949,12 +981,12 @@
     "wilds.rattled.open": [
       {
         "id": "x11_wld_rat_o_01",
-        "text": "Tell me those specks on the ridge are boulders and not riders.",
+        "text": "Tell me those dots up ahead are bushes and not bandits...",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_rat_o_02",
-        "text": "Knees go twitchy crossing flat ground with zero cover.",
+        "text": "Hate flat ground like this, nowhere to hide...",
         "stance": "Wary",
         "when": {
           "robot": false
@@ -962,17 +994,17 @@
       },
       {
         "id": "x11_wld_rat_o_03",
-        "text": "Say something now and then, alright? Dead quiet makes me jumpy.",
+        "text": "Say something now and then? The quiet's creeping me out.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_rat_o_04",
-        "text": "Did that scrub bush just rustle? Swear something shifted.",
+        "text": "Did something just move over there...?",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_rat_o_05",
-        "text": "Even my optical sensors keep flagging shadows out here.",
+        "text": "Even I don't like the look of these flats...",
         "stance": "Wary",
         "when": {
           "robot": true
@@ -982,24 +1014,24 @@
     "wilds.rattled.reply": [
       {
         "id": "x11_wld_rat_r_01",
-        "text": "Right behind you. Not losing sight of your pack.",
+        "text": "Staying within arm's reach.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_rat_r_02",
-        "text": "Alright, eyes glued to the trail.",
+        "text": "Okay, okay, watching the trail...",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_rat_r_03",
-        "text": "Don't speed up without telling me!",
+        "text": "Wait up, don't walk faster without telling me!",
         "stance": "Wary"
       }
     ],
     "tavern.blunt.open": [
       {
         "id": "x11_tav_blu_o_01",
-        "text": "Solid roof. Dry boards.",
+        "text": "Dry floor and a roof. Good enough.",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -1007,7 +1039,7 @@
       },
       {
         "id": "x11_tav_blu_o_02",
-        "text": "Count medkits. Check canteens.",
+        "text": "Got enough med kits and water?",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -1015,12 +1047,12 @@
       },
       {
         "id": "x11_tav_blu_o_03",
-        "text": "Rest while it's calm.",
+        "text": "Sit down while it's quiet.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_tav_blu_o_04",
-        "text": "Dump scrap. Buy decent steel.",
+        "text": "Dump the scrap and buy med kits.",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -1028,12 +1060,12 @@
       },
       {
         "id": "x11_tav_blu_o_05",
-        "text": "Keep straps cinched.",
+        "text": "Keep your pack buckled.",
         "stance": "Neutral"
       },
       {
         "id": "x11_tav_blu_o_06",
-        "text": "Good work lately, {listener}.",
+        "text": "You pull your share.",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
@@ -1043,39 +1075,42 @@
     "tavern.blunt.reply": [
       {
         "id": "x11_tav_blu_r_01",
-        "text": "Fair.",
+        "text": "Good enough.",
         "stance": "Neutral"
       },
       {
         "id": "x11_tav_blu_r_02",
-        "text": "Solid call.",
-        "stance": "Reassuring"
+        "text": "Clear enough.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x11_tav_blu_r_03",
-        "text": "Agreed. March when ready.",
+        "text": "Move out when you're ready.",
         "stance": "Neutral"
       },
       {
         "id": "x11_tav_blu_r_04",
-        "text": "Works for me.",
+        "text": "Works on my end.",
         "stance": "Neutral"
       }
     ],
     "wilds.blunt.open": [
       {
         "id": "x11_wld_blu_o_01",
-        "text": "Wide flat. Hold stride.",
+        "text": "Flat ground ahead. Keep moving.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_blu_o_02",
-        "text": "Check the flanks.",
+        "text": "Open dirt all around. Eyes up.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_blu_o_03",
-        "text": "Go easy on water.",
+        "text": "Watch the supply count.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -1083,50 +1118,51 @@
       },
       {
         "id": "x11_wld_blu_o_04",
-        "text": "Zero stragglers.",
+        "text": "Close the gap in back.",
         "stance": "Wary"
       },
       {
         "id": "x11_wld_blu_o_05",
-        "text": "Rough scree. Step clean.",
+        "text": "Loose gravel here. Watch your step.",
         "stance": "Neutral"
       }
     ],
     "wilds.blunt.reply": [
       {
         "id": "x11_wld_blu_r_01",
-        "text": "On it.",
+        "text": "Clocked it.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_blu_r_02",
-        "text": "Clear.",
+        "text": "Clear over here.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_blu_r_03",
-        "text": "Holding pace.",
+        "text": "Keeping pace.",
         "stance": "Neutral"
       },
       {
         "id": "x11_wld_blu_r_04",
-        "text": "Got it.",
+        "text": "Less talk, more walking.",
         "stance": "Neutral"
       }
     ],
     "tavern.brash.open": [
       {
         "id": "x11_tav_bra_o_01",
-        "text": "Hot rations, sharp edge, ready for whatever tests that gate!",
-        "stance": "Bragging",
+        "text": "Real food at last! Ready to crack some heads!",
+        "stance": "Reassuring",
         "when": {
-          "robot": false
+          "robot": false,
+          "inTown": true
         }
       },
       {
         "id": "x11_tav_bra_o_02",
-        "text": "{town}'s half asleep! Place needs some proper excitement!",
-        "stance": "Bragging",
+        "text": "{town}'s half asleep... nobody up for a brawl?",
+        "stance": "Neutral",
         "when": {
           "inTown": true,
           "robot": false
@@ -1134,29 +1170,31 @@
       },
       {
         "id": "x11_tav_bra_o_03",
-        "text": "Buy heavy plate in {town} and let's go dent it properly!",
-        "stance": "Bragging",
+        "text": "Let's buy decent armor in {town} and go test it!",
+        "stance": "Neutral",
         "when": {
           "inTown": true
         }
       },
       {
         "id": "x11_tav_bra_o_04",
-        "text": "Wager nobody in this bar lasts ten heartbeats sparring us!",
+        "text": "Ten cats says nobody in this bar lasts a minute against us!",
         "stance": "Bragging",
         "when": {
           "indoors": true,
-          "robot": false
+          "robot": false,
+          "inTown": true,
+          "roomGuarded": true
         }
       },
       {
         "id": "x11_tav_bra_o_05",
-        "text": "Short halt's fine, just don't let our blades gather cobwebs.",
+        "text": "Short rest is fine, just don't get lazy.",
         "stance": "Neutral"
       },
       {
         "id": "x11_tav_bra_o_06",
-        "text": "Stick with me, {listener}, and they'll sing about us from Squin to Heng!",
+        "text": "Stick with me, we'll clean out Squin to Heng!",
         "stance": "Bragging",
         "when": {
           "warmth": "High"
@@ -1166,22 +1204,25 @@
     "tavern.brash.reply": [
       {
         "id": "x11_tav_bra_r_01",
-        "text": "Hah! Suits me fine!",
-        "stance": "Reassuring"
+        "text": "Sounds like a plan!",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
       },
       {
         "id": "x11_tav_bra_r_02",
-        "text": "Ready whenever the word's given!",
-        "stance": "Bragging"
+        "text": "Ready when you are.",
+        "stance": "Reassuring"
       },
       {
         "id": "x11_tav_bra_r_03",
-        "text": "Deal. Resupply quick and roll out!",
+        "text": "Grab supplies quick and let's roll!",
         "stance": "Reassuring"
       },
       {
         "id": "x11_tav_bra_r_04",
-        "text": "Now you're talking my language, {listener}!",
+        "text": "Now you're talking!",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1191,30 +1232,30 @@
     "wilds.brash.open": [
       {
         "id": "x11_wld_bra_o_01",
-        "text": "Wide open basin! Nowhere for raiders to hide from us!",
+        "text": "Wide open dirt, nowhere for bandits to hide!",
         "stance": "Bragging"
       },
       {
         "id": "x11_wld_bra_o_02",
-        "text": "Crisp wind, firm dirt, strong stride. Let's chew up leagues!",
-        "stance": "Bragging",
+        "text": "Legs feel good. Let's eat up some miles.",
+        "stance": "Reassuring",
         "when": {
           "robot": false
         }
       },
       {
         "id": "x11_wld_bra_o_03",
-        "text": "If a pack of beasts wants a lesson, let 'em charge!",
+        "text": "Any bandits feeling lucky out here?",
         "stance": "Bragging"
       },
       {
         "id": "x11_wld_bra_o_04",
-        "text": "Nothing beats open sky and heavy steel across your back!",
-        "stance": "Bragging"
+        "text": "Beats sitting around town going broke!",
+        "stance": "Reassuring"
       },
       {
         "id": "x11_wld_bra_o_05",
-        "text": "Even banged up, we march harder than patrols twice our size!",
+        "text": "Banged up or not, nobody's stopping us!",
         "stance": "Bragging",
         "when": {
           "mood": "Wounded,Weary"
@@ -1224,44 +1265,47 @@
     "wilds.brash.reply": [
       {
         "id": "x11_wld_bra_r_01",
-        "text": "Right on your flank! Keep pushing!",
-        "stance": "Bragging"
-      },
-      {
-        "id": "x11_wld_bra_r_02",
-        "text": "Hah, point the way!",
+        "text": "Too easy out here!",
         "stance": "Reassuring"
       },
       {
+        "id": "x11_wld_bra_r_02",
+        "text": "You won't hear me complaining!",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        }
+      },
+      {
         "id": "x11_wld_bra_r_03",
-        "text": "Easy ground for us!",
-        "stance": "Bragging"
+        "text": "Nothing to it.",
+        "stance": "Reassuring"
       },
       {
         "id": "x11_wld_bra_r_04",
-        "text": "Let's outmarch daylight itself!",
-        "stance": "Bragging"
+        "text": "Plenty of daylight left for us!",
+        "stance": "Reassuring"
       }
     ],
     "stance.grumbling.stoic": [
       {
         "id": "x11_st_grum_sto_01",
-        "text": "Steady on. Griping burns strength we need.",
+        "text": "Save your strength.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_grum_sto_02",
-        "text": "We push through it. Same as every road.",
+        "text": "Just walk through it.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_grum_sto_03",
-        "text": "Hard stretch, sure. Endure it cleanly.",
+        "text": "Rough stretch, yeah... keep moving.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_grum_sto_04",
-        "text": "Save the breath for the climb, {listener}.",
+        "text": "Done complaining yet?",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -1271,34 +1315,34 @@
     "stance.grumbling.drywit": [
       {
         "id": "x11_st_grum_dry_01",
-        "text": "Do go on, tragic speeches shorten the march.",
+        "text": "Inspiring stuff, really...",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_grum_dry_02",
-        "text": "Stirring morale boost, as ever.",
+        "text": "Want me to ask the rocks to move for you?",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_grum_dry_03",
-        "text": "I'd offer sympathy if I hadn't run out leagues back.",
+        "text": "Ran out of sympathy two miles back, sorry...",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_grum_dry_04",
-        "text": "File a complaint with the nearest skimmer.",
+        "text": "Take it up with the sand.",
         "stance": "Neutral"
       }
     ],
     "stance.grumbling.prickly": [
       {
         "id": "x11_st_grum_pri_01",
-        "text": "Yeah, we're all miserable. Quit repeating it.",
+        "text": "Yeah, we're all miserable. Shut up.",
         "stance": "Grumbling"
       },
       {
         "id": "x11_st_grum_pri_02",
-        "text": "Save your breath for marching.",
+        "text": "Quit whining, my head hurts enough.",
         "stance": "Grumbling",
         "when": {
           "robot": false
@@ -1306,147 +1350,147 @@
       },
       {
         "id": "x11_st_grum_pri_03",
-        "text": "Think you're the only one putting up with this?",
+        "text": "Think you're the only one sick of this road?",
         "stance": "Grumbling"
       },
       {
         "id": "x11_st_grum_pri_04",
-        "text": "Bite down on it and keep walking, {listener}.",
+        "text": "Swallow it and walk.",
         "stance": "Grumbling"
       }
     ],
     "stance.grumbling.warmhearted": [
       {
         "id": "x11_st_grum_war_01",
-        "text": "I hear you. We'll earn a proper halt soon enough.",
+        "text": "Hang in there, we'll rest soon...",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_grum_war_02",
-        "text": "Hold steady. Easier ground's coming.",
+        "text": "Almost past the worst of it.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_grum_war_03",
-        "text": "Shift some weight onto my pack if it helps, {listener}.",
+        "text": "Want me to take some of your pack?",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_grum_war_04",
-        "text": "Rough spell, sure, yet we're clearing it together.",
+        "text": "Rough going, yeah... we'll get there.",
         "stance": "Reassuring"
       }
     ],
     "stance.grumbling.guarded": [
       {
         "id": "x11_st_grum_gua_01",
-        "text": "Keep your voice low. Griping carries across rock.",
+        "text": "Keep your voice down. Sound carries.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_grum_gua_02",
-        "text": "Watch the trail first, vent once walls're shut.",
+        "text": "Complain once we're off open ground.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_grum_gua_03",
-        "text": "Distracted people miss ambushes. Focus up.",
+        "text": "Stay sharp, griping gets people jumped.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_grum_gua_04",
-        "text": "Gripe quiet and keep scanning your sector.",
+        "text": "Mutter quieter and watch your side.",
         "stance": "Wary"
       }
     ],
     "stance.grumbling.rattled": [
       {
         "id": "x11_st_grum_rat_01",
-        "text": "Yeah, this stretch's worn me raw too.",
+        "text": "Yeah... I'm worn thin too.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_grum_rat_02",
-        "text": "Just keep moving so we're off exposed dirt sooner.",
+        "text": "Let's just get out of here before our luck sours...",
         "stance": "Wary"
       },
       {
         "id": "x11_st_grum_rat_03",
-        "text": "Don't make it sound worse than it already feels!",
+        "text": "Please don't make this sound even worse!",
         "stance": "Wary"
       },
       {
         "id": "x11_st_grum_rat_04",
-        "text": "Tell me we're halfway done at least.",
+        "text": "The worst part's behind us, right...?",
         "stance": "Wary"
       }
     ],
     "stance.grumbling.blunt": [
       {
         "id": "x11_st_grum_blu_01",
-        "text": "Save the griping.",
+        "text": "Complaining won't shorten the road.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_grum_blu_02",
-        "text": "Grit through it.",
+        "text": "Deal with it.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_grum_blu_03",
-        "text": "Complaining changes nothing.",
+        "text": "Whining changes nothing.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_grum_blu_04",
-        "text": "Walk first, gripe later.",
+        "text": "Walk now, gripe later.",
         "stance": "Neutral"
       }
     ],
     "stance.grumbling.brash": [
       {
         "id": "x11_st_grum_bra_01",
-        "text": "Quit bellyaching! Hard roads make better stories!",
-        "stance": "Bragging",
+        "text": "Quit bellyaching! Makes a better bar story later!",
+        "stance": "Reassuring",
         "when": {
           "robot": false
         }
       },
       {
         "id": "x11_st_grum_bra_02",
-        "text": "Shake the dust off and step lively!",
+        "text": "Shake the dust off, you'll live!",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_grum_bra_03",
-        "text": "Little rough dirt never broke this crew!",
-        "stance": "Bragging"
+        "text": "A little dirt never killed anybody.",
+        "stance": "Reassuring"
       },
       {
         "id": "x11_st_grum_bra_04",
-        "text": "Laugh at it and push harder, {listener}!",
-        "stance": "Bragging"
+        "text": "Come on, thought you were tougher than that!",
+        "stance": "Reassuring"
       }
     ],
     "stance.reassuring.stoic": [
       {
         "id": "x11_st_reas_sto_01",
-        "text": "Sound bearing. Hold onto it.",
+        "text": "Good. Keep a level head.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_sto_02",
-        "text": "Good. Keep that steadiness.",
+        "text": "Hope it stays that way.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_sto_03",
-        "text": "Calm heads keep squads intact.",
+        "text": "Calm heads keep people alive.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_sto_04",
-        "text": "Glad you're steady beside us, {listener}.",
+        "text": "Good having you steady.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1456,44 +1500,44 @@
     "stance.reassuring.drywit": [
       {
         "id": "x11_st_reas_dry_01",
-        "text": "Careful, {listener}, you're dangerously close to optimism.",
+        "text": "Careful, that sounded suspiciously like hope...",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_dry_02",
-        "text": "I'll hold off my bleak remarks so I don't spoil it.",
+        "text": "Don't jinx us now.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_dry_03",
-        "text": "Almost makes me believe we know what we're doing.",
+        "text": "Almost makes it sound like we have a plan...",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_dry_04",
-        "text": "Strange feeling, hope. Don't hate it.",
+        "text": "... Weird feeling, optimism.",
         "stance": "Reassuring"
       }
     ],
     "stance.reassuring.prickly": [
       {
         "id": "x11_st_reas_pri_01",
-        "text": "Sure. Hope the wasteland got that memo.",
+        "text": "Did the local wildlife get that memo?",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_reas_pri_02",
-        "text": "Hmph. Not terrible hearing that, actually.",
+        "text": "... Hmph. Not the worst thing to hear.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_reas_pri_03",
-        "text": "Long as your blade backs it up, fine.",
+        "text": "Long as you can fight when it goes south.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_reas_pri_04",
-        "text": "Don't go soft on me, {listener}. Still, fair words.",
+        "text": "Don't go soft on me.",
         "stance": "Neutral",
         "when": {
           "warmth": "High"
@@ -1503,22 +1547,22 @@
     "stance.reassuring.warmhearted": [
       {
         "id": "x11_st_reas_war_01",
-        "text": "Lifts the spirit hearing you talk like that.",
+        "text": "Good hearing you say that.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_war_02",
-        "text": "Couldn't ask for better people on this road.",
+        "text": "Decent crew we've got here.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_war_03",
-        "text": "Keep that warmth alive and nothing breaks us.",
+        "text": "Yeah... we'll be alright.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_war_04",
-        "text": "Always count on you, {listener}.",
+        "text": "Can always count on you.",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1528,29 +1572,29 @@
     "stance.reassuring.guarded": [
       {
         "id": "x11_st_reas_gua_01",
-        "text": "Good morale. Still keep your eyes sweeping.",
+        "text": "Sure, just keep your eyes moving.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_reas_gua_02",
-        "text": "Fair words. Watch our flanks all the same.",
+        "text": "Fair enough... stay sharp anyway.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_reas_gua_03",
-        "text": "Glad things feel calm. Don't unbuckle yet.",
+        "text": "Don't unbuckle your gear yet.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_reas_gua_04",
-        "text": "Steady spirits help, long as sentries stay sharp.",
+        "text": "Fine, long as nobody gets sloppy.",
         "stance": "Neutral"
       }
     ],
     "stance.reassuring.rattled": [
       {
         "id": "x11_st_reas_rat_01",
-        "text": "Whew. Alright, shoulders dropped an inch.",
+        "text": "Phew... alright, needed that.",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -1558,17 +1602,17 @@
       },
       {
         "id": "x11_st_reas_rat_02",
-        "text": "Needed to hear that, truly.",
+        "text": "You really think we're okay?",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_rat_03",
-        "text": "Long as you're sure we're holding fine, I believe you.",
+        "text": "Long as you're sure, I'll take your word for it...",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_rat_04",
-        "text": "Stay right nearby and keep talking sense, {listener}.",
+        "text": "Don't drift out of sight then...",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1578,44 +1622,44 @@
     "stance.reassuring.blunt": [
       {
         "id": "x11_st_reas_blu_01",
-        "text": "Good to hear.",
+        "text": "Talking sense, at least.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_blu_02",
-        "text": "True enough.",
+        "text": "Good. Keep it that way.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_blu_03",
-        "text": "Solid talk.",
+        "text": "Alright then.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_blu_04",
-        "text": "Keep it steady.",
+        "text": "Long as nobody panics, we're fine.",
         "stance": "Reassuring"
       }
     ],
     "stance.reassuring.brash": [
       {
         "id": "x11_st_reas_bra_01",
-        "text": "Damn straight! Nothing stops this crew!",
-        "stance": "Bragging"
+        "text": "Too right!",
+        "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_bra_02",
-        "text": "That's the fire I want hearing!",
+        "text": "That's what I like to hear!",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_bra_03",
-        "text": "Strong steel, stronger crew! Roll on!",
-        "stance": "Bragging"
+        "text": "Easy work for this crew.",
+        "stance": "Reassuring"
       },
       {
         "id": "x11_st_reas_bra_04",
-        "text": "Knew you had iron in you, {listener}!",
+        "text": "Knew you had guts!",
         "stance": "Reassuring",
         "when": {
           "warmth": "High"
@@ -1625,39 +1669,39 @@
     "stance.bragging.stoic": [
       {
         "id": "x11_st_brag_sto_01",
-        "text": "Save chest-beating till every fight's behind us.",
+        "text": "Save the bragging till we're home.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_brag_sto_02",
-        "text": "Walk humble and live longer.",
+        "text": "Overconfidence gets people buried.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_brag_sto_03",
-        "text": "Pride dulls a guard faster than rust.",
+        "text": "Pride makes sloppy fighters.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_brag_sto_04",
-        "text": "Let your blade speak next clash, {listener}.",
+        "text": "Save it for the next fight.",
         "stance": "Neutral"
       }
     ],
     "stance.bragging.drywit": [
       {
         "id": "x11_st_brag_dry_01",
-        "text": "Dazzling heroism. Try not to trip over a scrub root.",
+        "text": "Stunning. Try not to trip over your own ego...",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_brag_dry_02",
-        "text": "Shall I commission your statue in Squin right away?",
+        "text": "Want a statue in Squin, or just a clap?",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_brag_dry_03",
-        "text": "Careful, your head won't fit through the next gatehouse.",
+        "text": "Careful, your head won't fit through the next gate.",
         "stance": "Neutral",
         "when": {
           "robot": false
@@ -1665,80 +1709,80 @@
       },
       {
         "id": "x11_st_brag_dry_04",
-        "text": "Modesty remains undefeated against you, {listener}.",
+        "text": "So humble...",
         "stance": "Neutral"
       }
     ],
     "stance.bragging.prickly": [
       {
         "id": "x11_st_brag_pri_01",
-        "text": "Yeah, sure, regular legend walking.",
+        "text": "Oh look, a walking legend...",
         "stance": "Grumbling"
       },
       {
         "id": "x11_st_brag_pri_02",
-        "text": "Keep crowing loud enough and raiders'll test it.",
+        "text": "Yell louder, maybe bandits'll come test it.",
         "stance": "Grumbling"
       },
       {
         "id": "x11_st_brag_pri_03",
-        "text": "Blow harder than a dust gale, don't you?",
+        "text": "Wind. You're a sack of it.",
         "stance": "Grumbling"
       },
       {
         "id": "x11_st_brag_pri_04",
-        "text": "Show me in steel, not hot air.",
+        "text": "Do you ever shut up?",
         "stance": "Grumbling"
       }
     ],
     "stance.bragging.warmhearted": [
       {
         "id": "x11_st_brag_war_01",
-        "text": "Hah, love the confidence! Just keep your guard tight.",
+        "text": "Hah, alright, just keep your guard up.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_brag_war_02",
-        "text": "You've earned a boast or two, {listener}. Stay whole.",
+        "text": "Earned a little bragging. Don't push it.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_brag_war_03",
-        "text": "Good spirit! Just don't charge ten yards ahead of our medkits.",
+        "text": "Mind staying in range of our med kits, though?",
         "stance": "Reassuring"
       }
     ],
     "stance.bragging.guarded": [
       {
         "id": "x11_st_brag_gua_01",
-        "text": "Loud boasts make sloppy sentries. Eyes forward.",
+        "text": "Loud mouths miss ambushes. Eyes ahead.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_brag_gua_02",
-        "text": "Graveyards're full of unbeatable fighters. Watch the flank.",
+        "text": "Dirt's full of undefeated fighters...",
         "stance": "Wary"
       },
       {
         "id": "x11_st_brag_gua_03",
-        "text": "Lower your voice before something vicious hears the challenge.",
+        "text": "Lower your voice before something hears you.",
         "stance": "Wary"
       }
     ],
     "stance.bragging.rattled": [
       {
         "id": "x11_st_brag_rat_01",
-        "text": "Don't tempt luck out loud like that!",
+        "text": "Don't jinx us out loud!",
         "stance": "Wary"
       },
       {
         "id": "x11_st_brag_rat_02",
-        "text": "Every time someone brags, beak things show up!",
+        "text": "Every time someone brags, beak things show up...",
         "stance": "Wary"
       },
       {
         "id": "x11_st_brag_rat_03",
-        "text": "Glad you feel invincible, because my knees sure don't!",
+        "text": "Glad you feel unstoppable, my knees sure don't...",
         "stance": "Wary",
         "when": {
           "robot": false
@@ -1753,46 +1797,46 @@
       },
       {
         "id": "x11_st_brag_blu_02",
-        "text": "Less boasting. Watch ahead.",
+        "text": "Less bragging, more walking.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_brag_blu_03",
-        "text": "Big talk.",
+        "text": "Talk's cheap.",
         "stance": "Neutral"
       }
     ],
     "stance.bragging.brash": [
       {
         "id": "x11_st_brag_bra_01",
-        "text": "Hah! Beat my tally next fight before you crow!",
+        "text": "Beat my count next fight before you gloat!",
         "stance": "Bragging"
       },
       {
         "id": "x11_st_brag_bra_02",
-        "text": "Now that's proper swagger! Let's back it up!",
+        "text": "Hah! Let's see you back that up!",
         "stance": "Bragging"
       },
       {
         "id": "x11_st_brag_bra_03",
-        "text": "Big words! First patrol we cross, you're taking point!",
+        "text": "Big talk! You're taking point next fight!",
         "stance": "Bragging"
       }
     ],
     "stance.wary.stoic": [
       {
         "id": "x11_st_wary_sto_01",
-        "text": "Covering the opposite flank. Ready.",
+        "text": "Watching the other side.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_wary_sto_02",
-        "text": "Sound warning. Close ranks.",
+        "text": "Pull in closer.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_wary_sto_03",
-        "text": "Steel's clear of the strap. Watching.",
+        "text": "Weapon's loose. Ready.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -1800,7 +1844,7 @@
       },
       {
         "id": "x11_st_wary_sto_04",
-        "text": "Keep calm and keep moving. Nothing here needs escalating.",
+        "text": "Stay calm and keep walking.",
         "stance": "Neutral",
         "when": {
           "topic": "CrimeReaction"
@@ -1810,7 +1854,7 @@
     "stance.wary.drywit": [
       {
         "id": "x11_st_wary_dry_01",
-        "text": "Comforting when our suspicions line right up.",
+        "text": "Hearing things too, are we...?",
         "stance": "Neutral",
         "when": {
           "factionRel": "allied"
@@ -1818,12 +1862,12 @@
       },
       {
         "id": "x11_st_wary_dry_02",
-        "text": "Blade's loose in the sheath, strictly out of caution.",
+        "text": "Hand's on my weapon, strictly out of habit.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_wary_dry_03",
-        "text": "Paranoia's kept us alive so far. Why quit now?",
+        "text": "Paranoia's kept us alive so far, why stop now?",
         "stance": "Neutral",
         "when": {
           "factionRel": "allied"
@@ -1831,7 +1875,7 @@
       },
       {
         "id": "x11_st_wary_dry_04",
-        "text": "Hardly worth ringing the watch bell over, wouldn't you say?",
+        "text": "Hardly worth calling the guards over, right...?",
         "stance": "Neutral",
         "when": {
           "topic": "CrimeReaction"
@@ -1841,7 +1885,7 @@
     "stance.wary.prickly": [
       {
         "id": "x11_st_wary_pri_01",
-        "text": "Clocked it already. Let 'em try.",
+        "text": "Yeah, I see it. Let 'em try.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -1849,12 +1893,12 @@
       },
       {
         "id": "x11_st_wary_pri_02",
-        "text": "Ready if a shadow twitches.",
+        "text": "Ready if anything twitches.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_wary_pri_03",
-        "text": "Quit whispering and keep your weapon free.",
+        "text": "Quit hissing and get your weapon free.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -1862,7 +1906,7 @@
       },
       {
         "id": "x11_st_wary_pri_04",
-        "text": "Mind your own patrol and keep walking.",
+        "text": "Mind your own business and keep walking.",
         "stance": "Grumbling",
         "when": {
           "topic": "CrimeReaction",
@@ -1873,7 +1917,7 @@
     "stance.wary.warmhearted": [
       {
         "id": "x11_st_wary_war_01",
-        "text": "Got your flank covered. Stay close.",
+        "text": "Got your back. Stay close.",
         "stance": "Reassuring",
         "when": {
           "factionRel": "allied"
@@ -1881,7 +1925,7 @@
       },
       {
         "id": "x11_st_wary_war_02",
-        "text": "Good catch, {listener}. Keeping everyone bunched.",
+        "text": "Good catch. Stick together.",
         "stance": "Reassuring",
         "when": {
           "factionRel": "allied"
@@ -1889,22 +1933,23 @@
       },
       {
         "id": "x11_st_wary_war_03",
-        "text": "Nobody meant real harm here. Let's stay calm.",
+        "text": "Nobody got hurt... let's stay calm.",
         "stance": "Reassuring",
         "when": {
-          "topic": "CrimeReaction"
+          "topic": "CrimeReaction",
+          "crime": "Stealing,Trespassing,Burglary"
         }
       }
     ],
     "stance.wary.guarded": [
       {
         "id": "x11_st_wary_gua_01",
-        "text": "Sightlines locked. Move smooth.",
+        "text": "Clear on my side. Move.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_wary_gua_02",
-        "text": "Saw it too. Hands near steel, don't bunch.",
+        "text": "Hands free, don't bunch up.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -1912,17 +1957,18 @@
       },
       {
         "id": "x11_st_wary_gua_03",
-        "text": "Keep your voice down before the gate watch swarms over.",
+        "text": "Keep it down before town guards wander over...",
         "stance": "Wary",
         "when": {
-          "topic": "CrimeReaction"
+          "topic": "CrimeReaction",
+          "inTown": true
         }
       }
     ],
     "stance.wary.rattled": [
       {
         "id": "x11_st_wary_rat_01",
-        "text": "Right behind you! Shout the second we need to bolt!",
+        "text": "Shout the second we need to run!",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -1930,7 +1976,7 @@
       },
       {
         "id": "x11_st_wary_rat_02",
-        "text": "Knew something felt off! Where're you looking?!",
+        "text": "Knew something felt wrong... staying right here!",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -1938,37 +1984,39 @@
       },
       {
         "id": "x11_st_wary_rat_03",
-        "text": "Look, nothing went sideways on purpose! Just stay quiet!",
+        "text": "Look, nobody meant anything, just stay quiet!",
         "stance": "Wary",
         "when": {
-          "topic": "CrimeReaction"
+          "topic": "CrimeReaction",
+          "crime": "Stealing,Trespassing,Burglary"
         }
       }
     ],
     "stance.wary.blunt": [
       {
         "id": "x11_st_wary_blu_01",
-        "text": "Scanning now.",
+        "text": "Checking now.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_wary_blu_02",
-        "text": "Weapon's ready.",
+        "text": "Hand's on my grip.",
         "stance": "Wary"
       },
       {
         "id": "x11_st_wary_blu_03",
-        "text": "Nothing you saw. Walk on.",
+        "text": "You saw nothing. Walk on.",
         "stance": "Neutral",
         "when": {
-          "topic": "CrimeReaction"
+          "topic": "CrimeReaction",
+          "factionRel": "neutral,hostile"
         }
       }
     ],
     "stance.wary.brash": [
       {
         "id": "x11_st_wary_bra_01",
-        "text": "Anything jumps out, we're putting it straight down!",
+        "text": "Anything jumps us, it's eating dirt!",
         "stance": "Bragging",
         "when": {
           "factionRel": "allied"
@@ -1976,25 +2024,26 @@
       },
       {
         "id": "x11_st_wary_bra_02",
-        "text": "Good eyes! Point me at whatever moves first!",
-        "stance": "Bragging",
+        "text": "Good eyes! Ready when they are!",
+        "stance": "Reassuring",
         "when": {
           "factionRel": "allied"
         }
       },
       {
         "id": "x11_st_wary_bra_03",
-        "text": "Hardly worth drawing steel over! Relax!",
-        "stance": "Bragging",
+        "text": "Relax, nobody died!",
+        "stance": "Neutral",
         "when": {
-          "topic": "CrimeReaction"
+          "topic": "CrimeReaction",
+          "crime": "Stealing,Trespassing,Burglary"
         }
       }
     ],
     "stance.accusing.stoic": [
       {
         "id": "x11_st_acc_sto_01",
-        "text": "Ease off. Turning on our own helps nobody.",
+        "text": "Ease off. Fighting each other gets us killed.",
         "stance": "Neutral",
         "when": {
           "factionRel": "allied"
@@ -2002,12 +2051,12 @@
       },
       {
         "id": "x11_st_acc_sto_02",
-        "text": "Drop the heat and speak plain.",
+        "text": "Drop the attitude and talk plain.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_acc_sto_03",
-        "text": "Done's done on {crime}. Keep moving before guards gather.",
+        "text": "Shut up about {crime} before guards hear.",
         "stance": "Neutral",
         "when": {
           "topic": "CrimeReaction",
@@ -2016,7 +2065,7 @@
       },
       {
         "id": "x11_st_acc_sto_04",
-        "text": "Step back. {crime} isn't worth dying over.",
+        "text": "Starting a fight over {crime}? Walk away.",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2027,7 +2076,7 @@
     "stance.accusing.drywit": [
       {
         "id": "x11_st_acc_dry_01",
-        "text": "Save a dash of that venom for people actually hunting us.",
+        "text": "Save some of that venom for people actually hunting us.",
         "stance": "Neutral",
         "when": {
           "factionRel": "allied"
@@ -2035,21 +2084,22 @@
       },
       {
         "id": "x11_st_acc_dry_02",
-        "text": "Charming tone, {listener}. Truly warms the air.",
+        "text": "Lovely tone...",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_acc_dry_03",
-        "text": "Calling it {crime} sounds harsh. Call it creative salvage.",
+        "text": "You call it {crime}, I call it unscheduled shopping...",
         "stance": "Neutral",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "crime": "Stealing"
         }
       },
       {
         "id": "x11_st_acc_dry_04",
-        "text": "Surely {crime} falls below your pay grade, friend.",
+        "text": "Do they even pay you enough to care about {crime}?",
         "stance": "Reassuring",
         "when": {
           "topic": "CrimeReaction",
@@ -2060,12 +2110,12 @@
     "stance.accusing.prickly": [
       {
         "id": "x11_st_acc_pri_01",
-        "text": "Don't take that sharp tone with me!",
+        "text": "Watch your mouth!",
         "stance": "Accusing"
       },
       {
         "id": "x11_st_acc_pri_02",
-        "text": "Watch your tongue before we settle it here.",
+        "text": "Talk to me like that again and see what happens.",
         "stance": "Accusing",
         "when": {
           "robot": false
@@ -2073,16 +2123,17 @@
       },
       {
         "id": "x11_st_acc_pri_03",
-        "text": "Quit lecturing me over {crime} and watch the street!",
+        "text": "Quit lecturing me about {crime} and act normal!",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
         "id": "x11_st_acc_pri_04",
-        "text": "Back off! Prove {crime} or clear out of my face!",
+        "text": "Prove it was {crime} or get out of my face!",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
@@ -2093,7 +2144,7 @@
     "stance.accusing.warmhearted": [
       {
         "id": "x11_st_acc_war_01",
-        "text": "Easy now. We don't survive turning blades inward.",
+        "text": "Easy... we're on the same side here.",
         "stance": "Reassuring",
         "when": {
           "factionRel": "allied"
@@ -2101,28 +2152,32 @@
       },
       {
         "id": "x11_st_acc_war_02",
-        "text": "Let's lower voices and sort this straight, {listener}.",
+        "text": "Lower your voice, let's sort it out.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_acc_war_03",
-        "text": "Look, {crime} only happened to keep us supplied.",
+        "text": "Nobody got hurt, don't make a scene over {crime}...",
         "stance": "Reassuring",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "crime": "Stealing"
         }
       }
     ],
     "stance.accusing.guarded": [
       {
         "id": "x11_st_acc_gua_01",
-        "text": "Lower your voice before half the street looks over.",
-        "stance": "Wary"
+        "text": "Keep your voice down, guards have ears.",
+        "stance": "Wary",
+        "when": {
+          "inTown": true
+        }
       },
       {
         "id": "x11_st_acc_gua_02",
-        "text": "Yelling {crime} out loud paints a bounty on all of us.",
+        "text": "Yelling about {crime} gets a bounty on all of us...",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2131,7 +2186,7 @@
       },
       {
         "id": "x11_st_acc_gua_03",
-        "text": "Careful throwing {crime} around without backup.",
+        "text": "Accusing people of {crime} without backup? Bold.",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2142,21 +2197,22 @@
     "stance.accusing.rattled": [
       {
         "id": "x11_st_acc_rat_01",
-        "text": "Whoa, ease off! Nobody meant harm!",
+        "text": "Whoa, ease off! Don't bite my head off!",
         "stance": "Wary"
       },
       {
         "id": "x11_st_acc_rat_02",
-        "text": "Keep quiet about {crime} or the gate watch'll hear!",
+        "text": "Keep quiet about {crime}, the guards are right there!",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "inTown": true
         }
       },
       {
         "id": "x11_st_acc_rat_03",
-        "text": "Wait, don't ring the alarm over {crime}! Nobody got killed!",
+        "text": "Please don't call the guards over {crime}...",
         "stance": "Wary",
         "when": {
           "topic": "CrimeReaction",
@@ -2167,12 +2223,12 @@
     "stance.accusing.blunt": [
       {
         "id": "x11_st_acc_blu_01",
-        "text": "Enough. Drop it.",
+        "text": "Drop it.",
         "stance": "Neutral"
       },
       {
         "id": "x11_st_acc_blu_02",
-        "text": "Did {crime}. Move on.",
+        "text": "Done is done. Shut up about {crime} and walk.",
         "stance": "Neutral",
         "when": {
           "topic": "CrimeReaction",
@@ -2181,7 +2237,7 @@
       },
       {
         "id": "x11_st_acc_blu_03",
-        "text": "Walk away from {crime} while you're whole.",
+        "text": "Walk away. Dying over {crime} is stupid.",
         "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
@@ -2192,22 +2248,23 @@
     "stance.accusing.brash": [
       {
         "id": "x11_st_acc_bra_01",
-        "text": "Want to push your luck? Step closer then!",
+        "text": "Wanna push your luck? Come on then!",
         "stance": "Accusing"
       },
       {
         "id": "x11_st_acc_bra_02",
-        "text": "Quit whining over {crime}! Paid off, didn't it?!",
-        "stance": "Bragging",
+        "text": "Still whining about {crime}? Our packs are full, aren't they?",
+        "stance": "Grumbling",
         "when": {
           "topic": "CrimeReaction",
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "crime": "Stealing"
         }
       },
       {
         "id": "x11_st_acc_bra_03",
-        "text": "Yeah, call it {crime}! Try stopping me!",
-        "stance": "Bragging",
+        "text": "Call it {crime} all you want, try stopping me!",
+        "stance": "Accusing",
         "when": {
           "topic": "CrimeReaction",
           "factionRel": "neutral,hostile"
@@ -2217,92 +2274,92 @@
     "stance.somber.stoic": [
       {
         "id": "x11_st_somb_sto_01",
-        "text": "Carry the weight quiet and keep walking.",
+        "text": "... Yeah. One mile at a time.",
         "stance": "Somber"
       },
       {
         "id": "x11_st_somb_sto_02",
-        "text": "Say nothing. Just hold the line beside me.",
+        "text": "Nothing to say to that...",
         "stance": "Somber"
       },
       {
         "id": "x11_st_somb_sto_03",
-        "text": "Hard roads leave marks. Endure them.",
+        "text": "Rough country. Just endure it.",
         "stance": "Neutral"
       }
     ],
     "stance.somber.drywit": [
       {
         "id": "x11_st_somb_dry_01",
-        "text": "No jokes for that one. Just quiet.",
+        "text": "... Got no jokes for that one.",
         "stance": "Somber"
       },
       {
         "id": "x11_st_somb_dry_02",
-        "text": "World takes plenty. Least we're still standing here.",
+        "text": "World takes plenty. Still here, though.",
         "stance": "Somber"
       },
       {
         "id": "x11_st_somb_dry_03",
-        "text": "Hard truth to swallow. Walk steady, {listener}.",
+        "text": "Rough business... hang in there.",
         "stance": "Reassuring"
       }
     ],
     "stance.somber.prickly": [
       {
         "id": "x11_st_somb_pri_01",
-        "text": "Don't dwell on it out here or it'll rot your guard.",
+        "text": "Don't dwell on it out here, gets you killed.",
         "stance": "Grumbling"
       },
       {
         "id": "x11_st_somb_pri_02",
-        "text": "Cursed continent takes everything if you let it.",
+        "text": "Rotten place takes everything if you let it...",
         "stance": "Somber"
       },
       {
         "id": "x11_st_somb_pri_03",
-        "text": "Keep moving. Standing grim doesn't fix a thing.",
+        "text": "Standing around grim doesn't fix anything.",
         "stance": "Neutral"
       }
     ],
     "stance.somber.warmhearted": [
       {
         "id": "x11_st_somb_war_01",
-        "text": "You don't have to carry that heavy stretch alone, {listener}.",
+        "text": "Talk if you want. I'm right here.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_somb_war_02",
-        "text": "Take a quiet minute. I've got watch.",
+        "text": "Need a quiet minute?",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_somb_war_03",
-        "text": "Hard days pass easier when we lean on each other.",
+        "text": "We'll get through it. One step at a time.",
         "stance": "Reassuring"
       }
     ],
     "stance.somber.guarded": [
       {
         "id": "x11_st_somb_gua_01",
-        "text": "Hold onto what matters and keep your eyes up.",
+        "text": "Keep your head in the present, alright?",
         "stance": "Wary"
       },
       {
         "id": "x11_st_somb_gua_02",
-        "text": "Heavy thoughts slow your draw. Stay alert, {listener}.",
+        "text": "Don't drift off out here...",
         "stance": "Wary"
       },
       {
         "id": "x11_st_somb_gua_03",
-        "text": "Honor hard memories by making it home alive.",
+        "text": "Best answer is making it back alive.",
         "stance": "Somber"
       }
     ],
     "stance.somber.rattled": [
       {
         "id": "x11_st_somb_rat_01",
-        "text": "Talking that heavy puts cold knots in my gut.",
+        "text": "Talking like that turns my stomach cold...",
         "stance": "Somber",
         "when": {
           "robot": false
@@ -2310,41 +2367,41 @@
       },
       {
         "id": "x11_st_somb_rat_02",
-        "text": "Stay close to the group, {listener}. Don't drift off.",
+        "text": "Don't wander off like that...",
         "stance": "Wary"
       },
       {
         "id": "x11_st_somb_rat_03",
-        "text": "Just glad we're still here together right now.",
+        "text": "Just glad we're still standing here...",
         "stance": "Reassuring"
       }
     ],
     "stance.somber.blunt": [
       {
         "id": "x11_st_somb_blu_01",
-        "text": "Rough truth. Keep going.",
+        "text": "... Yeah. Keep moving.",
         "stance": "Somber"
       },
       {
         "id": "x11_st_somb_blu_02",
-        "text": "Still standing. That counts.",
+        "text": "Still upright. Counts for something.",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_somb_blu_03",
-        "text": "Hold fast, {listener}.",
+        "text": "Hold steady.",
         "stance": "Reassuring"
       }
     ],
     "stance.somber.brash": [
       {
         "id": "x11_st_somb_bra_01",
-        "text": "Don't let this bleak dump grind your fire out!",
+        "text": "Don't let this dump grind you down!",
         "stance": "Reassuring"
       },
       {
         "id": "x11_st_somb_bra_02",
-        "text": "Chin up, {listener}! We're still kicking!",
+        "text": "Chin up, we're still kicking!",
         "stance": "Reassuring",
         "when": {
           "robot": false
@@ -2352,8 +2409,8 @@
       },
       {
         "id": "x11_st_somb_bra_03",
-        "text": "Best answer to grim days is hitting back twice as hard!",
-        "stance": "Bragging"
+        "text": "Screw this place, we'll outlive it anyway!",
+        "stance": "Reassuring"
       }
     ]
   }

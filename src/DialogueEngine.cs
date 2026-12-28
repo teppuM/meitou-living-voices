@@ -91,7 +91,11 @@ public readonly record struct DialogueContext(
     string RememberedKinName = "",
     bool RememberedKinIsFemale = false,
     Func<string, bool>? LookupFemaleByName = null,
-    KinSex ListenerSex = KinSex.Neutral)
+    KinSex ListenerSex = KinSex.Neutral,
+    bool SameFaction = false,
+    int LocalTownFactionRelation = 0,
+    bool AnsweringUnresolved = true,
+    bool KnowsListener = true)
 {
     public static readonly DialogueContext Default = new();
 
@@ -215,7 +219,8 @@ public readonly record struct RenderedTurn(
     bool ConsumedUnresolvedMemory,
     string? ActedTraitId = null,
     bool IntroducedSelf = false,
-    bool ConsumedApology = false);
+    bool ConsumedApology = false,
+    bool HeldBackIntro = false);
 
 /// <summary>
 /// Conversation-wide phrase and address-term budget enforcing Checklist Rule 7 (room-wide repetition control).
@@ -296,9 +301,10 @@ public static class DialogueEngine
         var trust = bond?.TrustBand ?? RegardBand.Neutral;
         var respect = bond?.RespectBand ?? RegardBand.Neutral;
 
-        // Faction standing shapes initial tone when no strong personal bond has formed yet.
+        // Faction standing shapes initial tone toward outsiders when no personal bond has formed yet
+        // (same-faction squadmates start neutral until shared experience builds personal Warmth/Trust/Respect).
         bool neutralBond = bond is null || (bond.Warmth == 0 && bond.Trust == 0 && bond.Respect == 0);
-        if (neutralBond)
+        if (neutralBond && !ctx.SameFaction)
         {
             if (ctx.FactionRelation >= 50)
             {
@@ -316,7 +322,7 @@ public static class DialogueEngine
         // Audience envelope: one revered bystander raises room respect; one distrusted bystander pulls effective trust down.
         bool roomFormal = audience.RoomRespectBand == RegardBand.High && respect != RegardBand.High;
         bool roomGuarded = (audience.RoomTrustBand == RegardBand.Low && trust != RegardBand.Low)
-            || (neutralBond && ctx.FactionRelation <= -25);
+            || (neutralBond && !ctx.SameFaction && ctx.FactionRelation <= -25);
         var effectiveTrust = roomGuarded ? RegardBand.Low : trust;
         var effectiveRespect = roomFormal ? RegardBand.High : respect;
 
@@ -382,15 +388,20 @@ public static class DialogueEngine
             && currentAnger < 25
             && bond is not null
             && memory is { Kind: MemoryKind.SnappedAtAlly };
-        bool hasMoniker = bond is not null && !string.IsNullOrEmpty(bond.Moniker);
+        const bool hasMoniker = false;
 
         // A remembered event names its own subject: the friend/kin who died, the comrade who left, the crime that was seen.
+        // Shared bond memories take precedence over speaker-only RememberedKinName so LostMutualFriend never mourns the wrong name.
         if (memory is { Kind: MemoryKind.LostMutualFriend or MemoryKind.FallenKin or MemoryKind.PartedWays, Detail.Length: > 0 } && ctx.DeadName.Length == 0)
         {
             bool deadFem = string.Equals(memory.Detail, ctx.RememberedKinName, StringComparison.OrdinalIgnoreCase)
                 ? ctx.RememberedKinIsFemale
                 : (ctx.LookupFemaleByName?.Invoke(memory.Detail) ?? ctx.DeadIsFemale);
             ctx = ctx with { DeadName = memory.Detail, DeadIsFemale = deadFem };
+        }
+        else if (topic == DialogueTopic.Grief && !isReply && ctx.DeadName.Length == 0 && ctx.RememberedKinName.Length > 0)
+        {
+            ctx = ctx with { DeadName = ctx.RememberedKinName, DeadIsFemale = ctx.RememberedKinIsFemale };
         }
         else if (memory is { Kind: MemoryKind.WitnessedCrime } && ctx.Crime == SpokenCrime.None
             && Enum.TryParse<Meitou.Simulation.Crime.CrimeCode>(memory.Detail, out var seenCrime))
@@ -409,6 +420,7 @@ public static class DialogueEngine
         var (sourceTag, consumedUnresolved, consumedApology) = BuildCandidates(
             candidates, speaker, mood, warmth, effectiveTrust, effectiveRespect,
             roomFormal, roomGuarded, kindToSlave, memory, topic, isReply, previousStance, ctx, out var marks,
+            out bool introducedSelf, out bool heldBackIntro,
             seed, speakerId, purpose, turnIndex,
             stateMask, maskStrainHigh, defianceReady, underStress, hasSpilloverApology,
             recentLines, globalRecentLines, audience.ListenerCount);
@@ -434,52 +446,56 @@ public static class DialogueEngine
         bool isSilentBeat = sourceTag == "act:ConspicuousSilence"
             || chosen.RuleId.StartsWith("silence_", StringComparison.Ordinal)
             || (chosen.Text.Length >= 2 && chosen.Text[0] == '[' && chosen.Text[^1] == ']');
-        bool allowPetNames = !isCombatBark
-            && !isSilentBeat
-            && !deferToSuperior
-            && !maskStrainHigh
-            && !harshToSlave
-            && ctx.Acquainted
-            && intent != BeatIntent.Solemn
-            && chosen.Stance is not (TurnStance.Accusing or TurnStance.Grumbling or TurnStance.Wary)
-            && !speaker.HasTrait(TraitCatalog.Loner);
-        string safeListenerName = (!isCombatBark && ctx.Acquainted) ? listenerName : "";
+        if (isSilentBeat && chosen.Stance != TurnStance.Neutral)
+            chosen = chosen with { Stance = TurnStance.Neutral };
+        string addressableListenerName = (!isCombatBark && ((ctx.Acquainted && ctx.KnowsListener) || (isReply && introducedSelf)))
+            ? listenerName
+            : "";
+
+        // A line that names its listener consumes the conversation-wide address budget; on replies, if an earlier turn in the
+        // same exchange already used an address term (or the English template has no {listener}), drop vocative {listener} so
+        // characters never ping-pong each other's names back and forth.
+        bool templateNamesListener = chosen.Text.Contains("{listener}", StringComparison.Ordinal);
+        bool addressesGroup = !templateNamesListener && AddressesGroup(chosen.Text);
+        bool fillListenerName = false;
+        if (templateNamesListener && addressableListenerName.Length > 0)
+        {
+            fillListenerName = !isReply
+                ? (budget.TryTakeAddressTerm(addressableListenerName, isPetName: false) || true)
+                : budget.TryTakeAddressTerm(addressableListenerName, isPetName: false);
+        }
+        bool dropVocative = !fillListenerName || addressableListenerName.Length == 0;
 
         // The line in the game's language where its pack has one; every choice above rests on the English, so the language never changes it.
         string? shown = chosen.Shown;
         string renderedText = shown is not null
-            ? SpokenLanguage.Fill(shown, ctx.SpeakerName, ctx.SubjectName, safeListenerName, ctx.ActiveHunterName, ctx.ActiveHuntKind, ctx.ActiveRivalName, ctx)
-            : SubstituteTokens(chosen.Text, ctx.SpeakerName, ctx.SubjectName, safeListenerName, ctx.ActiveHunterName, ctx.ActiveHuntKind, ctx.ActiveRivalName, ctx);
+            ? SpokenLanguage.Fill(shown, ctx.SpeakerName, ctx.SubjectName, addressableListenerName, ctx.ActiveHunterName, ctx.ActiveHuntKind, ctx.ActiveRivalName, ctx, dropVocative)
+            : SubstituteTokens(chosen.Text, ctx.SpeakerName, ctx.SubjectName, addressableListenerName, ctx.ActiveHunterName, ctx.ActiveHuntKind, ctx.ActiveRivalName, ctx, dropVocative);
         if (shown is null) renderedText = LexiconLibrary.ExpandTokens(
             renderedText, seed, speakerId, turnIndex, stateMask, speaker, mood,
             warmth, effectiveTrust, effectiveRespect, roomFormal, roomGuarded,
             topic, isReply, previousStance, ctx, budget);
-        // A line that already names its listener or addresses the whole group takes no second address term.
-        bool namesListener = chosen.Text.Contains("{listener}", StringComparison.Ordinal);
-        bool addressesGroup = !namesListener && AddressesGroup(chosen.Text);
-        if (namesListener && safeListenerName.Length > 0)
-            budget.TryTakeAddressTerm(safeListenerName, isPetName: false);
-        else if (addressesGroup)
-            budget.NoteTurnWithoutAddressTerm();
-        // Only speak an earned moniker when the bond actually holds deep regard (silences premature legacy monikers)
-        // and only on a fraction of turns so characters still use real names naturally.
-        string usableMoniker = bond is not null
-            && !string.IsNullOrEmpty(bond.Moniker)
-            && (bond.EffectiveWarmth >= 40 || bond.EffectiveWarmth <= -35)
-            ? bond.Moniker
-            : "";
+        if (isReply || isCombatBark || isSilentBeat || addressesGroup)
+        {
+            if (!fillListenerName) budget.NoteTurnWithoutAddressTerm();
+        }
         ulong addressRoll = Meitou.Simulation.Rng.Hash(seed, speakerId, purpose, 0x41444452455353UL ^ (ulong)turnIndex);
-        string address = isCombatBark || isSilentBeat || namesListener || addressesGroup
+        // Never dynamically tack listener names or address terms onto reply turns: once Turn 0 opens an exchange, responders simply answer.
+        string address = isReply || isCombatBark || isSilentBeat || templateNamesListener || addressesGroup
             ? ""
-            : PickAddressTerm(voice, speaker, warmth, effectiveTrust, effectiveRespect, roomGuarded, allowPetNames, intent,
-                safeListenerName, budget, deferToSuperior, subToLeader, privateIntimateWithLeader, ctx, usableMoniker, addressRoll);
+            : PickAddressTerm(voice, speaker, warmth, effectiveRespect, roomGuarded, intent,
+                addressableListenerName, budget, deferToSuperior, subToLeader, privateIntimateWithLeader, ctx, addressRoll);
+        string shownAddress = (shown is not null && shown.Contains("{listener}", StringComparison.Ordinal))
+            ? ""
+            : SpokenLanguage.Term(address, ctx.ListenerIsFemale);
+        string opensListenerName = dropVocative && shown is not null && SpokenLanguage.StartsWithVocativeListener(shown)
+            ? ""
+            : addressableListenerName;
         // A line opening on a placeholder opens on a name, which keeps its capital behind an address term.
         string final = shown is not null
-            ? SpokenLanguage.Clean(SpokenLanguage.AttachAddress(renderedText, SpokenLanguage.Term(address, ctx.ListenerIsFemale), inFront: intent == BeatIntent.WarnOrPushback,
-                keepFirstCapital: SpokenLanguage.OpensOnName(shown, ctx.SpeakerName, ctx.SubjectName, safeListenerName, ctx.ActiveHunterName, ctx.ActiveRivalName)))
+            ? SpokenLanguage.Clean(SpokenLanguage.AttachAddress(renderedText, shownAddress, inFront: intent == BeatIntent.WarnOrPushback,
+                keepFirstCapital: SpokenLanguage.OpensOnName(shown, ctx.SpeakerName, ctx.SubjectName, opensListenerName, ctx.ActiveHunterName, ctx.ActiveRivalName)))
             : CleanLine(AttachAddress(renderedText, address, intent, keepFirstCapital: OpensOnName(chosen.Text, renderedText)));
-
-        bool introducedSelf = chosen.RuleId.StartsWith("intro_give_", StringComparison.Ordinal);
 
         uint chosenHash = StableHash32(chosen.RuleId);
         if (recentLines is not null)
@@ -502,7 +518,7 @@ public static class DialogueEngine
         string maskNote = maskStrainHigh ? (defianceReady ? " | defiance" : " | maskStrain") : "";
         string trace = $"{chosen.RuleId} | {sourceTag} | stance={previousStance}->{chosen.Stance} | {roomNote} | {placeNote} | culture={speaker.Culture} | stress={speaker.StressStyle}{traitNote}{maskNote} | tension={tension}";
 
-        return new RenderedTurn(final, chosen.Stance, chosen.RuleId, tension, trace, consumedUnresolved, chosen.TraitId, introducedSelf, consumedApology);
+        return new RenderedTurn(final, chosen.Stance, chosen.RuleId, tension, trace, consumedUnresolved, chosen.TraitId, introducedSelf, consumedApology, heldBackIntro);
     }
 
     internal static string SubstituteTokens(
@@ -513,7 +529,8 @@ public static class DialogueEngine
         string hunterName = "",
         string huntKind = "",
         string rivalName = "",
-        in DialogueContext ctx = default)
+        in DialogueContext ctx = default,
+        bool dropVocative = false)
     {
         if (!text.Contains('{')) return text;
         string s = text;
@@ -522,11 +539,10 @@ public static class DialogueEngine
         s = Fill(s, "{enemy}", DialogueTokens.EnemyPhrase(ctx.EnemyName));
         s = Fill(s, "{dead}", ctx.DeadName);
         s = Fill(s, "{crime}", ctx.CrimeWord);
-        if (string.IsNullOrEmpty(listenerName))
-        {
+        if (dropVocative || string.IsNullOrEmpty(listenerName))
             s = DropListenerAddress(s);
+        if (string.IsNullOrEmpty(listenerName))
             s = Fill(s, "{listener}'s", "your"); // "you's frame" otherwise
-        }
         s = Fill(s, "{speaker}", string.IsNullOrEmpty(speakerName) ? "me" : speakerName);
         s = Fill(s, "{subject}", string.IsNullOrEmpty(subjectName) ? "them" : subjectName);
         s = Fill(s, "{listener}", string.IsNullOrEmpty(listenerName) ? "you" : listenerName);
@@ -537,9 +553,10 @@ public static class DialogueEngine
     }
 
     /// <summary>
-    /// With nobody listening, a line that addresses its listener by name loses the address rather than reading "..., you." or
-    /// "You, ...": ", {listener}" goes (closing or mid-sentence), and an opening "{listener}, " goes with the next word capitalized.
-    /// Any other {listener} (an object: "I trust {listener}") still reads "you".
+    /// With nobody listening (or when vocative listener addressing is suppressed), a line that addresses its listener by name
+    /// loses the vocative tag rather than reading "..., you." or "You, ...": ", {listener}" goes (closing or mid-sentence), and
+    /// a sentence-opening "{listener}, " goes with the next word capitalized (preserving lowercase after "... ").
+    /// Any non-vocative {listener} ("look at {listener}") stays intact so it fills the name when known or "you" when unknown.
     /// </summary>
     internal static string DropListenerAddress(string s)
     {
@@ -550,6 +567,20 @@ public static class DialogueEngine
         {
             string rest = s[(Token.Length + 2)..];
             s = char.ToUpperInvariant(rest[0]) + rest[1..];
+        }
+        foreach (string boundary in (ReadOnlySpan<string>)[". ", "! ", "? "])
+        {
+            string needle = boundary + Token + ", ";
+            int at = s.IndexOf(needle, StringComparison.Ordinal);
+            while (at >= 0)
+            {
+                bool afterEllipsis = boundary == ". " && at >= 1 && s[at - 1] == '.';
+                int restAt = at + needle.Length;
+                s = restAt < s.Length
+                    ? s[..(at + boundary.Length)] + (afterEllipsis ? s[restAt] : char.ToUpperInvariant(s[restAt])) + s[(restAt + 1)..]
+                    : s[..(at + boundary.Length)];
+                at = s.IndexOf(needle, at + boundary.Length, StringComparison.Ordinal);
+            }
         }
         return s;
     }
@@ -618,6 +649,8 @@ public static class DialogueEngine
         TurnStance previousStance,
         DialogueContext ctx,
         out LayerMarks marks,
+        out bool introducedSelf,
+        out bool heldBackIntro,
         ulong seed = 0,
         ulong speakerId = 0,
         Meitou.Simulation.RngPurpose purpose = default,
@@ -632,6 +665,8 @@ public static class DialogueEngine
         int audienceListenerCount = 0)
     {
         marks = default;
+        introducedSelf = false;
+        heldBackIntro = false;
         var voice = VoiceRegistry.Get(speaker.Voice);
         string voiceKey = voice.Key;
         string cultureKey = CultureKey(speaker.Culture);
@@ -742,7 +777,10 @@ public static class DialogueEngine
                 Collect(isReply ? $"character.{charSet.Id}.intro.reply" : $"character.{charSet.Id}.intro.give");
                 if (dest.Count > 0 && (charSet.Exclusive
                     || Meitou.Simulation.Rng.Hash(seed, speakerId, purpose, 0x43484152534554UL ^ (ulong)turnIndex) % 100UL < 70UL))
+                {
+                    introducedSelf = true;
                     return ($"character:{charSet.Id}", false, false);
+                }
                 dest.Clear();
             }
             bool coldFaction = ctx.FactionRelation <= -25;
@@ -761,20 +799,28 @@ public static class DialogueEngine
                 if (dest.Count == 0) Collect(isReply ? "intro.reply.any" : "intro.give.any");
             }
             if (dest.Count > 0)
+            {
+                if (holdBack)
+                    heldBackIntro = true;
+                else
+                    introducedSelf = true;
                 return ("intro:FirstMeeting", false, false);
+            }
         }
 
         // 0c. Authority mask strain and defiance rupture (high authority + low personal respect/warmth).
-        // Against a sovereign Leader, open defiance is forbidden and routes strictly to clipped compliance.
+        // Strictly reply-only when answering an Accusing turn so characters never snap "Quit barking!" out of silence or at sore-feet grumbles.
+        // Against a sovereign Leader, open defiance and sarcastic compliance are forbidden; route strictly to clipped deference.
         if (maskStrainHigh
+            && isReply
+            && previousStance == TurnStance.Accusing
             && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle
-            && GateRoll(0x4D41534B535452UL) < (subToLeader ? 55UL : 45UL))
+            && GateRoll(0x4D41534B535452UL) < (subToLeader ? 35UL : 28UL))
         {
             if (subToLeader)
             {
-                Collect($"leader.from_sub.{voiceKey}");
                 Collect("leader.from_sub.clipped");
-                Collect("mask_strain.compliance");
+                Collect($"leader.from_sub.reply.{voiceKey}");
                 if (dest.Count > 0 && HasFresh(0))
                     return ("leader:FromSubClipped", false, false);
                 dest.Clear();
@@ -805,10 +851,69 @@ public static class DialogueEngine
             if (dest.Count > 0) return ("act:ConspicuousSilence", false, false);
         }
 
-        // 0g. Modular unique character dialogue set for standard topics, layered with character/shared scars and stress.
-        // Skipped when a non-Leader subordinate speaks to a same-faction Leader so recruited faction/warrior uniques never
-        // bark bossy peer orders at their own Leader.
-        if (charSet is not null && !subToLeader)
+        // 1. Unfinished-business memory takes priority when a past tense exchange was cut short (ahead of unique ambient chatter).
+        // On replies, only answer UnresolvedExchange when Turn 0 actually opened the unfinished argument.
+        if (memory is { Kind: MemoryKind.UnresolvedExchange }
+            && !subToLeader
+            && (!isReply || ctx.AnsweringUnresolved)
+            && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle)
+        {
+            Collect("memory.unresolved_exchange");
+            if (dest.Count > 0) return ("mem:UnresolvedExchange", true, false);
+        }
+
+        // 3b. Blood vendetta aftermath highlight (runs ahead of unique ambient chatter so unique characters can avenge vendettas).
+        if (ctx.HasVendetta && topic == DialogueTopic.AfterBattle && !isReply && !subToLeader
+            && GateRoll(0x56454E4442544CUL) < 55UL)
+        {
+            Collect($"vendetta.afterbattle.{voiceKey}");
+            Collect("vendetta.afterbattle.any");
+            if (dest.Count > 0 && HasFresh(0))
+                return ("vendetta:AfterBattle", false, false);
+            dest.Clear();
+        }
+
+        // 3c. Overprotective relative reaction when listener is courting their kin in earshot.
+        if (ctx.OverprotectiveKin && !isReply && !subToLeader
+            && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival
+            && GateRoll(0x4F56455250524FUL) < 45UL)
+        {
+            Collect("kin.overprotective");
+            if (dest.Count > 0 && HasFresh(0))
+                return ("kin:Overprotective", false, false);
+            dest.Clear();
+        }
+
+        bool hostileStanding = ctx.Standing is SocialStanding.BitterEnemy or SocialStanding.BitterRival or SocialStanding.Disliked;
+        bool activeRomance = ctx.Romance is RomanceStage.Courting or RomanceStage.Partners or RomanceStage.Spouses;
+
+        // Allow non-exclusive unique characters (such as Esata and Seto) to express close kinship and romance highlights periodically.
+        if (charSet is { Exclusive: false } && !isReply && !subToLeader
+            && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
+        {
+            if (ctx.Romance != RomanceStage.None && GateRoll(0x524F4D414E4345UL) < 22UL)
+            {
+                Collect($"romance.{RomanceKey(ctx.Romance)}");
+                if (hostileStanding && activeRomance)
+                    dest.RemoveAll(static l => l.When?.WarmthMask != (1 << (int)RegardBand.Low));
+                if (dest.Count > 0 && HasFresh(0))
+                    return ($"romance:{ctx.Romance}", false, false);
+                dest.Clear();
+            }
+            if (ctx.Kin != KinDialogueSlot.None && GateRoll(0x4B494E53484950UL) < 20UL)
+            {
+                Collect($"kin.{KinKey(ctx.Kin)}");
+                if (hostileStanding)
+                    dest.RemoveAll(static l => l.When?.WarmthMask != (1 << (int)RegardBand.Low));
+                if (dest.Count > 0 && HasFresh(0))
+                    return ($"kin:{ctx.Kin}", false, false);
+                dest.Clear();
+            }
+        }
+
+        // 0g. Modular unique character dialogue set for standard topics, layered with character/shared scars and stress on openers.
+        // Skipped when a non-Leader subordinate speaks to a same-faction Leader, or when a PatchingUp/CrimeReaction bystander is not the medic/culprit.
+        if (charSet is not null && !subToLeader && !(isReply && ctx.IsBystanderReply && topic is DialogueTopic.PatchingUp or DialogueTopic.CrimeReaction))
         {
             string prefix = $"character.{charSet.Id}";
             string topicKey = topic switch
@@ -822,7 +927,26 @@ public static class DialogueEngine
                 _ => "tavern",
             };
             Collect(isReply ? $"{prefix}.{topicKey}.reply" : $"{prefix}.{topicKey}.open");
-            Collect($"{prefix}.any");
+            if (!isReply && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle)
+                Collect($"{prefix}.any");
+
+            bool hasStanceSpecific = isReply && dest.Exists(static l => l.When is { PrevStanceMask: not 0 });
+            if (hasStanceSpecific
+                && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle
+                && previousStance != TurnStance.Neutral
+                && GateRoll(0x554E51505354UL) < 75UL)
+            {
+                dest.RemoveAll(static l => l.When is not { PrevStanceMask: not 0 });
+            }
+
+            // On strong stance replies where no unique reply specifically targets the previous stance, blend with direct stance reactions.
+            bool yieldedToStance = isReply
+                && !hasStanceSpecific
+                && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle
+                && previousStance is TurnStance.Accusing or TurnStance.Somber or TurnStance.Grumbling
+                && GateRoll(0x554E5153544EUL) < 60UL;
+            if (yieldedToStance)
+                dest.Clear();
 
             if (dest.Count > 0)
             {
@@ -830,7 +954,7 @@ public static class DialogueEngine
                     || Meitou.Simulation.Rng.Hash(seed, speakerId, purpose, 0x43484152534554UL ^ (ulong)turnIndex) % 100UL < 70UL)
                 {
                     int charBaseEnd = dest.Count;
-                    if (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle or DialogueTopic.PatchingUp)
+                    if (!isReply && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle)
                     {
                         for (int i = 0; i < speaker.Scars.Count; i++)
                         {
@@ -849,10 +973,11 @@ public static class DialogueEngine
             }
         }
 
-        // 0d. Slave hierarchy exchanges on everyday topics (~35% share so hierarchy feels distinct without trapping
+        // 0d. Slave hierarchy exchanges on everyday topics (~25% share so hierarchy feels distinct without trapping
         // characters inside a 12-line loop forever).
         if (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle
-            && GateRoll(0x534C4156454849UL) < 35UL)
+            && !(isReply && previousStance == TurnStance.Reassuring)
+            && GateRoll(0x534C4156454849UL) < 25UL)
         {
             if (ctx.ListenerIsSlave && !ctx.SpeakerIsSlave)
             {
@@ -862,19 +987,11 @@ public static class DialogueEngine
             }
             if (ctx.SpeakerIsSlave && !ctx.ListenerIsSlave)
             {
-                bool defiant = voice.DefiantAsSlave
-                    || speaker.HasTrait(TraitCatalog.GrudgeHolder);
+                bool defiant = !subToLeader && (voice.DefiantAsSlave || speaker.HasTrait(TraitCatalog.GrudgeHolder));
                 Collect(defiant ? "rank.from_slave.defiant" : "rank.from_slave.deferential");
                 if (dest.Count > 0 && HasFresh(0)) return ("rank:FromSlave", false, false);
                 dest.Clear();
             }
-        }
-
-        // 1. Unfinished-business memory takes priority when a past tense exchange was cut short (except subordinates don't re-pick fights with a Leader).
-        if (memory is { Kind: MemoryKind.UnresolvedExchange } && !subToLeader)
-        {
-            Collect("memory.unresolved_exchange");
-            if (dest.Count > 0) return ("mem:UnresolvedExchange", true, false);
         }
 
         // 2. Specialized topic replies keep their scene role instead of being hijacked by generic banter stance replies.
@@ -882,14 +999,9 @@ public static class DialogueEngine
         {
             if (ctx.IsBystanderReply)
             {
-                if (subToLeader)
-                {
-                    Collect($"leader.from_sub.patch.{voiceKey}");
-                    Collect("leader.from_sub.patch.any");
-                    if (dest.Count > 0) return ("leader:FromSub:bystander", false, false);
-                }
                 Collect($"patch.bystander.{voiceKey}");
                 if (dest.Count == 0) Collect("patch.bystander.any");
+                if (subToLeader) dest.RemoveAll(static l => l.Stance is TurnStance.Accusing or TurnStance.Grumbling);
                 return ("topic:PatchingUp:bystander", false, false);
             }
             if (subToLeader)
@@ -905,12 +1017,14 @@ public static class DialogueEngine
 
         if (topic == DialogueTopic.Grief)
         {
-            if (memory is { Kind: MemoryKind.FallenKin } && !isReply)
+            if (memory is { Kind: MemoryKind.FallenKin } && !isReply
+                && (ctx.DeadName.Length == 0 || string.Equals(memory.Detail, ctx.DeadName, StringComparison.OrdinalIgnoreCase)))
             {
                 Collect("memory.fallen_kin");
                 if (dest.Count > 0) return ("mem:FallenKin", false, false);
             }
-            if (memory is { Kind: MemoryKind.LostMutualFriend } && !isReply)
+            if (memory is { Kind: MemoryKind.LostMutualFriend } && !isReply
+                && (ctx.DeadName.Length == 0 || string.Equals(memory.Detail, ctx.DeadName, StringComparison.OrdinalIgnoreCase)))
             {
                 Collect("memory.lost_mutual_friend");
                 if (dest.Count > 0) return ("mem:LostMutualFriend", false, false);
@@ -924,24 +1038,25 @@ public static class DialogueEngine
         {
             if (subToLeader)
             {
-                Collect($"leader.from_sub.reply.{voiceKey}");
-                Collect("leader.from_sub.reply.any");
-                Collect("leader.from_sub.clipped");
-                Collect($"leader.from_sub.{voiceKey}");
+                Collect($"crime.bystander.{voiceKey}");
+                if (dest.Count == 0) Collect("crime.bystander.any");
+                dest.RemoveAll(static l => l.Stance is TurnStance.Accusing or TurnStance.Grumbling);
+                if (dest.Count == 0)
+                {
+                    Collect($"leader.from_sub.reply.{voiceKey}");
+                    Collect("leader.from_sub.clipped");
+                }
                 return ("leader:FromSubCrimeBystander", false, false);
             }
             Collect($"crime.bystander.{voiceKey}");
             if (dest.Count == 0) Collect("crime.bystander.any");
-            int beforeCrimeTraits = dest.Count;
-            AppendTraitOverlays(speaker, Collect, skipBossyForLeader: subToLeader);
-            marks = new LayerMarks(true, beforeCrimeTraits, beforeCrimeTraits, dest.Count, dest.Count);
-            string tag = dest.Count > beforeCrimeTraits ? "topic:CrimeReaction:bystander+traits" : "topic:CrimeReaction:bystander";
-            return (tag, false, false);
+            return ("topic:CrimeReaction:bystander", false, false);
         }
 
-        // 3. Topic-gated unified memory lines (Checklist Rules 1 & 2) on openers.
+        // 3. Topic-gated unified memory lines (Checklist Rules 1 & 2) on casual/aftermath openers.
         // Skip negative/accusing memory openers (FriendlyFire / WitnessedCrime) when a subordinate addresses their Leader.
         if (memory is not null && !isReply
+            && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle
             && !(subToLeader && memory.Kind is MemoryKind.FriendlyFire or MemoryKind.WitnessedCrime or MemoryKind.UnresolvedExchange))
         {
             bool consumableMem = memory.Kind is MemoryKind.UnresolvedExchange or MemoryKind.SnappedAtAlly;
@@ -954,31 +1069,10 @@ public static class DialogueEngine
             }
         }
 
-        // 3b. Blood vendetta aftermath highlight when the speaker just fought the faction that harmed their kin or partner.
-        if (ctx.HasVendetta && topic == DialogueTopic.AfterBattle && !isReply && !subToLeader
-            && GateRoll(0x56454E4442544CUL) < 55UL)
-        {
-            Collect($"vendetta.afterbattle.{voiceKey}");
-            Collect("vendetta.afterbattle.any");
-            if (dest.Count > 0 && HasFresh(0))
-                return ("vendetta:AfterBattle", false, false);
-            dest.Clear();
-        }
-
-        // 3c. Overprotective parent, older sibling, clutchmate, or mentor reaction when listener is courting their kin in earshot.
-        if (ctx.OverprotectiveKin && !isReply && !subToLeader
-            && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival
-            && GateRoll(0x4F56455250524FUL) < 45UL)
-        {
-            Collect("kin.overprotective");
-            if (dest.Count > 0 && HasFresh(0))
-                return ("kin:Overprotective", false, false);
-            dest.Clear();
-        }
-
         // 4. Stance reactivity on replies (culprit answering CrimeReaction, or conversational follow-ups).
         // Subordinates replying to a Leader never snap back through equal-footing accusing/grumbling counter-lectures.
-        if (topic == DialogueTopic.CrimeReaction && isReply && !ctx.IsBystanderReply && previousStance == TurnStance.Neutral)
+        if (topic == DialogueTopic.CrimeReaction && isReply && !ctx.IsBystanderReply
+            && previousStance is not (TurnStance.Accusing or TurnStance.Wary))
             previousStance = TurnStance.Accusing;
         if (isReply && subToLeader)
         {
@@ -988,42 +1082,40 @@ public static class DialogueEngine
                 if (dest.Count > 0 && HasFresh(0)) return ($"romance:{ctx.Romance}:privateLeader", false, false);
                 dest.Clear();
             }
-            Collect($"leader.from_sub.reply.{voiceKey}");
-            Collect("leader.from_sub.reply.any");
-            if (topic == DialogueTopic.CrimeReaction) Collect("leader.from_sub.clipped");
-            Collect($"leader.from_sub.{voiceKey}");
-            if (dest.Count > 0)
-                return ($"leader:FromSubReply:{previousStance}", false, false);
-        }
-        if (isReply && leaderPeer && previousStance is TurnStance.Accusing or TurnStance.Grumbling or TurnStance.Bragging
-            && GateRoll(0x4C445250525354UL) < 50UL)
-        {
-            Collect($"leader.peer.{voiceKey}");
-            Collect("leader.peer.any");
-            if (dest.Count > 0 && HasFresh(0))
-                return ($"leader:PeerReact:{previousStance}", false, false);
-            dest.Clear();
+            if (topic == DialogueTopic.CrimeReaction
+                || (previousStance != TurnStance.Somber && GateRoll(0x4C445253554252UL) < 42UL))
+            {
+                Collect($"leader.from_sub.reply.{voiceKey}");
+                Collect("leader.from_sub.reply.any");
+                if (topic == DialogueTopic.CrimeReaction) Collect("leader.from_sub.clipped");
+                if (dest.Count > 0)
+                    return ($"leader:FromSubReply:{previousStance}", false, false);
+            }
         }
         if (isReply && !subToLeader && previousStance != TurnStance.Neutral)
         {
             bool strongStance = previousStance is TurnStance.Accusing or TurnStance.Bragging or TurnStance.Grumbling or TurnStance.Somber;
             bool useStanceReply = topic == DialogueTopic.CrimeReaction
-                || (strongStance && GateRoll(0x5354414E434552UL) < 70UL)
-                || (topic == DialogueTopic.TavernChatter && GateRoll(0x5354414E434552UL) < 30UL);
+                || (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle
+                    && GateRoll(0x5354414E434552UL) < (strongStance ? 75UL : 45UL));
             if (useStanceReply)
             {
                 Collect($"stance.{StanceKey(previousStance)}.{voiceKey}");
                 if (dest.Count == 0) Collect($"stance.{StanceKey(previousStance)}.any");
-                if (dest.Count > 0 && (topic == DialogueTopic.CrimeReaction || HasFresh(0)))
+                if (topic == DialogueTopic.CrimeReaction)
                 {
-                    if (previousStance is TurnStance.Accusing or TurnStance.Grumbling)
+                    if (!dest.Exists(static l => (l.Needs & DialogueTokens.Crime) != 0 || l.When is { TopicMask: not 0 })
+                        && previousStance != TurnStance.Accusing)
                     {
-                        int beforeStanceTraits = dest.Count;
-                        AppendTraitOverlays(speaker, Collect);
-                        marks = new LayerMarks(true, beforeStanceTraits, beforeStanceTraits, dest.Count, dest.Count);
+                        dest.Clear();
+                        Collect($"stance.accusing.{voiceKey}");
+                        if (dest.Count == 0) Collect("stance.accusing.any");
                     }
-                    return ($"react:{previousStance}", false, false);
+                    if (dest.Exists(static l => (l.Needs & DialogueTokens.Crime) != 0 || l.When is { TopicMask: not 0 }))
+                        dest.RemoveAll(static l => (l.Needs & DialogueTokens.Crime) == 0 && l.When is not { TopicMask: not 0 });
                 }
+                if (dest.Count > 0 && (topic == DialogueTopic.CrimeReaction || HasFresh(0)))
+                    return ($"react:{previousStance}", false, false);
                 dest.Clear();
             }
         }
@@ -1038,10 +1130,8 @@ public static class DialogueEngine
             dest.Clear();
         }
 
-        // 5b. Romance, Kinship, Personal Standing, and Leader role highlights on everyday, travel, aftermath, and healing exchanges.
-        bool hostileStanding = ctx.Standing is SocialStanding.BitterEnemy or SocialStanding.BitterRival or SocialStanding.Disliked;
-        bool activeRomance = ctx.Romance is RomanceStage.Courting or RomanceStage.Partners or RomanceStage.Spouses;
-        if (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle or DialogueTopic.PatchingUp)
+        // 5b. Romance, Kinship, Personal Standing, and Leader role highlights on conversation openers (!isReply).
+        if (!isReply && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
         {
             if (ctx.Romance != RomanceStage.None && (!subToLeader || privateIntimateWithLeader)
                 && GateRoll(0x524F4D414E4345UL) < 25UL)
@@ -1075,7 +1165,7 @@ public static class DialogueEngine
                 dest.Clear();
             }
         }
-        if (topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle)
+        if (!isReply && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival or DialogueTopic.AfterBattle)
         {
             if (leaderToSub && GateRoll(0x4C4452544F5355UL) < 35UL)
             {
@@ -1095,13 +1185,69 @@ public static class DialogueEngine
             }
         }
 
-        // 6. Base topic lines, enriched with cultural sayings, trait overlays, weather, activity, body, rank, and faction overlays.
+        // 6. Base topic lines, enriched on openers with cultural sayings, trait overlays, weather, activity, body, rank, and faction overlays.
         if (subToLeader)
         {
             if (topic == DialogueTopic.PatchingUp)
             {
-                Collect($"leader.from_sub.patch.{voiceKey}");
-                Collect("leader.from_sub.patch.any");
+                // Subordinate is the wounded patient (!isReply; medic replies returned at Step 2): ask respectfully without barking.
+                Collect($"patch.open.{voiceKey}");
+                if (dest.Count == 0) Collect("patch.open.any");
+                dest.RemoveAll(static l => l.Stance is TurnStance.Accusing or TurnStance.Grumbling);
+            }
+            else if (isReply)
+            {
+                if (topic == DialogueTopic.CrimeReaction)
+                {
+                    Collect($"leader.from_sub.reply.{voiceKey}");
+                    Collect("leader.from_sub.reply.any");
+                    Collect("leader.from_sub.clipped");
+                }
+                else if (previousStance == TurnStance.Somber)
+                {
+                    Collect($"stance.somber.{voiceKey}");
+                    if (dest.Count == 0) Collect("stance.somber.any");
+                    dest.RemoveAll(static l => l.Stance is TurnStance.Accusing or TurnStance.Grumbling);
+                    if (dest.Count == 0)
+                    {
+                        Collect($"leader.from_sub.reply.{voiceKey}");
+                        Collect("leader.from_sub.reply.any");
+                    }
+                }
+                else
+                {
+                    if (previousStance is not (TurnStance.Neutral or TurnStance.Accusing or TurnStance.Grumbling))
+                    {
+                        Collect($"stance.{StanceKey(previousStance)}.{voiceKey}");
+                        if (dest.Count == 0) Collect($"stance.{StanceKey(previousStance)}.any");
+                    }
+                    switch (topic)
+                    {
+                        case DialogueTopic.AfterBattle:
+                            Collect($"battle.{voiceKey}.reply");
+                            if (dest.Count == 0) Collect("battle.any.reply");
+                            break;
+                        case DialogueTopic.RoadArrival:
+                            Collect($"road.{voiceKey}.reply");
+                            if (dest.Count == 0) Collect("road.any.reply");
+                            break;
+                        default:
+                            if (ctx.InSettlementOrIndoors)
+                            {
+                                Collect($"tavern.{voiceKey}.reply");
+                                if (dest.Count == 0) Collect("tavern.any.reply");
+                            }
+                            else
+                            {
+                                Collect($"wilds.{voiceKey}.reply");
+                                if (dest.Count == 0) Collect("wilds.any.reply");
+                            }
+                            break;
+                    }
+                    dest.RemoveAll(static l => l.Stance is TurnStance.Accusing or TurnStance.Grumbling);
+                    Collect($"leader.from_sub.reply.{voiceKey}");
+                    Collect("leader.from_sub.reply.any");
+                }
             }
             else
             {
@@ -1109,11 +1255,6 @@ public static class DialogueEngine
                 {
                     if (ctx.Romance != RomanceStage.None) Collect($"romance.{RomanceKey(ctx.Romance)}");
                     if (ctx.Kin != KinDialogueSlot.None) Collect($"kin.{KinKey(ctx.Kin)}");
-                }
-                if (isReply)
-                {
-                    Collect($"leader.from_sub.reply.{voiceKey}");
-                    Collect("leader.from_sub.reply.any");
                 }
                 if (topic == DialogueTopic.CrimeReaction) Collect("leader.from_sub.clipped");
                 Collect($"leader.from_sub.{voiceKey}");
@@ -1123,7 +1264,9 @@ public static class DialogueEngine
             // Safe fallback if a total conversion withdrew all leader pools: only calm/reassuring base lines, never chiding/accusing.
             if (dest.Count == 0)
             {
-                Collect(ctx.InSettlementOrIndoors ? $"tavern.{voiceKey}.open" : $"wilds.{voiceKey}.open");
+                Collect(ctx.InSettlementOrIndoors
+                    ? (isReply ? $"tavern.{voiceKey}.reply" : $"tavern.{voiceKey}.open")
+                    : (isReply ? $"wilds.{voiceKey}.reply" : $"wilds.{voiceKey}.open"));
                 dest.RemoveAll(static l => l.Stance is TurnStance.Accusing or TurnStance.Grumbling);
             }
         }
@@ -1142,8 +1285,16 @@ public static class DialogueEngine
                 if (dest.Count == 0) Collect(isReply ? "road.any.reply" : "road.any.open");
                 break;
             case DialogueTopic.CrimeReaction:
-                Collect($"crime.open.{voiceKey}");
-                if (dest.Count == 0) Collect("crime.open.any");
+                if (isReply)
+                {
+                    Collect($"crime.bystander.{voiceKey}");
+                    if (dest.Count == 0) Collect("crime.bystander.any");
+                }
+                else
+                {
+                    Collect($"crime.open.{voiceKey}");
+                    if (dest.Count == 0) Collect("crime.open.any");
+                }
                 break;
             default:
                 if (ctx.InSettlementOrIndoors)
@@ -1161,13 +1312,33 @@ public static class DialogueEngine
 
         string sourceTag = $"topic:{topic}";
         int baseEnd = dest.Count;
+        // Overlay layers (culture sayings, trait monologues, weather/biome/activity/relationship/scar/stress remarks) are
+        // conversation openers only: never inject unprompted monologue overlays onto reply turns, or speakers talk past each other.
+        if (isReply)
+        {
+            marks = new LayerMarks(true, baseEnd, baseEnd, baseEnd, baseEnd);
+            return (sourceTag, false, false);
+        }
 
+        bool requireExplicitTopicOnOverlay = topic is DialogueTopic.CrimeReaction or DialogueTopic.PatchingUp;
         int beforeCulture = dest.Count;
         Collect($"culture.{cultureKey}");
+        if (requireExplicitTopicOnOverlay && dest.Count > beforeCulture)
+        {
+            for (int ci = dest.Count - 1; ci >= beforeCulture; ci--)
+                if (dest[ci].When is null || dest[ci].When!.TopicMask == 0)
+                    dest.RemoveAt(ci);
+        }
         if (dest.Count > beforeCulture) sourceTag += $"+culture:{speaker.Culture}";
 
         int beforeTraits = dest.Count;
         AppendTraitOverlays(speaker, Collect, skipBossyForLeader: subToLeader);
+        if (requireExplicitTopicOnOverlay && dest.Count > beforeTraits)
+        {
+            for (int ti = dest.Count - 1; ti >= beforeTraits; ti--)
+                if (dest[ti].When is null || dest[ti].When!.TopicMask == 0)
+                    dest.RemoveAt(ti);
+        }
         if (dest.Count > beforeTraits) sourceTag += "+traits";
         int traitEnd = dest.Count;
 
@@ -1277,9 +1448,10 @@ public static class DialogueEngine
             if (roomFormal && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
                 Collect("room.formal");
 
-            if (ctx.FactionRelation >= 50 && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
+            int territoryRel = ctx.SameFaction ? ctx.LocalTownFactionRelation : ctx.FactionRelation;
+            if (territoryRel >= 50 && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
                 Collect("faction.allied");
-            else if (ctx.FactionRelation <= -25 && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
+            else if (territoryRel <= -25 && topic is DialogueTopic.TavernChatter or DialogueTopic.RoadArrival)
                 Collect("faction.hostile");
 
             // Formative scar overlays (active vs weathered) and stress-coping style overlays.
@@ -1473,10 +1645,8 @@ public static class DialogueEngine
         VoiceDef voice,
         PersonalityProfile speaker,
         RegardBand warmth,
-        RegardBand trust,
         RegardBand respect,
         bool roomGuarded,
-        bool allowPetNames,
         BeatIntent intent,
         string listenerName,
         ExchangeBudget budget,
@@ -1484,19 +1654,18 @@ public static class DialogueEngine
         bool subToLeader,
         bool privateIntimateWithLeader,
         in DialogueContext ctx,
-        string? earnedMoniker = null,
         ulong addressRoll = 0)
     {
         if (subToLeader && !privateIntimateWithLeader)
         {
-            // Never insult or talk down to a sovereign Leader; use respectful title or personal name sparingly.
-            if (((addressRoll >> 12) % 100UL) < 22UL)
+            // Never insult or talk down to a sovereign Leader; use respectful title or personal name sparingly on openers.
+            if (((addressRoll >> 12) % 100UL) < 14UL)
             {
                 string title = LeaderTitleFor(speaker.Culture, speaker.Register, ctx.ListenerIsFemale);
                 if (title.Length > 0 && budget.TryTakeAddressTerm(title, isPetName: false))
                     return title;
             }
-            if (!string.IsNullOrEmpty(listenerName) && ((addressRoll >> 20) % 100UL) < 18UL
+            if (!string.IsNullOrEmpty(listenerName) && ((addressRoll >> 20) % 100UL) < 10UL
                 && budget.TryTakeAddressTerm(listenerName, isPetName: false))
                 return listenerName;
             budget.NoteTurnWithoutAddressTerm();
@@ -1508,7 +1677,8 @@ public static class DialogueEngine
             if (!deferToSuperior && !subToLeader && respect == RegardBand.Low && !roomGuarded && voice.SharpTerm.Length > 0
                 && budget.TryTakeAddressTerm(voice.SharpTerm, isPetName: true))
                 return voice.SharpTerm;
-            if (!string.IsNullOrEmpty(listenerName) && budget.TryTakeAddressTerm(listenerName, isPetName: false))
+            if (!string.IsNullOrEmpty(listenerName) && ((addressRoll >> 28) % 100UL) < 30UL
+                && budget.TryTakeAddressTerm(listenerName, isPetName: false))
                 return listenerName;
             budget.NoteTurnWithoutAddressTerm();
             return "";
@@ -1516,7 +1686,7 @@ public static class DialogueEngine
 
         if (deferToSuperior)
         {
-            if (!string.IsNullOrEmpty(listenerName) && ((addressRoll >> 16) % 100UL) < 25UL
+            if (!string.IsNullOrEmpty(listenerName) && ((addressRoll >> 16) % 100UL) < 12UL
                 && budget.TryTakeAddressTerm(listenerName, isPetName: false))
                 return listenerName;
             budget.NoteTurnWithoutAddressTerm();
@@ -1529,38 +1699,8 @@ public static class DialogueEngine
             return "";
         }
 
-        // Romantic partner / spouse endearments for warm voices (bounded to once per exchange, never robotic or stiff).
-        if (allowPetNames && warmth == RegardBand.High && !ctx.IsRobot
-            && (ctx.Romance is RomanceStage.Partners or RomanceStage.Spouses || ctx.Kin == KinDialogueSlot.Spouse)
-            && ((addressRoll >> 4) % 100UL) < 18UL)
-        {
-            string endear = voice.PartnerTerm;
-            if (endear.Length > 0 && budget.TryTakeAddressTerm(endear, isPetName: true))
-                return endear;
-        }
-
-        // Close kin / found-family address terms (~16% of turns when warm/neutral).
-        if (allowPetNames && ctx.Kin != KinDialogueSlot.None && ctx.Kin != KinDialogueSlot.Spouse
-            && ((addressRoll >> 6) % 100UL) < 16UL)
-        {
-            string kinTerm = KinAddressFor(ctx.Kin, voice, in ctx);
-            if (kinTerm.Length > 0 && budget.TryTakeAddressTerm(kinTerm, isPetName: true))
-                return kinTerm;
-        }
-
-        // Earned dyadic moniker appears rarely (~12% of eligible turns) and at most once per exchange.
-        if (allowPetNames && !string.IsNullOrEmpty(earnedMoniker) && (addressRoll % 100UL) < 12UL
-            && budget.TryTakeAddressTerm(earnedMoniker, isPetName: true))
-            return earnedMoniker;
-
-        if (allowPetNames && warmth == RegardBand.High && trust == RegardBand.High && ((addressRoll >> 8) % 100UL) < 15UL)
-        {
-            string pet = respect == RegardBand.High && voice.PetNameRespected.Length > 0 ? voice.PetNameRespected : voice.PetName;
-            if (pet.Length > 0 && budget.TryTakeAddressTerm(pet, isPetName: true)) return pet;
-        }
-
-        // Casual name address is occasional (~20% of turns, capped at once per exchange) so back-and-forth talk sounds natural.
-        if (!string.IsNullOrEmpty(listenerName) && voice.UsesNames && ((addressRoll >> 24) % 100UL) < 20UL
+        // Occasional opener name address (~10% of turns, capped at once per exchange); nicknames and pet names are retired.
+        if (!string.IsNullOrEmpty(listenerName) && voice.UsesNames && ((addressRoll >> 24) % 100UL) < 10UL
             && budget.TryTakeAddressTerm(listenerName, isPetName: false))
             return listenerName;
 
@@ -1578,19 +1718,6 @@ public static class DialogueEngine
         if (register == VocabularyRegister.Mercenary) return "captain";
         return "boss";
     }
-
-    static string KinAddressFor(KinDialogueSlot slot, VoiceDef voice, in DialogueContext ctx) => slot switch
-    {
-        KinDialogueSlot.Clutchmate => "clutchmate",
-        KinDialogueSlot.Sibling or KinDialogueSlot.SwornSibling
-            when voice.UsesSiblingTerms && !ctx.IsRobot && !ctx.ListenerIsRobot && ctx.ListenerSex != KinSex.Neutral
-            => ctx.ListenerIsFemale ? "sis" : "bro",
-        KinDialogueSlot.Apprentice
-            when voice.UsesApprenticeTerms && !ctx.IsRobot && !ctx.ListenerIsRobot
-            => "kid",
-        KinDialogueSlot.Mentor when voice.UsesMentorTerms => "mentor",
-        _ => "",
-    };
 
     public static string KinKey(KinDialogueSlot k) => k switch
     {

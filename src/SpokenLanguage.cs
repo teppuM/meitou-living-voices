@@ -95,11 +95,11 @@ public static class SpokenLanguage
     /// <c>{dead:his|her}</c> by that of the person spoken of, <c>{town:in}</c> and
     /// the other town forms, <c>{enemy}</c> and <c>{hunter}</c> (both factions) with their article or case (joined to a "de", "a" or "à" before it), the crime words, and the names or this language's words for them.
     /// </summary>
-    internal static string Fill(string text, string speaker, string subject, string listener, string hunter, string huntKind, string rival, in DialogueContext ctx)
+    internal static string Fill(string text, string speaker, string subject, string listener, string hunter, string huntKind, string rival, in DialogueContext ctx, bool dropVocative = false)
     {
         string s = BySex(text, ctx);
         if (!s.Contains('{')) return s;
-        if (listener.Length == 0) s = DropListenerAddress(s);
+        if (dropVocative || listener.Length == 0) s = DropListenerAddress(s);
         var sb = new StringBuilder(s.Length + 24);
         int pos = 0;
         while (pos < s.Length)
@@ -224,13 +224,64 @@ public static class SpokenLanguage
         return sb.Append(text, pos, text.Length - pos).ToString();
     }
 
-    /// <summary>With nobody to name, a line loses the name it addresses, in either kind of comma.</summary>
-    static string DropListenerAddress(string s)
+    internal static bool StartsWithVocativeListener(string s)
+    {
+        int i = 0;
+        while (i < s.Length && s[i] is '¡' or '¿' or '«' or '"' or ' ') i++;
+        if (!s.AsSpan(i).StartsWith("{listener}", StringComparison.Ordinal)) return false;
+        int after = i + "{listener}".Length;
+        return after < s.Length && (s.AsSpan(after).StartsWith(", ", StringComparison.Ordinal) || s[after] == '，');
+    }
+
+    /// <summary>With nobody to name (or when vocative addressing is suppressed), a line loses the vocative name in either kind of comma.</summary>
+    internal static string DropListenerAddress(string s)
     {
         const string token = "{listener}";
+        if (!s.Contains(token, StringComparison.Ordinal)) return s;
         s = s.Replace(", " + token, "", StringComparison.Ordinal).Replace("，" + token, "", StringComparison.Ordinal);
-        if (s.StartsWith(token + ", ", StringComparison.Ordinal)) s = s[(token.Length + 2)..];
-        else if (s.StartsWith(token + "，", StringComparison.Ordinal)) s = s[(token.Length + 1)..];
+
+        // Strip leading "{listener}, " or "{listener}，", looking past Spanish inverted marks or opening quotes/guillemets.
+        int lead = 0;
+        while (lead < s.Length && s[lead] is '¡' or '¿' or '«' or '"') lead++;
+        if (s.AsSpan(lead).StartsWith(token + ", ", StringComparison.Ordinal))
+        {
+            int restAt = lead + token.Length + 2;
+            s = restAt < s.Length ? s[..lead] + char.ToUpperInvariant(s[restAt]) + s[(restAt + 1)..] : s[..lead];
+        }
+        else if (s.AsSpan(lead).StartsWith(token + "，", StringComparison.Ordinal))
+        {
+            s = s[..lead] + s[(lead + token.Length + 1)..];
+        }
+
+        // Strip sentence-initial "{listener}, " or "{listener}，" after sentence punctuation (including Spanish ¡ / ¿ and quotes, skipping "... ").
+        foreach (string boundary in (ReadOnlySpan<string>)[". ", "! ", "? ", "。", "！", "？"])
+        {
+            int searchFrom = 0;
+            while (searchFrom < s.Length)
+            {
+                int at = s.IndexOf(boundary, searchFrom, StringComparison.Ordinal);
+                if (at < 0) break;
+                bool afterEllipsis = boundary == ". " && at >= 1 && s[at - 1] == '.';
+                int open = at + boundary.Length;
+                int wrap = open;
+                while (wrap < s.Length && s[wrap] is '¡' or '¿' or '«' or '"') wrap++;
+                int sepLen = s.AsSpan(wrap).StartsWith(token + ", ", StringComparison.Ordinal) ? 2
+                    : s.AsSpan(wrap).StartsWith(token + "，", StringComparison.Ordinal) ? 1
+                    : 0;
+                if (sepLen > 0)
+                {
+                    int restAt = wrap + token.Length + sepLen;
+                    s = restAt < s.Length
+                        ? s[..wrap] + (afterEllipsis ? s[restAt] : char.ToUpperInvariant(s[restAt])) + s[(restAt + 1)..]
+                        : s[..wrap];
+                    searchFrom = wrap;
+                }
+                else
+                {
+                    searchFrom = open;
+                }
+            }
+        }
         return s;
     }
 

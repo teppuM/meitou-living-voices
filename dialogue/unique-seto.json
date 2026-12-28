@@ -3,98 +3,18 @@
   "version": "0.9.0",
   "properStarts": [
     "Admag",
-    "Admag's",
-    "Another",
-    "Applying",
-    "Assign",
-    "Back",
-    "Balance",
-    "Bandages",
     "Battle",
     "Bayan",
-    "Being",
-    "Bind",
-    "Blind",
-    "Bloodline",
-    "Breaking",
-    "Breathe",
-    "Bruises",
-    "Call",
-    "Careful",
-    "Clear",
-    "Come",
-    "Dark",
-    "Decisive",
-    "Disgraceful",
     "Esata",
-    "Fall",
-    "Garrisons",
-    "Getting",
-    "Grateful",
-    "Growing",
-    "Guards",
-    "Halt",
-    "Heir",
-    "Holding",
-    "Holy",
-    "Honour",
+    "Hundred",
     "I",
-    "Invincibles",
-    "Keeping",
     "Kral",
-    "Kral's",
-    "Lead",
-    "Let",
-    "Let's",
-    "May",
     "Mother",
-    "Night",
-    "Notice",
-    "Now",
-    "Oil",
-    "Okran",
     "Okranite",
     "Okranites",
-    "Open",
-    "Out",
-    "Pain",
-    "Patch",
-    "People",
-    "Perimeter",
-    "Petty",
-    "Phoenix",
-    "Plating",
-    "Point",
-    "Proud",
-    "Pull",
-    "Quick",
-    "Ready",
-    "Rest",
-    "Restraint",
-    "Right",
-    "Scanning",
     "Seto",
     "Shek",
-    "Slaver",
-    "So",
-    "Stand",
-    "Standing",
-    "Stares",
-    "Step",
-    "Stone",
-    "Strength",
-    "Stronger",
-    "Taste",
-    "Tend",
-    "Test",
-    "Thank",
-    "Understood",
-    "Until",
-    "Walk",
-    "Wasting",
-    "Watching",
-    "Weapons",
-    "Witness"
+    "Stenn"
   ],
   "characterSets": [
     {
@@ -112,21 +32,24 @@
     "character.seto.tavern.open": [
       {
         "id": "uniq_seto_tav_o_01",
-        "text": "Growing up inside Admag's hall taught me pride, not how wide this world runs.",
+        "text": "Admag's hall felt huge when I was little...",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_o_02",
-        "text": "Mother entrusted me to the Battle Born to earn strength, never borrow hers.",
+        "text": "Mother didn't send me out here to sit idle. When do we fight?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_seto_tav_o_03",
-        "text": "Bayan told me a future ruler must listen inside foreign halls before judging.",
+        "text": "Outlanders talk more over one mug than Bayan does all month...",
         "stance": "Neutral",
         "when": {
           "indoors": true
@@ -136,7 +59,7 @@
       },
       {
         "id": "uniq_seto_tav_o_04",
-        "text": "People in {town} live by trade and craft instead of endless war. Strange.",
+        "text": "Everyone in {town} argues over petty cats. Irksome.",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -146,14 +69,14 @@
       },
       {
         "id": "uniq_seto_tav_o_05",
-        "text": "Holy Nation posters price my head at twenty thousand cats. Let 'em try collecting.",
+        "text": "Okranites call us horned devils on their posters.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Honor"
       },
       {
         "id": "uniq_seto_tav_o_06",
-        "text": "Open wilds test every lesson the Five Invincibles drilled into me.",
+        "text": "Sparring Hundred Guardians was clean, real fights get ugly.",
         "stance": "Neutral",
         "when": {
           "inSettlement": false
@@ -163,21 +86,21 @@
       },
       {
         "id": "uniq_seto_tav_o_07",
-        "text": "Being Esata's daughter means challengers will come. I must outgrow every one.",
+        "text": "Challengers will test me one day...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_o_08",
-        "text": "This heavy plank felt clumsy leaving Admag. Feels truer every march.",
+        "text": "My shoulders don't even ache under this heavy weapon anymore.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_o_09",
-        "text": "Blind charges nearly killed Kral's people. Bayan's patience makes sense out here.",
+        "text": "Blind charges get fools buried.",
         "stance": "Neutral",
         "when": {
           "inSettlement": false
@@ -187,7 +110,7 @@
       },
       {
         "id": "uniq_seto_tav_o_10",
-        "text": "Watch the tavern door, {listener}. Bounty hunters know Esata's bloodline.",
+        "text": "Keep one eye on the door, {listener}, bounty hunters know my face...",
         "stance": "Wary",
         "when": {
           "indoors": true
@@ -197,7 +120,7 @@
       },
       {
         "id": "uniq_seto_tav_o_11",
-        "text": "You earned Battle Born rank through real deeds, {listener}. I watch and learn.",
+        "text": "Strength like yours earns respect in any fight.",
         "stance": "Reassuring",
         "when": {
           "respect": "High"
@@ -207,7 +130,7 @@
       },
       {
         "id": "uniq_seto_tav_o_12",
-        "text": "Night wind past Admag's cliffs never smelled like this country.",
+        "text": "Night air out here smells nothing like Stenn...",
         "stance": "Neutral",
         "when": {
           "night": true,
@@ -218,7 +141,7 @@
       },
       {
         "id": "uniq_seto_tav_o_13",
-        "text": "Garrisons in {town} run differently than Hundred Guardians. Worth studying.",
+        "text": "Look at {town}'s guards slouching at their posts. Disdain.",
         "stance": "Neutral",
         "when": {
           "inTown": true
@@ -228,7 +151,7 @@
       },
       {
         "id": "uniq_seto_tav_o_14",
-        "text": "Bloodline opens no road among the Shek. Only proven iron holds legitimacy.",
+        "text": "Bloodline buys nothing among Shek, only proven strength.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -237,83 +160,100 @@
     "character.seto.tavern.reply": [
       {
         "id": "uniq_seto_tav_r_01",
-        "text": "I hear the lesson, {listener}. Mother sent me out here to learn.",
+        "text": "I'm listening.",
         "stance": "Reassuring",
-        "specificity": 0,
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        },
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_r_02",
-        "text": "Bayan often gave Mother similar counsel back in Admag.",
-        "stance": "Neutral",
-        "specificity": 0,
+        "text": "Test me and you'll eat those words.",
+        "stance": "Accusing",
+        "when": {
+          "prevStance": "Accusing"
+        },
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_r_03",
-        "text": "Test me in the vanguard next clash, {listener}. I won't shame Esata.",
+        "text": "Put me up front next scrap, don't shelter me.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_r_04",
-        "text": "Quiet observation inside taverns teaches plenty about outsider factions.",
+        "text": "Easy to spot who in a room actually knows how to fight...",
         "stance": "Neutral",
         "when": {
-          "indoors": true
+          "indoors": true,
+          "prevStance": "Wary,Neutral"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_r_05",
-        "text": "Keep watch sharp. Okranite inquisitors still covet my bounty.",
-        "stance": "Wary",
-        "specificity": 0,
+        "text": "Noise. Whining changes nothing.",
+        "stance": "Grumbling",
+        "when": {
+          "prevStance": "Grumbling"
+        },
+        "specificity": 1,
         "domain": "Gain"
       },
       {
         "id": "uniq_seto_tav_r_06",
-        "text": "Restraint doesn't mean weakness. Watching you proves that, {listener}.",
+        "text": "Waiting for an opening isn't cowardice, Bayan was right...",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_r_07",
-        "text": "Out beyond Shek borders, survival takes wits alongside heavy iron.",
-        "stance": "Neutral",
+        "text": "Saw it too, stay sharp.",
+        "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevStance": "Wary"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_seto_tav_r_08",
-        "text": "If challengers ever question my rule, marches like this answer them.",
+        "text": "Big talk. Can you back it up next fight?",
         "stance": "Bragging",
-        "specificity": 0,
+        "when": {
+          "prevStance": "Bragging"
+        },
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_r_09",
-        "text": "Point out what I missed, {listener}. Pride must never block learning.",
-        "stance": "Neutral",
-        "specificity": 0,
+        "text": "Don't hang your head, we're still standing.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Somber"
+        },
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_r_10",
-        "text": "My blade stands ready beside the Battle Born.",
+        "text": "My sword is yours, kin.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_tav_r_11",
-        "text": "Scanning the ridge just as the Invincibles taught.",
+        "text": "Nothing moving in the scrub yet...",
         "stance": "Wary",
         "when": {
           "inSettlement": false
@@ -323,7 +263,7 @@
       },
       {
         "id": "uniq_seto_tav_r_12",
-        "text": "Understood, {listener}. Ready to move.",
+        "text": "Did I miss something?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -332,63 +272,63 @@
     "character.seto.road.open": [
       {
         "id": "uniq_seto_rd_o_01",
-        "text": "So this is {town}. Wider world than I ever saw from Admag's hill.",
+        "text": "Am I supposed to be impressed by {town}?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_rd_o_02",
-        "text": "Keep eyes open entering {town}, {listener}. My twenty-thousand bounty travels.",
+        "text": "Eyes open walking into {town}, {listener}.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_seto_rd_o_03",
-        "text": "Notice how {town} handles gates and supply lines. Bayan asked me to observe.",
+        "text": "Look at {town}'s walls, flimsy stone or decent work?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_rd_o_04",
-        "text": "We march into {town} as Battle Born kin. Stand proud.",
+        "text": "Walk tall through {town}'s gate.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_rd_o_05",
-        "text": "Hard march complete. My shoulders carry heavy steel easier every league.",
+        "text": "Good march, barely even winded.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_rd_o_06",
-        "text": "Mother never left our desert borderlands. Seeing new ground changes perspective.",
+        "text": "Walking foreign dirt teaches more than sitting in Admag.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_seto_rd_o_07",
-        "text": "Check perimeter sightlines first. Heirs get zero excuses for sloppy watch.",
+        "text": "Check the high rocks before unstrapping packs.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_rd_o_08",
-        "text": "Let me take first sentry shift, {listener}. I want no special treatment.",
+        "text": "Let me take first lookout.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_rd_o_09",
-        "text": "Dark halt. Listen carefully before unstrapping weapons.",
+        "text": "Dark out there, keep weapons loose...",
         "stance": "Wary",
         "when": {
           "night": true
@@ -398,21 +338,21 @@
       },
       {
         "id": "uniq_seto_rd_o_10",
-        "text": "Real strength comes from outlasting rough trails, not sitting near thrones.",
+        "text": "Thin rations and sore legs, nobody back home sees this part...",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_rd_o_11",
-        "text": "Check rations and medkits. Good commanders count supplies before resting.",
+        "text": "Do we have enough dried meat left in the packs?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Truth"
       },
       {
         "id": "uniq_seto_rd_o_12",
-        "text": "Another road learned beyond Kral's mountains.",
+        "text": "Long way from Kral's mountains now...",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
@@ -421,14 +361,14 @@
     "character.seto.road.reply": [
       {
         "id": "uniq_seto_rd_r_01",
-        "text": "Right beside you, {listener}. Watching the flank.",
+        "text": "Right behind you.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_rd_r_02",
-        "text": "Perimeter clear on my side, {listener}.",
+        "text": "Trail looks clear on my side.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -438,29 +378,35 @@
       },
       {
         "id": "uniq_seto_rd_r_03",
-        "text": "Assign me any camp task. Esata's daughter pulls full weight.",
-        "stance": "Reassuring",
-        "specificity": 0,
+        "text": "Stop moaning about the dust.",
+        "stance": "Grumbling",
+        "when": {
+          "prevStance": "Grumbling,Accusing"
+        },
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_rd_r_04",
-        "text": "Every league out here sharpens my judgment, {listener}.",
-        "stance": "Neutral",
-        "specificity": 0,
+        "text": "Good pace.",
+        "stance": "Reassuring",
+        "when": {
+          "prevStance": "Reassuring,Bragging"
+        },
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_rd_r_05",
-        "text": "Holding guard until the column moves.",
-        "stance": "Neutral",
+        "text": "Toss me my share of the packs, I carry my own.",
+        "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_rd_r_06",
-        "text": "Lead on, Battle Born.",
-        "stance": "Reassuring",
+        "text": "I'll stay up on the rocks while you rest.",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       }
@@ -468,84 +414,84 @@
     "character.seto.afterbattle.open": [
       {
         "id": "uniq_seto_ab_o_01",
-        "text": "{enemy} fell! Mother's blood runs true in my veins!",
+        "text": "{enemy} went down quick. Pathetic.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_02",
-        "text": "Real combat teaches faster than sparring Hundred Guardians in Admag.",
+        "text": "Real blood teaches faster than yard drills ever did.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_03",
-        "text": "{enemy} learned what happens when you cross Battle Born steel!",
+        "text": "{enemy} shouldn't have crossed us.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_04",
-        "text": "I held my stance without rushing blind. Esata and Bayan would both approve.",
+        "text": "Kept my footing and didn't chase blind...",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_05",
-        "text": "Check our wounded quickly, {listener}. True leaders count survivors, not just kills.",
+        "text": "Who's bleeding? Check everyone first.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_06",
-        "text": "{enemy} hoped for an untested heir and met heavy iron instead!",
+        "text": "Did {enemy} think I was some soft palace kid?",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_07",
-        "text": "Watching your footwork mid-fight taught me plenty, {listener}.",
+        "text": "Saw how you read their rush, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_08",
-        "text": "Hold formation! Stragglers from {enemy} could still circle back.",
+        "text": "More of {enemy} might still be lurking nearby...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_09",
-        "text": "Every battle out here forges the strength Shek leadership demands.",
+        "text": "Good fight. Mother would've approved.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_10",
-        "text": "My grip stayed steady start to finish against {enemy}.",
+        "text": "My grip didn't slip once against {enemy}.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_11",
-        "text": "Clean the steel and bind cuts before moving out.",
+        "text": "Wipe your weapons and check the wounded.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_o_12",
-        "text": "Kral's glory shines brightest when warriors return standing.",
+        "text": "Winning without wasting lives, that's what Mother meant...",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
@@ -554,24 +500,28 @@
     "character.seto.afterbattle.reply": [
       {
         "id": "uniq_seto_ab_r_01",
-        "text": "Proud to fight beside you, {listener}. Mother chose my teacher well.",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
-      },
-      {
-        "id": "uniq_seto_ab_r_02",
-        "text": "Bruises and cuts prove I earned my place in this line.",
+        "text": "Good fighting beside you.",
         "stance": "Reassuring",
         "when": {
-          "wounded": true
+          "prevStance": "Reassuring,Neutral"
         },
         "specificity": 1,
         "domain": "Survival"
       },
       {
+        "id": "uniq_seto_ab_r_02",
+        "text": "Split lip's nothing, just proof I stood up front.",
+        "stance": "Reassuring",
+        "when": {
+          "wounded": true,
+          "prevStance": "Grumbling,Somber"
+        },
+        "specificity": 2,
+        "domain": "Survival"
+      },
+      {
         "id": "uniq_seto_ab_r_03",
-        "text": "Watching the ridgeline while you search {enemy}, {listener}.",
+        "text": "Keeping my eyes up while you strip {enemy}.",
         "stance": "Wary",
         "when": {
           "prevStance": "Wary"
@@ -581,35 +531,41 @@
       },
       {
         "id": "uniq_seto_ab_r_04",
-        "text": "Decisive leadership broke {enemy} clean, {listener}.",
+        "text": "Clean call against {enemy}.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_r_05",
-        "text": "Stronger after every real clash.",
+        "text": "Stronger after every real scrap.",
         "stance": "Bragging",
-        "specificity": 0,
+        "when": {
+          "prevStance": "Bragging"
+        },
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_r_06",
-        "text": "Patch everyone up before we march further.",
+        "text": "Bite that snarl back, we won.",
         "stance": "Neutral",
-        "specificity": 0,
+        "when": {
+          "prevStance": "Accusing,Grumbling"
+        },
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_r_07",
-        "text": "{enemy} won't forget facing Esata's bloodline.",
+        "text": "{enemy} won't try that twice.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_ab_r_08",
-        "text": "Ready whenever ranks reform, {listener}.",
+        "text": "Patch up quick before something else smells blood.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -618,70 +574,70 @@
     "character.seto.patching.open": [
       {
         "id": "uniq_seto_pat_o_01",
-        "text": "Bind it tight, {listener}. Esata's daughter doesn't flinch at blood.",
+        "text": "Tie it tight, {listener}, I don't flinch.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_pat_o_02",
-        "text": "If Mother heard I fell completely, half Admag would march for vengeance.",
-        "stance": "Wary",
+        "text": "Do not coddle me like an Admag guard, just wrap it.",
+        "stance": "Grumbling",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_pat_o_03",
-        "text": "Thank you, {listener}. Reckless footing cost me that opening.",
+        "text": "Dropped my elbow too low... won't do that again.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_pat_o_04",
-        "text": "Every scar earned honestly beats soft safety inside headquarters.",
+        "text": "Honest scar, beats sitting spotless indoors.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_pat_o_05",
-        "text": "Quick, clean dressing, {listener}. Good field craft.",
+        "text": "Quick hands.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_pat_o_06",
-        "text": "Pull the wrap snug. I intend to finish the march upright.",
+        "text": "Pull the bandage tighter, I'm walking on my own legs.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_pat_o_07",
-        "text": "Pain teaches where my guard sagged. Lesson learned.",
+        "text": "Kch... stings.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_pat_o_08",
-        "text": "Tend anyone bleeding worse once this knot holds, {listener}.",
+        "text": "Check whoever's hurt worse next.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_pat_o_09",
-        "text": "Stone Golem blood recovers stubbornly. Watch.",
+        "text": "Just a scratch, are we done?",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_pat_o_10",
-        "text": "Grateful, {listener}. Back into formation.",
+        "text": "Good enough. Pass my weapon.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -690,7 +646,7 @@
     "character.seto.patching.reply": [
       {
         "id": "uniq_seto_pat_r_01",
-        "text": "Hold still, {listener}. An heir must know how to keep her warriors alive.",
+        "text": "Hold still while I tie this off.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -700,7 +656,7 @@
       },
       {
         "id": "uniq_seto_pat_r_02",
-        "text": "Applying the repair kit carefully, {listener}. Hold your frame steady.",
+        "text": "Pinching that cracked plate together...",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -710,7 +666,7 @@
       },
       {
         "id": "uniq_seto_pat_r_03",
-        "text": "Stay upright with us, {listener}! Mother expects the Battle Born whole!",
+        "text": "Don't pass out on me! Stopping the bleeding!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -720,7 +676,7 @@
       },
       {
         "id": "uniq_seto_pat_r_04",
-        "text": "Plating clamped tight, {listener}. Joints look functional.",
+        "text": "Pulling that bent joint straight, try moving it.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -730,7 +686,7 @@
       },
       {
         "id": "uniq_seto_pat_r_05",
-        "text": "Breathe steady, {listener}. Wrapping that gash clean now.",
+        "text": "Breathe slow, bandage is snug.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -740,7 +696,7 @@
       },
       {
         "id": "uniq_seto_pat_r_06",
-        "text": "Oil seal closed firm, {listener}. Solid ancient metal.",
+        "text": "Repair kit sealed it clean.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -750,7 +706,7 @@
       },
       {
         "id": "uniq_seto_pat_r_07",
-        "text": "Wasting warriors' lives ruined past Shek kings. Live and fight on, {listener}.",
+        "text": "Throwing wounded fighters away nearly ruined our kingdom.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -760,65 +716,74 @@
       },
       {
         "id": "uniq_seto_pat_r_08",
-        "text": "Good endurance, {listener}. Knot is locked.",
+        "text": "Bandage is set, didn't even flinch.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_seto_pat_r_09",
-        "text": "Rest a heartbeat before lifting heavy iron again.",
+        "text": "Catch your breath before lifting anything heavy.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_seto_pat_r_10",
-        "text": "Standing strong again, {listener}.",
+        "text": "Can you stand on that leg?",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Survival",
+        "when": {
+          "listenerRobot": false
+        }
       }
     ],
     "character.seto.grief.open": [
       {
         "id": "uniq_seto_grf_o_01",
-        "text": "{dead} fought beside us as true kin. Losing them weighs heavy.",
+        "text": "{dead} fought as true kin...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_grf_o_02",
-        "text": "Now I feel what Mother carries whenever Hundred Guardians never return. Farewell, {dead}.",
+        "text": "Now I see what Mother feels when Guardians don't come home... rest well, {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_grf_o_03",
-        "text": "A ruler must remember every warrior spent, starting with {dead}.",
+        "text": "If I ever rule, I won't forget what {dead} gave here.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_grf_o_04",
-        "text": "{dead} earned full Shek honour in life and death alike.",
+        "text": "{dead} died standing. Any Shek would respect that.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_grf_o_05",
-        "text": "I swear {dead}'s sacrifice won't be wasted on foolish pride.",
+        "text": "We don't waste {dead}'s death on stupid pride.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_grf_o_06",
-        "text": "Walk with Kral in honour, {dead}.",
+        "text": "Walk with Kral, {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -827,42 +792,42 @@
     "character.seto.grief.reply": [
       {
         "id": "uniq_seto_grf_r_01",
-        "text": "{dead} stood worthy of every song in Admag, {listener}.",
+        "text": "{dead} earned a place in Admag's memory.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_grf_r_02",
-        "text": "Bayan said grief clarifies what truly needs guarding, {listener}. Remember {dead}.",
+        "text": "Hard loss, I won't forget {dead}...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_grf_r_03",
-        "text": "Keep close to my flank, {listener}. Nobody else falls after {dead}.",
+        "text": "Stay close. Nobody else drops after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_grf_r_04",
-        "text": "We carry {dead}'s honour forward through wiser strength, {listener}.",
+        "text": "We keep moving for {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_grf_r_05",
-        "text": "Let's see {dead} respected properly before marching.",
+        "text": "Let's bury {dead} deep enough that beasts can't dig.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_grf_r_06",
-        "text": "Kral's hall welcomes {dead}, {listener}.",
+        "text": "... Rest easy, {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -871,7 +836,7 @@
     "character.seto.crime.open": [
       {
         "id": "uniq_seto_crm_o_01",
-        "text": "Petty theft?! Kral's heir does not stoop to pilfering stalls!",
+        "text": "Stealing from stalls? Fight for what you want.",
         "stance": "Accusing",
         "when": {
           "crime": "Stealing"
@@ -881,7 +846,7 @@
       },
       {
         "id": "uniq_seto_crm_o_02",
-        "text": "Slaver chains! Mother despises flesh-traders, and so do I! Drop them!",
+        "text": "Drop those slaver shackles or lose your hands!",
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
@@ -891,7 +856,7 @@
       },
       {
         "id": "uniq_seto_crm_o_03",
-        "text": "Careful, {listener}! Starting war in {town} over {crime} wrecks diplomacy!",
+        "text": "Getting caught for {crime} in {town} turns the whole street hostile.",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -902,7 +867,7 @@
       },
       {
         "id": "uniq_seto_crm_o_04",
-        "text": "Halt! Answer to Shek steel over {crime}!",
+        "text": "Answer for {crime} right here, coward!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -912,7 +877,7 @@
       },
       {
         "id": "uniq_seto_crm_o_05",
-        "text": "Bayan warned me trouble over {crime} turns neutral towns hostile fast, {listener}.",
+        "text": "Getting pinched for {crime} shuts foreign town gates fast...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -922,7 +887,7 @@
       },
       {
         "id": "uniq_seto_crm_o_06",
-        "text": "Breaking captives free? Worthy risk! Ready blades for the response!",
+        "text": "Breaking cages open? Watch for guards.",
         "stance": "Reassuring",
         "when": {
           "crime": "FreeingPrisoners"
@@ -932,7 +897,7 @@
       },
       {
         "id": "uniq_seto_crm_o_07",
-        "text": "Guards noticed {crime}, {listener}! Decide fast whether we slip clear!",
+        "text": "Guards noticed, are we fighting over {crime} or moving?",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -942,7 +907,7 @@
       },
       {
         "id": "uniq_seto_crm_o_08",
-        "text": "Getting arrested over {crime} with my Holy Nation bounty would turn ugly, {listener}.",
+        "text": "Locked up for {crime}? Mother would skin me alive...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -954,7 +919,7 @@
     "character.seto.crime.reply": [
       {
         "id": "uniq_seto_crm_r_01",
-        "text": "Move smartly out of sight, {listener}. Bounties over {crime} complicate everything.",
+        "text": "Quiet about {crime}, duck down the side street...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -964,7 +929,7 @@
       },
       {
         "id": "uniq_seto_crm_r_02",
-        "text": "Disgraceful mess over {crime}, yet I stand with my squad regardless.",
+        "text": "Irksome. Guards whining over {crime} won't take me alive.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -974,7 +939,7 @@
       },
       {
         "id": "uniq_seto_crm_r_03",
-        "text": "Clear {town}'s main street before garrisons lock gates over {crime}!",
+        "text": "Clear {town}'s gate before they yell about {crime}...",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -984,7 +949,7 @@
       },
       {
         "id": "uniq_seto_crm_r_04",
-        "text": "Stay far from Battle Born company with trouble over {crime}!",
+        "text": "Out of my way, Esata's blood doesn't wear irons for {crime}!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -994,14 +959,14 @@
       },
       {
         "id": "uniq_seto_crm_r_05",
-        "text": "Weapons ready if guards force combat over {crime}.",
+        "text": "If guards press me over {crime}, I'm swinging.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_crm_r_06",
-        "text": "Quiet steps past the patrol, {listener}.",
+        "text": "Don't stare at the guards.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -1013,84 +978,84 @@
     "character.seto.combat.taunt": [
       {
         "id": "uniq_seto_taunt_01",
-        "text": "I am Seto, heir to Kral's Kingdom! Face me!",
+        "text": "I am Seto, scion of Esata!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_seto_taunt_02",
-        "text": "Witness the blood of Esata the Stone Golem!",
+        "text": "Heir of Kral's Kingdom! Come on!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_taunt_03",
-        "text": "{enemy} dared cross blades with Battle Born kin?!",
+        "text": "{enemy} dared swing at us?!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_taunt_04",
-        "text": "Come claim my twenty-thousand bounty in blood if you dare!",
+        "text": "I will be the devil you fear!",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Honor"
       },
       {
         "id": "uniq_seto_taunt_05",
-        "text": "Admag's heir yields zero ground to {enemy}!",
+        "text": "{enemy} won't push me back one step!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_taunt_06",
-        "text": "Taste heavy Shek iron!",
+        "text": "Take a real Shek hit!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_taunt_07",
-        "text": "{enemy} will break here and now!",
+        "text": "{enemy} picked the wrong day!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_taunt_08",
-        "text": "Every clash forges Kral's future ruler stronger!",
+        "text": "Think I'm still green?!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_seto_taunt_09",
-        "text": "Stand firm and take a true warrior's blow!",
+        "text": "Plant your feet, coward!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_seto_taunt_10",
-        "text": "Okranites and bandits alike crumble before Shek resolve!",
+        "text": "Pathetic!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_seto_taunt_11",
-        "text": "My mother's strength answers through this blade!",
+        "text": "You wanted a fight?!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_taunt_12",
-        "text": "Fall before Kral's heir!",
+        "text": "Down in the dirt!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Honor"
@@ -1099,21 +1064,21 @@
     "character.seto.combat.ally_down": [
       {
         "id": "uniq_seto_ad_01",
-        "text": "{subject} went down! Shield {subject} immediately!",
+        "text": "{subject}'s down! Get over here!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_ad_02",
-        "text": "Back away from {subject}! Fight Esata's daughter instead!",
+        "text": "Away from {subject}! Fight me!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_ad_03",
-        "text": "{subject} lost a limb! Medics bind {subject} while I hold the gap!",
+        "text": "{subject} lost a limb, bandages right now!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1124,7 +1089,7 @@
       },
       {
         "id": "uniq_seto_ad_04",
-        "text": "{subject}'s chassis dropped! Cover {subject} and bring repair kits!",
+        "text": "{subject} went down, grab a repair kit!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1134,14 +1099,14 @@
       },
       {
         "id": "uniq_seto_ad_05",
-        "text": "No comrade of the Battle Born dies unguarded! Rally on {subject}!",
+        "text": "Nobody touches {subject}!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_ad_06",
-        "text": "Bandages on {subject} right now! I have their front pinned!",
+        "text": "Bandage {subject}, I've got them covered!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1151,28 +1116,28 @@
       },
       {
         "id": "uniq_seto_ad_07",
-        "text": "Step near {subject} again and meet heavy iron!",
+        "text": "Step near {subject} and get split open!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_ad_08",
-        "text": "Hold fast, {subject}! Seto guards your flank!",
+        "text": "Hold on, {subject}!",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_ad_09",
-        "text": "Pull {subject} behind our line! Move!",
+        "text": "Pull {subject} clear!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_seto_ad_10",
-        "text": "Keep {subject} breathing at all costs!",
+        "text": "Keep {subject} breathing!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1184,42 +1149,45 @@
     "character.seto.intro.give": [
       {
         "id": "uniq_seto_int_g_01",
-        "text": "I am Seto, heir to Kral's Kingdom and daughter of Esata.",
+        "text": "Seto, daughter of Esata.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_seto_int_g_02",
-        "text": "Seto, descendant of the Stone Golem. Walking the wider world to earn my steel.",
+        "text": "I'm Seto, out proving myself past Admag's walls.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_seto_int_g_03",
-        "text": "Seto. Well met, traveler.",
+        "text": "Name's Seto, speak plain.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_int_g_04",
-        "text": "I am Seto of Admag, training beside the Battle Born.",
+        "text": "Seto, daughter of Esata the Stone Golem.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_int_g_05",
-        "text": "Call me Seto. Judge me by my blade, not my mother's throne.",
+        "text": "Judge my swings, not my mother's throne. I'm Seto.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_int_g_06",
-        "text": "Seto. Learning how lands beyond Shek borders endure.",
+        "text": "Seto. What's your business?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Autonomy"
@@ -1228,42 +1196,42 @@
     "character.seto.intro.reply": [
       {
         "id": "uniq_seto_int_r_01",
-        "text": "Seto. Well met on open roads, {listener}.",
+        "text": "Well met, {listener}, I'm Seto.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_int_r_02",
-        "text": "Honour to you, {listener}. Seto remembers straight-spoken travelers.",
+        "text": "Straight words. I'm Seto.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_seto_int_r_03",
-        "text": "May your steel and judgment both stay sharp, {listener}.",
+        "text": "Keep your wits sharp out here.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_int_r_04",
-        "text": "Good meeting someone from beyond Admag's hills, {listener}.",
+        "text": "Let's see how you handle rough ground.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_int_r_05",
-        "text": "Walk strong out there, {listener}.",
+        "text": "Walk strong.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_int_r_06",
-        "text": "Until our paths cross again, {listener}.",
+        "text": "Until paths cross again.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1272,42 +1240,45 @@
     "character.seto.any": [
       {
         "id": "uniq_seto_any_01",
-        "text": "Strength to beat challengers, wisdom to spare my people ruin. Both matter.",
+        "text": "Strength to win duels and sense not to waste lives...",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_any_02",
-        "text": "Mother rules Admag; out here I earn the right to follow her.",
+        "text": "Nobody inherits respect among Shek.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_seto_any_03",
-        "text": "Bayan was right: seeing foreign lands changes every assumption.",
+        "text": "Seeing the outlands beats sitting in headquarters.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Survival",
+        "when": {
+          "inSettlement": false
+        }
       },
       {
         "id": "uniq_seto_any_04",
-        "text": "Twenty thousand cats on my head and still marching free.",
+        "text": "Weapon's heavy and the trail's clear.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Gain"
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_seto_any_05",
-        "text": "Keeping watch with patience worthy of the Stone Golem.",
+        "text": "Vigilance...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_seto_any_06",
-        "text": "Heir to Kral's Kingdom by birth, warrior by hard miles.",
+        "text": "Mother's name means nothing if my own footing slips.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
@@ -1316,58 +1287,58 @@
     "character.seto.mask_strain.compliance": [
       {
         "id": "uniq_seto_msc_01",
-        "text": "Following your command as Mother instructed, {listener}... testing my restraint hard.",
+        "text": "Careful with that tone...",
         "stance": "Neutral",
-        "specificity": 1,
-        "domain": "Honor",
         "when": {
           "maskStrain": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_seto_msc_02",
-        "text": "Bayan taught patience under difficult leadership, so I'm complying, {listener}.",
+        "text": "Quit barking at me like a whelp.",
         "stance": "Grumbling",
-        "specificity": 1,
-        "domain": "Honor",
         "when": {
           "maskStrain": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       }
     ],
     "character.seto.mask_strain.defiance": [
       {
         "id": "uniq_seto_msd_01",
-        "text": "Mother entrusted me to learn wisdom, {listener}, NOT obey reckless ruin! Refused!",
+        "text": "You'll eat those words if you talk down to me again!",
         "stance": "Accusing",
-        "specificity": 1,
-        "domain": "Honor",
         "when": {
           "defianceReady": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_seto_msd_02",
-        "text": "Heir to Kral's Kingdom kneels to zero tyrants, Battle Born or not!",
+        "text": "Commander or not, I don't take sneers!",
         "stance": "Accusing",
-        "specificity": 1,
-        "domain": "Autonomy",
         "when": {
           "defianceReady": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       }
     ],
     "character.seto.silence.reply": [
       {
         "id": "uniq_seto_sil_01",
-        "text": "[Seto grips her heavy Plank tight, holding silent royal composure.]",
+        "text": "Kch.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_seto_sil_02",
-        "text": "[Stares across the dust without speaking, weighing what Esata would judge.]",
+        "text": "...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Truth"
@@ -1376,14 +1347,14 @@
     "character.seto.memory.snapped_at_ally": [
       {
         "id": "uniq_seto_snp_01",
-        "text": "My royal pride flared hot at you earlier, {listener}. Unworthy of Mother's lesson.",
+        "text": "Lost my temper earlier, unworthy of kin...",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Honor"
       },
       {
         "id": "uniq_seto_snp_02",
-        "text": "Forgive my sharp bark back there, {listener}; learning restraint takes real miles.",
+        "text": "Forget that snarl back there.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1392,23 +1363,23 @@
     "character.seto.stress": [
       {
         "id": "uniq_seto_str_01",
-        "text": "Hard odds forge real legitimacy outside Admag's halls! Stand firm, {listener}!",
+        "text": "Ugly odds, let's show them why Admag sent me!",
         "stance": "Bragging",
-        "specificity": 1,
-        "domain": "Honor",
         "when": {
           "underStress": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Honor"
       },
       {
         "id": "uniq_seto_str_02",
-        "text": "Balance warrior fire with Bayan's calm sight; we cut out of this clean!",
+        "text": "Drop the nearest one first...",
         "stance": "Reassuring",
-        "specificity": 1,
-        "domain": "Survival",
         "when": {
           "underStress": true
-        }
+        },
+        "specificity": 1,
+        "domain": "Survival"
       }
     ]
   }

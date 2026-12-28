@@ -53,10 +53,10 @@ public sealed class VoiceDef
 
     /// <summary>What it calls someone it disrespects when pushing back ("" for none).</summary>
     public string SharpTerm { get; internal set; } = "";
-    /// <summary>Pet name for a warm, trusted friend.</summary>
-    public string PetName { get; internal set; } = "pal";
-    /// <summary>Pet name for a warm, trusted friend it also respects ("" falls back to <see cref="PetName"/>).</summary>
-    public string PetNameRespected { get; internal set; } = "old friend";
+    /// <summary>Pet name for a warm, trusted friend (empty by default; nicknames retired).</summary>
+    public string PetName { get; internal set; } = "";
+    /// <summary>Pet name for a warm, trusted friend it also respects (empty by default; nicknames retired).</summary>
+    public string PetNameRespected { get; internal set; } = "";
     /// <summary>Endearment for a committed romantic partner or spouse when organic ("love", "dear", or "" for none).</summary>
     public string PartnerTerm { get; internal set; } = "";
     /// <summary>Uses informal sibling/sworn-sibling address terms ("bro" / "sis") when speaking to binary-gendered organic kin.</summary>
@@ -368,8 +368,8 @@ public static class VoiceRegistry
             StaysOpenWithColdFactions = d.StaysOpenWithColdFactions ?? false,
             DefiantAsSlave = d.DefiantAsSlave ?? false,
             SharpTerm = d.SharpTerm?.Trim() ?? "",
-            PetName = d.PetName?.Trim() ?? "pal",
-            PetNameRespected = d.PetNameRespected?.Trim() ?? "old friend",
+            PetName = d.PetName?.Trim() ?? "",
+            PetNameRespected = d.PetNameRespected?.Trim() ?? "",
             PartnerTerm = d.PartnerTerm?.Trim() ?? "",
             UsesSiblingTerms = d.UsesSiblingTerms ?? false,
             UsesApprenticeTerms = d.UsesApprenticeTerms ?? false,

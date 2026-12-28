@@ -2,12 +2,8 @@
   "packId": "lv_lexicon",
   "version": "0.9.0",
   "properStarts": [
-    "Bloodrum",
-    "Cactus",
     "Cat-Lon",
-    "Cats",
-    "Gohan",
-    "Grog",
+    "Empire",
     "Guild",
     "Hive",
     "Hiver",
@@ -17,9 +13,7 @@
     "Narko",
     "Okran",
     "Paladin",
-    "Paladin's",
     "Rebirth",
-    "Sake",
     "Samurai",
     "Second",
     "Shek",
@@ -48,7 +42,7 @@
       },
       {
         "id": "lex_coin_copper",
-        "text": "copper",
+        "text": "hard coin",
         "mass": true,
         "specificity": 0
       },
@@ -63,8 +57,8 @@
       },
       {
         "id": "lex_coin_guild_scrip",
-        "text": "Guild scrip",
-        "mass": true,
+        "text": "Guild cats",
+        "plural": true,
         "proper": true,
         "specificity": 2,
         "when": {
@@ -92,30 +86,30 @@
       },
       {
         "id": "lex_coin_tribute",
-        "text": "spoils",
-        "plural": true,
+        "text": "earned coin",
         "specificity": 1,
         "when": {
           "culture": "Shek"
-        }
+        },
+        "mass": true
       },
       {
         "id": "lex_coin_filthy_cats",
-        "text": "filthy cats",
-        "plural": true,
+        "text": "honest coin",
         "specificity": 1,
         "when": {
           "culture": "HolyNation"
-        }
+        },
+        "mass": true
       },
       {
         "id": "lex_coin_scraps_pay",
-        "text": "pittance",
-        "mass": true,
+        "text": "spare cats",
         "specificity": 1,
         "when": {
           "underStress": true
-        }
+        },
+        "plural": true
       }
     ],
     "rations": [
@@ -139,13 +133,13 @@
       },
       {
         "id": "lex_rat_provisions",
-        "text": "provisions",
+        "text": "supplies",
         "plural": true,
         "specificity": 0
       },
       {
         "id": "lex_rat_scraps",
-        "text": "scraps",
+        "text": "dry rations",
         "plural": true,
         "specificity": 1,
         "when": {
@@ -202,8 +196,7 @@
     "oath": [
       {
         "id": "lex_oath_oath",
-        "text": "oath",
-        "vowel": true,
+        "text": "word",
         "specificity": 0
       },
       {
@@ -213,17 +206,18 @@
       },
       {
         "id": "lex_oath_vow",
-        "text": "vow",
+        "text": "deal",
         "specificity": 0
       },
       {
         "id": "lex_oath_pledge",
-        "text": "pledge",
+        "text": "agreement",
+        "vowel": true,
         "specificity": 0
       },
       {
         "id": "lex_oath_shek",
-        "text": "warrior's oath",
+        "text": "word of honor",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -231,7 +225,7 @@
       },
       {
         "id": "lex_oath_hn",
-        "text": "sacred vow",
+        "text": "sworn promise",
         "specificity": 1,
         "when": {
           "culture": "HolyNation"
@@ -239,7 +233,7 @@
       },
       {
         "id": "lex_oath_uc",
-        "text": "binding contract",
+        "text": "signed contract",
         "specificity": 1,
         "when": {
           "culture": "UnitedCities"
@@ -247,7 +241,7 @@
       },
       {
         "id": "lex_oath_swamp",
-        "text": "sworn pact",
+        "text": "gang deal",
         "specificity": 1,
         "when": {
           "culture": "Swamp"
@@ -255,7 +249,7 @@
       },
       {
         "id": "lex_oath_skel",
-        "text": "iron directive",
+        "text": "old promise",
         "vowel": true,
         "specificity": 1,
         "when": {
@@ -264,7 +258,7 @@
       },
       {
         "id": "lex_oath_thin",
-        "text": "fragile promise",
+        "text": "hard promise",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -286,7 +280,7 @@
       },
       {
         "id": "lex_drk_dram",
-        "text": "stiff dram",
+        "text": "cold drink",
         "specificity": 0
       },
       {
@@ -337,7 +331,7 @@
       },
       {
         "id": "lex_drk_broth",
-        "text": "warm tea",
+        "text": "clean water",
         "mass": true,
         "specificity": 2,
         "when": {
@@ -347,7 +341,7 @@
       },
       {
         "id": "lex_drk_rotgut",
-        "text": "cheap rotgut",
+        "text": "cheap grog",
         "mass": true,
         "specificity": 2,
         "when": {
@@ -379,7 +373,7 @@
       },
       {
         "id": "lex_wnd_bleed",
-        "text": "bleeding gash",
+        "text": "deep cut",
         "specificity": 1,
         "when": {
           "robot": false
@@ -387,7 +381,7 @@
       },
       {
         "id": "lex_wnd_flesh",
-        "text": "flesh wound",
+        "text": "fresh wound",
         "specificity": 1,
         "when": {
           "robot": false
@@ -404,7 +398,7 @@
       },
       {
         "id": "lex_wnd_casing",
-        "text": "cracked casing",
+        "text": "cracked plate",
         "specificity": 1,
         "when": {
           "robot": true
@@ -412,7 +406,7 @@
       },
       {
         "id": "lex_wnd_frame",
-        "text": "dented frame",
+        "text": "dented plating",
         "specificity": 1,
         "when": {
           "robot": true
@@ -420,7 +414,7 @@
       },
       {
         "id": "lex_wnd_shek",
-        "text": "battle mark",
+        "text": "battle cut",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -430,7 +424,7 @@
     "blade": [
       {
         "id": "lex_bld_blade",
-        "text": "blade",
+        "text": "sword",
         "specificity": 0
       },
       {
@@ -445,12 +439,13 @@
       },
       {
         "id": "lex_bld_edge",
-        "text": "sharp edge",
+        "text": "iron sword",
+        "vowel": true,
         "specificity": 0
       },
       {
         "id": "lex_bld_plank",
-        "text": "heavy plank",
+        "text": "heavy sword",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -466,7 +461,7 @@
       },
       {
         "id": "lex_bld_cross",
-        "text": "Paladin's Cross",
+        "text": "heavy cleaver",
         "specificity": 1,
         "when": {
           "culture": "HolyNation"
@@ -482,7 +477,7 @@
       },
       {
         "id": "lex_bld_notched",
-        "text": "notched blade",
+        "text": "nicked sword",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -490,7 +485,7 @@
       },
       {
         "id": "lex_bld_ancient",
-        "text": "ancient sabre",
+        "text": "old sabre",
         "vowel": true,
         "specificity": 1,
         "when": {
@@ -516,12 +511,12 @@
       },
       {
         "id": "lex_rd_route",
-        "text": "route",
+        "text": "track",
         "specificity": 0
       },
       {
         "id": "lex_rd_uc",
-        "text": "caravan track",
+        "text": "caravan road",
         "specificity": 1,
         "when": {
           "culture": "UnitedCities"
@@ -529,7 +524,7 @@
       },
       {
         "id": "lex_rd_swamp",
-        "text": "muddy track",
+        "text": "back trail",
         "specificity": 1,
         "when": {
           "culture": "Swamp"
@@ -537,7 +532,8 @@
       },
       {
         "id": "lex_rd_hn",
-        "text": "pilgrim road",
+        "text": "open road",
+        "vowel": true,
         "specificity": 1,
         "when": {
           "culture": "HolyNation"
@@ -553,7 +549,7 @@
       },
       {
         "id": "lex_rd_skel",
-        "text": "ash trail",
+        "text": "old road",
         "vowel": true,
         "specificity": 1,
         "when": {
@@ -562,7 +558,7 @@
       },
       {
         "id": "lex_rd_stress",
-        "text": "brutal slog",
+        "text": "hard trail",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -577,22 +573,22 @@
       },
       {
         "id": "lex_cmp_halt",
-        "text": "halt",
+        "text": "campsite",
         "specificity": 0
       },
       {
         "id": "lex_cmp_bivouac",
-        "text": "bivouac",
+        "text": "campground",
         "specificity": 0
       },
       {
         "id": "lex_cmp_post",
-        "text": "watch-camp",
+        "text": "rest stop",
         "specificity": 0
       },
       {
         "id": "lex_cmp_shek",
-        "text": "war-camp",
+        "text": "road camp",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -616,7 +612,7 @@
       },
       {
         "id": "lex_cmp_night",
-        "text": "night perimeter",
+        "text": "night camp",
         "specificity": 1,
         "when": {
           "night": true
@@ -624,8 +620,7 @@
       },
       {
         "id": "lex_cmp_stress",
-        "text": "exposed halt",
-        "vowel": true,
+        "text": "rough camp",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -645,7 +640,7 @@
       },
       {
         "id": "lex_slv_peddler",
-        "text": "shackle-peddler",
+        "text": "chain-runner",
         "specificity": 0
       },
       {
@@ -663,7 +658,7 @@
       },
       {
         "id": "lex_slv_hn",
-        "text": "Rebirth warden",
+        "text": "Rebirth guard",
         "specificity": 1,
         "when": {
           "culture": "HolyNation"
@@ -671,7 +666,7 @@
       },
       {
         "id": "lex_slv_ex",
-        "text": "collar-hunter",
+        "text": "man-catcher",
         "specificity": 1,
         "when": {
           "exSlave": true
@@ -679,7 +674,7 @@
       },
       {
         "id": "lex_slv_shek",
-        "text": "chain-coward",
+        "text": "slaver dog",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -687,7 +682,7 @@
       },
       {
         "id": "lex_slv_stress",
-        "text": "chain-dog",
+        "text": "chain-driver",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -717,7 +712,7 @@
       },
       {
         "id": "lex_grd_uc",
-        "text": "samurai sentry",
+        "text": "city guard",
         "specificity": 1,
         "when": {
           "culture": "UnitedCities"
@@ -725,7 +720,7 @@
       },
       {
         "id": "lex_grd_hn",
-        "text": "paladin sentry",
+        "text": "watch-guard",
         "specificity": 1,
         "when": {
           "culture": "HolyNation"
@@ -733,7 +728,7 @@
       },
       {
         "id": "lex_grd_shek",
-        "text": "warrior guard",
+        "text": "town sentry",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -741,7 +736,7 @@
       },
       {
         "id": "lex_grd_swamp",
-        "text": "gang lookout",
+        "text": "street lookout",
         "specificity": 1,
         "when": {
           "culture": "Swamp"
@@ -749,7 +744,7 @@
       },
       {
         "id": "lex_grd_wanted",
-        "text": "gate-hound",
+        "text": "gate-watch",
         "specificity": 1,
         "when": {
           "wanted": true
@@ -757,7 +752,7 @@
       },
       {
         "id": "lex_grd_stress",
-        "text": "trigger-happy sentry",
+        "text": "jumpy sentry",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -772,7 +767,7 @@
       },
       {
         "id": "lex_nbl_lordling",
-        "text": "lordling",
+        "text": "city lord",
         "specificity": 0
       },
       {
@@ -782,8 +777,7 @@
       },
       {
         "id": "lex_nbl_aristocrat",
-        "text": "aristocrat",
-        "vowel": true,
+        "text": "lord",
         "specificity": 0
       },
       {
@@ -796,7 +790,7 @@
       },
       {
         "id": "lex_nbl_ex",
-        "text": "fat slave-lord",
+        "text": "slave-lord",
         "specificity": 1,
         "when": {
           "exSlave": true
@@ -804,7 +798,7 @@
       },
       {
         "id": "lex_nbl_swamp",
-        "text": "city fat-cat",
+        "text": "city bigwig",
         "specificity": 1,
         "when": {
           "culture": "Swamp"
@@ -812,7 +806,7 @@
       },
       {
         "id": "lex_nbl_shek",
-        "text": "soft silk-lord",
+        "text": "soft lord",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -820,7 +814,7 @@
       },
       {
         "id": "lex_nbl_stress",
-        "text": "tax-leech",
+        "text": "tax-lord",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -851,7 +845,7 @@
       },
       {
         "id": "lex_bnd_dust",
-        "text": "dust bandit",
+        "text": "road raider",
         "specificity": 1,
         "when": {
           "inSettlement": false
@@ -867,7 +861,7 @@
       },
       {
         "id": "lex_bnd_hn",
-        "text": "lawless heretic",
+        "text": "heretic",
         "specificity": 1,
         "when": {
           "culture": "HolyNation"
@@ -875,7 +869,7 @@
       },
       {
         "id": "lex_bnd_shek",
-        "text": "gutless scavenger",
+        "text": "scavenger",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -909,12 +903,12 @@
       },
       {
         "id": "lex_bst_horror",
-        "text": "wasteland horror",
+        "text": "pack-hunter",
         "specificity": 0
       },
       {
         "id": "lex_bst_gutter",
-        "text": "beak thing",
+        "text": "wild predator",
         "specificity": 1,
         "when": {
           "inSettlement": false
@@ -922,7 +916,7 @@
       },
       {
         "id": "lex_bst_swamp",
-        "text": "swamp spider",
+        "text": "blood-beast",
         "specificity": 1,
         "when": {
           "culture": "Swamp"
@@ -930,7 +924,7 @@
       },
       {
         "id": "lex_bst_uc",
-        "text": "dune skimmer",
+        "text": "wasteland brute",
         "specificity": 1,
         "when": {
           "culture": "UnitedCities"
@@ -974,12 +968,12 @@
       },
       {
         "id": "lex_pck_ruck",
-        "text": "rucksack",
+        "text": "backpack",
         "specificity": 0
       },
       {
         "id": "lex_pck_load",
-        "text": "gear-pack",
+        "text": "gear-bag",
         "specificity": 0
       },
       {
@@ -1008,7 +1002,7 @@
       },
       {
         "id": "lex_pck_robot",
-        "text": "frame-rig",
+        "text": "tool-pack",
         "specificity": 1,
         "when": {
           "robot": true
@@ -1016,8 +1010,7 @@
       },
       {
         "id": "lex_pck_stress",
-        "text": "overloaded pack",
-        "vowel": true,
+        "text": "loaded pack",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -1027,7 +1020,7 @@
     "bed": [
       {
         "id": "lex_bed_cot",
-        "text": "cot",
+        "text": "spare bed",
         "specificity": 0
       },
       {
@@ -1037,17 +1030,17 @@
       },
       {
         "id": "lex_bed_berth",
-        "text": "quiet berth",
+        "text": "bed",
         "specificity": 0
       },
       {
         "id": "lex_bed_mat",
-        "text": "dry mat",
+        "text": "dry spot",
         "specificity": 0
       },
       {
         "id": "lex_bed_roll",
-        "text": "bedroll",
+        "text": "camp bed",
         "specificity": 1,
         "when": {
           "robot": false
@@ -1055,7 +1048,7 @@
       },
       {
         "id": "lex_bed_sleepmat",
-        "text": "sleeping mat",
+        "text": "rented bed",
         "specificity": 2,
         "when": {
           "robot": false,
@@ -1064,7 +1057,7 @@
       },
       {
         "id": "lex_bed_pallet",
-        "text": "straw pallet",
+        "text": "straw bed",
         "specificity": 2,
         "when": {
           "robot": false,
@@ -1081,7 +1074,7 @@
       },
       {
         "id": "lex_bed_rack",
-        "text": "maintenance rack",
+        "text": "skeleton bed",
         "specificity": 2,
         "when": {
           "robot": true,
@@ -1090,7 +1083,7 @@
       },
       {
         "id": "lex_bed_swamp",
-        "text": "dry hammock",
+        "text": "dry camp bed",
         "specificity": 2,
         "when": {
           "culture": "Swamp",
@@ -1101,7 +1094,8 @@
     "armor": [
       {
         "id": "lex_arm_armour",
-        "text": "armour",
+        "text": "armor",
+        "vowel": true,
         "mass": true,
         "specificity": 0
       },
@@ -1152,7 +1146,7 @@
       },
       {
         "id": "lex_arm_robot",
-        "text": "outer casing",
+        "text": "outer plating",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1161,16 +1155,16 @@
       },
       {
         "id": "lex_arm_ex",
-        "text": "patched rags",
-        "plural": true,
+        "text": "patched gear",
         "specificity": 1,
         "when": {
           "exSlave": true
-        }
+        },
+        "mass": true
       },
       {
         "id": "lex_arm_stress",
-        "text": "dented tin",
+        "text": "dented plate",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1192,7 +1186,7 @@
       },
       {
         "id": "lex_inj_knock",
-        "text": "rough knock",
+        "text": "hard knock",
         "specificity": 0
       },
       {
@@ -1210,7 +1204,7 @@
       },
       {
         "id": "lex_inj_bleed",
-        "text": "deep bleed",
+        "text": "bad bleed",
         "specificity": 1,
         "when": {
           "robot": false
@@ -1218,7 +1212,7 @@
       },
       {
         "id": "lex_inj_muscle",
-        "text": "torn muscle",
+        "text": "deep gash",
         "specificity": 2,
         "when": {
           "robot": false,
@@ -1227,7 +1221,7 @@
       },
       {
         "id": "lex_inj_servo",
-        "text": "blown servo",
+        "text": "cracked joint",
         "specificity": 1,
         "when": {
           "robot": true
@@ -1235,7 +1229,7 @@
       },
       {
         "id": "lex_inj_frame",
-        "text": "fractured frame",
+        "text": "bent plating",
         "specificity": 1,
         "when": {
           "robot": true
@@ -1243,7 +1237,7 @@
       },
       {
         "id": "lex_inj_hydr",
-        "text": "hydraulic leak",
+        "text": "jammed joint",
         "specificity": 2,
         "when": {
           "robot": true,
@@ -1272,12 +1266,13 @@
       },
       {
         "id": "lex_shl_haven",
-        "text": "haven",
+        "text": "safe place",
         "specificity": 0
       },
       {
         "id": "lex_shl_waystation",
-        "text": "waystation",
+        "text": "safe cover",
+        "mass": true,
         "specificity": 1,
         "when": {
           "inSettlement": false
@@ -1285,7 +1280,7 @@
       },
       {
         "id": "lex_shl_shek",
-        "text": "stone keep",
+        "text": "stone hall",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -1293,7 +1288,7 @@
       },
       {
         "id": "lex_shl_swamp",
-        "text": "dry stilt-house",
+        "text": "stilt-house",
         "specificity": 1,
         "when": {
           "culture": "Swamp"
@@ -1301,7 +1296,7 @@
       },
       {
         "id": "lex_shl_wanted",
-        "text": "quiet bolthole",
+        "text": "quiet hideout",
         "specificity": 1,
         "when": {
           "wanted": true
@@ -1309,11 +1304,12 @@
       },
       {
         "id": "lex_shl_stress",
-        "text": "leeward ditch",
+        "text": "dry cover",
         "specificity": 1,
         "when": {
           "underStress": true
-        }
+        },
+        "mass": true
       }
     ],
     "water": [
@@ -1343,7 +1339,7 @@
       },
       {
         "id": "lex_wtr_canteen",
-        "text": "canteen water",
+        "text": "fresh water",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1352,17 +1348,17 @@
       },
       {
         "id": "lex_wtr_skin",
-        "text": "waterskin rations",
-        "plural": true,
+        "text": "drinking water",
         "specificity": 2,
         "when": {
           "robot": false,
           "inSettlement": false
-        }
+        },
+        "mass": true
       },
       {
         "id": "lex_wtr_swamp",
-        "text": "boiled swamp-water",
+        "text": "boiled water",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1371,7 +1367,7 @@
       },
       {
         "id": "lex_wtr_uc",
-        "text": "oasis water",
+        "text": "well water",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1380,12 +1376,12 @@
       },
       {
         "id": "lex_wtr_stress",
-        "text": "brackish dregs",
-        "plural": true,
+        "text": "spare water",
         "specificity": 1,
         "when": {
           "underStress": true
-        }
+        },
+        "mass": true
       }
     ],
     "storm": [
@@ -1401,17 +1397,17 @@
       },
       {
         "id": "lex_stm_gale",
-        "text": "fierce gale",
+        "text": "hard wind",
         "specificity": 0
       },
       {
         "id": "lex_stm_tempest",
-        "text": "tempest",
+        "text": "bad front",
         "specificity": 0
       },
       {
         "id": "lex_stm_dust",
-        "text": "dust storm",
+        "text": "rough squall",
         "specificity": 1,
         "when": {
           "inSettlement": false
@@ -1419,8 +1415,7 @@
       },
       {
         "id": "lex_stm_acid",
-        "text": "acid squall",
-        "vowel": true,
+        "text": "foul front",
         "specificity": 1,
         "when": {
           "culture": "Skeleton"
@@ -1428,7 +1423,7 @@
       },
       {
         "id": "lex_stm_swamp",
-        "text": "monsoon downpour",
+        "text": "foul squall",
         "specificity": 1,
         "when": {
           "culture": "Swamp"
@@ -1436,7 +1431,7 @@
       },
       {
         "id": "lex_stm_uc",
-        "text": "sand-blast",
+        "text": "fierce gale",
         "specificity": 1,
         "when": {
           "culture": "UnitedCities"
@@ -1444,7 +1439,7 @@
       },
       {
         "id": "lex_stm_hn",
-        "text": "dark tempest",
+        "text": "black squall",
         "specificity": 1,
         "when": {
           "culture": "HolyNation"
@@ -1452,7 +1447,7 @@
       },
       {
         "id": "lex_stm_stress",
-        "text": "choking squall",
+        "text": "hard squall",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -1478,8 +1473,7 @@
       },
       {
         "id": "lex_lmb_appendage",
-        "text": "appendage",
-        "vowel": true,
+        "text": "hand",
         "specificity": 0
       },
       {
@@ -1492,7 +1486,7 @@
       },
       {
         "id": "lex_lmb_flesh",
-        "text": "flesh limb",
+        "text": "forearm",
         "specificity": 1,
         "when": {
           "robot": false
@@ -1500,23 +1494,25 @@
       },
       {
         "id": "lex_lmb_prosth",
-        "text": "prosthetic limb",
+        "text": "iron limb",
         "specificity": 1,
         "when": {
           "prosthetic": true
-        }
+        },
+        "vowel": true
       },
       {
         "id": "lex_lmb_servo",
-        "text": "servo-limb",
+        "text": "iron arm",
         "specificity": 1,
         "when": {
           "robot": true
-        }
+        },
+        "vowel": true
       },
       {
         "id": "lex_lmb_frame",
-        "text": "chassis arm",
+        "text": "metal leg",
         "specificity": 1,
         "when": {
           "robot": true
@@ -1544,13 +1540,13 @@
       },
       {
         "id": "lex_scr_parts",
-        "text": "spare parts",
-        "plural": true,
+        "text": "scrap metal",
+        "mass": true,
         "specificity": 0
       },
       {
         "id": "lex_scr_skel",
-        "text": "ancient salvage",
+        "text": "old salvage",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1568,16 +1564,16 @@
       },
       {
         "id": "lex_scr_servos",
-        "text": "salvaged servos",
-        "plural": true,
+        "text": "spare iron",
         "specificity": 1,
         "when": {
           "robot": true
-        }
+        },
+        "mass": true
       },
       {
         "id": "lex_scr_ruin",
-        "text": "old-world tech",
+        "text": "ruin salvage",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1586,7 +1582,7 @@
       },
       {
         "id": "lex_scr_stress",
-        "text": "dead iron",
+        "text": "scrap iron",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1617,7 +1613,7 @@
       },
       {
         "id": "lex_bss_shek",
-        "text": "war-leader",
+        "text": "warleader",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -1633,7 +1629,7 @@
       },
       {
         "id": "lex_bss_uc",
-        "text": "high patron",
+        "text": "patron",
         "specificity": 1,
         "when": {
           "culture": "UnitedCities"
@@ -1649,8 +1645,7 @@
       },
       {
         "id": "lex_bss_ex",
-        "text": "overseer",
-        "vowel": true,
+        "text": "captain",
         "specificity": 1,
         "when": {
           "exSlave": true
@@ -1658,7 +1653,7 @@
       },
       {
         "id": "lex_bss_stress",
-        "text": "taskmaster",
+        "text": "hard boss",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -1689,7 +1684,7 @@
       },
       {
         "id": "lex_cmr_shek",
-        "text": "shield-kin",
+        "text": "battle-kin",
         "specificity": 1,
         "when": {
           "culture": "Shek"
@@ -1697,7 +1692,7 @@
       },
       {
         "id": "lex_cmr_hn",
-        "text": "sworn brother",
+        "text": "brother-in-arms",
         "specificity": 1,
         "when": {
           "culture": "HolyNation"
@@ -1705,7 +1700,7 @@
       },
       {
         "id": "lex_cmr_hive",
-        "text": "hive-kin",
+        "text": "clutch-friend",
         "specificity": 1,
         "when": {
           "culture": "Hive"
@@ -1713,7 +1708,7 @@
       },
       {
         "id": "lex_cmr_swamp",
-        "text": "crew-hand",
+        "text": "crewmate",
         "specificity": 1,
         "when": {
           "culture": "Swamp"
@@ -1721,15 +1716,16 @@
       },
       {
         "id": "lex_cmr_robot",
-        "text": "fellow unit",
+        "text": "old companion",
         "specificity": 1,
         "when": {
           "robot": true
-        }
+        },
+        "vowel": true
       },
       {
         "id": "lex_cmr_stress",
-        "text": "line-holder",
+        "text": "steady hand",
         "specificity": 1,
         "when": {
           "underStress": true
@@ -1772,7 +1768,7 @@
       },
       {
         "id": "lex_trb_hn",
-        "text": "dark heresy",
+        "text": "bad trouble",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1790,7 +1786,7 @@
       },
       {
         "id": "lex_trb_shek",
-        "text": "open war",
+        "text": "hard strife",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1809,7 +1805,7 @@
       },
       {
         "id": "lex_trb_stress",
-        "text": "bad strife",
+        "text": "hard trouble",
         "mass": true,
         "specificity": 1,
         "when": {
@@ -1818,415 +1814,6 @@
       }
     ]
   },
-  "monikers": [
-    {
-      "id": "mon_doc",
-      "text": "Doc",
-      "trigger": "SavedMyLife",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "targetRobot": false
-    },
-    {
-      "id": "mon_stitcher",
-      "text": "Stitcher",
-      "trigger": "SavedMyLife",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "targetRobot": false
-    },
-    {
-      "id": "mon_lifesaver",
-      "text": "Lifesaver",
-      "trigger": "SavedMyLife",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_wrench",
-      "text": "Wrench",
-      "trigger": "SavedMyLife",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "targetRobot": true
-    },
-    {
-      "id": "mon_iron_mender",
-      "text": "Iron-mender",
-      "trigger": "SavedMyLife",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "targetRobot": true
-    },
-    {
-      "id": "mon_okrans_hand",
-      "text": "Light-bearer",
-      "trigger": "SavedMyLife",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "culture": "HolyNation",
-      "targetRobot": false
-    },
-    {
-      "id": "mon_blood_keeper",
-      "text": "Life-keeper",
-      "trigger": "SavedMyLife",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "culture": "Shek"
-    },
-    {
-      "id": "mon_patch",
-      "text": "Patch",
-      "trigger": "SavedMyLife",
-      "minWarmth": 45
-    },
-    {
-      "id": "mon_debt_holder",
-      "text": "Life-creditor",
-      "trigger": "SavedMyLife",
-      "maxWarmth": -30,
-      "minRespect": 15
-    },
-    {
-      "id": "mon_strongback",
-      "text": "Strongback",
-      "trigger": "CarriedMeOut",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_pack_bull",
-      "text": "Pack-bull",
-      "trigger": "CarriedMeOut",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_anchor",
-      "text": "Anchor",
-      "trigger": "CarriedMeOut",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_iron_shoulder",
-      "text": "Iron-hauler",
-      "trigger": "CarriedMeOut",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "targetRobot": true
-    },
-    {
-      "id": "mon_stone_back",
-      "text": "Stone-back",
-      "trigger": "CarriedMeOut",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "culture": "Shek"
-    },
-    {
-      "id": "mon_corpse_hauler",
-      "text": "Scrap-lifter",
-      "trigger": "CarriedMeOut",
-      "minWarmth": 45,
-      "maxWarmth": 30,
-      "targetRobot": true
-    },
-    {
-      "id": "mon_mule",
-      "text": "Mule",
-      "trigger": "CarriedMeOut",
-      "minWarmth": 40,
-      "maxRespect": 25,
-      "targetRobot": false
-    },
-    {
-      "id": "mon_kin",
-      "text": "Shield-kin",
-      "trigger": "FoughtTogether",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "culture": "Shek"
-    },
-    {
-      "id": "mon_blade_kin",
-      "text": "Blade-kin",
-      "trigger": "FoughtTogether",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_vanguard",
-      "text": "Vanguard",
-      "trigger": "FoughtTogether",
-      "minWarmth": 40,
-      "minRespect": 30
-    },
-    {
-      "id": "mon_flank_guard",
-      "text": "Flank-guard",
-      "trigger": "FoughtTogether",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_steel_peer",
-      "text": "Steel-peer",
-      "trigger": "FoughtTogether",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "targetRobot": true
-    },
-    {
-      "id": "mon_sworn_sword",
-      "text": "Sworn-blade",
-      "trigger": "FoughtTogether",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "culture": "HolyNation"
-    },
-    {
-      "id": "mon_red_hand",
-      "text": "Scrapper",
-      "trigger": "FoughtTogether",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "culture": "Swamp"
-    },
-    {
-      "id": "mon_wall",
-      "text": "Iron-wall",
-      "trigger": "FoughtTogether",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_kill_thief",
-      "text": "Glory-hog",
-      "trigger": "FoughtTogether",
-      "minWarmth": 35,
-      "maxRespect": 5
-    },
-    {
-      "id": "mon_chain_breaker",
-      "text": "Chain-breaker",
-      "trigger": "FreedFromCage",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_key_turner",
-      "text": "Key-turner",
-      "trigger": "FreedFromCage",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_lockpick",
-      "text": "Lockpick",
-      "trigger": "FreedFromCage",
-      "minWarmth": 45,
-      "culture": "Swamp,UnitedCities"
-    },
-    {
-      "id": "mon_liberator",
-      "text": "Cage-opener",
-      "trigger": "FreedFromCage",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_bolt_snapper",
-      "text": "Bolt-snapper",
-      "trigger": "FreedFromCage",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "targetRobot": true
-    },
-    {
-      "id": "mon_ghost_hand",
-      "text": "Shadow-key",
-      "trigger": "FreedFromCage",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_bail_master",
-      "text": "Warden-bane",
-      "trigger": "FreedFromCage",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_caretaker",
-      "text": "Caretaker",
-      "trigger": "PutMeToBed",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "targetRobot": false
-    },
-    {
-      "id": "mon_night_watch",
-      "text": "Night-watch",
-      "trigger": "PutMeToBed",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_rack_keeper",
-      "text": "Rack-tender",
-      "trigger": "PutMeToBed",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "targetRobot": true
-    },
-    {
-      "id": "mon_den_keeper",
-      "text": "Camp-warden",
-      "trigger": "PutMeToBed",
-      "minWarmth": 45,
-      "culture": "Swamp,Neutral"
-    },
-    {
-      "id": "mon_nursemaid",
-      "text": "Mother-hen",
-      "trigger": "PutMeToBed",
-      "minWarmth": 40,
-      "maxRespect": 15,
-      "targetRobot": false
-    },
-    {
-      "id": "mon_sentinel",
-      "text": "Rest-guard",
-      "trigger": "PutMeToBed",
-      "minWarmth": 40,
-      "minRespect": 25,
-      "culture": "Shek,HolyNation"
-    },
-    {
-      "id": "mon_dust_walker",
-      "text": "Dust-walker",
-      "trigger": "SharedRoads",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_long_strider",
-      "text": "Long-strider",
-      "trigger": "SharedRoads",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_compass",
-      "text": "Pathfinder",
-      "trigger": "SharedRoads",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_hive_kin",
-      "text": "Caravan-kin",
-      "trigger": "SharedRoads",
-      "minWarmth": 45,
-      "culture": "Hive"
-    },
-    {
-      "id": "mon_mud_strider",
-      "text": "Bog-strider",
-      "trigger": "SharedRoads",
-      "minWarmth": 45,
-      "culture": "Swamp"
-    },
-    {
-      "id": "mon_ash_walker",
-      "text": "Ash-strider",
-      "trigger": "SharedRoads",
-      "minWarmth": 45,
-      "targetRobot": true
-    },
-    {
-      "id": "mon_dune_rat",
-      "text": "Dune-runner",
-      "trigger": "SharedRoads",
-      "minWarmth": 45,
-      "culture": "UnitedCities"
-    },
-    {
-      "id": "mon_shadow_step",
-      "text": "Trail-shadow",
-      "trigger": "SharedRoads",
-      "minWarmth": 40,
-      "minRespect": 25
-    },
-    {
-      "id": "mon_cross_eyes",
-      "text": "Cross-eyes",
-      "trigger": "FriendlyFire",
-      "minWarmth": 45
-    },
-    {
-      "id": "mon_stray_bolt",
-      "text": "Stray-bolt",
-      "trigger": "FriendlyFire",
-      "minWarmth": 45
-    },
-    {
-      "id": "mon_wild_swing",
-      "text": "Wild-swing",
-      "trigger": "FriendlyFire",
-      "minWarmth": 45,
-      "culture": "Shek,Neutral"
-    },
-    {
-      "id": "mon_back_shooter",
-      "text": "Back-cutter",
-      "trigger": "FriendlyFire",
-      "maxWarmth": -30
-    },
-    {
-      "id": "mon_blind_blade",
-      "text": "Blind-hand",
-      "trigger": "FriendlyFire",
-      "maxWarmth": -30,
-      "maxRespect": -10
-    },
-    {
-      "id": "mon_short_circuit",
-      "text": "Faulty-optic",
-      "trigger": "FriendlyFire",
-      "maxWarmth": -30,
-      "targetRobot": true
-    },
-    {
-      "id": "mon_battle_born",
-      "text": "Battle-born",
-      "minWarmth": 40,
-      "minRespect": 45,
-      "culture": "Shek"
-    },
-    {
-      "id": "mon_old_iron",
-      "text": "Old-iron",
-      "minWarmth": 40,
-      "minRespect": 40,
-      "targetRobot": true
-    },
-    {
-      "id": "mon_deadweight",
-      "text": "Deadweight",
-      "maxWarmth": -35,
-      "maxRespect": -25,
-      "targetRobot": false
-    },
-    {
-      "id": "mon_scrap_pile",
-      "text": "Scrap-pile",
-      "maxWarmth": -35,
-      "maxRespect": -25,
-      "targetRobot": true
-    }
-  ],
+  "monikers": [],
   "pools": {}
 }

@@ -2003,8 +2003,6 @@ public sealed class LivingVoicesUi : IUiExtension
                     : HexBad;
                 tagItems.Add((stCol, $"[{LvText.T(BondRecord.StandingLabel(b.Standing))}]"));
             }
-            if (b.Moniker.Length > 0)
-                tagItems.Add((HexDim, LvText.T("calls \"{1}\"", SpokenLanguage.Term(b.Moniker, listenerFemale: targetPv?.Sex == KinSex.Female))));
 
             var tagLines = PackColoredTags(tagItems, maxTagCols);
             int extraTagRows = Math.Max(0, tagLines.Count - 1);

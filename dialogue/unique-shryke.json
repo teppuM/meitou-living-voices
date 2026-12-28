@@ -2,101 +2,18 @@
   "packId": "lv_unique_shryke",
   "version": "0.9.0",
   "properStarts": [
-    "Another",
-    "At",
-    "Back",
-    "Bandaged",
-    "Beep",
-    "Bet",
-    "Bounties",
-    "Breathe",
-    "Call",
-    "Careful",
-    "Checking",
-    "Clamping",
-    "Clear",
-    "Close",
-    "Closed",
-    "Come",
-    "Count",
     "Crumblejon",
-    "Dark",
-    "Didn't",
-    "Don't",
-    "Dust",
-    "Ears",
-    "Easy",
-    "Everyone",
-    "Eyes",
-    "Fair",
-    "Fog",
     "Fogmen",
-    "For",
-    "Garrison",
-    "Gates",
-    "Get",
-    "Grab",
-    "Hands",
-    "Hang",
-    "Haul",
-    "Heart's",
     "Hiver",
     "Hivers",
     "I",
-    "Inspect",
-    "Joint",
-    "Keeping",
-    "Knot's",
-    "Lead",
-    "Lean",
-    "Let's",
-    "May",
+    "Lanterns",
     "Mongrel",
-    "Name's",
-    "Night",
-    "Nobody",
-    "Open",
-    "Ow",
-    "Packs",
-    "Patch",
-    "Patched",
-    "Patching",
-    "Point",
-    "Popping",
-    "Promised",
-    "Pull",
-    "Put",
-    "Ready",
-    "Rest",
-    "Safe",
-    "Scamming",
-    "Scanning",
-    "See",
-    "Sharp",
-    "Shops",
+    "Radiance",
+    "Shinobi",
     "Shryke",
-    "Slaver",
-    "Slip",
-    "Smart",
-    "Standing",
-    "Steady",
-    "Steer",
-    "Step",
-    "Stick",
-    "Stings",
-    "Survived",
-    "Take",
-    "Talk's",
-    "Talking's",
     "Tech",
-    "Thanks",
-    "Tightens",
-    "Took",
-    "Treasure",
-    "Vain",
-    "Warm",
-    "Watching",
-    "Weapons"
+    "Waystation"
   ],
   "characterSets": [
     {
@@ -114,14 +31,14 @@
     "character.shryke.tavern.open": [
       {
         "id": "uniq_shryke_tav_o_01",
-        "text": "Real sunlight still feels miraculous after rotting grey inside Mongrel.",
+        "text": "Clear sky and no fog... never taking sunlight for granted again.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_tav_o_02",
-        "text": "No foghorn screams outside and zero Crumblejon spine complaints? Paradise.",
+        "text": "Hot food and a roof without fogmen screeching outside the walls.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
@@ -131,71 +48,71 @@
       },
       {
         "id": "uniq_shryke_tav_o_03",
-        "text": "Never buy a single lantern from Hiver caravan peddlers. Scamming adorable bastards.",
+        "text": "Don't even get me started on Hiver peddlers and their bloody lanterns...",
         "stance": "Grumbling",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Gain"
       },
       {
         "id": "uniq_shryke_tav_o_04",
-        "text": "Bet Tech Hunters missed at least one small fortune near {town}.",
+        "text": "Think Tech Hunters left anything unpicked near {town}?",
         "stance": "Neutral",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Gain"
       },
       {
         "id": "uniq_shryke_tav_o_05",
-        "text": "Easy throwing out treasure plans over drinks; walking out of the fog took real guts.",
+        "text": "Easy planning ruin runs over drinks, hauling scrap back is the ugly part.",
         "stance": "Neutral",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Truth"
       },
       {
         "id": "uniq_shryke_tav_o_06",
-        "text": "Open country beats staring into white mist waiting for my brother's fate.",
-        "stance": "Somber",
+        "text": "Open country makes Mongrel's hilltop feel tiny...",
+        "stance": "Neutral",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_shryke_tav_o_07",
-        "text": "Keep watch sharp along low gullies, {listener}. Fog taught me healthy paranoia.",
+        "text": "Mind those gullies, things love creeping up low ground.",
         "stance": "Wary",
         "when": {
           "inSettlement": false
         },
         "specificity": 1,
-        "domain": "Truth"
-      },
-      {
-        "id": "uniq_shryke_tav_o_08",
-        "text": "My brother and I came chasing lost ruins. Now I hunt 'em for both of us.",
-        "stance": "Somber",
-        "specificity": 0,
         "domain": "Survival"
       },
       {
+        "id": "uniq_shryke_tav_o_08",
+        "text": "Half the treasure rumors you hear turn out to be dogshit.",
+        "stance": "Grumbling",
+        "specificity": 0,
+        "domain": "Truth"
+      },
+      {
         "id": "uniq_shryke_tav_o_09",
-        "text": "Shops in {town} actually receive caravans without losing half to Fogmen.",
+        "text": "Stalls in {town} actually have food, let's stock up.",
         "stance": "Reassuring",
         "when": {
           "inTown": true
         },
         "specificity": 1,
-        "domain": "Loyalty"
+        "domain": "Survival"
       },
       {
         "id": "uniq_shryke_tav_o_10",
-        "text": "Dust in my teeth beats damp Mongrel fog in my lungs any season.",
+        "text": "Sand in my teeth beats cold fog in my lungs.",
         "stance": "Reassuring",
         "when": {
           "weather": "Dust"
@@ -205,7 +122,7 @@
       },
       {
         "id": "uniq_shryke_tav_o_11",
-        "text": "Night silence hits strange when nobody's shrieking on prisoner poles.",
+        "text": "Too quiet after dark... makes every rock sound alive.",
         "stance": "Wary",
         "when": {
           "night": true,
@@ -216,24 +133,24 @@
       },
       {
         "id": "uniq_shryke_tav_o_12",
-        "text": "Thanks again for marching me clear of those hills, {listener}.",
+        "text": "Glad I signed on with people who actually leave town, {listener}.",
         "stance": "Reassuring",
         "when": {
           "warmth": "NotLow"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_tav_o_13",
-        "text": "Let's find an untouched ruin before the Tech Hunters strip the whole map clean.",
+        "text": "Wouldn't mind cracking one unlooted lab before we're old.",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Gain"
       },
       {
         "id": "uniq_shryke_tav_o_14",
-        "text": "Checking gear straps twice. Stranded once was plenty.",
+        "text": "Checking our rations twice, getting stranded once was enough.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -242,158 +159,174 @@
     "character.shryke.tavern.reply": [
       {
         "id": "uniq_shryke_tav_r_01",
-        "text": "Talking's easy, {listener}, yet your lot actually backs words with steel.",
+        "text": "Thanks, captain obvious... least you fight better than you talk.",
         "stance": "Reassuring",
-        "specificity": 0,
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        },
+        "specificity": 1,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_tav_r_02",
-        "text": "Count me in, long as the trail leads toward sunlight or ancient loot.",
+        "text": "Long as we aren't walking back into fog, count me in.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_shryke_tav_r_03",
-        "text": "Still better company than Mongrel's bar depressed regulars, {listener}.",
+        "text": "Better company than Mongrel's depressed bar regulars.",
         "stance": "Reassuring",
         "when": {
           "indoors": true
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_tav_r_04",
-        "text": "Watch your purse if bug merchants wander near. Adorable little swindlers.",
-        "stance": "Wary",
-        "specificity": 0,
+        "text": "Can't blame you griping, boots and rations go fast.",
+        "stance": "Grumbling",
+        "when": {
+          "prevStance": "Grumbling"
+        },
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_tav_r_05",
-        "text": "Keep voices down out here, {listener}. Echoes carry ugly attention.",
+        "text": "Keep it down out here, voices carry...",
         "stance": "Wary",
         "when": {
-          "inSettlement": false
+          "inSettlement": false,
+          "prevStance": "Wary"
         },
-        "specificity": 1,
+        "specificity": 2,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_tav_r_06",
-        "text": "Smart angle. Tech Hunters think along those exact lines.",
-        "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "text": "Ease off, turning on each other is stupid.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Accusing"
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_tav_r_07",
-        "text": "I didn't escape the Fog Islands just to play timid now, {listener}.",
-        "stance": "Bragging",
-        "specificity": 0,
-        "domain": "Survival"
+        "text": "Brag after we check what's actually inside the ruin.",
+        "stance": "Neutral",
+        "when": {
+          "prevStance": "Bragging"
+        },
+        "specificity": 1,
+        "domain": "Truth"
       },
       {
         "id": "uniq_shryke_tav_r_08",
-        "text": "Scanning the dark scrub first, celebrating second.",
-        "stance": "Wary",
+        "text": "Yeah, this place takes plenty... look after who's left.",
+        "stance": "Somber",
         "when": {
-          "inSettlement": false
+          "prevStance": "Somber"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_tav_r_09",
-        "text": "If a ruin holds half a fortune, we split it upright and alive.",
+        "text": "Split the salvage fair and walk out alive. Simple.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Gain"
       },
       {
         "id": "uniq_shryke_tav_r_10",
-        "text": "Fair point, captain obvious. Let's get moving then.",
-        "stance": "Neutral",
+        "text": "Scamming Hiver bastards... scamming adorable bastards, though.",
+        "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_tav_r_11",
-        "text": "Packs checked and blades loose. Ready whenever, {listener}.",
-        "stance": "Neutral",
+        "text": "Sound call. Old Tech Hunter habit.",
+        "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_tav_r_12",
-        "text": "Lead us somewhere worth exploring!",
-        "stance": "Reassuring",
-        "specificity": 0,
+        "text": "Better cautious here than dead two miles out.",
+        "stance": "Wary",
+        "when": {
+          "prevStance": "Wary"
+        },
+        "specificity": 1,
         "domain": "Survival"
       }
     ],
     "character.shryke.road.open": [
       {
         "id": "uniq_shryke_rd_o_01",
-        "text": "Gates of {town}, and zero grey fog choking the walls! Love seeing it!",
+        "text": "Walls of {town}, and zero fog around 'em.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_rd_o_02",
-        "text": "Check {town}'s traders for ruin maps before Hiver peddlers hawk fakes.",
+        "text": "Check {town}'s shops for real maps, not Hiver fakes.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_shryke_rd_o_03",
-        "text": "Walking into {town} under open sky beats crouching behind Mongrel's shinobi tower.",
+        "text": "Walking into {town} with full packs feels good.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_rd_o_04",
-        "text": "Eyes sharp at {town}'s market, {listener}. Desperate towns breed quick pickpockets.",
+        "text": "Mind your pockets around {town}'s stalls, {listener}.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_rd_o_05",
-        "text": "Clear horizon all around! My brother would've loved seeing country this wide.",
-        "stance": "Somber",
+        "text": "Can see for miles out here...",
+        "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_shryke_rd_o_06",
-        "text": "Good brisk march. Escaping Fogmen taught my legs serious urgency.",
+        "text": "Decent pace on dry dirt.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_rd_o_07",
-        "text": "Check that distant ridge structure. Ancient ruin or Tech Hunter cache?",
+        "text": "See that rusted shape ahead? Ruin or stripped junk?",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Gain"
       },
       {
         "id": "uniq_shryke_rd_o_08",
-        "text": "Keep perimeter sentries tight. Getting surrounded once ruined my whole life.",
+        "text": "Don't stop right in a blind gully.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_rd_o_09",
-        "text": "Dark halt. Listen hard for padded footsteps beyond firelight.",
+        "text": "Listen past the dark before sitting down...",
         "stance": "Wary",
         "when": {
           "night": true
@@ -403,21 +336,21 @@
       },
       {
         "id": "uniq_shryke_rd_o_10",
-        "text": "Real sun on my shoulders makes every mile feel lighter, {listener}.",
+        "text": "Actual sunlight on my back still feels strange.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_rd_o_11",
-        "text": "Inspect medkits and rations before resting. Smart explorers stay self-reliant.",
+        "text": "How are we doing on med kits and dried meat?",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_rd_o_12",
-        "text": "Another league further into the real world.",
+        "text": "Solid ground here, taking five?",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -426,131 +359,137 @@
     "character.shryke.road.reply": [
       {
         "id": "uniq_shryke_rd_r_01",
-        "text": "Keeping right on pace beside you, {listener}.",
+        "text": "Keeping pace.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_rd_r_02",
-        "text": "Ears open for anything creeping along the ridge, {listener}.",
+        "text": "Listening down that gully...",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary,Accusing"
         },
         "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_rd_r_03",
-        "text": "Point me toward salvage or sentry duty first!",
+        "text": "Blisters beat sitting trapped in Mongrel.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "when": {
+          "prevStance": "Grumbling,Somber"
+        },
+        "specificity": 1,
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_shryke_rd_r_04",
-        "text": "Clear skies and solid footing. Good halt.",
+        "text": "Clear sky overhead. Good enough.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_rd_r_05",
-        "text": "Ready to push toward the next landmark, {listener}.",
+        "text": "Hope the next ruin actually has something left.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "when": {
+          "prevStance": "Bragging,Reassuring"
+        },
+        "specificity": 1,
+        "domain": "Gain"
       },
       {
         "id": "uniq_shryke_rd_r_06",
-        "text": "Eyes up and moving clean.",
+        "text": "Lookout or pack check, either works.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       }
     ],
     "character.shryke.afterbattle.open": [
       {
         "id": "uniq_shryke_ab_o_01",
-        "text": "{enemy} went down! Beats fighting endless waves out of white fog!",
+        "text": "Nice fighting {enemy} in plain sight instead of out of thick fog.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_ab_o_02",
-        "text": "At least {enemy} never lashed captives to feeding poles! Still glad we won!",
-        "stance": "Reassuring",
+        "text": "{enemy} thought we'd drop our bags and run.",
+        "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_ab_o_03",
-        "text": "See? Stranded Mongrel drifter swings plenty hard when backed by real comrades!",
+        "text": "Not bad for an ex-Tech Hunter, eh?",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_ab_o_04",
-        "text": "Check {enemy} for ancient scrap or map leads before Tech Hunters pass by!",
+        "text": "Check {enemy} for cats and med kits before we move.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Gain"
       },
       {
         "id": "uniq_shryke_ab_o_05",
-        "text": "Everyone accounted for?! Never letting anybody get dragged away while I breathe!",
+        "text": "Everyone accounted for? Nobody got dragged off?",
         "stance": "Wary",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_ab_o_06",
-        "text": "{enemy} thought treasure hunters folded easy. Learned different fast.",
+        "text": "{enemy} figured drifters fold easy.",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_ab_o_07",
-        "text": "Keep perimeter eyes sharp while bandaging. Noise draws worse than {enemy}.",
+        "text": "Keep eyes open while bandaging, noise draws worse than {enemy}...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_ab_o_08",
-        "text": "You held that line rock-solid against {enemy}, {listener}.",
+        "text": "Held up solid against {enemy}, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_ab_o_09",
-        "text": "My brother never had backup like this when the swarm hit. Grateful we do.",
-        "stance": "Somber",
+        "text": "Good having people I actually trust beside me.",
+        "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_ab_o_10",
-        "text": "Patch cuts quick and check gear before secondary patrols show.",
+        "text": "Wrap cuts quick before patrols cross our trail.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_ab_o_11",
-        "text": "{enemy} dropped decent salvage! Small fortune builds piece by piece!",
+        "text": "Did {enemy} carry decent gear, or pure dogshit?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Gain"
       },
       {
         "id": "uniq_shryke_ab_o_12",
-        "text": "Heart's steadying down. Good clean fight.",
+        "text": "Heart's slowing down... clean scrap.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -559,134 +498,143 @@
     "character.shryke.afterbattle.reply": [
       {
         "id": "uniq_shryke_ab_r_01",
-        "text": "Standing under open sun and victorious, {listener}. Hard to beat!",
+        "text": "Still in one piece under open sky.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_ab_r_02",
-        "text": "Took a nasty nick, yet way better than fog-pole bites!",
+        "text": "Stings like hell, all limbs attached though.",
         "stance": "Grumbling",
         "when": {
-          "wounded": true
+          "prevStance": "Grumbling,Somber"
         },
         "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_ab_r_03",
-        "text": "Watching the low ground while you loot {enemy}, {listener}.",
+        "text": "Checking the low ground while you loot {enemy}.",
         "stance": "Wary",
         "when": {
-          "prevStance": "Wary"
+          "prevStance": "Wary,Accusing"
         },
         "specificity": 1,
-        "domain": "Gain"
-      },
-      {
-        "id": "uniq_shryke_ab_r_04",
-        "text": "Sharp blade work out there, {listener}!",
-        "stance": "Reassuring",
-        "specificity": 0,
         "domain": "Survival"
       },
       {
-        "id": "uniq_shryke_ab_r_05",
-        "text": "{enemy} broke clean once our line pushed together.",
-        "stance": "Bragging",
+        "id": "uniq_shryke_ab_r_04",
+        "text": "Clean work out there.",
+        "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
+        "id": "uniq_shryke_ab_r_05",
+        "text": "{enemy} folded once nobody ran.",
+        "stance": "Bragging",
+        "when": {
+          "prevStance": "Bragging,Reassuring"
+        },
+        "specificity": 1,
+        "domain": "Loyalty"
+      },
+      {
         "id": "uniq_shryke_ab_r_06",
-        "text": "Grab anything worth selling at the next Waystation, {listener}.",
+        "text": "Take only what sells at a Waystation.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Gain"
       },
       {
         "id": "uniq_shryke_ab_r_07",
-        "text": "Bandaged and accounted for. Solid work.",
+        "text": "Everyone wrapped and breathing?",
         "stance": "Reassuring",
-        "specificity": 0,
+        "when": {
+          "prevStance": "Neutral,Reassuring"
+        },
+        "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_ab_r_08",
-        "text": "Let's hit clear trail again.",
-        "stance": "Neutral",
-        "specificity": 0,
+        "text": "Caught a nick, bandage'll hold it fine.",
+        "stance": "Grumbling",
+        "when": {
+          "wounded": true
+        },
+        "specificity": 1,
         "domain": "Survival"
       }
     ],
     "character.shryke.patching.open": [
       {
         "id": "uniq_shryke_pat_o_01",
-        "text": "Ow! Wrap it tight, {listener}. Didn't escape Mongrel just to bleed out here!",
+        "text": "Ow, wrap it tight, didn't leave Mongrel just to bleed out here.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_pat_o_02",
-        "text": "Thanks, {listener}. Still beats listening to Crumblejon compare old wounds.",
+        "text": "Thanks, {listener}, clean bandages beat Mongrel bar-stool medical advice.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_pat_o_03",
-        "text": "Steady hands! Treasure hunting gets messy without decent medics nearby.",
+        "text": "Steady hands. Ruin runs go bad fast without a medic.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_pat_o_04",
-        "text": "Stings sharp, yet open-air scars beat cowering safe inside fog walls.",
+        "text": "Damn, that smarts...",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_shryke_pat_o_05",
-        "text": "Pull that bandage firm so my grip stays steady, {listener}.",
+        "text": "Wrap it so I can still grip a weapon.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_pat_o_06",
-        "text": "Don't waste extra gauze on scratches if front-liners caught deeper iron.",
+        "text": "Save the rest of the med kit for deeper cuts.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_pat_o_07",
-        "text": "Keep glancing behind you while wrapping this, {listener}.",
+        "text": "Check behind us while you're tying this.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_pat_o_08",
-        "text": "Close call there. Glad I didn't walk out of Mongrel solo.",
+        "text": "Close one... glad I didn't walk out solo.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_pat_o_09",
-        "text": "Knot's holding solid. Good field work, {listener}.",
+        "text": "Holds fine.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_pat_o_10",
-        "text": "Back on my feet. Thanks!",
+        "text": "Back up. Obliged.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -695,7 +643,7 @@
     "character.shryke.patching.reply": [
       {
         "id": "uniq_shryke_pat_r_01",
-        "text": "Hold still, {listener}! Mongrel survivors learn fast bandage knots!",
+        "text": "Hold still, Tech Hunters learn quick bandages.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -705,7 +653,7 @@
       },
       {
         "id": "uniq_shryke_pat_r_02",
-        "text": "Patching your metal frame up, {listener}! Tech Hunter kits work wonders!",
+        "text": "Clamping that plate shut, glad we packed repair kits.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -715,17 +663,17 @@
       },
       {
         "id": "uniq_shryke_pat_r_03",
-        "text": "Stay with me, {listener}! Not losing another person I care about!",
+        "text": "Stay awake, not losing anyone else out here!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_pat_r_04",
-        "text": "Clamping that damaged plate tight, {listener}! Hold steady!",
+        "text": "Pinning that cracked joint tight.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -735,7 +683,7 @@
       },
       {
         "id": "uniq_shryke_pat_r_05",
-        "text": "Breathe slow, {listener}. Wound's bound clean and nobody's dragging you off.",
+        "text": "Breathe slow, bandage is clean.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -745,7 +693,7 @@
       },
       {
         "id": "uniq_shryke_pat_r_06",
-        "text": "Joint mechanism sealed smooth, {listener}. Tough ancient engineering.",
+        "text": "Hinge is sealed again.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": true
@@ -755,14 +703,14 @@
       },
       {
         "id": "uniq_shryke_pat_r_07",
-        "text": "You got me out of the fog; least I can do is keep you breathing, {listener}!",
+        "text": "Returning the favor, sit still.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_pat_r_08",
-        "text": "Clean tight dressing. Give yourself a second before standing.",
+        "text": "Wrapped tight, catch your breath first.",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -772,14 +720,17 @@
       },
       {
         "id": "uniq_shryke_pat_r_09",
-        "text": "Lean on my arm if you feel light-headed, {listener}.",
+        "text": "Dizzy? Lean on my shoulder a second.",
         "stance": "Reassuring",
-        "specificity": 0,
-        "domain": "Survival"
+        "specificity": 1,
+        "domain": "Loyalty",
+        "when": {
+          "listenerRobot": false
+        }
       },
       {
         "id": "uniq_shryke_pat_r_10",
-        "text": "Patched and whole again, {listener}!",
+        "text": "Good to move?",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
@@ -788,42 +739,42 @@
     "character.shryke.grief.open": [
       {
         "id": "uniq_shryke_grf_o_01",
-        "text": "First my dear brother in the fogs, now {dead} out here...",
+        "text": "First my brother in the fog, now {dead}...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_grf_o_02",
-        "text": "Closed my eyes and {dead} falling echoed every nightmare outside Mongrel.",
+        "text": "Turned around for two seconds and {dead} went down... goddamn this place.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_grf_o_03",
-        "text": "{dead} helped give me back sunlight and open sky. Hurts awful losing 'em.",
+        "text": "{dead} got me back out under real sky. Hurts losing 'em.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_grf_o_04",
-        "text": "Every ruin we crack and horizon we cross belongs to {dead} now too.",
+        "text": "Still keep expecting to hear {dead} behind us...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_grf_o_05",
-        "text": "At least {dead} fell beside loyal comrades under real sky, never alone in mist.",
+        "text": "Least {dead} went down under open sun, not dragged into fog.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_grf_o_06",
-        "text": "Rest in warm sunlight, {dead}.",
+        "text": "Rest easy, {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -832,42 +783,42 @@
     "character.shryke.grief.reply": [
       {
         "id": "uniq_shryke_grf_r_01",
-        "text": "I know how cold that silence feels after losing family, {listener}. Poor {dead}.",
+        "text": "Know that hollow feeling all too well... poor {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_grf_r_02",
-        "text": "Don't let fear freeze us like Mongrel froze me, {listener}. Keep marching for {dead}.",
+        "text": "Getting stuck scared won't bring {dead} back.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Autonomy"
       },
       {
         "id": "uniq_shryke_grf_r_03",
-        "text": "Stay right inside our formation, {listener}. Can't bear losing you after {dead}.",
+        "text": "Don't take stupid risks, can't lose you after {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_grf_r_04",
-        "text": "{dead} gave us open roads. Carrying forward honours that gift.",
+        "text": "{dead} kept us moving, let's not quit now.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_grf_r_05",
-        "text": "Let's bury {dead} somewhere high where sun hits first, {listener}.",
+        "text": "Bury {dead} somewhere dry in the sun.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_grf_r_06",
-        "text": "Carrying {dead} alongside my brother's memory.",
+        "text": "... Won't forget {dead}.",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
@@ -876,17 +827,17 @@
     "character.shryke.crime.open": [
       {
         "id": "uniq_shryke_crm_o_01",
-        "text": "Put that captive down! Watching people dragged off screaming turns my stomach!",
+        "text": "Put them down! Watching people dragged off makes me sick!",
         "stance": "Accusing",
         "when": {
           "crime": "Kidnapping"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_shryke_crm_o_02",
-        "text": "Slaver irons?! Disgusting! Drop those chains before we cut you apart!",
+        "text": "Slaver chains? Drop 'em right now!",
         "stance": "Accusing",
         "when": {
           "crime": "Enslaving"
@@ -896,7 +847,7 @@
       },
       {
         "id": "uniq_shryke_crm_o_03",
-        "text": "Careful, captain obvious! Guards in {town} shoot first over {crime}!",
+        "text": "Careful, {town}'s guards shoot first over {crime}...",
         "stance": "Wary",
         "when": {
           "inTown": true,
@@ -907,7 +858,7 @@
       },
       {
         "id": "uniq_shryke_crm_o_04",
-        "text": "Back off! Keep trouble over {crime} away from our camp!",
+        "text": "Back off, stranger, answer for {crime} somewhere else!",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -917,7 +868,7 @@
       },
       {
         "id": "uniq_shryke_crm_o_05",
-        "text": "Treasure hunting means ancient ruins, {listener}, not street heat over {crime}!",
+        "text": "I signed up for ruins, not getting pinched for {crime}.",
         "stance": "Grumbling",
         "when": {
           "factionRel": "allied"
@@ -927,17 +878,17 @@
       },
       {
         "id": "uniq_shryke_crm_o_06",
-        "text": "Popping prisoner locks? Bold rescue! Watch the gatehouse crossbows!",
+        "text": "Unlocking cages? Watch the gate crossbows.",
         "stance": "Reassuring",
         "when": {
           "crime": "FreeingPrisoners"
         },
         "specificity": 1,
-        "domain": "Survival"
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_shryke_crm_o_07",
-        "text": "Bounties over {crime} lock us out of Tech Hunter towns fast, {listener}!",
+        "text": "Getting wanted for {crime} shuts every Waystation to us...",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -947,7 +898,7 @@
       },
       {
         "id": "uniq_shryke_crm_o_08",
-        "text": "Garrison eyes just snapped toward us over {crime}, {listener}!",
+        "text": "Guards just looked right at us over {crime}.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -959,7 +910,7 @@
     "character.shryke.crime.reply": [
       {
         "id": "uniq_shryke_crm_r_01",
-        "text": "Move smart down the side lane! Didn't leave Mongrel to rot in jail over {crime}!",
+        "text": "Side alley, quick, I'm not sitting in a cell for {crime}...",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -969,7 +920,7 @@
       },
       {
         "id": "uniq_shryke_crm_r_02",
-        "text": "Keep walking natural, {listener}! Panicking after {crime} flags every guard!",
+        "text": "Act normal, running after {crime} draws turret fire.",
         "stance": "Wary",
         "when": {
           "factionRel": "allied"
@@ -979,7 +930,7 @@
       },
       {
         "id": "uniq_shryke_crm_r_03",
-        "text": "Take trouble over {crime} far away from this crew!",
+        "text": "Look the other way, stranger, {crime} isn't worth bleeding over.",
         "stance": "Accusing",
         "when": {
           "factionRel": "neutral,hostile"
@@ -989,24 +940,25 @@
       },
       {
         "id": "uniq_shryke_crm_r_04",
-        "text": "Weapons ready in case patrols corner us over {crime}!",
+        "text": "Weapon's handy if guards corner me over {crime}...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_crm_r_05",
-        "text": "Stick to abandoned ruins next time we feel acquisitive, {listener}.",
+        "text": "Saving my lockpicks for dead ruins next time.",
         "stance": "Grumbling",
         "when": {
-          "factionRel": "allied"
+          "factionRel": "allied",
+          "crime": "Stealing,Burglary,Jailbreak,FreeingPrisoners"
         },
         "specificity": 1,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_crm_r_06",
-        "text": "Slip clear past the crowd quick!",
+        "text": "Cut through the stalls before they ring an alarm.",
         "stance": "Wary",
         "when": {
           "inTown": true
@@ -1018,63 +970,63 @@
     "character.shryke.combat.taunt": [
       {
         "id": "uniq_shryke_taunt_01",
-        "text": "Survived the Fog Islands! Think {enemy} scares me?!",
+        "text": "Think {enemy} scares me after Mongrel?!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_taunt_02",
-        "text": "Nobody drags a single person off this field!",
+        "text": "Nobody drags anyone off!",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_taunt_03",
-        "text": "Come get cut down under open sunlight!",
+        "text": "Come try us!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_taunt_04",
-        "text": "{enemy} picked on treasure hunters with real teeth!",
+        "text": "{enemy} picked the wrong drifters!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_taunt_05",
-        "text": "Talk's cheap! Let's see how you parry steel!",
+        "text": "All mouth, slow swing!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_taunt_06",
-        "text": "Back into the dirt, scavengers!",
+        "text": "Stay in the dirt!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_taunt_07",
-        "text": "{enemy} hit slower than a cramped Crumblejon!",
+        "text": "Half-starved fogmen swing faster than {enemy}!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_taunt_08",
-        "text": "Hands off our packs and our people!",
+        "text": "Hands off our packs!",
         "stance": "Accusing",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_taunt_09",
-        "text": "Not going down out here! Take this!",
+        "text": "Not going down here!",
         "stance": "Accusing",
         "when": {
           "wounded": true
@@ -1084,21 +1036,21 @@
       },
       {
         "id": "uniq_shryke_taunt_10",
-        "text": "Clear the ruin trail or bleed on it!",
+        "text": "Get out of our way!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_taunt_11",
-        "text": "For everyone the wasteland ever swallowed!",
+        "text": "Bad day to ambush us!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_taunt_12",
-        "text": "Sharp steel, wide sky!",
+        "text": "Drop!",
         "stance": "Bragging",
         "specificity": 0,
         "domain": "Survival"
@@ -1107,21 +1059,21 @@
     "character.shryke.combat.ally_down": [
       {
         "id": "uniq_shryke_ad_01",
-        "text": "{subject} dropped! Nobody drags {subject} away! Form on {subject}!",
+        "text": "{subject} dropped! Nobody drags {subject} off!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_ad_02",
-        "text": "Get off {subject} right now!",
+        "text": "Get away from {subject}!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_ad_03",
-        "text": "{subject} lost a limb! Bandages on {subject} fast before blood runs dry!",
+        "text": "{subject} lost a limb, stop that bleeding fast!",
         "stance": "Wary",
         "when": {
           "subjectLostLimb": true,
@@ -1132,7 +1084,7 @@
       },
       {
         "id": "uniq_shryke_ad_04",
-        "text": "{subject}'s metal frame buckled! Cover {subject} for repair kits!",
+        "text": "{subject} went down, need a repair kit here!",
         "stance": "Wary",
         "when": {
           "listenerRobot": true
@@ -1142,14 +1094,14 @@
       },
       {
         "id": "uniq_shryke_ad_05",
-        "text": "Not losing {subject} like I lost my brother! Hold this line!",
+        "text": "Don't leave {subject} lying there!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_ad_06",
-        "text": "Hang on, {subject}! Running straight to you with wraps!",
+        "text": "Hang on, {subject}, bringing bandages!",
         "stance": "Reassuring",
         "when": {
           "listenerRobot": false
@@ -1159,21 +1111,21 @@
       },
       {
         "id": "uniq_shryke_ad_07",
-        "text": "Step near {subject} and eat cold iron!",
+        "text": "Step near {subject} and bleed!",
         "stance": "Accusing",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_ad_08",
-        "text": "Haul {subject} behind our shields! Move!",
+        "text": "Pull {subject} back quick!",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_ad_09",
-        "text": "Stop {subject}'s bleeding quick! I'll block their swing!",
+        "text": "Bandage {subject}, I'm blocking!",
         "stance": "Wary",
         "when": {
           "listenerRobot": false
@@ -1183,7 +1135,7 @@
       },
       {
         "id": "uniq_shryke_ad_10",
-        "text": "Stay with us under the sun, {subject}!",
+        "text": "Stay with us, {subject}!",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1192,86 +1144,86 @@
     "character.shryke.intro.give": [
       {
         "id": "uniq_shryke_int_g_01",
-        "text": "I'm Shryke. Escaped foggy Mongrel chasing sunlight, horizons, and lost ruins.",
+        "text": "I'm Shryke, spent years stuck in Mongrel before breaking out.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_shryke_int_g_02",
-        "text": "Name's Shryke. Treasure hunter, survivor, and immune to Hiver lantern scams.",
+        "text": "Shryke. Ex-Tech Hunter, and immune to Hiver lantern scams.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_int_g_03",
-        "text": "Shryke here. Long as your trail leads toward open sky, glad to cross paths.",
+        "text": "Name's Shryke. Long as the sky's clear, glad to cross paths.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_int_g_04",
-        "text": "Call me Shryke. Finally out exploring the world instead of hiding from Fogmen.",
+        "text": "Call me Shryke, making up for lost years out here.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Loyalty"
+        "domain": "Autonomy"
       },
       {
         "id": "uniq_shryke_int_g_05",
-        "text": "I'm Shryke. Practical steel, sharp eyes, zero patience for empty talk.",
+        "text": "I'm Shryke. Practical gear and zero patience for tall tales.",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Truth"
       },
       {
         "id": "uniq_shryke_int_g_06",
-        "text": "Shryke. Hunting whatever ancient fortunes the Tech Hunters overlooked.",
+        "text": "Shryke. Seen any unlooted ruins lately?",
         "stance": "Bragging",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Gain"
       }
     ],
     "character.shryke.intro.reply": [
       {
         "id": "uniq_shryke_int_r_01",
-        "text": "Good meeting you under real sunlight, {listener}. I'm Shryke.",
+        "text": "Good meeting you under clear sky. I'm Shryke.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_int_r_02",
-        "text": "Shryke. Never buy overpriced junk from adorable bug peddlers, {listener}.",
+        "text": "Never buy glowing lanterns off Hivers. Name's Shryke.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_shryke_int_r_03",
-        "text": "Safe dry horizons on your road, {listener}.",
+        "text": "Dry trails ahead, {listener}.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_int_r_04",
-        "text": "Steer clear of the Fog Islands unless you march heavy, {listener}.",
+        "text": "Stay out of the fog valleys unless you march heavy.",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_int_r_05",
-        "text": "May your ruin runs pay rich and bring everybody back whole, {listener}.",
+        "text": "Hope your salvage runs actually pay out.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_shryke_int_r_06",
-        "text": "Keep sunlight on your shoulders out there, {listener}.",
+        "text": "Watch yourself out there.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1280,62 +1232,62 @@
     "character.shryke.any": [
       {
         "id": "uniq_shryke_any_01",
-        "text": "Warm sunlight on open dust still beats Mongrel's grey mist.",
+        "text": "Dry wind and sunlight... still not tired of it.",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_any_02",
-        "text": "Bet Tech Hunters missed something valuable behind that far ridge.",
+        "text": "Wonder if my Tech Hunter maps are ten years out of date...",
         "stance": "Neutral",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Gain"
       },
       {
         "id": "uniq_shryke_any_03",
-        "text": "Scamming adorable Hiver peddlers... swear they smell coin from a league off.",
+        "text": "Fucking Lanterns of Radiance... still annoyed I fell for that.",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Gain"
       },
       {
         "id": "uniq_shryke_any_04",
-        "text": "Walking two shares of the world out here, mine and my brother's.",
-        "stance": "Somber",
+        "text": "How's our food supply looking?",
+        "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_any_05",
-        "text": "Keeping sharp watch so nothing ever corners us blind.",
+        "text": "Checking low washes out of old habit...",
         "stance": "Wary",
         "specificity": 0,
         "domain": "Survival"
       },
       {
         "id": "uniq_shryke_any_06",
-        "text": "Good company turns grim country into real adventure.",
+        "text": "Beats staring at Mongrel's fog wall.",
         "stance": "Reassuring",
         "specificity": 0,
-        "domain": "Survival"
+        "domain": "Loyalty"
       }
     ],
     "character.shryke.mask_strain.compliance": [
       {
         "id": "uniq_shryke_msc_01",
-        "text": "Following your route, {listener}... just don't steer us back into fog traps.",
-        "stance": "Wary",
+        "text": "Heard you, snapping doesn't make the walk shorter.",
+        "stance": "Grumbling",
         "specificity": 1,
-        "domain": "Survival",
+        "domain": "Autonomy",
         "when": {
           "maskStrain": true
         }
       },
       {
         "id": "uniq_shryke_msc_02",
-        "text": "Doing it, {listener}, though barking orders dampens the whole adventure fast.",
-        "stance": "Grumbling",
+        "text": "Doing my share, save the attitude.",
+        "stance": "Wary",
         "specificity": 1,
         "domain": "Autonomy",
         "when": {
@@ -1346,17 +1298,17 @@
     "character.shryke.mask_strain.defiance": [
       {
         "id": "uniq_shryke_msd_01",
-        "text": "Wait, no! Didn't survive Mongrel's fog losing my brother just to die stupidly!",
+        "text": "Ease off! Barking at your own crew is amateur work!",
         "stance": "Accusing",
         "specificity": 1,
-        "domain": "Survival",
+        "domain": "Autonomy",
         "when": {
           "defianceReady": true
         }
       },
       {
         "id": "uniq_shryke_msd_02",
-        "text": "Promised I'd live big for both of us, {listener}; refusing that reckless order!",
+        "text": "Didn't escape Mongrel to get talked down to.",
         "stance": "Accusing",
         "specificity": 1,
         "domain": "Honor",
@@ -1368,14 +1320,14 @@
     "character.shryke.silence.reply": [
       {
         "id": "uniq_shryke_sil_01",
-        "text": "[Shryke stares back toward distant mist in quiet, haunted remembrance.]",
+        "text": "...",
         "stance": "Somber",
         "specificity": 0,
         "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_sil_02",
-        "text": "[Tightens her pack straps silently, keeping eyes fixed on sunny ground ahead.]",
+        "text": "Hmm...",
         "stance": "Neutral",
         "specificity": 0,
         "domain": "Survival"
@@ -1384,17 +1336,14 @@
     "character.shryke.memory.snapped_at_ally": [
       {
         "id": "uniq_shryke_snp_01",
-        "text": "Sorry I barked earlier, {listener}! Fog echoes crept back into my head.",
+        "text": "Sorry I bit your head off earlier, bad memories...",
         "stance": "Reassuring",
-        "specificity": 1,
-        "domain": "Loyalty",
-        "when": {
-          "robot": false
-        }
+        "specificity": 0,
+        "domain": "Loyalty"
       },
       {
         "id": "uniq_shryke_snp_02",
-        "text": "Didn't mean to snap back there, {listener}; grateful every mile outside Mongrel!",
+        "text": "Didn't mean to snap back there. We good?",
         "stance": "Reassuring",
         "specificity": 0,
         "domain": "Loyalty"
@@ -1403,7 +1352,7 @@
     "character.shryke.stress": [
       {
         "id": "uniq_shryke_str_01",
-        "text": "Still better than hearing Fogmen shriek in dark valleys! Push straight through!",
+        "text": "Don't let 'em box us in, keep moving together!",
         "stance": "Wary",
         "specificity": 1,
         "domain": "Survival",
@@ -1413,10 +1362,10 @@
       },
       {
         "id": "uniq_shryke_str_02",
-        "text": "Hold tight together, {listener}; carrying two lives forward means refusing to quit!",
+        "text": "Walked out of fogmen territory, we can clear this.",
         "stance": "Reassuring",
         "specificity": 1,
-        "domain": "Honor",
+        "domain": "Survival",
         "when": {
           "underStress": true
         }

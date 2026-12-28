@@ -203,7 +203,7 @@ public static class LexiconLibrary
         in DialogueContext ctx,
         ExchangeBudget? budget)
     {
-        int bestSpec = -1;
+        bool found = false;
         LexiconEntry best = default;
         long bestScore = long.MinValue;
         uint voiceSeed = speaker.VoiceSeed != 0 ? speaker.VoiceSeed : 1u;
@@ -215,26 +215,25 @@ public static class LexiconLibrary
             if (e.When is not null && !e.When.Matches(speaker, mood, warmth, trust, respect, roomFormal, roomGuarded, topic, isReply, prevStance, ctx))
                 continue;
 
-            if (e.Specificity < bestSpec) continue;
-
-            // Permanent personal idiolect habit bias: voiceSeed + entry.Id gives each character a stable favorite word
-            // within the same specificity tier, while turn variation and room budget prevent mechanical repetition.
+            // Hard Skeleton body-type tier (so "robot": true terms always outrank unpredicated defaults like "grog"/"cut" for Skeletons,
+            // while organic speakers exclude "robot": true via StateMaskBits and score "robot": false and null fairly by Specificity).
+            long bodyTier = e.When?.Robot == true ? 4000L : 0L;
             ulong habitHash = Rng.Hash(voiceSeed, Rng.StableHash(e.Id), RngPurpose.Dialogue, 0x4C455849UL);
-            long habitBonus = (long)(habitHash % 1000UL); // strong personal preference
-            ulong turnJitter = Rng.Hash(seed, speakerId ^ Rng.StableHash(e.Id), RngPurpose.Dialogue, (ulong)turnIndex) % 240UL;
-            long score = habitBonus + (long)turnJitter;
+            long habitBonus = (long)(habitHash % 700UL);
+            ulong turnJitter = Rng.Hash(seed, speakerId ^ Rng.StableHash(e.Id), RngPurpose.Dialogue, (ulong)turnIndex) % 450UL;
+            long score = bodyTier + e.Specificity * 220L + habitBonus + (long)turnJitter;
             if (budget is not null && budget.HasUsedLexiconWord(e.SurfaceForm))
-                score -= 600;
+                score -= 650;
 
-            if (e.Specificity > bestSpec || score > bestScore)
+            if (!found || score > bestScore)
             {
-                bestSpec = e.Specificity;
+                found = true;
                 bestScore = score;
                 best = e;
             }
         }
 
-        if (bestSpec < 0) return null;
+        if (!found) return null;
         budget?.NoteLexiconWord(best.SurfaceForm);
         return best;
     }
@@ -325,8 +324,7 @@ public static class LexiconLibrary
     }
 
     /// <summary>
-    /// Deterministically picks an earned dyadic moniker for an observer->target bond when a qualifying memory or deep regard hits.
-    /// Returns empty string if no pack-defined moniker matches.
+    /// Earned dyadic nicknames/monikers are retired; always returns empty string while keeping signature stable.
     /// </summary>
     public static string TryPickEarnedMoniker(
         ulong worldSeed,
@@ -335,35 +333,5 @@ public static class LexiconLibrary
         PersonalityProfile observer,
         BondRecord bond,
         MemoryKind triggerMemory,
-        bool targetIsRobot)
-    {
-        if (!string.IsNullOrEmpty(bond.Moniker) || s_monikers.Count == 0) return "";
-        // Monikers are rare earned highlights, not automatic day-one stamps: 15% chance per qualifying event once regard is deep.
-        ulong chanceSalt = 0x4D4F4E4348414EUL ^ ((ulong)(uint)(bond.Warmth + 200) << 16) ^ ((ulong)(uint)(bond.Respect + 200) << 4) ^ (ulong)bond.Memories.Count;
-        if (Rng.Hash(worldSeed, observerId ^ (targetId * 0x9E3779B97F4A7C15UL), RngPurpose.Dialogue, chanceSalt ^ (ulong)triggerMemory) % 100UL >= 15UL)
-            return "";
-        int w = bond.EffectiveWarmth;
-        int r = bond.EffectiveRespect;
-        byte cultBit = (byte)(1 << (int)observer.Culture);
-
-        string bestText = "";
-        ulong bestHash = ulong.MaxValue;
-        for (int i = 0; i < s_monikers.Count; i++)
-        {
-            var m = s_monikers[i];
-            if (m.TriggerMemory != MemoryKind.None && m.TriggerMemory != triggerMemory) continue;
-            if (w < m.MinWarmth || w > m.MaxWarmth) continue;
-            if (r < m.MinRespect || r > m.MaxRespect) continue;
-            if (m.CultureMask != 0 && (m.CultureMask & cultBit) == 0) continue;
-            if (m.TargetRobot.HasValue && m.TargetRobot.Value != targetIsRobot) continue;
-
-            ulong h = Rng.Hash(worldSeed, observerId ^ targetId ^ Rng.StableHash(m.Id), RngPurpose.Dialogue, 0x4D4F4E494B4552UL);
-            if (h < bestHash)
-            {
-                bestHash = h;
-                bestText = m.Text;
-            }
-        }
-        return bestText;
-    }
+        bool targetIsRobot) => "";
 }
