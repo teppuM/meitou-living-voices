@@ -1305,7 +1305,7 @@ public sealed partial class LivingVoicesSystem
             {
                 _profiles.TryGetValue(a.Lid, out var pA);
                 _profiles.TryGetValue(b.Lid, out var pB);
-                if (!nudged && SocialSignalModifiers.ComputeClash(pA, pB) >= 2) return;
+                if (!nudged && Math.Max(SocialSignalModifiers.ComputeClash(pA, pB), SocialSignalModifiers.ComputeClash(pB, pA)) >= 2) return;
                 if (!nudged && (roll % 18UL) != 0) return;
 
                 if (_kinship.SetRomanceStage(a.Lid, b.Lid, RomanceStage.Courting, world.GameHours, out _))

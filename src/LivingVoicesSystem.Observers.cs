@@ -124,14 +124,14 @@ public sealed partial class LivingVoicesSystem
                 if (TryGetOrCreateBond(world, aLid, allyLid) is { } fb1)
                 {
                     var mods1 = ModsFor(world, aLid, allyLid);
-                    int w1 = (mods1.ObserverCold || mods1.ClashScore > 0) ? 0 : 1;
+                    int w1 = (mods1.ObserverCold || mods1.ClashScore >= 2) ? 0 : 1;
                     fb1.ApplySignal(SignalClass.Costly, w1, 1, 2, world.GameHours, graceTrust: 3, signalTag: 11, mods: mods1);
                     fb1.AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
                 }
                 if (TryGetOrCreateBond(world, allyLid, aLid) is { } fb2)
                 {
                     var mods2 = ModsFor(world, allyLid, aLid);
-                    int w2 = (mods2.ObserverCold || mods2.ClashScore > 0) ? 0 : 1;
+                    int w2 = (mods2.ObserverCold || mods2.ClashScore >= 2) ? 0 : 1;
                     fb2.ApplySignal(SignalClass.Costly, w2, 1, 2, world.GameHours, graceTrust: 3, signalTag: 11, mods: mods2);
                     fb2.AddMemory(MemoryKind.FoughtTogether, world.GameHours, "", strength: 3);
                 }
@@ -688,17 +688,17 @@ public sealed partial class LivingVoicesSystem
             if (TryGetOrCreateBond(world, rLid, mLid) is { } rb1)
             {
                 var mods1 = ModsFor(world, rLid, mLid);
-                int rw1 = mods1.ClashScore > 0 ? -2 : (mods1.ObserverCold || mods1.Loner || mods1.Paranoid || mods1.Cynical ? 0 : 2 + welcomeBonus);
-                int rt1 = mods1.ClashScore > 0 ? -1 : 1;
-                rb1.ApplySignal(SignalClass.Costly, rw1, rt1, mods1.ClashScore > 0 ? 0 : 1, world.GameHours, graceWarmth: rw1 > 0 ? 4 : 0, signalTag: 16, mods: mods1);
+                int rw1 = mods1.ClashScore >= 2 ? -2 : (mods1.ObserverCold || mods1.Loner || mods1.Paranoid || mods1.Cynical ? 0 : 2 + welcomeBonus);
+                int rt1 = mods1.ClashScore >= 2 ? -1 : 1;
+                rb1.ApplySignal(SignalClass.Costly, rw1, rt1, mods1.ClashScore >= 2 ? 0 : 1, world.GameHours, graceWarmth: rw1 > 0 ? 4 : 0, signalTag: 16, mods: mods1);
                 rb1.AddMemory(MemoryKind.RecruitedTogether, world.GameHours, "", strength: 3);
             }
             if (TryGetOrCreateBond(world, mLid, rLid) is { } rb2)
             {
                 var mods2 = ModsFor(world, mLid, rLid);
-                int rw2 = mods2.ClashScore > 0 ? -2 : (mods2.ObserverCold || mods2.Loner || mods2.Paranoid || mods2.Cynical ? 0 : 2 + welcomeBonus);
-                int rt2 = mods2.ClashScore > 0 ? -1 : 1;
-                rb2.ApplySignal(SignalClass.Costly, rw2, rt2, mods2.ClashScore > 0 ? 0 : 1, world.GameHours, graceWarmth: rw2 > 0 ? 4 : 0, signalTag: 16, mods: mods2);
+                int rw2 = mods2.ClashScore >= 2 ? -2 : (mods2.ObserverCold || mods2.Loner || mods2.Paranoid || mods2.Cynical ? 0 : 2 + welcomeBonus);
+                int rt2 = mods2.ClashScore >= 2 ? -1 : 1;
+                rb2.ApplySignal(SignalClass.Costly, rw2, rt2, mods2.ClashScore >= 2 ? 0 : 1, world.GameHours, graceWarmth: rw2 > 0 ? 4 : 0, signalTag: 16, mods: mods2);
                 rb2.AddMemory(MemoryKind.RecruitedTogether, world.GameHours, "", strength: 3);
             }
         }
@@ -791,7 +791,7 @@ public sealed partial class LivingVoicesSystem
             || self.HasTrait(TraitCatalog.Troublemaker)
             || self.Pride >= 35;
 
-        bool coldOrClash = mods.ObserverCold || mods.ClashScore > 0;
+        bool coldOrClash = mods.ObserverCold || mods.ClashScore >= 2;
 
         if (eager && !reluctant)
         {
@@ -835,7 +835,7 @@ public sealed partial class LivingVoicesSystem
             || self.Boldness <= -20;
 
         if (proud) return (0, 1, -4, 2);
-        if (eager && !reluctant) return (0, 2, mods.ObserverCold || mods.ClashScore > 0 ? 0 : 1, 3);
+        if (eager && !reluctant) return (0, 2, mods.ObserverCold || mods.ClashScore >= 2 ? 0 : 1, 3);
         if (reluctant) return (0, 0, -3, 0);
         return (0, 1, -1, 1);
     }

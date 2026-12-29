@@ -205,7 +205,8 @@ public readonly record struct SocialSignalModifiers(
         if (observer is null || target is null) return 0;
         int clash = 0;
 
-        // Direct trait conflicts (any pair of traits that clash in TraitCatalog).
+        // Direct trait conflicts (any pair of distinct traits that clash in TraitCatalog;
+        // shared identical traits indicate common ground, not a conflict).
         for (int i = 0; i < observer.Traits.Count; i++)
         {
             var a = TraitCatalog.Find(observer.Traits[i].Id);
@@ -213,7 +214,7 @@ public readonly record struct SocialSignalModifiers(
             for (int j = 0; j < target.Traits.Count; j++)
             {
                 var b = TraitCatalog.Find(target.Traits[j].Id);
-                if (b is not null && TraitCatalog.Conflicts(a, b))
+                if (b is not null && !string.Equals(a.Id, b.Id, StringComparison.Ordinal) && TraitCatalog.Conflicts(a, b))
                     clash++;
             }
         }
@@ -234,8 +235,15 @@ public readonly record struct SocialSignalModifiers(
         bool tgtVeryCold = target.Warmth <= -40 || target.BasePersonality == StockPersonality.Cruel;
         if ((obsVeryCold && tgtVeryWarm) || (obsVeryWarm && tgtVeryCold)) clash++;
 
-        // Double high-pride ego friction.
-        if (observer.Pride >= 45 && target.Pride >= 45) clash++;
+        // Double high-pride ego friction: only genuinely arrogant, thin-skinned alphas butt heads,
+        // never ordinary proud warriors or warm/agreeable comrades.
+        bool egoSmoothed = observer.HasTrait(TraitCatalog.Deferential) || observer.HasTrait(TraitCatalog.Peacemaker)
+            || observer.HasTrait(TraitCatalog.Forgiving) || observer.HasTrait(TraitCatalog.WellLiked)
+            || target.HasTrait(TraitCatalog.Deferential) || target.HasTrait(TraitCatalog.Peacemaker)
+            || target.HasTrait(TraitCatalog.Forgiving) || target.HasTrait(TraitCatalog.WellLiked);
+        if (!egoSmoothed && observer.Pride >= 65 && target.Pride >= 65
+            && (observer.Warmth < 20 || target.Warmth < 20))
+            clash++;
 
         // Loners and terse cynics are rubbed raw by gossips or very talkative squadmates.
         if ((observer.HasTrait(TraitCatalog.Loner) || observer.HasTrait(TraitCatalog.Cynical))
@@ -297,6 +305,9 @@ public sealed class BondRecord
     public int EffectiveWarmth => Math.Clamp(Warmth + GraceWarmth, -100, 100);
     public int EffectiveTrust => Math.Clamp(Trust + GraceTrust, -100, 100);
     public int EffectiveRespect => Math.Clamp(Respect + GraceRespect, -100, 100);
+
+    /// <summary>True once shared deeds have built solid trust and respect strong enough to overcome a mild personality rub.</summary>
+    public bool IsProvenBond => EffectiveTrust >= 25 && EffectiveRespect >= 20;
 
     public RegardBand WarmthBand => BandOf(EffectiveWarmth);
     public RegardBand TrustBand => BandOf(EffectiveTrust);
@@ -487,16 +498,24 @@ public sealed class BondRecord
             }
             else
             {
-                if (dWarmth > 0) dWarmth = (mods.ObserverHarsh && mods.ClashScore > 0) ? 0 : dWarmth / 2;
+                if (dWarmth > 0) dWarmth = (mods.ObserverHarsh && mods.ClashScore >= 2) ? 0 : dWarmth / 2;
                 if (graceWarmth > 0) graceWarmth = mods.ObserverHarsh ? 0 : graceWarmth / 2;
             }
         }
-        if (mods.ClashScore > 0)
+        if (mods.ClashScore >= 2)
         {
             if (dWarmth > 0) dWarmth = signalClass == SignalClass.Cheap ? 0 : dWarmth / 2;
             if (graceWarmth > 0) graceWarmth /= 2;
             if (dWarmth < 0) dWarmth -= Math.Min(mods.ClashScore, 2);
             if (dTrust < 0) dTrust -= 1;
+        }
+        else if (mods.ClashScore == 1)
+        {
+            // Mild personality rub slows casual warming (halving cheap warmth, so plain +1 road/chatter warmth waits
+            // until IsProvenBond holds unless a warmth-boosting trait lifts it to +2) without cutting rescue warmth
+            // in half or doubling small negative chips.
+            if (dWarmth > 0 && signalClass == SignalClass.Cheap && !IsProvenBond)
+                dWarmth /= 2;
         }
         if (mods.GrudgeHolder)
         {

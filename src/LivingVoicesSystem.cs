@@ -1314,7 +1314,7 @@ public sealed partial class LivingVoicesSystem :
                 if (TryGetOrCreateBond(world, arrivalLid, olid) is { } b1)
                 {
                     var mods1 = ModsFor(world, arrivalLid, olid);
-                    int w1 = (mods1.ObserverCold || mods1.ClashScore > 0) ? 0 : 1;
+                    int w1 = (mods1.ObserverCold || mods1.ClashScore >= 2) ? 0 : 1;
                     b1.ApplySignal(SignalClass.Cheap, dWarmth: w1, dTrust: 1, dRespect: 0, world.GameHours, signalTag: 2, mods: mods1);
                     b1.AddMemory(MemoryKind.SharedRoads, world.GameHours, "", strength: 2);
                 }
@@ -1322,7 +1322,7 @@ public sealed partial class LivingVoicesSystem :
                 if (TryGetOrCreateBond(world, olid, arrivalLid) is { } b2)
                 {
                     var mods2 = ModsFor(world, olid, arrivalLid);
-                    int w2 = (mods2.ObserverCold || mods2.ClashScore > 0) ? 0 : 1;
+                    int w2 = (mods2.ObserverCold || mods2.ClashScore >= 2) ? 0 : 1;
                     b2.ApplySignal(SignalClass.Cheap, dWarmth: w2, dTrust: 1, dRespect: 0, world.GameHours, signalTag: 2, mods: mods2);
                     b2.AddMemory(MemoryKind.SharedRoads, world.GameHours, "", strength: 2);
                 }
@@ -2238,8 +2238,37 @@ public sealed partial class LivingVoicesSystem :
 
         var tgtToSpkMods = ModsFor(world, targetLid, speakerLid);
         var spkToTgtMods = ModsFor(world, speakerLid, targetLid);
+        if (ApplyTurnSocialRippleCore(
+            speakerProfile, targetProfile, tgtToSpkMods, spkToTgtMods, turn,
+            speakerIsSlave, targetIsSlave, hasPeacemaker, world.GameHours,
+            getTargetToSpeaker: () => GetBond(targetLid, speakerLid),
+            getOrCreateTargetToSpeaker: () => TryGetOrCreateBond(world, targetLid, speakerLid),
+            getOrCreateSpeakerToTarget: () => TryGetOrCreateBond(world, speakerLid, targetLid),
+            noteTraitActed: (isTarget, traitId) => NoteTraitActed(isTarget ? targetLid : speakerLid, traitId, steps: 1)))
+        {
+            _dirty = true;
+        }
+    }
+
+    internal static bool ApplyTurnSocialRippleCore(
+        PersonalityProfile speakerProfile,
+        PersonalityProfile? targetProfile,
+        in SocialSignalModifiers tgtToSpkMods,
+        in SocialSignalModifiers spkToTgtMods,
+        RenderedTurn turn,
+        bool speakerIsSlave,
+        bool targetIsSlave,
+        bool hasPeacemaker,
+        double gameHours,
+        Func<BondRecord?> getTargetToSpeaker,
+        Func<BondRecord?> getOrCreateTargetToSpeaker,
+        Func<BondRecord?> getOrCreateSpeakerToTarget,
+        Action<bool, string>? noteTraitActed = null)
+    {
         int clash = tgtToSpkMods.ClashScore;
+        int spkClash = spkToTgtMods.ClashScore;
         int peaceEase = hasPeacemaker ? 1 : 0;
+        bool changed = false;
 
         bool harshToSlave = targetIsSlave && !speakerIsSlave && turn.Trace.Contains("rank:ToSlave", StringComparison.Ordinal)
             && !speakerProfile.HasTrait(TraitCatalog.SoftHearted)
@@ -2251,100 +2280,154 @@ public sealed partial class LivingVoicesSystem :
 
         if (harshToSlave)
         {
-            if (TryGetOrCreateBond(world, targetLid, speakerLid) is { } slaveBond)
-                slaveBond.ApplySignal(SignalClass.Cheap, -3, -2, -1, world.GameHours, signalTag: 6, mods: tgtToSpkMods);
-            if (speakerProfile.Warmth <= -25 && TryGetOrCreateBond(world, speakerLid, targetLid) is { } masterBond)
-                masterBond.ApplySignal(SignalClass.Cheap, -1, 0, 0, world.GameHours, signalTag: 6, mods: spkToTgtMods);
-            _dirty = true;
-            return;
+            if (getOrCreateTargetToSpeaker() is { } slaveBond)
+            {
+                slaveBond.ApplySignal(SignalClass.Cheap, -3, -2, -1, gameHours, signalTag: 6, mods: tgtToSpkMods);
+                changed = true;
+            }
+            if (speakerProfile.Warmth <= -25 && getOrCreateSpeakerToTarget() is { } masterBond)
+            {
+                masterBond.ApplySignal(SignalClass.Cheap, -1, 0, 0, gameHours, signalTag: 6, mods: spkToTgtMods);
+                changed = true;
+            }
+            return changed;
         }
 
         if (maskDefiance || maskCompliance)
         {
-            if (TryGetOrCreateBond(world, speakerLid, targetLid) is { } subBond)
-                subBond.ApplySignal(SignalClass.Cheap, -2, -1, -2, world.GameHours, signalTag: 7, mods: spkToTgtMods);
-            if (maskDefiance && TryGetOrCreateBond(world, targetLid, speakerLid) is { } supBond)
-                supBond.ApplySignal(SignalClass.Cheap, -2, -2, -1, world.GameHours, signalTag: 7, mods: tgtToSpkMods);
-            _dirty = true;
-            return;
+            if (getOrCreateSpeakerToTarget() is { } subBond)
+            {
+                subBond.ApplySignal(SignalClass.Cheap, -2, -1, -2, gameHours, signalTag: 7, mods: spkToTgtMods);
+                changed = true;
+            }
+            if (maskDefiance && getOrCreateTargetToSpeaker() is { } supBond)
+            {
+                supBond.ApplySignal(SignalClass.Cheap, -2, -2, -1, gameHours, signalTag: 7, mods: tgtToSpkMods);
+                changed = true;
+            }
+            return changed;
         }
 
         if (turn.Stance == TurnStance.Accusing)
         {
             int wDrop = (speakerProfile.HasTrait(TraitCatalog.Troublemaker) || speakerProfile.HasTrait(TraitCatalog.GrudgeHolder)) ? -4 : -3;
             wDrop = Math.Min(-1, wDrop + peaceEase);
-            if (TryGetOrCreateBond(world, targetLid, speakerLid) is { } negBond)
-                negBond.ApplySignal(SignalClass.Cheap, wDrop, -3, -1, world.GameHours, signalTag: 4, mods: tgtToSpkMods);
-            if (TryGetOrCreateBond(world, speakerLid, targetLid) is { } spkNeg)
-                spkNeg.ApplySignal(SignalClass.Cheap, -2, -2, 0, world.GameHours, signalTag: 4, mods: spkToTgtMods);
+            if (getOrCreateTargetToSpeaker() is { } negBond)
+            {
+                negBond.ApplySignal(SignalClass.Cheap, wDrop, -3, -1, gameHours, signalTag: 4, mods: tgtToSpkMods);
+                changed = true;
+            }
+            if (getOrCreateSpeakerToTarget() is { } spkNeg)
+            {
+                spkNeg.ApplySignal(SignalClass.Cheap, -2, -2, 0, gameHours, signalTag: 4, mods: spkToTgtMods);
+                changed = true;
+            }
             if (speakerProfile.HasTrait(TraitCatalog.Troublemaker))
-                NoteTraitActed(speakerLid, TraitCatalog.Troublemaker, steps: 1);
+                noteTraitActed?.Invoke(false, TraitCatalog.Troublemaker);
             if (targetProfile is not null && targetProfile.HasTrait(TraitCatalog.GrudgeHolder))
-                NoteTraitActed(targetLid, TraitCatalog.GrudgeHolder, steps: 1);
-            _dirty = true;
+                noteTraitActed?.Invoke(true, TraitCatalog.GrudgeHolder);
         }
         else if (turn.Stance == TurnStance.Grumbling)
         {
             bool biting = turn.Tension >= 20 || speakerProfile.Warmth <= -25 || speakerProfile.BasePersonality == StockPersonality.Cruel
-                || speakerProfile.HasTrait(TraitCatalog.Strict) || speakerProfile.HasTrait(TraitCatalog.Troublemaker) || clash > 0;
+                || speakerProfile.HasTrait(TraitCatalog.Strict) || speakerProfile.HasTrait(TraitCatalog.Troublemaker) || clash >= 2;
             if (biting)
             {
                 int wDrop = Math.Min(-1, -2 + peaceEase);
-                if (TryGetOrCreateBond(world, targetLid, speakerLid) is { } grBond)
-                    grBond.ApplySignal(SignalClass.Cheap, wDrop, -1, 0, world.GameHours, signalTag: 8, mods: tgtToSpkMods);
-                if (clash > 0 && TryGetOrCreateBond(world, speakerLid, targetLid) is { } spkGr)
-                    spkGr.ApplySignal(SignalClass.Cheap, -1, 0, 0, world.GameHours, signalTag: 8, mods: spkToTgtMods);
-                _dirty = true;
+                if (getOrCreateTargetToSpeaker() is { } grBond)
+                {
+                    grBond.ApplySignal(SignalClass.Cheap, wDrop, -1, 0, gameHours, signalTag: 8, mods: tgtToSpkMods);
+                    changed = true;
+                }
+                if (spkClash >= 2 && getOrCreateSpeakerToTarget() is { } spkGr)
+                {
+                    spkGr.ApplySignal(SignalClass.Cheap, -1, 0, 0, gameHours, signalTag: 8, mods: spkToTgtMods);
+                    changed = true;
+                }
             }
         }
         else if (turn.Stance == TurnStance.Wary)
         {
-            if (clash > 0 || speakerProfile.HasTrait(TraitCatalog.Paranoid) || speakerProfile.HasTrait(TraitCatalog.Cynical))
+            if (clash >= 2 || speakerProfile.HasTrait(TraitCatalog.Paranoid) || speakerProfile.HasTrait(TraitCatalog.Cynical))
             {
-                if (TryGetOrCreateBond(world, targetLid, speakerLid) is { } waryBond)
-                    waryBond.ApplySignal(SignalClass.Cheap, -1, -2, 0, world.GameHours, signalTag: 9, mods: tgtToSpkMods);
-                _dirty = true;
+                if (getOrCreateTargetToSpeaker() is { } waryBond)
+                {
+                    waryBond.ApplySignal(SignalClass.Cheap, -1, -2, 0, gameHours, signalTag: 9, mods: tgtToSpkMods);
+                    changed = true;
+                }
             }
-            if (speakerProfile.HasTrait(TraitCatalog.Paranoid)) NoteTraitActed(speakerLid, TraitCatalog.Paranoid, steps: 1);
-            if (speakerProfile.HasTrait(TraitCatalog.Cynical)) NoteTraitActed(speakerLid, TraitCatalog.Cynical, steps: 1);
-            if (speakerProfile.HasTrait(TraitCatalog.Cliquish)) NoteTraitActed(speakerLid, TraitCatalog.Cliquish, steps: 1);
+            if (speakerProfile.HasTrait(TraitCatalog.Paranoid)) noteTraitActed?.Invoke(false, TraitCatalog.Paranoid);
+            if (speakerProfile.HasTrait(TraitCatalog.Cynical)) noteTraitActed?.Invoke(false, TraitCatalog.Cynical);
+            if (speakerProfile.HasTrait(TraitCatalog.Cliquish)) noteTraitActed?.Invoke(false, TraitCatalog.Cliquish);
         }
-        else if (turn.Stance == TurnStance.Reassuring && clash == 0 && !spkToTgtMods.ObserverHarsh)
+        else if (turn.Stance == TurnStance.Reassuring && clash <= 1 && !spkToTgtMods.ObserverHarsh)
         {
-            if (TryGetOrCreateBond(world, targetLid, speakerLid) is { } posBond)
+            // For clash == 1, read an existing bond first so we never create a phantom zero-bond when IsProvenBond is false.
+            BondRecord? posBond = clash == 0
+                ? getOrCreateTargetToSpeaker()
+                : (getTargetToSpeaker() is { IsProvenBond: true } existing ? existing : null);
+            if (posBond is not null)
             {
-                posBond.ApplySignal(SignalClass.Cheap, 1, 1, 0, world.GameHours, signalTag: 3, mods: tgtToSpkMods);
-                if (speakerProfile.HasTrait(TraitCatalog.WellLiked)) NoteTraitActed(speakerLid, TraitCatalog.WellLiked, steps: 1);
-                if (speakerProfile.HasTrait(TraitCatalog.SilverTongue)) NoteTraitActed(speakerLid, TraitCatalog.SilverTongue, steps: 1);
+                posBond.ApplySignal(SignalClass.Cheap, 1, 1, 0, gameHours, signalTag: 3, mods: tgtToSpkMods);
+                if (speakerProfile.HasTrait(TraitCatalog.WellLiked)) noteTraitActed?.Invoke(false, TraitCatalog.WellLiked);
+                if (speakerProfile.HasTrait(TraitCatalog.SilverTongue)) noteTraitActed?.Invoke(false, TraitCatalog.SilverTongue);
                 if (targetProfile is not null)
                 {
-                    if (targetProfile.HasTrait(TraitCatalog.FastFriend)) NoteTraitActed(targetLid, TraitCatalog.FastFriend, steps: 1);
-                    if (targetProfile.HasTrait(TraitCatalog.Gullible)) NoteTraitActed(targetLid, TraitCatalog.Gullible, steps: 1);
+                    if (targetProfile.HasTrait(TraitCatalog.FastFriend)) noteTraitActed?.Invoke(true, TraitCatalog.FastFriend);
+                    if (targetProfile.HasTrait(TraitCatalog.Gullible)) noteTraitActed?.Invoke(true, TraitCatalog.Gullible);
                 }
-                _dirty = true;
+                changed = true;
             }
         }
 
-        // Ongoing personality-clash friction and abrasive-speaker chill: incompatible squadmates gradually rub each other raw.
-        if (clash > 0)
+        // Ongoing personality-clash friction and abrasive-speaker chill:
+        // Never drain warmth on reassuring or somber (grief) turns. Mild rubs (clash == 1) only surface on genuinely
+        // abrasive/bragging/tense turns before IsProvenBond holds; deep incompatibilities (clash >= 2) rub on any
+        // non-supportive turn without double-hitting both sides per line.
+        bool supportiveOrGrief = turn.Stance is TurnStance.Reassuring or TurnStance.Somber;
+        bool rubApplied = false;
+        if (clash >= 2 && !supportiveOrGrief)
         {
-            int rub = Math.Min(-1, -(clash) + peaceEase);
-            if (TryGetOrCreateBond(world, targetLid, speakerLid) is { } cb1)
-                cb1.ApplySignal(SignalClass.Cheap, rub, clash >= 2 ? -1 : 0, 0, world.GameHours, signalTag: 20, mods: tgtToSpkMods);
-            if (TryGetOrCreateBond(world, speakerLid, targetLid) is { } cb2)
-                cb2.ApplySignal(SignalClass.Cheap, rub, clash >= 2 ? -1 : 0, 0, world.GameHours, signalTag: 20, mods: spkToTgtMods);
-            _dirty = true;
+            int rub = Math.Min(-1, -(clash - 1) + peaceEase);
+            if (getOrCreateTargetToSpeaker() is { } cb1)
+            {
+                cb1.ApplySignal(SignalClass.Cheap, rub, -1, 0, gameHours, signalTag: 20, mods: tgtToSpkMods);
+                rubApplied = true;
+                changed = true;
+            }
         }
-        else if ((speakerProfile.Warmth <= -40 || speakerProfile.BasePersonality == StockPersonality.Cruel)
-            && turn.Stance != TurnStance.Reassuring
+        else if (clash == 1 && !supportiveOrGrief)
+        {
+            bool abrasiveTurn = turn.Stance is TurnStance.Accusing or TurnStance.Grumbling or TurnStance.Bragging
+                || turn.Tension >= 20;
+            if (abrasiveTurn && peaceEase == 0)
+            {
+                var existing = getTargetToSpeaker();
+                if (existing is null || !existing.IsProvenBond)
+                {
+                    if ((existing ?? getOrCreateTargetToSpeaker()) is { } cb1)
+                    {
+                        cb1.ApplySignal(SignalClass.Cheap, -1, 0, 0, gameHours, signalTag: 20, mods: tgtToSpkMods);
+                        rubApplied = true;
+                        changed = true;
+                    }
+                }
+            }
+        }
+        if (!rubApplied
+            && (speakerProfile.Warmth <= -40 || speakerProfile.BasePersonality == StockPersonality.Cruel)
+            && !supportiveOrGrief
             && targetProfile is not null
             && !targetProfile.HasTrait(TraitCatalog.Forgiving)
             && !targetProfile.HasTrait(TraitCatalog.Deferential))
         {
-            if (TryGetOrCreateBond(world, targetLid, speakerLid) is { } chillBond)
-                chillBond.ApplySignal(SignalClass.Cheap, -1, 0, 0, world.GameHours, signalTag: 21, mods: tgtToSpkMods);
-            _dirty = true;
+            if (getOrCreateTargetToSpeaker() is { } chillBond)
+            {
+                chillBond.ApplySignal(SignalClass.Cheap, -1, 0, 0, gameHours, signalTag: 21, mods: tgtToSpkMods);
+                changed = true;
+            }
         }
+        return changed;
     }
 
     AudienceEnvelope ComputeAudienceEnvelope(ulong speakerLid, ulong starterLid)
