@@ -1,3 +1,5 @@
+> **Moved:** Living Voices now lives in the shared [Kenshi Mods by Jame](https://github.com/teppuM/Kenshi-Mods-by-Jame/tree/main/living-voices) repository. Please report new issues on the [shared issue tracker](https://github.com/teppuM/Kenshi-Mods-by-Jame/issues) and find future releases on the [shared releases page](https://github.com/teppuM/Kenshi-Mods-by-Jame/releases).
+
 # Living Voices
 
 A standalone MeitouClient code mod that gives every living humanoid character in Kenshi a deterministic personality, behavioral and social traits, directional relationships, shared memories, and dynamic multi-speaker dialogue (no large language model required).
